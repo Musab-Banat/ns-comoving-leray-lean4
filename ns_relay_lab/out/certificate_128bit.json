@@ -1,0 +1,41 @@
+{
+  "precision_decimal_digits": 40,
+  "precision_bits_approx": 133,
+  "1_unstable_self_similar_fixed_point": {
+    "r": "3/5",
+    "Re_star_interval": [
+      "5.484814947747077138377568689306885030148",
+      "5.484814947747077138377568689306905030149"
+    ],
+    "interval_width": "2.000000093402204059717771253205079295652e-32",
+    "F(a)_strictly_below_a_and_F(b)_above_b": true,
+    "F_prime_on_bracket": [
+      "1.091160778396977313105859012577256969036",
+      "1.091160778396977313105859012577257664162"
+    ],
+    "certified_unique_unstable_saddle": true
+  },
+  "2_supercritical_finite_time_blowup_Re0_eq_6": {
+    "Re_after_80_steps_lower_bound": "683.067733210643515050441254163129699923",
+    "rigorous_blowup_time_interval": [
+      "0.2216301307675720467424599254791862535073",
+      "0.2216301307675720467424599254791862535076"
+    ],
+    "certified_finite_time_blowup": true
+  },
+  "3_viscous_CLM_global_regularity_barrier_Re_le_8": {
+    "quadratic_form_4(k-1)-k^2_for_k_2_to_11": [
+      0,
+      -1,
+      -4,
+      -9,
+      -16,
+      -25,
+      -36,
+      -49,
+      -64,
+      -81
+    ],
+    "certified_nonpositive_all_k_ge_2": true
+  }
+}

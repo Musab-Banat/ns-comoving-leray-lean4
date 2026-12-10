@@ -1,0 +1,68 @@
+{
+  "experiment": "Stage N: Crescent Vortex-Sheet & Exact Discrete-Adjoint 3D Spectral Poincare-DSS Optimization",
+  "viscosity_nu": 0.004,
+  "initial_energy_E0": 0.5,
+  "external_forcing": 0.0,
+  "adjoint_verification": {
+    "spectral_real_dofs": 2694,
+    "k_cutoff": 5.8,
+    "directional_fd_vs_exact_adjoint_rel_error": 2.0789e-09
+  },
+  "stage_m_gaussian_wall_reference_48cubed": {
+    "Q_bridge90_rel_poincare_error": 0.9884,
+    "Q_bridge90_cosine_similarity": 0.315,
+    "Q_identity_rel_poincare_error": 0.9284,
+    "Q_identity_cosine_similarity": 0.4536
+  },
+  "step_n1_parametric_crescent_sheet_48cubed": {
+    "crescent_params": [
+      0.7704,
+      0.3157,
+      2.2947,
+      0.2476,
+      0.1529,
+      0.3883,
+      0.7081,
+      0.3133
+    ],
+    "lam": 1.6722,
+    "dt": 0.4506,
+    "rel_poincare_L2_error": 0.9489,
+    "poincare_cosine_similarity": 0.369,
+    "vorticity_inf_amplification": 2.9266,
+    "core_enstrophy_localization": 0.5286
+  },
+  "step_n2_adjoint_free_spectral_results": {
+    "48cubed_Q_identity": {
+      "lam": 1.4151,
+      "dt": 0.6378,
+      "rel_poincare_L2_error": 0.548,
+      "poincare_cosine_similarity": 0.8367,
+      "vorticity_inf_amplification": 2.7472,
+      "core_enstrophy_localization": 0.5281
+    },
+    "48cubed_Q_bridge90": {
+      "lam": 1.6722,
+      "dt": 0.4506,
+      "rel_poincare_L2_error": 0.6953,
+      "poincare_cosine_similarity": 0.7263,
+      "normalized_shape_mismatch": 0.6874,
+      "vorticity_inf_amplification": 2.912,
+      "core_enstrophy_localization": 0.5409
+    },
+    "64cubed_Q_bridge90": {
+      "lam": 1.6722,
+      "dt": 0.4506,
+      "rel_poincare_L2_error": 0.7339,
+      "poincare_cosine_similarity": 0.697,
+      "normalized_shape_mismatch": 0.7171,
+      "vorticity_inf_amplification": 3.6889,
+      "core_enstrophy_localization": 0.5409
+    }
+  },
+  "runtime_seconds": {
+    "step_n1_crescent_de": 62.22,
+    "step_n2_adjoint_lbfgs": 160.0,
+    "total_elapsed": 250.91
+  }
+}

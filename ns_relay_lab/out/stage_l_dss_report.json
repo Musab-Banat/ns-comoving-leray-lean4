@@ -1,0 +1,13 @@
+{
+  "experiment": "Stage L: Backward Q_90-DSS Soliton, Three-Tier Scaling Law & 133-Bit Certificate",
+  "scale_factor_lambda": 1.90211303,
+  "orthogonal_transfer_r": 0.96,
+  "Re_star_critical_dss": 1.66073398,
+  "tier2_ungated_localized_Re_ratio_rung12_over_rung2": 0.03734,
+  "tier3_gated_localized_ns_Re_rung0": 404.061,
+  "tier3_gated_localized_ns_Re_rung6": 587.7583,
+  "tier3_supercritical_Re_amplification_rung6_over_rung0": 1.4546,
+  "estimated_T_star_gated_3d_ns": 2.335363,
+  "finite_L2_wake_energy_asymptote": 2.108509,
+  "certificate_133bit_sha256": "11a1169e42e36cd797d16b4bf2a1dd40204d368ad44a7880beda747f7915a190"
+}

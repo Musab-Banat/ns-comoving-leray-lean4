@@ -1,0 +1,332 @@
+{
+  "stage": "S",
+  "description": "Controlled 4-Topology SO(3) Singularity Tournament in Co-Moving Open-Space R^3",
+  "d5_catmull_rom_vjp_rel_error": 0.0,
+  "d5_full_saddle_adjoint_vs_fd_rel_error": 3.486329729713087e-09,
+  "matched_lbfgs_maxfun_per_topology": 12,
+  "tournament_winner": "I_3",
+  "rotating_so3_winner": "Q_bridge90",
+  "topologies": {
+    "I_3": {
+      "label": "Non-Rotating Pulsation (I_3, order 1)",
+      "initial_E_leray_rel": 0.7650227881453814,
+      "initial_cos_theta": 0.6457608479352418,
+      "optimized_E_leray_rel": 0.4061159530858218,
+      "optimized_cos_theta": 0.9279583817504731,
+      "core_loc_frac": 0.5239640017912536,
+      "stretch_over_visc_ratio": 17.2745629700662,
+      "A0_core_norm": 3.8170616702946765,
+      "dynamic_rotational_asymmetry": 0.0,
+      "S_star": 0.9392066236174312,
+      "lambda_eff": 1.5993596202869027,
+      "implied_physical_vorticity_amplification": 2.0085361740920638,
+      "lbfgs_evals": 11,
+      "floquet_and_resolvent": {
+        "galerkin_dim_raw": 20,
+        "gauge_fixed_dim": 17,
+        "leading_floquet_multipliers": [
+          {
+            "re": 0.29975861399995274,
+            "im": 0.0,
+            "abs": 0.29975861399995274
+          },
+          {
+            "re": 0.18217620829958564,
+            "im": 0.12340301734357571,
+            "abs": 0.22003744126832794
+          },
+          {
+            "re": 0.18217620829958564,
+            "im": -0.12340301734357571,
+            "abs": 0.22003744126832794
+          },
+          {
+            "re": 0.19288911364482747,
+            "im": 0.0,
+            "abs": 0.19288911364482747
+          },
+          {
+            "re": 0.17724387365772004,
+            "im": -0.017655442266019762,
+            "abs": 0.17812104140387958
+          },
+          {
+            "re": 0.17724387365772004,
+            "im": 0.017655442266019762,
+            "abs": 0.17812104140387958
+          },
+          {
+            "re": 0.16070178368034724,
+            "im": 0.0,
+            "abs": 0.16070178368034724
+          },
+          {
+            "re": 0.15580230522808614,
+            "im": 0.0,
+            "abs": 0.15580230522808614
+          }
+        ],
+        "unstable_codimension_abs_gt_1": 0,
+        "min_singular_value_I_minus_L11": 0.6771073423911356,
+        "M_fin_resolvent_norm": 1.4768707077796586,
+        "d21_max_above_Kgal": 1.9746358776270705
+      },
+      "elapsed_s": 82.7275447845459
+    },
+    "Q_bridge90": {
+      "label": "90-deg Orthogonal Cross-Bridge (Q_bridge90, order 2)",
+      "initial_E_leray_rel": 0.8876493922692711,
+      "initial_cos_theta": 0.49132886570481965,
+      "optimized_E_leray_rel": 0.6499476652541493,
+      "optimized_cos_theta": 0.7695447503964372,
+      "core_loc_frac": 0.5072737193299198,
+      "stretch_over_visc_ratio": 21.90730295635104,
+      "A0_core_norm": 3.8173844760313926,
+      "dynamic_rotational_asymmetry": 0.6312642262711663,
+      "S_star": 0.9395390672237777,
+      "lambda_eff": 1.5996254908230372,
+      "implied_physical_vorticity_amplification": 1.691012395014559,
+      "lbfgs_evals": 11,
+      "floquet_and_resolvent": {
+        "galerkin_dim_raw": 20,
+        "gauge_fixed_dim": 16,
+        "leading_floquet_multipliers": [
+          {
+            "re": -0.22058859269603395,
+            "im": 0.0,
+            "abs": 0.22058859269603395
+          },
+          {
+            "re": -0.1661759536289738,
+            "im": 0.068722176893936,
+            "abs": 0.1798254296854043
+          },
+          {
+            "re": -0.1661759536289738,
+            "im": -0.068722176893936,
+            "abs": 0.1798254296854043
+          },
+          {
+            "re": 0.1661759064910626,
+            "im": 0.06872220122735073,
+            "abs": 0.17982539542472545
+          },
+          {
+            "re": 0.1661759064910626,
+            "im": -0.06872220122735073,
+            "abs": 0.17982539542472545
+          },
+          {
+            "re": -0.17681031064692723,
+            "im": 0.0,
+            "abs": 0.17681031064692723
+          },
+          {
+            "re": 0.17681030265955555,
+            "im": 0.0,
+            "abs": 0.17681030265955555
+          },
+          {
+            "re": 0.10849931625955238,
+            "im": 0.0,
+            "abs": 0.10849931625955238
+          }
+        ],
+        "unstable_codimension_abs_gt_1": 0,
+        "min_singular_value_I_minus_L11": 0.7880062234598083,
+        "M_fin_resolvent_norm": 1.2690255104958625,
+        "d21_max_above_Kgal": 1.8965354349356043
+      },
+      "elapsed_s": 81.63053059577942
+    },
+    "Q_screw120": {
+      "label": "120-deg Cyclic Body-Diagonal Screw (Q_screw120, order 3)",
+      "initial_E_leray_rel": 1.2484742631683947,
+      "initial_cos_theta": -0.04639454025240503,
+      "optimized_E_leray_rel": 0.830862366920985,
+      "optimized_cos_theta": 0.5591103516294147,
+      "core_loc_frac": 0.5640674188479777,
+      "stretch_over_visc_ratio": 63.59681257585857,
+      "A0_core_norm": 4.1578426810829185,
+      "dynamic_rotational_asymmetry": 1.1176729584720895,
+      "S_star": 1.4,
+      "lambda_eff": 2.0137527074704766,
+      "implied_physical_vorticity_amplification": 1.8502443945733233,
+      "lbfgs_evals": 10,
+      "floquet_and_resolvent": {
+        "galerkin_dim_raw": 20,
+        "gauge_fixed_dim": 16,
+        "leading_floquet_multipliers": [
+          {
+            "re": -0.10321803345862954,
+            "im": 0.11990044528443726,
+            "abs": 0.15820897322994387
+          },
+          {
+            "re": -0.10321803345862954,
+            "im": -0.11990044528443726,
+            "abs": 0.15820897322994387
+          },
+          {
+            "re": 0.08670504349067809,
+            "im": 0.020046122029681923,
+            "abs": 0.08899219951854925
+          },
+          {
+            "re": 0.08670504349067809,
+            "im": -0.020046122029681923,
+            "abs": 0.08899219951854925
+          },
+          {
+            "re": -0.009525061365680574,
+            "im": 0.07778170597336635,
+            "abs": 0.07836274993992487
+          },
+          {
+            "re": -0.009525061365680574,
+            "im": -0.07778170597336635,
+            "abs": 0.07836274993992487
+          },
+          {
+            "re": -0.06372733765922603,
+            "im": 0.0229761149057835,
+            "abs": 0.06774271489464218
+          },
+          {
+            "re": -0.06372733765922603,
+            "im": -0.0229761149057835,
+            "abs": 0.06774271489464218
+          }
+        ],
+        "unstable_codimension_abs_gt_1": 0,
+        "min_singular_value_I_minus_L11": 0.8846730834516091,
+        "M_fin_resolvent_norm": 1.1303610550672973,
+        "d21_max_above_Kgal": 1.02920750046748
+      },
+      "elapsed_s": 76.60940480232239
+    },
+    "Q_spiral_D5": {
+      "label": "5-Arm Dihedral Spiral + Pi-Flip (Q_spiral_D5, D_5 < SO(3))",
+      "initial_E_leray_rel": 1.0981822736226745,
+      "initial_cos_theta": -0.16638069157376223,
+      "optimized_E_leray_rel": 0.7035880475131276,
+      "optimized_cos_theta": 0.7113128148870498,
+      "core_loc_frac": 0.4960120557955127,
+      "stretch_over_visc_ratio": 44.758580944856455,
+      "A0_core_norm": 4.398681257497879,
+      "dynamic_rotational_asymmetry": 1.5520356435320513,
+      "S_star": 1.1215002141127746,
+      "lambda_eff": 1.7519861847323825,
+      "implied_physical_vorticity_amplification": 1.702771362185383,
+      "lbfgs_evals": 11,
+      "floquet_and_resolvent": {
+        "galerkin_dim_raw": 20,
+        "gauge_fixed_dim": 16,
+        "leading_floquet_multipliers": [
+          {
+            "re": 0.18479306572922793,
+            "im": 0.0,
+            "abs": 0.18479306572922793
+          },
+          {
+            "re": -0.17825054960301895,
+            "im": 0.0,
+            "abs": 0.17825054960301895
+          },
+          {
+            "re": 0.16424512104544678,
+            "im": 0.0,
+            "abs": 0.16424512104544678
+          },
+          {
+            "re": -0.10574577921961306,
+            "im": 0.11015303134637557,
+            "abs": 0.152695317994884
+          },
+          {
+            "re": -0.10574577921961306,
+            "im": -0.11015303134637557,
+            "abs": 0.152695317994884
+          },
+          {
+            "re": -0.08371925543461295,
+            "im": 0.0881934709967956,
+            "abs": 0.12160181765495365
+          },
+          {
+            "re": -0.08371925543461295,
+            "im": -0.0881934709967956,
+            "abs": 0.12160181765495365
+          },
+          {
+            "re": 0.07477122991484178,
+            "im": 0.06604610569651426,
+            "abs": 0.09976384565890221
+          }
+        ],
+        "unstable_codimension_abs_gt_1": 0,
+        "min_singular_value_I_minus_L11": 0.7958243294560893,
+        "M_fin_resolvent_norm": 1.2565587190372225,
+        "d21_max_above_Kgal": 1.6342845598566893
+      },
+      "elapsed_s": 87.83535981178284
+    }
+  },
+  "stage_r_polished_q_bridge90_floquet_audit": {
+    "E_leray_rel": 0.4918237791252243,
+    "cos_theta": 0.8731452789232766,
+    "S_star": 1.035561845587372,
+    "lambda_eff": 1.678299238826826,
+    "floquet_and_resolvent": {
+      "galerkin_dim_raw": 20,
+      "gauge_fixed_dim": 16,
+      "leading_floquet_multipliers": [
+        {
+          "re": 0.17301194446135817,
+          "im": 0.0,
+          "abs": 0.17301194446135817
+        },
+        {
+          "re": -0.16702526449730215,
+          "im": 0.025595328040107855,
+          "abs": 0.16897502714269488
+        },
+        {
+          "re": -0.16702526449730215,
+          "im": -0.025595328040107855,
+          "abs": 0.16897502714269488
+        },
+        {
+          "re": 0.15698107905068143,
+          "im": 0.024030240395099302,
+          "abs": 0.1588096710951904
+        },
+        {
+          "re": 0.15698107905068143,
+          "im": -0.024030240395099302,
+          "abs": 0.1588096710951904
+        },
+        {
+          "re": -0.14703905325477942,
+          "im": 0.0,
+          "abs": 0.14703905325477942
+        },
+        {
+          "re": -0.1213749572618653,
+          "im": 0.0,
+          "abs": 0.1213749572618653
+        },
+        {
+          "re": 0.07790426895892125,
+          "im": 0.01613475026161805,
+          "abs": 0.07955755959070593
+        }
+      ],
+      "unstable_codimension_abs_gt_1": 0,
+      "min_singular_value_I_minus_L11": 0.7904324081958735,
+      "M_fin_resolvent_norm": 1.2651303130174725,
+      "d21_max_above_Kgal": 3.592449664257255
+    }
+  },
+  "elapsed_seconds": 367.0144875049591
+}

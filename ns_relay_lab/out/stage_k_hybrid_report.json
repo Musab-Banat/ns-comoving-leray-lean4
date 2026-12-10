@@ -1,0 +1,72 @@
+{
+  "experiment": "Stage K: 64^3 True 3D Navier-Stokes Hybrid 90-deg Orthogonal Vortex Cascade (J1 + J2)",
+  "grid_resolution": "64x64x64 (262,144 points, 2/3 dealiasing, IF-RK4)",
+  "viscosity_nu": 0.004,
+  "initial_kinetic_energy_E0": 0.5,
+  "external_forcing": 0.0,
+  "ai_optimized_90deg_daughter_params": {
+    "d2_sep": 0.4332,
+    "sigma2_core": 0.2588,
+    "arch2_amp": 0.2804,
+    "twist2_opposite_helicity": 0.3715,
+    "daughter_to_primary_amp_ratio": 1.1974
+  },
+  "benchmarks_64cubed_dns": {
+    "Stage I AI Plane-Wave Machine (Fourier)": {
+      "E0_verified": 0.5,
+      "max_initial_div_u": 4.837532101242711e-18,
+      "initial_vorticity_inf": 4.5644,
+      "peak_vorticity_inf": 6.7474,
+      "t_at_peak_vorticity": 0.84,
+      "vorticity_gain_ratio": 1.4783,
+      "final_BKM_integral": 4.3879,
+      "peak_enstrophy": 2.9804,
+      "peak_IPR_omega": 1.7138,
+      "peak_strain_e1_alignment_cos2": 0.3971,
+      "peak_CFM_direction_twisting": 1.2613
+    },
+    "Coplanar 2-Pair Hierarchy (0-deg xy+xy)": {
+      "E0_verified": 0.5,
+      "max_initial_div_u": 3.2106174636520216e-16,
+      "initial_vorticity_inf": 21.434,
+      "peak_vorticity_inf": 105.6133,
+      "t_at_peak_vorticity": 0.81,
+      "vorticity_gain_ratio": 4.9274,
+      "final_BKM_integral": 65.1936,
+      "peak_enstrophy": 9.9521,
+      "peak_IPR_omega": 100.4526,
+      "peak_strain_e1_alignment_cos2": 0.3549,
+      "peak_CFM_direction_twisting": 5.0263
+    },
+    "Single-Stage J1 Twisted Pair (xy only)": {
+      "E0_verified": 0.5,
+      "max_initial_div_u": 2.864894603589189e-16,
+      "initial_vorticity_inf": 15.8038,
+      "peak_vorticity_inf": 66.7441,
+      "t_at_peak_vorticity": 0.72,
+      "vorticity_gain_ratio": 4.2233,
+      "final_BKM_integral": 42.0609,
+      "peak_enstrophy": 6.1579,
+      "peak_IPR_omega": 78.9354,
+      "peak_strain_e1_alignment_cos2": 0.3875,
+      "peak_CFM_direction_twisting": 3.2411
+    },
+    "AI Hybrid 90-deg Cross-Cascade (J1+J2)": {
+      "E0_verified": 0.5,
+      "max_initial_div_u": 3.624680484546798e-16,
+      "initial_vorticity_inf": 26.5947,
+      "peak_vorticity_inf": 88.7467,
+      "t_at_peak_vorticity": 0.39,
+      "vorticity_gain_ratio": 3.337,
+      "final_BKM_integral": 58.4349,
+      "peak_enstrophy": 11.2137,
+      "peak_IPR_omega": 55.8397,
+      "peak_strain_e1_alignment_cos2": 0.3258,
+      "peak_CFM_direction_twisting": 7.2287
+    }
+  },
+  "runtime_seconds": {
+    "surrogate_de_search": 46.44,
+    "total_elapsed": 141.97
+  }
+}

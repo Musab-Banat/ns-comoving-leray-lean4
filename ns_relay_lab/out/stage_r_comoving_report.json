@@ -1,0 +1,100 @@
+{
+  "stage": "R",
+  "solver": "Autonomous Co-Moving Zoomed Open-Space R^3 Leray-Navier-Stokes (Hockney-Eastwood 2N^3 + Skew-Symmetric Drift)",
+  "nu_tilde": 0.004,
+  "operator_and_adjoint_verification": {
+    "biot_savart_r3_self_adjoint_rel_error": 1.3455902757368576e-20,
+    "full_joint_adjoint_vs_fd_rel_error": 5.709084887365792e-09,
+    "dJ_dS_star_adjoint_vs_fd_rel_error": 2.0056294761269312e-10,
+    "eulerian_vs_comoving_r3_rel_difference": 0.004039796774965514
+  },
+  "step_r1_unfrozen_saddle_lbfgs": {
+    "initial_E_leray_rel": 0.7980268730091092,
+    "initial_cos_theta": 0.602727802274067,
+    "lbfgs_E_leray_rel": 0.4990335631150347,
+    "lbfgs_cos_theta": 0.8685979171341617,
+    "A0_core_norm": 5.874215279338633,
+    "S_star": 1.0388811332273897,
+    "lambda_eff": 1.6810869304343727,
+    "stretch_over_visc_ratio": 47.10929035270672
+  },
+  "step_r2_vorticity_newton_krylov_polish": {
+    "pre_polish_E_leray_rel": 0.49903356311503455,
+    "post_polish_E_leray_rel": 0.4918237791252244,
+    "max_accepted_backtracking_step": 1.0,
+    "rounds": [
+      {
+        "round": 0,
+        "E_leray_rel": 0.49903356311503455,
+        "accepted_step": 0.0
+      },
+      {
+        "round": 1,
+        "E_leray_rel": 0.49627997456021794,
+        "accepted_step": 1.0,
+        "accepted": true
+      },
+      {
+        "round": 2,
+        "E_leray_rel": 0.4918237791252244,
+        "accepted_step": 1.0,
+        "accepted": true
+      }
+    ],
+    "final_32cubed_64padded_R3": {
+      "E_leray_rel": 0.4918237791252243,
+      "cos_theta": 0.8731452789232766,
+      "core_loc_frac": 0.5350824927803526,
+      "stretch_over_visc_ratio": 47.0297445718956,
+      "A0_core_norm": 5.813474860353435,
+      "S_star": 1.035561845587372,
+      "lambda_eff": 1.678299238826826,
+      "comoving_peak_ratio": 0.7739010252173202,
+      "implied_physical_vorticity_amplification_1period": 2.179837990210311
+    }
+  },
+  "step_r3_highres_48cubed_96padded_and_4period_trajectory": {
+    "48cubed_96padded_884k_points_R3": {
+      "E_leray_rel": 0.5706265117247957,
+      "cos_theta": 0.8212112275490776,
+      "core_loc_frac": 0.5456435071426844,
+      "stretch_over_visc_ratio": 50.21485880709662,
+      "implied_physical_vorticity_amplification_1period": 2.2671987788826677
+    },
+    "four_period_uninterrupted_comoving_cascade": [
+      {
+        "period": 1,
+        "tau": 1.035561845587372,
+        "spatial_zoom_factor_lam_pow_p": 1.678299238826826,
+        "comoving_core_norm_ratio": 0.8077747364823258,
+        "orientation_restored_cosine": 0.8731452789232768,
+        "implied_physical_vort_amplification": 2.179837990210311
+      },
+      {
+        "period": 2,
+        "tau": 2.071123691174744,
+        "spatial_zoom_factor_lam_pow_p": 2.8166883350467042,
+        "comoving_core_norm_ratio": 0.5069427018266787,
+        "orientation_restored_cosine": 0.06601288163097221,
+        "implied_physical_vort_amplification": 4.845118028632618
+      },
+      {
+        "period": 3,
+        "tau": 3.1066855367621162,
+        "spatial_zoom_factor_lam_pow_p": 4.727245888721284,
+        "comoving_core_norm_ratio": 0.2177325024676712,
+        "orientation_restored_cosine": -0.03043572249199404,
+        "implied_physical_vort_amplification": 7.8060953801826125
+      },
+      {
+        "period": 4,
+        "tau": 4.142247382349488,
+        "spatial_zoom_factor_lam_pow_p": 7.933733176788174,
+        "comoving_core_norm_ratio": 0.10278887444960276,
+        "orientation_restored_cosine": 0.044603812606397245,
+        "implied_physical_vort_amplification": 9.256857972079139
+      }
+    ]
+  },
+  "elapsed_seconds": 266.4539625644684
+}

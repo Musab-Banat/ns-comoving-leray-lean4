@@ -1,0 +1,61 @@
+{
+  "precision_bits": 133,
+  "decimal_digits_working": 45,
+  "geometry": "90-degree orthogonal-plane 3D Leray triad cascade (theta = 36 deg, eps = 0.04, r = 24/25)",
+  "1_exact_scale_factor_lambda_sqrt_5_plus_sqrt5_over_2": {
+    "enclosure": [
+      "1.9021130325903071442328786667587642868",
+      "1.9021130325903071442328786667587642868"
+    ],
+    "width": 3.503246160812043e-46,
+    "certified_lambda_sq_equals_2_plus_golden_ratio": true
+  },
+  "2_backward_dss_critical_reynolds_fixed_point_Re_star": {
+    "enclosure": [
+      "1.6607339820495421254752180463344067223",
+      "1.6607339820495421254752180463344067223"
+    ],
+    "width": 1.0509738482436128e-45,
+    "unstable_floquet_multiplier_mu_star": [
+      "1.3010716980590358439222461124317056256",
+      "1.3010716980590358439222461124317056256"
+    ],
+    "certified_strictly_unstable_saddle_mu_gt_1": true,
+    "logarithmic_dss_period_Delta_s_eq_2_ln_lambda": [
+      "1.2859307812766536347981385800374622429",
+      "1.2859307812766536347981385800374622429"
+    ]
+  },
+  "3_exact_leray_viscous_inviscid_compensation": {
+    "net_retained_core_energy_r_exp_minus_inv_Re_star": [
+      "0.52573111211913360602566908484787660729",
+      "0.52573111211913360602566908484787660729"
+    ],
+    "exact_target_1_over_lambda": [
+      "0.52573111211913360602566908484787660729",
+      "0.52573111211913360602566908484787660729"
+    ],
+    "residual_width": 6.130680781421075e-46,
+    "certified_zero_in_residual_interval": true
+  },
+  "4_finite_blowup_times_and_L2_wake_bound": {
+    "T_star_at_exact_DSS_Re_star_nu_0.004": [
+      "208.03542683347089523780150662606899807",
+      "208.03542683347089523780150662606899807"
+    ],
+    "T_star_supercritical_Re0_eq_2_nu_0.004": [
+      "169.24573035059952619060159694313967037",
+      "169.24573035059952619060259802580996876"
+    ],
+    "Re_at_rung_35_from_Re0_eq_2": [
+      "9804.4885251985433218903858448986974125",
+      "9804.4885251985433218903858448986974125"
+    ],
+    "certified_supercritical_finite_blowup": true,
+    "singular_wake_L2_energy_sum_factor_1_over_1_minus_inv_lam": [
+      "2.1085085392554660376908799231149806319",
+      "2.1085085392554660376908799231149806319"
+    ]
+  },
+  "sha256_fingerprint": "11a1169e42e36cd797d16b4bf2a1dd40204d368ad44a7880beda747f7915a190"
+}

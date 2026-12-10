@@ -1,0 +1,62 @@
+# دليل النشر والتوثيق الرسمي باسمك (`Publishing & Attribution Checklist`)
+
+هذا الدليل يلخّص الخطوات العملية لنشر الورقة البحثية، والشيفرة البرمجية، ومكتبة **Lean 4** باسمك كمؤلف وحيد مع توثيق شفاف للاستعانة بالذكاء الاصطناعي وفق معايير **arXiv / Zenodo / SIAM / Elsevier**.
+
+---
+
+## الخطوة 1: إدراج اسمك الكامل وبياناتك (تعديل واحد في 3 ملفات)
+
+استبدل `[Your Full Name]` وبياناتك في الملفات الثلاثة التالية:
+1. `paper/navier_stokes_orthogonal_relay_preprint.tex` (الأسطر 25–28):
+   ```latex
+   \newcommand{\AuthorName}{Your Full Name}
+   \newcommand{\AuthorAffiliation}{Your University / Independent Researcher}
+   \newcommand{\AuthorEmail}{your.email@domain.com}
+   \newcommand{\AuthorORCID}{0000-0000-0000-0000}
+   ```
+2. `CITATION.cff` (`family-names`, `given-names`, `affiliation`, `email`, `orcid`).
+3. `LICENSE` (السطر 3: `Copyright (c) 2026 Your Full Name`).
+
+ثم أعد بناء ملف PDF والتحقق الشامل بالأمرين:
+```bash
+cd /home/antigravity/ns_relay_lab/paper
+pdflatex -interaction=nonstopmode navier_stokes_orthogonal_relay_preprint.tex
+pdflatex -interaction=nonstopmode navier_stokes_orthogonal_relay_preprint.tex
+bash /home/antigravity/ns_relay_lab/verify_all.sh
+```
+
+---
+
+## الخطوة 2: تسجيل ORCID (مجاني خلال دقيقتين)
+- سجّل معرّف باحث عالمي دائم على `https://orcid.org` وضعه في `\AuthorORCID` و`CITATION.cff`.
+
+---
+
+## الخطوة 3: توثيق الأولوية والملكية الفكرية فوراً عبر GitHub + Zenodo (DOI دائم)
+1. أنشئ مستودعاً عاماً على **GitHub** (مثلاً `ns-comoving-leray-lean4`) وارفع محتويات `ns_relay_lab/` و`ns_lean_proofs/` (باستثناء مجلد `.lake`).
+2. ادخل إلى `https://zenodo.org` وسجّل الدخول بحساب GitHub، ثم فعّل زر الربط للمستودع من `Settings -> GitHub`.
+3. أنشئ Release جديداً على GitHub بالوسم `v4.0.0` (وأرفق معه ملف الورقة `navier_stokes_orthogonal_relay_preprint.pdf` والأرشيف `ns_vortex_relay_complete_v4_release.tar.gz`).
+4. سيُصدر **Zenodo** تلقائياً رقماً معرّفاً دائماً (**DOI**) مؤرّخاً باسمك يثبت أسبقية البحث والشيفرة والـ 35 مبرهنة.
+
+---
+
+## الخطوة 4: رفع المسودة البحثية (Preprint) على arXiv أو HAL / OSF
+- **لرفعها على arXiv:**
+  - اجمع ملف `paper/navier_stokes_orthogonal_relay_preprint.tex` وجميع صور `out/*.png` المطلوبة في أرشيف `.tar.gz` واحد (مع تعديل مسار الصور `../out/` إذا لزم).
+  - التصنيف المقترح: **`math.AP`** (Primary) مع **`math.NA`** و **`physics.flu-dyn`** (Cross-list).
+  - في النشر الأول يحتاج الحساب تزكية (`Endorsement`) من باحث منشور سابقاً في `math.AP` أو `math.NA`.
+- **بديل فوري بدون تزكية:** رفع PDF على **Zenodo** (مع DOI مباشر) أو **OSF Preprints** أو **HAL Science**.
+
+---
+
+## الخطوة 5: الإرسال للمجلات المحكَّمة المناسبة
+- **للمنهجية العددية والمرافق التام على $\mathbb{R}^3$:** *Journal of Computational Physics (JCP)* أو *SIAM Journal on Scientific Computing (SISC)*.
+- **للتحليل الفيزيائي وتناظر $SO(3)$:** *Nonlinearity* أو *Journal of Mathematical Fluid Mechanics*.
+- **لمكتبة Lean 4 (35 مبرهنة):** *Journal of Automated Reasoning* أو مؤتمر *CPP / ITP*.
+
+---
+
+## الخطوة 6: التوثيق الأخلاقي للاستعانة بالذكاء الاصطناعي (مُضمَّن جاهزاً في القسم 8)
+الورقة تتضمن بالفعل القسم **8 (`Reproducibility, Authorship, and AI Assistance Disclosure`)** الذي:
+- يثبتك **كمؤلف وحيد (`Sole Author`)** يتحمّل المسؤولية العلمية الكاملة (حيث لا تسمح المجلات بإدراج AI كمؤلف مشارك).
+- يُفصح بشفافية تامة عن الاستعانة بمساعد الذكاء الاصطناعي (*Google Antigravity*) في صياغة شيفرة المرافق التام، واستكشاف تكتيكات برهان Lean 4، وتدقيق التحقق الآلي، وتنسيق المخطوطة.

@@ -1,0 +1,119 @@
+{
+  "experiment": "Stage J1: 3D Spatial Vortex-Tube Reconnection & Helical Twist AI Hunter",
+  "parameters": {
+    "domain": "[0, 2*pi]^3",
+    "initial_kinetic_energy_E0": 0.5,
+    "viscosity_nu": 0.005,
+    "external_forcing": 0.0,
+    "surrogate_grid": "24^3 (dt=0.015, tmax=0.9, DE maxiter=5, popsize=4, seed=11)",
+    "verification_grid": "48^3 (dt=0.008, tmax=1.0, 2/3 dealiasing, IF-RK4)"
+  },
+  "ai_optimized_tube_parameters": {
+    "d_sep": 0.65305,
+    "sigma_core": 0.31768,
+    "arch_amp": 0.45473,
+    "theta_tilt_rad": 0.03055,
+    "theta_tilt_deg": 1.75,
+    "beta_twist_opposite_helicity": 0.28599,
+    "initial_apex_core_separation_2d_min": 0.39708
+  },
+  "stage_I_planewave_baselines_at_same_E0": {
+    "taylor_green_alltime_peak_vorticity_inf": 12.5665,
+    "ai_planewave_vortex_shear_peak_vorticity_inf": 14.2586
+  },
+  "benchmarks_48cubed_dns": {
+    "Delocalized Taylor-Green Plane Waves": {
+      "E0_verified": 0.5,
+      "final_energy": 0.482966,
+      "max_initial_div_u": 1.7544265080496268e-16,
+      "initial_vorticity_inf": 4.0,
+      "peak_vorticity_inf": 4.0,
+      "t_at_peak_vorticity": 0.0,
+      "vorticity_inf_amplification": 1.0,
+      "initial_enstrophy": 1.5,
+      "peak_enstrophy": 2.1698,
+      "t_at_peak_enstrophy": 1.0,
+      "enstrophy_amplification": 1.4465,
+      "initial_IPR_omega": 1.875,
+      "peak_IPR_omega": 1.875,
+      "peak_stretching_rate_S": 0.3999,
+      "initial_l_eff": 0.5774,
+      "min_l_eff": 0.3399,
+      "scale_contraction_ratio_l0_over_lmin": 1.6986
+    },
+    "Co-Rotating Parallel Vortex Tubes": {
+      "E0_verified": 0.5,
+      "final_energy": 0.488194,
+      "max_initial_div_u": 6.112803485531134e-17,
+      "initial_vorticity_inf": 10.9501,
+      "peak_vorticity_inf": 10.9501,
+      "t_at_peak_vorticity": 0.0,
+      "vorticity_inf_amplification": 1.0,
+      "initial_enstrophy": 1.2294,
+      "peak_enstrophy": 1.2294,
+      "t_at_peak_enstrophy": 0.0,
+      "enstrophy_amplification": 1.0,
+      "initial_IPR_omega": 22.7341,
+      "peak_IPR_omega": 22.7341,
+      "peak_stretching_rate_S": 0.0,
+      "initial_l_eff": 0.3627,
+      "min_l_eff": 0.3114,
+      "scale_contraction_ratio_l0_over_lmin": 1.1648
+    },
+    "Classical Anti-Parallel Arched Tubes (twist=0)": {
+      "E0_verified": 0.5,
+      "final_energy": 0.473816,
+      "max_initial_div_u": 2.1305040388960598e-16,
+      "initial_vorticity_inf": 17.716,
+      "peak_vorticity_inf": 33.8543,
+      "t_at_peak_vorticity": 1.0,
+      "vorticity_inf_amplification": 1.911,
+      "initial_enstrophy": 2.3776,
+      "peak_enstrophy": 3.2046,
+      "t_at_peak_enstrophy": 1.0,
+      "enstrophy_amplification": 1.3478,
+      "initial_IPR_omega": 29.7061,
+      "peak_IPR_omega": 44.0341,
+      "peak_stretching_rate_S": 0.5236,
+      "initial_l_eff": 0.3108,
+      "min_l_eff": 0.1343,
+      "scale_contraction_ratio_l0_over_lmin": 2.314
+    },
+    "AI-Optimized Tilted & Twisted 3D Tubes": {
+      "E0_verified": 0.5,
+      "final_energy": 0.452785,
+      "max_initial_div_u": 3.1875600028926337e-16,
+      "initial_vorticity_inf": 15.9745,
+      "peak_vorticity_inf": 68.0767,
+      "t_at_peak_vorticity": 0.672,
+      "vorticity_inf_amplification": 4.2616,
+      "initial_enstrophy": 3.2618,
+      "peak_enstrophy": 5.8151,
+      "t_at_peak_enstrophy": 0.888,
+      "enstrophy_amplification": 1.7828,
+      "initial_IPR_omega": 21.9589,
+      "peak_IPR_omega": 81.7768,
+      "peak_stretching_rate_S": 0.8385,
+      "initial_l_eff": 0.2508,
+      "min_l_eff": 0.1106,
+      "scale_contraction_ratio_l0_over_lmin": 2.2669
+    }
+  },
+  "helical_twist_ablation_32cubed_on_ai_geometry": {
+    "opposite_helicity_twist_peak_vorticity_inf": 51.3292,
+    "untwisted_beta0_same_arch_peak_vorticity_inf": 28.2925,
+    "same_helicity_chiral_twist_peak_vorticity_inf": 22.7541,
+    "opposite_vs_untwisted_boost_ratio": 1.8142,
+    "opposite_vs_same_helicity_boost_ratio": 2.2558
+  },
+  "headline_ratios": {
+    "ai_tubes_vs_taylor_green_peak_vorticity_ratio_on_t1": 17.0192,
+    "ai_tubes_vs_stage_I_planewave_ceiling_ratio": 4.7744,
+    "ai_tubes_relative_vorticity_gain": 4.2616,
+    "ai_tubes_peak_IPR_vs_taylor_green_initial_IPR": 43.6143
+  },
+  "runtime_seconds": {
+    "ai_surrogate_search_24cubed": 59.76,
+    "total_script_elapsed": 112.62
+  }
+}

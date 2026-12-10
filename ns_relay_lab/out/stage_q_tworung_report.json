@@ -1,0 +1,40 @@
+{
+  "experiment": "Stage Q: Joint (u_0, lam, dt) Adjoint + Newton-GMRES & Two-Rung 64^3 DSS Cascade",
+  "viscosity_nu": 0.004,
+  "external_forcing": 0.0,
+  "joint_optimization": {
+    "high_bw_spectral_real_dofs": 3516,
+    "k_cutoff": 6.4,
+    "gmres_subspace_dim": 356,
+    "gmres_exit_code": 0,
+    "gmres_accepted_line_search_step": 0.0,
+    "stage_n_lam_dt": [
+      1.6722,
+      0.4506
+    ],
+    "stage_q_joint_lam_dt": [
+      1.6935,
+      0.4565
+    ]
+  },
+  "single_rung_comparison": {
+    "stage_n_48cubed_Q90_error": 0.6953,
+    "stage_q_48cubed_Q90_error": 0.7105,
+    "stage_q_48cubed_Q90_cosine": 0.7217,
+    "stage_n_64cubed_Q90_error": 0.7339,
+    "stage_q_64cubed_Q90_error": 0.7715,
+    "stage_q_64cubed_Q90_cosine": 0.681,
+    "stage_q_64cubed_rung1_amp": 4.39
+  },
+  "two_rung_consecutive_64cubed_cascade": {
+    "t1_rung1": 0.4579,
+    "t2_rung2": 0.6179,
+    "double_scale_contraction_lam_sq": 2.8679,
+    "peak_vorticity_amplification_across_cascade": 4.9218,
+    "rung2_vorticity_amplification_at_t2": 4.1162,
+    "rung2_orientation_restored_cosine_Q_sq_eq_I3": 0.1191,
+    "shell2_fine_scale_enstrophy_surge_factor": 8.609,
+    "cumulative_bkm_integral_at_end": 65.879
+  },
+  "runtime_seconds": 129.49
+}

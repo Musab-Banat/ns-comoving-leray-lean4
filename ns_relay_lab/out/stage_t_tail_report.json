@@ -1,0 +1,238 @@
+{
+  "stage": "T",
+  "certificate_file": "comoving_leray_tail_certificate_128bit.json",
+  "highres_48cubed_96padded_measurements": {
+    "max_symmetric_strain_eigenvalue": 4.840814750709095,
+    "max_grad_u_frobenius": 12.08731707128885,
+    "K_grid": [
+      3.0,
+      4.5,
+      6.0,
+      8.5,
+      11.5
+    ],
+    "rho_emp": [
+      2.4179578338180043,
+      0.9474644612015937,
+      0.7819050156771805,
+      0.5201812399043546,
+      0.29259636189713356
+    ],
+    "rho_pure_stokes": [
+      0.7436604833864285,
+      0.7098007579818564,
+      0.664971319943104,
+      0.5722565725452287,
+      0.446327327622432
+    ],
+    "d12_emp": [
+      0.1322872771946962,
+      0.04069614642757073,
+      0.03419608745381556,
+      0.011673870965011138,
+      0.003926805847086792
+    ],
+    "d21_emp": [
+      6.504056740593388,
+      5.711822992622207,
+      4.723347718606943,
+      3.6288100152033147,
+      2.684377600655666
+    ],
+    "K_quad_rel_max": 40.57713273103778
+  },
+  "coupling_envelope_fit": {
+    "C12": 0.5343610765288302,
+    "alpha12": 0.3909841107503309,
+    "C21": 26.591522083391702,
+    "alpha21": 0.18
+  },
+  "cutoff_sweep_table": [
+    {
+      "K_cut": 8,
+      "dealiased_grid_N_cubed": "24^3",
+      "rho_stokes_hi": 0.5921505944877647,
+      "rho_gronwall_dressed_enclosure": [
+        "89.02958796460201437465917882591677495",
+        "89.02958796460201437465917882591677495"
+      ],
+      "certified_tail_contraction_lt_1": false,
+      "certified_schur_small_gain_gamma_lt_1": false,
+      "gamma_enclosure": null,
+      "M_total_enclosure": null,
+      "eta_kantorovich_cert_enclosure": null
+    },
+    {
+      "K_cut": 12,
+      "dealiased_grid_N_cubed": "36^3",
+      "rho_stokes_hi": 0.4251241290046257,
+      "rho_gronwall_dressed_enclosure": [
+        "63.917230500853915571221820080077592635",
+        "63.917230500853915571221820080077592635"
+      ],
+      "certified_tail_contraction_lt_1": false,
+      "certified_schur_small_gain_gamma_lt_1": false,
+      "gamma_enclosure": null,
+      "M_total_enclosure": null,
+      "eta_kantorovich_cert_enclosure": null
+    },
+    {
+      "K_cut": 16,
+      "dealiased_grid_N_cubed": "48^3",
+      "rho_stokes_hi": 0.267320814006934,
+      "rho_gronwall_dressed_enclosure": [
+        "40.191569757667616279893090128790923682",
+        "40.191569757667616279893090128790923682"
+      ],
+      "certified_tail_contraction_lt_1": false,
+      "certified_schur_small_gain_gamma_lt_1": false,
+      "gamma_enclosure": null,
+      "M_total_enclosure": null,
+      "eta_kantorovich_cert_enclosure": null
+    },
+    {
+      "K_cut": 24,
+      "dealiased_grid_N_cubed": "72^3",
+      "rho_stokes_hi": 0.07101778405695837,
+      "rho_gronwall_dressed_enclosure": [
+        "10.677493380243034417102560257277739793",
+        "10.677493380243034417102560257277739793"
+      ],
+      "certified_tail_contraction_lt_1": false,
+      "certified_schur_small_gain_gamma_lt_1": false,
+      "gamma_enclosure": null,
+      "M_total_enclosure": null,
+      "eta_kantorovich_cert_enclosure": null
+    },
+    {
+      "K_cut": 32,
+      "dealiased_grid_N_cubed": "96^3",
+      "rho_stokes_hi": 0.011102868496705642,
+      "rho_gronwall_dressed_enclosure": [
+        "1.6693115175235847943547175985061401678",
+        "1.6693115175235847943547175985061401678"
+      ],
+      "certified_tail_contraction_lt_1": false,
+      "certified_schur_small_gain_gamma_lt_1": false,
+      "gamma_enclosure": null,
+      "M_total_enclosure": null,
+      "eta_kantorovich_cert_enclosure": null
+    },
+    {
+      "K_cut": 36,
+      "dealiased_grid_N_cubed": "108^3",
+      "rho_stokes_hi": 0.003598482432506428,
+      "rho_gronwall_dressed_enclosure": [
+        "0.54103029068313411520655168556891761256",
+        "0.54103029068313411520655168556891761256"
+      ],
+      "certified_tail_contraction_lt_1": true,
+      "certified_schur_small_gain_gamma_lt_1": true,
+      "gamma_enclosure": [
+        "0.000000046325519946396839271713678930898161167",
+        "0.000000046325519946398135020105800803067894434"
+      ],
+      "M_total_enclosure": [
+        "2.2912189812522905815415758399499074866",
+        "2.2912189812522937261530721240316877188"
+      ],
+      "eta_kantorovich_cert_enclosure": [
+        "0.0011736144717258280526375046694318306617",
+        "0.0011736144717258312741205581812305433288"
+      ]
+    },
+    {
+      "K_cut": 42,
+      "dealiased_grid_N_cubed": "126^3",
+      "rho_stokes_hi": 0.0005178552246502436,
+      "rho_gronwall_dressed_enclosure": [
+        "0.077859310967693768209247711010480259343",
+        "0.077859310967693768209247711010480259343"
+      ],
+      "certified_tail_contraction_lt_1": true,
+      "certified_schur_small_gain_gamma_lt_1": true,
+      "gamma_enclosure": [
+        "0.00000000074981763417042242785580090867098106251",
+        "0.00000000074981763417044340063700196498677578879"
+      ],
+      "M_total_enclosure": [
+        "1.2651303681011466696744320723030432268",
+        "1.2651303681011820560153391490465598363"
+      ],
+      "eta_kantorovich_cert_enclosure": [
+        "0.0038493561241844186240640696513897362636",
+        "0.0038493561241846339609677084154820074582"
+      ]
+    },
+    {
+      "K_cut": 48,
+      "dealiased_grid_N_cubed": "144^3",
+      "rho_stokes_hi": 5.530604014640115e-05,
+      "rho_gronwall_dressed_enclosure": [
+        "0.008315239420551778019639481752921182965",
+        "0.008315239420551778019639481752921182965"
+      ],
+      "certified_tail_contraction_lt_1": true,
+      "certified_schur_small_gain_gamma_lt_1": true,
+      "gamma_enclosure": [
+        "0.000000000022673977153148096350095397452592679715",
+        "0.0000000000226739771531487305527869850479221464"
+      ],
+      "M_total_enclosure": [
+        "1.2651303178666048195328016725340728622",
+        "1.2651303178666402058722779325981115346"
+      ],
+      "eta_kantorovich_cert_enclosure": [
+        "0.0038493564298772669017151068916951770576",
+        "0.003849356429877482238635689844309970284"
+      ]
+    },
+    {
+      "K_cut": 56,
+      "dealiased_grid_N_cubed": "168^3",
+      "rho_stokes_hi": 1.762145860882554e-06,
+      "rho_gronwall_dressed_enclosure": [
+        "0.00026493787456823076066633620313521220603",
+        "0.00026493787456823076066633620313521220603"
+      ],
+      "certified_tail_contraction_lt_1": true,
+      "certified_schur_small_gain_gamma_lt_1": true,
+      "gamma_enclosure": [
+        "2.3346104866471214461033090157571018012e-13",
+        "2.3346104866471867463479215785224689339e-13"
+      ],
+      "M_total_enclosure": [
+        "1.2651303132272390017103230857531613707",
+        "1.265130313227274388049668786304161398"
+      ],
+      "eta_kantorovich_cert_enclosure": [
+        "0.0038493564581092561085450482186142505957",
+        "0.003849356458109471445467205665197611078"
+      ]
+    },
+    {
+      "K_cut": 64,
+      "dealiased_grid_N_cubed": "192^3",
+      "rho_stokes_hi": 3.30403683581836e-08,
+      "rho_gronwall_dressed_enclosure": [
+        "0.0000049676052148057752626310212895858569764",
+        "0.0000049676052148057752626310212895858569764"
+      ],
+      "certified_tail_contraction_lt_1": true,
+      "certified_schur_small_gain_gamma_lt_1": true,
+      "gamma_enclosure": [
+        "2.4226993603514756794857009383354098206e-15",
+        "2.4226993603515434436209853881295933255e-15"
+      ],
+      "M_total_enclosure": [
+        "1.2651303130266339644304905710738359308",
+        "1.265130313026669350769830652424149269"
+      ],
+      "eta_kantorovich_cert_enclosure": [
+        "0.0038493564593300003874426429105467127684",
+        "0.003849356459330215724364868597057694786"
+      ]
+    }
+  ],
+  "elapsed_seconds": 232.22723746299744
+}

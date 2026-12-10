@@ -1,0 +1,41 @@
+{
+  "experiment": "Stage P: Open Whole-Space R^3 3D Navier-Stokes via Hockney-Eastwood Free-Space Biot-Savart",
+  "viscosity_nu": 0.004,
+  "external_forcing": 0.0,
+  "periodic_image_decay_verification": {
+    "L_half_widths": [
+      2.4,
+      3.2,
+      4.0,
+      4.8,
+      5.6
+    ],
+    "relative_image_velocity_errors": [
+      0.03278,
+      0.01396,
+      0.00719,
+      0.00418,
+      0.00264
+    ],
+    "image_error_at_standard_L_pi_percent": 1.4,
+    "measured_loglog_decay_exponent": -2.975,
+    "theoretical_lean_thm30_exponent": -3.0
+  },
+  "open_space_R3_dss_verification": {
+    "32cubed_64padded_untuned": {
+      "lam": 1.6722,
+      "dt": 0.4506,
+      "rel_poincare_L2_error": 0.8191,
+      "poincare_cosine_similarity": 0.6234,
+      "vorticity_inf_amplification": 2.8142
+    },
+    "48cubed_96padded_884k_points_tuned_R3": {
+      "lam": 1.9046,
+      "dt": 0.4412,
+      "rel_poincare_L2_error": 0.7068,
+      "poincare_cosine_similarity": 0.7076,
+      "vorticity_inf_amplification": 2.633
+    }
+  },
+  "runtime_seconds": 50.51
+}

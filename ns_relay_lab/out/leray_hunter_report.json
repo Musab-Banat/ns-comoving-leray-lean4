@@ -1,0 +1,52 @@
+{
+  "I1_isolated_3d_leray_triad": {
+    "collision_angle_deg": 36.0,
+    "scale_jump_lambda": 1.90211,
+    "critical_threshold_1_over_lambda": 0.52573,
+    "fjortoft_2D_ceiling_1_over_lambda2": 0.27639,
+    "r_max_2D_inplane": 0.0,
+    "r_max_3D_same_helicity": 0.0,
+    "r_max_3D_symmetric_opposite_helicity": 0.5,
+    "r_max_3D_catalyst_payload_shear": 0.959999,
+    "max_error_vs_exact_sine_formula": 7.065710239118062e-10,
+    "supercritical_product_lambda_times_r": 1.82603
+  },
+  "I2_bessel_peak_pair_m1": 0.67713,
+  "I3_full_48cubed_3d_ns_dns": {
+    "Same-Helicity Beltrami (curl u = u)": {
+      "initial_enstrophy": 0.5,
+      "peak_enstrophy": 0.5,
+      "enstrophy_amplification": 1.0,
+      "initial_vorticity_inf": 1.4142,
+      "peak_vorticity_inf": 1.4142,
+      "vorticity_inf_amplification": 1.0,
+      "peak_fine_scale_energy_fraction_k_ge_3": 0.0
+    },
+    "Classical Taylor-Green 3D Collision": {
+      "initial_enstrophy": 1.5,
+      "peak_enstrophy": 4.4794,
+      "enstrophy_amplification": 2.9863,
+      "initial_vorticity_inf": 4.0,
+      "peak_vorticity_inf": 12.5665,
+      "vorticity_inf_amplification": 3.1416,
+      "peak_fine_scale_energy_fraction_k_ge_3": 0.2886
+    },
+    "AI-Optimized 3D Vortex-Shear Machine": {
+      "initial_enstrophy": 2.0915,
+      "peak_enstrophy": 5.4783,
+      "enstrophy_amplification": 2.6193,
+      "initial_vorticity_inf": 4.5576,
+      "peak_vorticity_inf": 14.2586,
+      "vorticity_inf_amplification": 3.1285,
+      "peak_fine_scale_energy_fraction_k_ge_3": 0.4074
+    }
+  },
+  "I3_ai_best_params": [
+    0.2629,
+    1.4071,
+    -0.3471,
+    0.9499,
+    1.2006,
+    0.9065
+  ]
+}

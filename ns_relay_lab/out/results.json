@@ -1,0 +1,61 @@
+{
+  "A1_user_numbers": {
+    "energy_ratio_if_half_size_double_speed": 0.5,
+    "time_ratio_if_half_size_double_speed": 0.25,
+    "total_time_user_claim_s": 2.0,
+    "total_time_actual_if_double_speed_s": 1.3333333333333333,
+    "energy_conserving_speed_ratio": 2.8284271247461903,
+    "energy_conserving_time_ratio": 0.1767766952966369,
+    "energy_conserving_total_time_s": 1.214737233854593
+  },
+  "A3_phase_diagram_mismatches_vs_theory": 0,
+  "A4_selfsimilar": {
+    "r": 0.6,
+    "Re_star": 5.484814947747078,
+    "numerical_time_sum_60_steps": 0.2430954090586061,
+    "geometric_formula": 0.24309540905860613
+  },
+  "A5_real_water_Re0": 1000000.0,
+  "B1_inviscid_cascade": {
+    "energy_left_at_T": 0.006788445450643307,
+    "fitted_log2_slope_per_shell": -1.7970803892026554,
+    "per_shell_energy_ratio": 0.28775633815626134,
+    "theory_self_similar_ratio_lambda^-2/3": 0.3149802624737183,
+    "critical_ratio_from_PartA": 0.5,
+    "max_participation_ratio": 2.248628219737183
+  },
+  "B2_viscous": {
+    "g=2/5 (true 3D NS viscosity) N=10": {
+      "peak_enstrophy": 161.20867908268127,
+      "final_energy": 0.0063975740044122705
+    },
+    "g=2/5 (true 3D NS viscosity) N=12": {
+      "peak_enstrophy": 161.97927025976503,
+      "final_energy": 0.0064565032847750696
+    },
+    "g=2/5 (true 3D NS viscosity) N=14": {
+      "peak_enstrophy": 162.13494564600506,
+      "final_energy": 0.006466960499939946
+    },
+    "g=2/5 (true 3D NS viscosity) N=16": {
+      "peak_enstrophy": 162.1648883541974,
+      "final_energy": 0.00646851788700571
+    },
+    "g=1/5 (weak viscosity -> blow-up) N=10": {
+      "peak_enstrophy": 55553.13879919068,
+      "final_energy": 0.006490206360416219
+    },
+    "g=1/5 (weak viscosity -> blow-up) N=12": {
+      "peak_enstrophy": 306826.03131817904,
+      "final_energy": 0.006486550169871191
+    },
+    "g=1/5 (weak viscosity -> blow-up) N=14": {
+      "peak_enstrophy": 1308696.0928017625,
+      "final_energy": 0.006494408081104024
+    },
+    "g=1/5 (weak viscosity -> blow-up) N=16": {
+      "peak_enstrophy": 5259748.41552019,
+      "final_energy": 0.0064982010013262615
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "experiment": "Stage M: Direct Poincare-Leray Backward Q-DSS Shooting on 48^3 True 3D Navier-Stokes",
+  "viscosity_nu": 0.004,
+  "initial_energy_E0": 0.5,
+  "external_forcing": 0.0,
+  "candidates_48cubed_dns": {
+    "Un-tuned Taylor-Green Wave": {
+      "params": null,
+      "lam": 1.35,
+      "dt": 0.48,
+      "rel_poincare_L2_error": 1.4688,
+      "poincare_cosine_similarity": -0.8569,
+      "normalized_shape_mismatch": 0.5155,
+      "vorticity_inf_amplification": 0.8004
+    },
+    "Non-Rotating DSS (Q = I_3, 0 deg)": {
+      "tube_params_d_sig_arch_bridge_twist": [
+        0.7284,
+        0.4102,
+        0.3654,
+        0.326,
+        0.2277
+      ],
+      "lam": 1.4151,
+      "dt": 0.6378,
+      "rel_poincare_L2_error": 0.9284,
+      "poincare_cosine_similarity": 0.4536,
+      "normalized_shape_mismatch": 0.8912,
+      "vorticity_inf_amplification": 2.928
+    },
+    "90-deg Roll DSS (Q = Q_roll90)": {
+      "tube_params_d_sig_arch_bridge_twist": [
+        0.6677,
+        0.29,
+        0.395,
+        -0.4413,
+        0.2777
+      ],
+      "lam": 1.5894,
+      "dt": 0.6593,
+      "rel_poincare_L2_error": 1.058,
+      "poincare_cosine_similarity": 0.0675,
+      "normalized_shape_mismatch": 0.9977,
+      "vorticity_inf_amplification": 2.4894
+    },
+    "90-deg Bridge Reconnection DSS (Q = Q_bridge90)": {
+      "tube_params_d_sig_arch_bridge_twist": [
+        0.7601,
+        0.4141,
+        0.4558,
+        0.6157,
+        0.2765
+      ],
+      "lam": 1.651,
+      "dt": 0.3058,
+      "rel_poincare_L2_error": 0.9884,
+      "poincare_cosine_similarity": 0.315,
+      "normalized_shape_mismatch": 0.9491,
+      "vorticity_inf_amplification": 2.0558
+    }
+  },
+  "best_90deg_candidate": "90-deg Bridge Reconnection DSS (Q = Q_bridge90)",
+  "remaining_gap_to_clay_kantorovich_threshold": {
+    "achieved_5param_ansatz_poincare_residual": 0.9884,
+    "achieved_poincare_cosine_similarity": 0.315,
+    "target_newton_kantorovich_residual_for_full_proof": 1e-10
+  },
+  "runtime_seconds": {
+    "de_shooting_24cubed": 321.41,
+    "total_elapsed": 389.06
+  }
+}

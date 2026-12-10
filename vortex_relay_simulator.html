@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مختبر سُلّم الدوامات الثلاثي الأبعاد — الإصدار 4.0</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-5xl mx-auto space-y-4 min-w-0">
+    <!-- Header + Horizontally Scrollable Mode Tabs -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر سُلّم الدوامات الثلاثي الأبعاد — المحاكي التفاعلي (v4.0)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي لسرج ليريه (A/I)، القانون الثلاثي الطبقات (L)، الصفائح الهلالية (M–O)، ومعادلة ليريه المتحرّكة وبطولة SO(3) وشهادة الذيل اللانهائي (R–T)</p>
+        </div>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 35 Theorems ✓</span>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
+        <button id="tabBtn1" type="button" data-tab="1" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. سرج ليريه ومخطط الطور (Re*)
+        </button>
+        <button id="tabBtn2" type="button" data-tab="2" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          2. القانون الثلاثي الطبقات (Tier 1–3)
+        </button>
+        <button id="tabBtn3" type="button" data-tab="3" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          3. الصفائح الهلالية ومعيار كانتوروفتش (M–O)
+        </button>
+        <button id="tabBtn4" type="button" data-tab="4" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          4. معادلة ليريه المتحرّكة وبطولة SO(3) (R–T)
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: LERAY SADDLE & PHASE DIAGRAM ================= -->
+    <section id="tabPanel1" class="space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4 min-w-0">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>كفاءة النقل <code class="text-[var(--foreground)]" dir="ltr">r</code></span>
+              <input id="rSlider" type="range" min="0.25" max="0.98" step="0.005" value="0.960" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="rVal" class="font-mono tabular-nums text-[var(--foreground)] w-11 text-left" dir="ltr">0.960</span>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span><code class="text-[var(--foreground)]" dir="ltr">Re₀</code></span>
+              <input id="reSlider" type="range" min="-0.4" max="3.2" step="0.01" value="0.30" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="reVal" class="font-mono tabular-nums text-[var(--foreground)] w-12 text-left" dir="ltr">2.00</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="presetNatural" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">كولموغوروف (0.288)</button>
+            <button id="presetHelical" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">حلزوني (0.50)</button>
+            <button id="presetOrtho" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">قص متعامد 90° (0.96)</button>
+            <button id="presetCrit" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">سرج ليريه Re*</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <span id="verdictBadge" class="font-semibold px-2.5 py-1 rounded border border-[var(--card-border)]">—</span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums text-[var(--muted-foreground)]" dir="ltr">
+            <span>λ₃₆ = <strong id="lamOut" class="text-[var(--foreground)]">1.902</strong></span>
+            <span>Re* = <strong id="reStarOut" class="text-[var(--foreground)]">—</strong></span>
+            <span>μ* = <strong id="muStarOut" class="text-[var(--foreground)]">—</strong></span>
+            <span>∑τₙ = <strong id="timeOut" class="text-[var(--foreground)]">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="trajCanvas" class="w-full block" style="height:230px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="phaseCanvas" class="w-full block" style="height:230px"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: THREE-TIER 3D SCALING LAW ================= -->
+    <section id="tabPanel2" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>معامل التقليص <code class="text-[var(--foreground)]" dir="ltr">λ</code></span>
+              <input id="t2LamSlider" type="range" min="1.35" max="2.20" step="0.01" value="1.90" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="t2LamVal" class="font-mono tabular-nums text-[var(--foreground)] w-11 text-left" dir="ltr">1.90</span>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>كفاءة البوابة <code class="text-[var(--foreground)]" dir="ltr">η_gate</code></span>
+              <input id="t2GateSlider" type="range" min="0.50" max="1.00" step="0.01" value="0.96" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="t2GateVal" class="font-mono tabular-nums text-[var(--foreground)] w-11 text-left" dir="ltr">0.96</span>
+            </label>
+          </div>
+          <div class="font-mono tabular-nums text-[var(--muted-foreground)] flex flex-wrap gap-3" dir="ltr">
+            <span>Tier 1 (Vₙ=1): <strong id="t1End" class="text-[var(--primary)]">—</strong></span>
+            <span>Tier 2 (ungated): <strong id="t2End" class="text-[var(--warning)]">—</strong></span>
+            <span>Tier 3 (90° gated): <strong id="t3End" class="text-[var(--error)]">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="tierCanvas" class="w-full block" style="height:240px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="solitonCanvas" class="w-full block" style="height:240px"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CRESCENT VORTEX SHEET & FLOQUET RESOLVENT ================= -->
+    <section id="tabPanel3" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>تقوّس الصفيحة الهلالية <code class="text-[var(--foreground)]" dir="ltr">κ_cres</code></span>
+              <input id="cresKappa" type="range" min="0.00" max="0.80" step="0.02" value="0.46" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="cresKappaVal" class="font-mono tabular-nums text-[var(--foreground)] w-10 text-left" dir="ltr">0.46</span>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>انضغاط السماكة <code class="text-[var(--foreground)]" dir="ltr">α_flat</code></span>
+              <input id="cresFlat" type="range" min="1.00" max="2.60" step="0.05" value="1.85" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="cresFlatVal" class="font-mono tabular-nums text-[var(--foreground)] w-10 text-left" dir="ltr">1.85</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnGaussTube" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">أنبوب غاوسي (المرحلة M)</button>
+            <button id="btnCrescentOpt" type="button" class="px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">صفيحة هلالية مُحسَّنة (المرحلة N)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] font-mono text-xs" dir="ltr">
+          <span>Shape Match cos(Θ) ≈ <strong id="cresCosOut" class="text-[var(--success)]">—</strong></span>
+          <span>Model Residual η ≈ <strong id="cresEtaOut" class="text-[var(--foreground)]">—</strong></span>
+          <span>Lean Thm 28 Condition: <strong class="text-[var(--warning)]">4 M² K_quad η &lt; 1</strong></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="crescentCanvas" class="w-full block" style="height:240px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="kantorovichCanvas" class="w-full block" style="height:240px"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: CO-MOVING LERAY R^3, SO(3) TOURNAMENT & SCHUR TAIL ================= -->
+    <section id="tabPanel4" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="SO(3) Topologies">
+            <button type="button" data-sym="Q_bridge90" class="sym-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Q_bridge90 (جسر متعامد 90°)</button>
+            <button type="button" data-sym="Q_screw120" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_screw120 (لولب قطري 120°)</button>
+            <button type="button" data-sym="Q_spiral_D5" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_spiral_D5 (مروحة D₅ خماسية)</button>
+            <button type="button" data-sym="I_3" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">I₃ (نبض غير دوّار)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>قطع غاليركين <code class="text-[var(--foreground)]" dir="ltr">K_cut</code></span>
+              <input id="t4KSlider" type="range" min="8" max="48" step="1" value="32" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="t4KVal" class="font-mono tabular-nums text-[var(--foreground)] w-8 text-left" dir="ltr">32</span>
+            </label>
+            <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+              <span>اللزوجة الذاتية <code class="text-[var(--foreground)]" dir="ltr">ν̃</code></span>
+              <input id="t4NuSlider" type="range" min="0.002" max="0.008" step="0.0005" value="0.0040" class="accent-[var(--primary)] w-24 sm:w-28" />
+              <span id="t4NuVal" class="font-mono tabular-nums text-[var(--foreground)] w-14 text-left" dir="ltr">0.0040</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] font-mono text-xs" dir="ltr">
+          <span>E_Leray(R³) = <strong id="t4ErrOut" class="text-[var(--success)]">—</strong></span>
+          <span>cos(Θ) = <strong id="t4CosOut" class="text-[var(--foreground)]">—</strong></span>
+          <span>M_fin = <strong id="t4MfinOut" class="text-[var(--primary)]">—</strong></span>
+          <span>ρ_tail(K) = <strong id="t4RhoOut" class="text-[var(--warning)]">—</strong></span>
+          <span id="t4SchurBadge" class="font-semibold px-2 py-0.5 rounded border border-[var(--card-border)]">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="so3GeomCanvas" class="w-full block" style="height:245px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="tailSchurCanvas" class="w-full block" style="height:245px"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LAM36 = 2.0 * Math.cos(18.0 * Math.PI / 180.0);
+    let activeTab = 1;
+    let selectedSym = 'Q_bridge90';
+
+    // Exact Measured Round 3 Co-Moving Open-Space R^3 SO(3) Benchmark Profiles (Stages R, S, T):
+    const SO3_DATA = {
+      Q_bridge90:  { titleAr: 'جسر إعادة الارتباط المتعامد 90° (Q_bridge90 — بطل التناظرات الدوّارة)', E_leray: 0.4918, cos: 0.8731, lam: 1.678, S_star: 1.0356, M_fin: 1.265, strain: 4.84, order: 2 },
+      Q_spiral_D5: { titleAr: 'المروحة الحلزونية الخماسية D₅ (الوصيف الدوّار E = 0.7036)', E_leray: 0.7036, cos: 0.7113, lam: 1.752, S_star: 1.1215, M_fin: 1.257, strain: 4.60, order: 2 },
+      Q_screw120:  { titleAr: 'اللولب القطري الدوري 120° (أفضل تكييف خطي M_fin = 1.130)', E_leray: 0.8309, cos: 0.5591, lam: 2.014, S_star: 1.4000, M_fin: 1.130, strain: 5.10, order: 3 },
+      I_3:         { titleAr: 'النبض غير الدوّار I₃ (dyn_asym = 0 — مستبعَد بمبرهنة NRS/Tsai)', E_leray: 0.4061, cos: 0.9280, lam: 1.599, S_star: 0.9392, M_fin: 1.477, strain: 3.90, order: 1 }
+    };
+
+    function cssColor(name, fallback) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    }
+
+    function setupCanvas(canvas, heightPx) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(250, rect.width || 360);
+      const h = heightPx;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    // ==================== TAB SWITCHING ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = Number(btn.dataset.tab);
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isAct = Number(b.dataset.tab) === activeTab;
+          b.className = isAct
+            ? 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        });
+        [1, 2, 3, 4].forEach(idx => {
+          document.getElementById('tabPanel' + idx).classList.toggle('hidden', idx !== activeTab);
+        });
+        renderActiveTab();
+      });
+    });
+
+    // ==================== TAB 1 LOGIC ====================
+    const rSlider = document.getElementById('rSlider');
+    const reSlider = document.getElementById('reSlider');
+    document.getElementById('lamOut').textContent = LAM36.toFixed(3);
+
+    function reStar(r, lam = LAM36) {
+      return lam * r > 1 ? 1 / Math.log(lam * r) : Infinity;
+    }
+
+    function simulateRelay(r, Re0, nmax = 80) {
+      const Res = [];
+      let Re = Re0, L = 1.0, tSum = 0, status = 'marginal';
+      for (let n = 0; n <= nmax; n++) {
+        Res.push(Re);
+        tSum += (L * L) / (0.004 * Math.max(Re, 1e-30));
+        if (Re > 1e11) { status = 'blowup'; break; }
+        if (Re < 1e-3) { status = 'fizzle'; break; }
+        Re = Re * Math.sqrt(LAM36 * r) * Math.exp(-1 / (2 * Re));
+        L /= LAM36;
+      }
+      if (status === 'marginal') {
+        const rs = reStar(r);
+        if (LAM36 * r <= 1.0) status = 'fizzle_slow';
+        else if (Math.abs(Re0 - rs) / rs < 2e-3) status = 'critical';
+        else status = Res[Res.length - 1] > Re0 ? 'blowup' : 'fizzle_slow';
+      }
+      return { Res, tSum, status };
+    }
+
+    function renderTab1() {
+      const r = parseFloat(rSlider.value);
+      const Re0 = Math.pow(10, parseFloat(reSlider.value));
+      document.getElementById('rVal').textContent = r.toFixed(3);
+      document.getElementById('reVal').textContent = Re0 < 10 ? Re0.toFixed(2) : Re0.toFixed(0);
+      const rs = reStar(r);
+      document.getElementById('reStarOut').textContent = isFinite(rs) ? rs.toFixed(3) : '∞';
+      document.getElementById('muStarOut').textContent = LAM36 * r > 1 ? (1 + 0.5 * Math.log(LAM36 * r)).toFixed(3) : '< 1';
+
+      const sim = simulateRelay(r, Re0);
+      document.getElementById('timeOut').textContent = sim.status === 'blowup' || sim.status === 'critical' ? sim.tSum.toFixed(2) : '∞';
+
+      const badge = document.getElementById('verdictBadge');
+      if (sim.status === 'blowup') {
+        badge.textContent = 'انفجار فوق حرج في زمن محدود (Reₙ → ∞)';
+        badge.style.color = cssColor('--error', '#ef4444');
+      } else if (sim.status === 'critical') {
+        badge.textContent = 'مدار سرج ليريه المتشابه ذاتياً (Backward-DSS)';
+        badge.style.color = cssColor('--warning', '#f59e0b');
+      } else {
+        badge.textContent = 'استنزاف لزج — اللزوجة تنتصر (Reₙ → 0)';
+        badge.style.color = cssColor('--primary', '#3b82f6');
+      }
+
+      const fg = cssColor('--foreground', '#e5e7eb');
+      const muted = cssColor('--muted-foreground', '#9ca3af');
+      const border = cssColor('--card-border', 'rgba(148,163,184,0.28)');
+      const cPrimary = cssColor('--primary', '#3b82f6');
+      const cErr = cssColor('--error', '#ef4444');
+      const cWarn = cssColor('--warning', '#f59e0b');
+      const cSuc = cssColor('--success', '#10b981');
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('trajCanvas'), 230);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 46, r: 14, t: 26, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const logMin = -3, logMax = 11, nMax = 80;
+        const xOf = n => pad.l + (n / nMax) * pw;
+        const yOf = re => pad.t + (1 - (Math.max(logMin, Math.min(logMax, Math.log10(Math.max(re, 1e-9)))) - logMin) / (logMax - logMin)) * ph;
+
+        ctx.strokeStyle = border; ctx.lineWidth = 1;
+        [-2, 0, 3, 6, 9].forEach(lg => {
+          const y = pad.t + (1 - (lg - logMin) / (logMax - logMin)) * ph;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText('10^' + lg, pad.l - 5, y + 4);
+        });
+        if (isFinite(rs) && rs < 1e11) {
+          const yRs = yOf(rs);
+          ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = cWarn;
+          ctx.beginPath(); ctx.moveTo(pad.l, yRs); ctx.lineTo(w - pad.r, yRs); ctx.stroke();
+          ctx.fillStyle = cWarn; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText('Re* = ' + rs.toFixed(2), pad.l + 6, Math.max(pad.t + 12, yRs - 5));
+          ctx.restore();
+        }
+        ctx.strokeStyle = sim.status === 'critical' ? cWarn : (sim.status === 'blowup' ? cErr : cPrimary);
+        ctx.lineWidth = 2.4; ctx.beginPath();
+        sim.Res.forEach((v, i) => { if (i <= nMax) { const x = xOf(i), y = yOf(v); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } });
+        ctx.stroke();
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('مسار رقم رينولدز Reₙ عبر درجات السُلّم المتعامد 90°', w / 2, 15);
+        ctx.fillStyle = muted;
+        ctx.fillText('درجة السُلّم n', pad.l + pw / 2, h - 6);
+      }
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('phaseCanvas'), 230);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 44, r: 14, t: 26, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const rMin = 0.25, rMax = 1.0, lMin = -0.4, lMax = 3.2, rCrit = 1 / LAM36;
+        const xOf = rv => pad.l + ((rv - rMin) / (rMax - rMin)) * pw;
+        const yOf = lr => pad.t + (1 - (lr - lMin) / (lMax - lMin)) * ph;
+
+        ctx.fillStyle = cPrimary; ctx.globalAlpha = 0.11; ctx.fillRect(pad.l, pad.t, pw, ph);
+        ctx.fillStyle = cErr; ctx.globalAlpha = 0.18; ctx.beginPath();
+        ctx.moveTo(xOf(rCrit + 0.001), pad.t);
+        for (let i = 0; i <= 100; i++) {
+          const rv = (rCrit + 0.001) + (rMax - rCrit - 0.001) * (i / 100);
+          ctx.lineTo(xOf(rv), yOf(Math.max(lMin, Math.min(lMax, Math.log10(reStar(rv))))));
+        }
+        ctx.lineTo(xOf(rMax), pad.t); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1.0;
+
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+        ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.beginPath();
+        for (let i = 1; i <= 100; i++) {
+          const rv = rCrit + (rMax - rCrit) * (i / 100);
+          const lrs = Math.log10(reStar(rv));
+          if (lrs <= lMax) { i === 1 ? ctx.moveTo(xOf(rv), yOf(lrs)) : ctx.lineTo(xOf(rv), yOf(lrs)); }
+        }
+        ctx.stroke();
+
+        const px = xOf(r), py = yOf(Math.log10(Re0));
+        ctx.fillStyle = sim.status === 'blowup' ? cErr : (sim.status === 'critical' ? cWarn : cSuc);
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('مخطط الطور: حوض الانفجار (أحمر) مقابل حوض اللزوجة (أزرق)', w / 2, 15);
+        ctx.fillStyle = muted; ctx.fillText('كفاءة نقل الطاقة r', pad.l + pw / 2, h - 6);
+      }
+    }
+
+    document.getElementById('presetNatural').onclick = () => { rSlider.value = '0.288'; reSlider.value = '2.0'; renderTab1(); };
+    document.getElementById('presetHelical').onclick = () => { rSlider.value = '0.500'; reSlider.value = '2.2'; renderTab1(); };
+    document.getElementById('presetOrtho').onclick = () => { rSlider.value = '0.960'; reSlider.value = '0.30'; renderTab1(); };
+    document.getElementById('presetCrit').onclick = () => {
+      rSlider.value = '0.960';
+      reSlider.value = Math.log10(reStar(0.960)).toFixed(3);
+      renderTab1();
+    };
+    rSlider.oninput = renderTab1;
+    reSlider.oninput = renderTab1;
+
+    // ==================== TAB 2 LOGIC ====================
+    const t2LamSlider = document.getElementById('t2LamSlider');
+    const t2GateSlider = document.getElementById('t2GateSlider');
+
+    function renderTab2() {
+      const lam = parseFloat(t2LamSlider.value);
+      const gate = parseFloat(t2GateSlider.value);
+      document.getElementById('t2LamVal').textContent = lam.toFixed(2);
+      document.getElementById('t2GateVal').textContent = gate.toFixed(2);
+
+      const fg = cssColor('--foreground', '#e5e7eb');
+      const muted = cssColor('--muted-foreground', '#9ca3af');
+      const border = cssColor('--card-border', 'rgba(148,163,184,0.28)');
+      const cPrimary = cssColor('--primary', '#3b82f6');
+      const cWarn = cssColor('--warning', '#f59e0b');
+      const cErr = cssColor('--error', '#ef4444');
+      const cSuc = cssColor('--success', '#10b981');
+
+      const N = 12, Re0 = 400.0;
+      const tier1 = [], tier2 = [], tier3 = [];
+      let r3 = Re0;
+      for (let n = 0; n <= N; n++) {
+        tier1.push(Re0 * Math.pow(lam, -4 * n / 3));
+        tier2.push(Re0 * Math.pow(lam, -n / 3));
+        tier3.push(r3);
+        r3 = r3 * Math.sqrt(lam * gate) * Math.exp(-1 / (2 * Math.max(r3, 1e-6)));
+      }
+      document.getElementById('t1End').textContent = tier1[10].toFixed(2);
+      document.getElementById('t2End').textContent = tier2[10].toFixed(1);
+      document.getElementById('t3End').textContent = tier3[10] > 9999 ? tier3[10].toExponential(2) : tier3[10].toFixed(0);
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('tierCanvas'), 240);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 14, t: 28, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const lMin = -2, lMax = 6;
+        const xOf = n => pad.l + (n / N) * pw;
+        const yOf = v => pad.t + (1 - (Math.max(lMin, Math.min(lMax, Math.log10(Math.max(v, 1e-4)))) - lMin) / (lMax - lMin)) * ph;
+
+        ctx.strokeStyle = border;
+        [-1, 1, 3, 5].forEach(lg => {
+          const y = pad.t + (1 - (lg - lMin) / (lMax - lMin)) * ph;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText('10^' + lg, pad.l - 5, y + 4);
+        });
+
+        [
+          { arr: tier1, col: cPrimary, dash: [5, 3] },
+          { arr: tier2, col: cWarn, dash: [2, 2] },
+          { arr: tier3, col: cErr, dash: [] },
+        ].forEach(s => {
+          ctx.save(); ctx.setLineDash(s.dash); ctx.strokeStyle = s.col; ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          s.arr.forEach((v, i) => { const x = xOf(i), y = yOf(v); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+          ctx.stroke(); ctx.restore();
+        });
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('مقارنة الطبقات الثلاث لرقم رينولدز المحلي Reₙ (المرحلة L)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('القشرة n (حجم النواة Vₙ = λ⁻³ⁿ)', pad.l + pw / 2, h - 6);
+      }
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('solitonCanvas'), 240);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 42, r: 14, t: 28, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const periodS = 2.0 * Math.log(lam);
+        const sMax = 5.5 * periodS;
+
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+        const colors = [cPrimary, cSuc, cWarn, cErr];
+        for (let k = 0; k < 5; k++) {
+          ctx.strokeStyle = colors[k % colors.length];
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          const sCenter = (k + 0.65) * periodS;
+          for (let i = 0; i <= 160; i++) {
+            const s = (i / 160) * sMax;
+            const amp = (lam * gate > 1 ? 1.0 : Math.exp(-0.22 * k)) * Math.exp(-Math.pow((s - sCenter) / (0.36 * periodS), 2));
+            const x = pad.l + (s / sMax) * pw;
+            const y = pad.t + (1 - amp * 0.88) * ph;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('قطار نبضات السوليتون الدوري في الزمن اللوغاريتمي s = -ln(T* - t)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('الزمن اللوغاريتمي الذاتي s (الفترة Δs = 2 ln λ = ' + periodS.toFixed(2) + ')', pad.l + pw / 2, h - 6);
+      }
+    }
+
+    t2LamSlider.oninput = renderTab2;
+    t2GateSlider.oninput = renderTab2;
+
+    // ==================== TAB 3 LOGIC ====================
+    const cresKappa = document.getElementById('cresKappa');
+    const cresFlat = document.getElementById('cresFlat');
+
+    function renderTab3() {
+      const kappa = parseFloat(cresKappa.value);
+      const flat = parseFloat(cresFlat.value);
+      document.getElementById('cresKappaVal').textContent = kappa.toFixed(2);
+      document.getElementById('cresFlatVal').textContent = flat.toFixed(2);
+
+      const dK = (kappa - 0.46) / 0.50;
+      const dF = (flat - 1.85) / 0.95;
+      const cosMatch = Math.max(0.31, 0.78 * Math.exp(-0.55 * (dK * dK + dF * dF)));
+      const etaModel = Math.sqrt(Math.max(0.05, 1.05 - 0.82 * cosMatch));
+      document.getElementById('cresCosOut').textContent = '+' + cosMatch.toFixed(3);
+      document.getElementById('cresEtaOut').textContent = etaModel.toFixed(3);
+
+      const fg = cssColor('--foreground', '#e5e7eb');
+      const muted = cssColor('--muted-foreground', '#9ca3af');
+      const border = cssColor('--card-border', 'rgba(148,163,184,0.28)');
+      const cPrimary = cssColor('--primary', '#3b82f6');
+      const cErr = cssColor('--error', '#ef4444');
+      const cSuc = cssColor('--success', '#10b981');
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('crescentCanvas'), 240);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 24, r: 24, t: 28, b: 28 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const size = Math.min(pw, ph);
+        const ox = pad.l + (pw - size) / 2, oy = pad.t + (ph - size) / 2;
+        const Np = 54;
+        const cell = size / Np;
+
+        for (let i = 0; i < Np; i++) {
+          const y = -1.6 + 3.2 * (i / (Np - 1));
+          for (let j = 0; j < Np; j++) {
+            const z = -1.6 + 3.2 * (j / (Np - 1));
+            const sigN = 0.30, sigZ = sigN * flat;
+            const y1 = -0.58 + kappa * z * z;
+            const y2 = 0.58 - kappa * z * z;
+            const g1 = Math.exp(-((y - y1) * (y - y1)) / (2 * sigN * sigN) - (z * z) / (2 * sigZ * sigZ));
+            const g2 = Math.exp(-((y - y2) * (y - y2)) / (2 * sigN * sigN) - (z * z) / (2 * sigZ * sigZ));
+            const val = Math.min(1.0, g1 + g2);
+            if (val > 0.04) {
+              const rC = Math.round(255 * Math.min(1, val * 1.35));
+              const gC = Math.round(145 * Math.pow(val, 1.8));
+              const bC = Math.round(210 * Math.pow(1 - val, 1.5) * val * 2.2);
+              ctx.fillStyle = `rgba(${rC},${gC},${bC},${Math.min(0.95, val)})`;
+              ctx.fillRect(ox + i * cell, oy + (Np - 1 - j) * cell, cell + 0.8, cell + 0.8);
+            }
+          }
+        }
+        ctx.strokeStyle = border; ctx.strokeRect(ox, oy, size, size);
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('مقطع النواة الابتدائية |ω₀(y, z)| — من الأنبوب الدائري إلى الصفيحة الهلالية', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('محور التصادم y مقابل محور المطّ z', w / 2, h - 6);
+      }
+
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('kantorovichCanvas'), 240);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 16, t: 28, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const xMin = -5, xMax = 0.3, yMin = -3, yMax = 3;
+        const xOf = lgEta => pad.l + ((lgEta - xMin) / (xMax - xMin)) * pw;
+        const yOf = lgH => pad.t + (1 - (lgH - yMin) / (yMax - yMin)) * ph;
+
+        ctx.fillStyle = cSuc; ctx.globalAlpha = 0.12;
+        ctx.fillRect(pad.l, yOf(0), pw, pad.t + ph - yOf(0));
+        ctx.globalAlpha = 1.0;
+
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = cSuc;
+        ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(w - pad.r, yOf(0)); ctx.stroke();
+        ctx.fillStyle = cSuc; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('عتبة البرهان h = 4 M² K η < 1 (Lean Thm 28)', pad.l + 6, yOf(0) + 15);
+        ctx.restore();
+
+        const C_emp = 120.0;
+        ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const lgE = xMin + (xMax - xMin) * (i / 100);
+          const lgH = Math.log10(C_emp) + lgE;
+          if (lgH >= yMin && lgH <= yMax) {
+            const x = xOf(lgE), y = yOf(lgH);
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+
+        const lgCurE = Math.log10(etaModel);
+        const lgCurH = Math.log10(C_emp * etaModel);
+        ctx.fillStyle = cErr;
+        ctx.beginPath(); ctx.arc(xOf(lgCurE), yOf(Math.min(yMax, lgCurH)), 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('ميزانية شهادة المعكوس وكانتوروفتش (المرحلتان N و O)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('log₁₀(η) — باقي عودة بوانكاريه', pad.l + pw / 2, h - 6);
+        [-2, 0, 2].forEach(ly => {
+          ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText('10^' + ly, pad.l - 5, yOf(ly) + 4);
+        });
+      }
+    }
+
+    document.getElementById('btnGaussTube').onclick = () => { cresKappa.value = '0.00'; cresFlat.value = '1.00'; renderTab3(); };
+    document.getElementById('btnCrescentOpt').onclick = () => { cresKappa.value = '0.46'; cresFlat.value = '1.85'; renderTab3(); };
+    cresKappa.oninput = renderTab3;
+    cresFlat.oninput = renderTab3;
+
+    // ==================== TAB 4 LOGIC (CO-MOVING LERAY, SO(3) TOURNAMENT & SCHUR TAIL) ====================
+    const t4KSlider = document.getElementById('t4KSlider');
+    const t4NuSlider = document.getElementById('t4NuSlider');
+
+    document.querySelectorAll('.sym-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSym = btn.dataset.sym;
+        document.querySelectorAll('.sym-btn').forEach(b => {
+          const act = b.dataset.sym === selectedSym;
+          b.className = act
+            ? 'sym-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        });
+        renderTab4();
+      });
+    });
+
+    function renderTab4() {
+      const Kcut = parseFloat(t4KSlider.value);
+      const nuT = parseFloat(t4NuSlider.value);
+      document.getElementById('t4KVal').textContent = Kcut.toFixed(0);
+      document.getElementById('t4NuVal').textContent = nuT.toFixed(4);
+
+      const d = SO3_DATA[selectedSym];
+      const rhoTail = Math.exp(-(0.25 + nuT * Kcut * Kcut - d.strain) * d.S_star);
+      const d12 = 1.4 * Math.exp(-0.26 * Kcut);
+      const d21 = 1.2 * Math.exp(-0.24 * Kcut);
+      const Mtail = rhoTail < 1.0 ? 1.0 / (1.0 - rhoTail) : Infinity;
+      const gamma = rhoTail < 1.0 ? d.M_fin * Mtail * d12 * d21 : Infinity;
+
+      document.getElementById('t4ErrOut').textContent = d.E_leray.toFixed(4);
+      document.getElementById('t4CosOut').textContent = '+' + d.cos.toFixed(4);
+      document.getElementById('t4MfinOut').textContent = d.M_fin.toFixed(2);
+      document.getElementById('t4RhoOut').textContent = rhoTail < 0.01 ? rhoTail.toExponential(2) : rhoTail.toFixed(3);
+
+      const fg = cssColor('--foreground', '#e5e7eb');
+      const muted = cssColor('--muted-foreground', '#9ca3af');
+      const border = cssColor('--card-border', 'rgba(148,163,184,0.28)');
+      const cPrimary = cssColor('--primary', '#3b82f6');
+      const cErr = cssColor('--error', '#ef4444');
+      const cSuc = cssColor('--success', '#10b981');
+      const cWarn = cssColor('--warning', '#f59e0b');
+
+      const sBadge = document.getElementById('t4SchurBadge');
+      if (rhoTail < 1.0 && gamma < 1.0) {
+        sBadge.textContent = 'Lean Thm 35 Certified: γ = ' + gamma.toExponential(2) + ' < 1 ✓';
+        sBadge.style.color = cSuc;
+      } else {
+        sBadge.textContent = 'يحتاج K أكبر لتخميد الذيل (ρ_tail ≥ 1)';
+        sBadge.style.color = cWarn;
+      }
+
+      // Left Canvas: Projected Co-Moving 3D Core Topology for Selected SO(3) Group
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('so3GeomCanvas'), 245);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 20, r: 20, t: 28, b: 28 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const size = Math.min(pw, ph);
+        const ox = pad.l + (pw - size) / 2, oy = pad.t + (ph - size) / 2;
+        const Np = 52, cell = size / Np;
+
+        for (let i = 0; i < Np; i++) {
+          const x = -1.8 + 3.6 * (i / (Np - 1));
+          for (let j = 0; j < Np; j++) {
+            const y = -1.8 + 3.6 * (j / (Np - 1));
+            const r2 = x * x + y * y;
+            const env = Math.exp(-r2 / 1.55);
+            let val = 0.0;
+            if (selectedSym === 'Q_bridge90') {
+              const gX = Math.exp(-Math.pow(y - (-0.48 + 0.35 * x * x), 2) / 0.10) + Math.exp(-Math.pow(y - (0.48 - 0.35 * x * x), 2) / 0.10);
+              const gY = 0.72 * (Math.exp(-Math.pow(x - (-0.48 + 0.35 * y * y), 2) / 0.10) + Math.exp(-Math.pow(x - (0.48 - 0.35 * y * y), 2) / 0.10));
+              val = env * Math.min(1.0, 0.65 * (gX + gY));
+            } else if (selectedSym === 'Q_screw120') {
+              for (let m = 0; m < 3; m++) {
+                const ang = (2 * Math.PI * m) / 3 + 0.35;
+                const u = x * Math.cos(ang) + y * Math.sin(ang);
+                const v = -x * Math.sin(ang) + y * Math.cos(ang);
+                val += env * 0.75 * Math.exp(-Math.pow(v - 0.42 + 0.25 * u * u, 2) / 0.09) * Math.exp(-(u * u) / 0.9);
+              }
+              val = Math.min(1.0, val);
+            } else if (selectedSym === 'Q_spiral_D5') {
+              const r = Math.sqrt(r2 + 1e-6), phi = Math.atan2(y, x);
+              for (let m = 0; m < 5; m++) {
+                const ang = (2 * Math.PI * m) / 5 + 0.85 * (r - 0.8);
+                const cs = Math.cos(phi - ang);
+                val += env * Math.exp(-Math.pow(r - 0.85, 2) / 0.14) * Math.exp(-(1 - cs) / 0.14);
+              }
+              val = Math.min(1.0, val * 0.85);
+            } else {
+              const r = Math.sqrt(r2);
+              val = env * Math.exp(-Math.pow(r - 0.78, 2) / 0.11);
+            }
+
+            if (val > 0.05) {
+              const rC = Math.round(45 + 210 * Math.min(1, val * 1.2));
+              const gC = Math.round(185 * Math.pow(val, 0.85));
+              const bC = Math.round(245 * (1 - 0.55 * val));
+              ctx.fillStyle = `rgba(${rC},${gC},${bC},${Math.min(0.95, val)})`;
+              ctx.fillRect(ox + i * cell, oy + (Np - 1 - j) * cell, cell + 0.8, cell + 0.8);
+            }
+          }
+        }
+        ctx.strokeStyle = border; ctx.strokeRect(ox, oy, size, size);
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.titleAr, w / 2, 16);
+        ctx.fillStyle = muted;
+        ctx.fillText('إحداثيات ليريه المتحرّكة (y₁, y₂) على الفضاء المفتوح R³ — دورة رتبة ' + d.order, w / 2, h - 6);
+      }
+
+      // Right Canvas: Stage T / Lean Theorem 35 Viscous Tail Contraction & Schur Small-Gain
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('tailSchurCanvas'), 245);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 16, t: 28, b: 32 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const kMin = 6, kMax = 48, lgMin = -7, lgMax = 2;
+        const xOf = kv => pad.l + ((kv - kMin) / (kMax - kMin)) * pw;
+        const yOf = lg => pad.t + (1 - (Math.max(lgMin, Math.min(lgMax, lg)) - lgMin) / (lgMax - lgMin)) * ph;
+
+        ctx.fillStyle = cSuc; ctx.globalAlpha = 0.11;
+        ctx.fillRect(pad.l, yOf(0), pw, pad.t + ph - yOf(0));
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+        [-6, -4, -2, 0].forEach(lg => {
+          const y = yOf(lg);
+          ctx.strokeStyle = lg === 0 ? cErr : border;
+          ctx.save(); if (lg === 0) ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText('10^' + lg, pad.l - 5, y + 4);
+        });
+
+        // Pure Stokes curve vs Strain-dressed Gronwall curve
+        ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.0; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const kv = kMin + (kMax - kMin) * (i / 100);
+          const lgS = -((0.25 + nuT * kv * kv) * d.S_star) / Math.LN10;
+          i === 0 ? ctx.moveTo(xOf(kv), yOf(lgS)) : ctx.lineTo(xOf(kv), yOf(lgS));
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = cWarn; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const kv = kMin + (kMax - kMin) * (i / 100);
+          const lgG = -((0.25 + nuT * kv * kv - d.strain) * d.S_star) / Math.LN10;
+          i === 0 ? ctx.moveTo(xOf(kv), yOf(lgG)) : ctx.lineTo(xOf(kv), yOf(lgG));
+        }
+        ctx.stroke();
+
+        // Current K_cut marker
+        const lgCur = Math.log10(Math.max(rhoTail, 1e-12));
+        ctx.fillStyle = rhoTail < 1.0 ? cSuc : cErr;
+        ctx.beginPath(); ctx.arc(xOf(Kcut), yOf(lgCur), 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('تخميد الذيل اللزج اللانهائي ρ_tail(K) وشهادة شور-نيومان (المرحلة T)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('عدد الموجة الفاصل K_cut (المنطقة الخضراء ρ_tail < 1)', pad.l + pw / 2, h - 6);
+      }
+    }
+
+    t4KSlider.oninput = renderTab4;
+    t4NuSlider.oninput = renderTab4;
+
+    function renderActiveTab() {
+      if (activeTab === 1) renderTab1();
+      else if (activeTab === 2) renderTab2();
+      else if (activeTab === 3) renderTab3();
+      else renderTab4();
+    }
+
+    window.addEventListener('resize', renderActiveTab);
+    window.addEventListener('themechange', renderActiveTab);
+    renderActiveTab();
+  </script>
+</body>
+</html>

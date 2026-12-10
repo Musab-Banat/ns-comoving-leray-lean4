@@ -1,0 +1,69 @@
+{
+  "experiment": "Stage O: Matrix-Free Arnoldi 3D Navier-Stokes Floquet Spectrum & Resolvent Norm Audit",
+  "orthonormal_divfree_subspace_dim": 356,
+  "translation_gauge_modes_projected_out": 3,
+  "Q_bridge90_audit": {
+    "lam": 1.6722,
+    "dt": 0.4506,
+    "leading_floquet_moduli": [
+      0.771,
+      0.771,
+      0.682,
+      0.5254,
+      0.5254,
+      0.4494,
+      0.4494,
+      0.4328,
+      0.4328,
+      0.4195
+    ],
+    "leading_floquet_real_imag": [
+      [
+        -0.298,
+        -0.711
+      ],
+      [
+        -0.298,
+        0.711
+      ],
+      [
+        0.682,
+        0.0
+      ],
+      [
+        0.0443,
+        0.5236
+      ],
+      [
+        0.0443,
+        -0.5236
+      ]
+    ],
+    "unstable_codimension_abs_mu_gt_1": 0,
+    "krylov_min_singular_value_I_minus_L": 0.24466,
+    "empirical_resolvent_norm_M_emp": 4.0873,
+    "empirical_quadratic_constant_K_quad": 0.9833,
+    "required_kantorovich_residual_threshold_eta_req": 0.015219,
+    "kantorovich_h_stage_m": 64.943,
+    "kantorovich_h_stage_n": 48.221
+  },
+  "Q_identity_audit": {
+    "lam": 1.4151,
+    "dt": 0.6378,
+    "leading_floquet_moduli": [
+      1.0794,
+      0.825,
+      0.585,
+      0.585,
+      0.5354,
+      0.5354,
+      0.4986,
+      0.4986,
+      0.3696,
+      0.3696
+    ],
+    "unstable_codimension_abs_mu_gt_1": 1,
+    "empirical_resolvent_norm_M_emp": 58.67
+  },
+  "runtime_seconds": 60.69
+}

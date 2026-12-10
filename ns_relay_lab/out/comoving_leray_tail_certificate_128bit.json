@@ -1,0 +1,73 @@
+{
+  "precision_bits": 133,
+  "decimal_digits_working": 45,
+  "theorem_links": [
+    "Lean 4 Theorem 35: NsRelayProofs.galerkin_viscous_tail_neumann_resolvent_bound",
+    "Lean 4 Theorem 28: NsRelayProofs.poincare_resolvent_kantorovich_certificate",
+    "Lean 4 Theorem 34: NsRelayProofs.comoving_dss_orbit_physical_blowup_rate"
+  ],
+  "profile_analyzed": "Q_bridge90_StageR_Polished",
+  "nu_tilde": 0.004,
+  "S_star": 1.035561845587372,
+  "1_finite_galerkin_resolvent_certification": {
+    "gauge_fixed_dimension": 16,
+    "orthogonality_defect_eps_U_hi": 4.4684301732997956e-15,
+    "orthogonality_defect_eps_V_hi": 5.8203145563721045e-15,
+    "off_diagonal_svd_defect_hi": 6.988119923302225e-15,
+    "sigma_min_I_minus_L11_enclosure": [
+      "0.79043240819586203349298075737670449771",
+      "0.79043240819588414229010134898515553824"
+    ],
+    "M_fin_resolvent_enclosure": [
+      "1.2651303130174554201089491557895903589",
+      "1.265130313017490806448288980325612813"
+    ],
+    "M_fin_width": 3.538633933982454e-14,
+    "certified_invertible_finite_block": true
+  },
+  "2_viscous_tail_gronwall_and_schur_small_gain_at_K_cert": {
+    "K_gronwall_threshold_enclosure": [
+      "33.877775719153607827227265501978903967",
+      "33.877775719153607827227265501978903967"
+    ],
+    "K_certified_cutoff": 42,
+    "required_dealiased_3d_grid": "126^3",
+    "rho_tail_gronwall_enclosure": [
+      "0.077859310967693768209247711010480259343",
+      "0.077859310967693768209247711010480259343"
+    ],
+    "M_tail_enclosure": [
+      "1.0844332235782798745121715261287535858",
+      "1.0844332235782798745121715261287535858"
+    ],
+    "d12_coupling_enclosure": [
+      "0.000000039458508029384766351567499736161978501",
+      "0.000000039458508029384766351567499736161978501"
+    ],
+    "d21_coupling_enclosure": [
+      "0.013850865550460346505505189956997249397",
+      "0.013850865550460346505505189956997249397"
+    ],
+    "schur_gain_gamma_enclosure": [
+      "0.00000000074981763417042242785580090867098106251",
+      "0.00000000074981763417044340063700196498677578879"
+    ],
+    "certified_rho_tail_lt_1": true,
+    "certified_schur_gain_gamma_lt_1": true
+  },
+  "3_infinite_dimensional_coupled_resolvent_and_kantorovich_target": {
+    "M_total_infinite_dim_enclosure": [
+      "1.2651303681011466696744320723030432268",
+      "1.2651303681011820560153391490465598363"
+    ],
+    "K_quad_empirical": 40.57713273103778,
+    "eta_kantorovich_threshold_enclosure": [
+      "0.0038493561241844186240640696513897362636",
+      "0.0038493561241846339609677084154820074582"
+    ],
+    "current_stage_r_E_leray_residual": 0.4918237791252243,
+    "remaining_residual_reduction_factor_for_full_cap": 127.76780408422962,
+    "certified_finite_coupled_resolvent_bound": true
+  },
+  "sha256_fingerprint": "dd41537c292eb2a440b9027a5ed20f0303533a8dbaf96a9335a110bf8b1e90ef"
+}

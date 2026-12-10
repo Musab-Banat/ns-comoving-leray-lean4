@@ -1,0 +1,92 @@
+{
+  "PartC_lacunary": {
+    "scales_Nk_first5": [
+      2.1,
+      2.436,
+      2.911,
+      3.604,
+      4.658
+    ],
+    "scales_Nk_last": 247.81,
+    "leakage_delta_0_vs_delta_6": [
+      0.47619047619047633,
+      0.10910843875080369
+    ],
+    "inviscid_unforced_terminal_ratio_to_target": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "viscous_shielded_terminal_ratio_to_target": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9999,
+      1.0025,
+      0.9539,
+      1.1528,
+      0.95
+    ],
+    "viscous_unforced_terminal_ratio_to_target": [
+      1.1558510672680748,
+      0.43475536052468544,
+      -0.7139149388918922,
+      2.707394333274555,
+      4.857010380989831,
+      0.4043395802797872,
+      0.0026496072683991337,
+      1.6013018935396712e-06,
+      2.1826985155099457e-15,
+      3.1324622148204588e-43,
+      1.796859065108145e-113,
+      0.0
+    ],
+    "force_at_blowup_t_eq_0": 0.0,
+    "force_inactive_after_t": -1.3164189979585835e-05
+  },
+  "PartD_viscous_PDE": {
+    "Inviscid (nu=0, a=0.2, A=2)": {
+      "status": "BLOWUP",
+      "final_or_blowup_t": 1.1564,
+      "peak_vorticity": 43765.0225314963
+    },
+    "Unforced Viscous Blow-up (nu=0.05, a=0.2, A=2)": {
+      "status": "BLOWUP",
+      "final_or_blowup_t": 1.393,
+      "peak_vorticity": 21514.99177314272
+    },
+    "Leakage Wall Wins (nu=0.05, a=1.0, A=2)": {
+      "status": "SMOOTH",
+      "final_or_blowup_t": 2.2,
+      "peak_vorticity": 2.0
+    },
+    "Honey Wall Wins (nu=0.05, a=0.2, A=0.3)": {
+      "status": "SMOOTH",
+      "final_or_blowup_t": 2.2,
+      "peak_vorticity": 0.3
+    }
+  },
+  "PartD2_128bit_certificate": {
+    "sha256": "15c504ce2db8e09bfdf527ab4ae048570f4ed7f1d9a10c04e723b11261fa6dc8",
+    "certified_unique_unstable_saddle": true,
+    "certified_finite_time_blowup": true,
+    "Re_after_80_steps_lower_bound": "683.067733210643",
+    "blowup_time_interval_Re0_eq_6": [
+      "0.221630130767572046",
+      "0.221630130767572046"
+    ]
+  }
+}

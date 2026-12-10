@@ -1,0 +1,75 @@
+{
+  "E1_single_gate_cell": {
+    "theoretical_trigger_time_sqrt2": 1.414214,
+    "energy_in_input_at_t_1.30": 0.999993,
+    "energy_transferred_r_at_t_2.30": 0.999988,
+    "max_energy_conservation_drift": 2.981292990256179e-11,
+    "max_bilinear_skew_error": 1.7763568394002505e-15
+  },
+  "E2_chained_viscous_3D_cascade": {
+    "lam": 1.65,
+    "gamma_NS": 0.4,
+    "critical_energy_ratio_lam^-4/5": 0.6699,
+    "nu_low": 0.002,
+    "nu_matched_comparison": 0.06,
+    "matched_initial_Re0": 10.1,
+    "external_force": 0.0,
+    "nonzero_initial_modes_count": 1,
+    "peak_shell_energies": [
+      1.0,
+      0.99186,
+      0.98604,
+      0.9808,
+      0.97608,
+      0.97181,
+      0.96795
+    ],
+    "measured_handover_ratios_r": [
+      0.9919,
+      0.9941,
+      0.9947,
+      0.9952,
+      0.9956,
+      0.996
+    ],
+    "all_ratios_strictly_above_critical": true,
+    "enstrophy_vs_shells": {
+      "Tao_gated_g_2_5": [
+        {
+          "N": 4,
+          "peak_enstrophy": 1.734
+        },
+        {
+          "N": 5,
+          "peak_enstrophy": 2.0949
+        },
+        {
+          "N": 6,
+          "peak_enstrophy": 2.5289
+        },
+        {
+          "N": 7,
+          "peak_enstrophy": 3.0441
+        }
+      ],
+      "KP_ungated_g_2_5": [
+        {
+          "N": 14,
+          "peak_enstrophy": 3.1101
+        },
+        {
+          "N": 18,
+          "peak_enstrophy": 3.1113
+        },
+        {
+          "N": 22,
+          "peak_enstrophy": 3.1113
+        },
+        {
+          "N": 26,
+          "peak_enstrophy": 3.1113
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+\contentsline {section}{\numberline {1}Introduction and Physical Motivation}{2}{section.1}%
+\contentsline {section}{\numberline {2}Exact Renormalization Theory and Viscous Obstructions}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The 1D Reynolds Renormalization Dichotomy}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Waiting-Runner Pre-Dissipation vs.\ Autonomous Quadratic Gates}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Exact 3D Leray Triad Geometry and $90^\circ $ Plane Rotation}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Breaking the $50\%$ Ceiling in True 3D Leray Triads}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Coplanar Continuation Deadlock and $90^\circ $ Orthogonal Unlock}{4}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Spatial Localization, $64^3$ 3D DNS, and Poincar\'e--DSS Shooting}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Overcoming Plane-Wave Bessel Dispersion via Localized Twisted Reconnection}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}The Three-Tier 3D Scaling Law and Poincar\'e--DSS Shooting}{6}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Breaking the Cylindrical-Gaussian Wall via Exact IFRK4 Adjoint Optimization \& 3D Floquet Resolvent Audit (Stages~N--O)}{7}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Open Whole-Space $\mathbb {R}^3$ Free-Space Biot--Savart \& Two-Rung $64^3$ Cascade (Stages~P--Q)}{7}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Co-Moving Zoomed $\mathbb {R}^3$ Leray Solver, $SO(3)$ Comparison, and Hybrid Tail Budget (Stages~R--T)}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Autonomous Co-Moving Open-Space $\mathbb {R}^3$ Leray Solver \& Subspace Gauss--Newton Polish (Stage~R)}{9}{subsection.5.1}%
+\contentsline {paragraph}{Critical Negative Diagnostics (Mesh-Refinement Sensitivity \& Multi-Period Decay).}{9}{section*.2}%
+\contentsline {subsection}{\numberline {5.2}Stage~S: Controlled Four-Topology $SO(3)$ Comparison}{11}{subsection.5.2}%
+\contentsline {paragraph}{Structural Caveats of the Comparison and Truncated Floquet Audit.}{11}{section*.3}%
+\contentsline {subsection}{\numberline {5.3}Stage~T: Preliminary Hybrid Schur--Neumann Resolvent-Scaling Budget}{11}{subsection.5.3}%
+\contentsline {paragraph}{Explicit Non-Certification Statement.}{12}{section*.4}%
+\contentsline {section}{\numberline {6}Machine-Checked Formalization in Lean 4 (35 Theorems)}{12}{section.6}%
+\contentsline {paragraph}{Scope Boundary Between Lean~4 and the Full 3D PDE.}{13}{section*.5}%
+\contentsline {section}{\numberline {7}Conclusion and Open Computational Challenges}{13}{section.7}%
+\contentsline {section}{\numberline {8}Reproducibility, Authorship, and AI Assistance Disclosure}{13}{section.8}%
+\contentsline {paragraph}{Code and Verification Availability.}{13}{section*.6}%
+\contentsline {paragraph}{Authorship and AI Assistance Disclosure.}{13}{section*.7}%

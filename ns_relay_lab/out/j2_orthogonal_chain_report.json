@@ -1,0 +1,155 @@
+{
+  "track": "J2_chained_orthogonal_plane_3d_leray_triad_relay",
+  "total_wall_seconds": 18.271,
+  "J2A_two_stage_handover_proof": {
+    "collision_angle_deg": 36.0,
+    "scale_factor_lambda": 1.902113,
+    "k2_norm_lambda_sq": 3.618034,
+    "initial_energies": {
+      "E_p0_catalyst": 0.05,
+      "E_q0_courier": 0.008525,
+      "E_k1_init": 0.0,
+      "E_q1_payload": 0.941475,
+      "E_k2_init": 0.0
+    },
+    "coplanar_xy_to_xy_max_Ek2": 0.0,
+    "coplanar_inplane_q1_payload_drift": 3.3306690738754696e-16,
+    "orthogonal_xy_to_xz_max_Ek2": 0.941475,
+    "orthogonal_q1_payload_transfer_efficiency": 1.0,
+    "orthogonal_leray_pressure_loss_fraction": 0.0,
+    "orthogonal_euler_energy_conservation_err": 8.356082492610994e-11,
+    "max_error_vs_exact_nested_sine_formula": 5.798372892940051e-11,
+    "helical_plus_minus_matched_max_Ek2": 0.001056,
+    "helical_plus_minus_equal_split_max_Ek2": 0.142956,
+    "helical_leray_pressure_loss_fraction": 0.168504
+  },
+  "J2B_autonomous_4shell_orthogonal_tree": {
+    "num_modes_total": 15,
+    "num_leaves_shell_0": 8,
+    "num_resonant_ordered_pairs_full_galerkin": 48,
+    "shell_wavenumber_norms": {
+      "shell_0": 1.0,
+      "shell_1": 1.902113,
+      "shell_2": 3.618034,
+      "shell_3": 6.88191
+    },
+    "initial_shell_energies": {
+      "shell_0": 1.0,
+      "shell_1": 0.0,
+      "shell_2": 0.0,
+      "shell_3": 0.0
+    },
+    "tree_triad_zero_pressure_loss_audit": {
+      "max_tree_triad_forward_pressure_loss": 1.1102230246251565e-16,
+      "max_tree_triad_catalyst_backreaction": 1.1102230246251565e-16,
+      "max_tree_triad_payload_backreaction_pressure_loss": 1.25
+    },
+    "de_optimization_wall_seconds": {
+      "euler_de_sec": 7.899,
+      "viscous_de_sec": 6.243
+    },
+    "euler_nu_0": {
+      "optimal_leaf_weights": [
+        0.008,
+        0.01,
+        0.015,
+        0.04,
+        0.035,
+        0.065,
+        0.055,
+        0.772
+      ],
+      "energy_conservation_max_err": 8.693190611808177e-11,
+      "peak_shell_energies_orthogonal": {
+        "shell_0": 1.0,
+        "shell_1": 0.629414,
+        "shell_2": 0.670119,
+        "shell_3": 0.737148
+      },
+      "peak_shell_enstrophies_orthogonal": {
+        "shell_0": 1.0,
+        "shell_1": 2.27724,
+        "shell_2": 8.77197,
+        "shell_3": 34.91184
+      },
+      "shell_peak_arrival_times": {
+        "shell_0": 0.0,
+        "shell_1": 17.3745,
+        "shell_2": 22.0917,
+        "shell_3": 26.6922
+      },
+      "sequential_firing_verified_t0_lt_t1_lt_t2_lt_t3": true,
+      "peak_total_enstrophy_orthogonal": 35.55115,
+      "full_network_leray_pressure_loss_orthogonal": 0.005846,
+      "helical_matched_peak_shell3_energy": 0.020964,
+      "helical_equal_peak_shell3_energy": 0.088974,
+      "helical_best_peak_shell_energies": {
+        "shell_0": 1.0,
+        "shell_1": 0.309033,
+        "shell_2": 0.113302,
+        "shell_3": 0.088974
+      },
+      "helical_best_peak_shell_enstrophies": {
+        "shell_0": 1.0,
+        "shell_1": 1.11809,
+        "shell_2": 1.48314,
+        "shell_3": 4.21388
+      },
+      "helical_peak_total_enstrophy": 7.09208,
+      "helical_leray_pressure_loss": 0.04384,
+      "random_helicity_12run_mean_peak_E3": 0.012734,
+      "random_helicity_12run_max_peak_E3": 0.04688,
+      "random_helicity_12run_mean_peak_enstrophy": 2.52742,
+      "shell3_energy_gain_vs_helical_best": 8.28
+    },
+    "viscous_ns": {
+      "viscosity_nu": 0.002,
+      "optimal_leaf_weights": [
+        0.03525,
+        0.04323,
+        0.04061,
+        0.10838,
+        0.03242,
+        0.09393,
+        0.08451,
+        0.56167
+      ],
+      "initial_enstrophy": 1.0,
+      "peak_enstrophy_ai_orthogonal": 15.2209,
+      "peak_enstrophy_equal_orthogonal": 5.40455,
+      "peak_enstrophy_helical_matched": 4.86346,
+      "peak_enstrophy_helical_equal": 5.56195,
+      "peak_enstrophy_random_helicity_mean": 1.76152,
+      "peak_enstrophy_random_helicity_max": 2.51204,
+      "peak_shell3_energy_ai_orthogonal": 0.290147,
+      "peak_shell3_energy_helical_best": 0.063111,
+      "viscous_enstrophy_ratio_vs_helical_best": 2.737
+    }
+  },
+  "J2C_cyclic_xy_yz_zx_screw_and_impedance": {
+    "plane_cycle": "Pi_0(xy, normal e_z) -> Pi_1(yz, normal e_x) -> Pi_2(zx, normal e_y) -> Pi_3(xy)",
+    "num_modes": 7,
+    "num_ordered_resonant_pairs": 18,
+    "euler_energy_conservation_max_err": 1.4008905147022688e-10,
+    "orthogonal_screw_leray_pressure_loss_fraction": 0.0,
+    "helical_screw_leray_pressure_loss_fraction": 0.991985,
+    "half_max_arrival_times": {
+      "t1_xy_to_ey": 5.4646,
+      "t2_yz_to_ez": 3.9433,
+      "t3_zx_to_ex": 2.8824,
+      "strict_causal_order_t1_lt_t2_lt_t3": false
+    },
+    "first_peak_times": {
+      "t1_peak": 10.9091,
+      "t2_peak": 5.6447,
+      "t3_peak": 23.8999
+    },
+    "peak_energies": {
+      "max_Ek1": 0.04,
+      "max_Ek2": 0.08,
+      "max_Ek3_orthogonal": 0.819999,
+      "q2_payload_transfer_efficiency": 0.999999,
+      "max_Ek3_helical": 0.030599
+    }
+  }
+}
