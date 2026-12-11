@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 PYTHON := python3
 
-.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 clean-tex
+.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 clean-tex
 
 all: verify
 
@@ -41,6 +41,12 @@ stages-round3:
 	$(PYTHON) stage_r_comoving_leray_r3_solver.py
 	$(PYTHON) stage_s_so3_symmetry_tournament_3d.py
 	$(PYTHON) stage_t_galerkin_tail_cap_certificate.py
+
+stages-round4:
+	$(PYTHON) stage_u_g16_3d_ns_cap.py
+
+stages-round5:
+	$(PYTHON) stage_v_continuous_branch_and_stability_cap.py
 
 clean-tex:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc

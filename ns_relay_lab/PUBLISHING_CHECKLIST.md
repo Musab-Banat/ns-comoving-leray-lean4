@@ -35,28 +35,28 @@ bash /home/antigravity/ns_relay_lab/verify_all.sh
 ## الخطوة 3: توثيق الأولوية والملكية الفكرية فوراً عبر GitHub + Zenodo (DOI دائم)
 1. أنشئ مستودعاً عاماً على **GitHub** (مثلاً `ns-comoving-leray-lean4`) وارفع محتويات `ns_relay_lab/` و`ns_lean_proofs/` (باستثناء مجلد `.lake`).
 2. ادخل إلى `https://zenodo.org` وسجّل الدخول بحساب GitHub، ثم فعّل زر الربط للمستودع من `Settings -> GitHub`.
-3. أنشئ Release جديداً على GitHub بالوسم `v4.0.0` (وأرفق معه ملف الورقة `navier_stokes_orthogonal_relay_preprint.pdf` والأرشيف `ns_vortex_relay_complete_v4_release.tar.gz`).
-4. سيُصدر **Zenodo** تلقائياً رقماً معرّفاً دائماً (**DOI**) مؤرّخاً باسمك يثبت أسبقية البحث والشيفرة والـ 35 مبرهنة.
+3. أنشئ Release جديداً على GitHub بالوسم `v6.0.0` (وأرفق معه ملف الورقة `navier_stokes_orthogonal_relay_preprint.pdf` والأرشيف الكامل).
+4. سيُصدر **Zenodo** تلقائياً رقماً معرّفاً دائماً (**DOI**) مؤرّخاً باسمك يثبت أسبقية البحث والشيفرة والبرهان الحاسوبي الصارم (`Stages U–V`: الفرع ثلاثي الأبعاد المتصل والاستقرار الليابونوفي اللانهائي الأبعاد) والـ 45 مبرهنة في Lean 4.
 
 ---
 
-## الخطوة 4: رفع المسودة البحثية (Preprint) على arXiv أو HAL / OSF
+## الخطوة 4: رفع المسودة البحثية (Preprint) على arXiv أو Zenodo / HAL
 - **لرفعها على arXiv:**
   - اجمع ملف `paper/navier_stokes_orthogonal_relay_preprint.tex` وجميع صور `out/*.png` المطلوبة في أرشيف `.tar.gz` واحد (مع تعديل مسار الصور `../out/` إذا لزم).
   - التصنيف المقترح: **`math.AP`** (Primary) مع **`math.NA`** و **`physics.flu-dyn`** (Cross-list).
   - في النشر الأول يحتاج الحساب تزكية (`Endorsement`) من باحث منشور سابقاً في `math.AP` أو `math.NA`.
-- **بديل فوري بدون تزكية:** رفع PDF على **Zenodo** (مع DOI مباشر) أو **OSF Preprints** أو **HAL Science**.
+- **بديل فوري بدون تزكية:** رفع PDF على **Zenodo** (`Publication -> Preprint` مع DOI مباشر) أو **HAL Science**.
 
 ---
 
 ## الخطوة 5: الإرسال للمجلات المحكَّمة المناسبة
+- **للبرهان الحاسوبي الصارم (`Stages U–V` CAP) واستمرارية الفرع والاستقرار الطيفي اللانهائي الأبعاد:** *Journal of Nonlinear Science*, *SIAM Journal on Applied Dynamical Systems (SIADS)*, أو *Nonlinearity*.
 - **للمنهجية العددية والمرافق التام على $\mathbb{R}^3$:** *Journal of Computational Physics (JCP)* أو *SIAM Journal on Scientific Computing (SISC)*.
-- **للتحليل الفيزيائي وتناظر $SO(3)$:** *Nonlinearity* أو *Journal of Mathematical Fluid Mechanics*.
-- **لمكتبة Lean 4 (35 مبرهنة):** *Journal of Automated Reasoning* أو مؤتمر *CPP / ITP*.
+- **لمكتبة Lean 4 (45 مبرهنة):** *Journal of Automated Reasoning* أو مؤتمر *CPP / ITP*.
 
 ---
 
 ## الخطوة 6: التوثيق الأخلاقي للاستعانة بالذكاء الاصطناعي (مُضمَّن جاهزاً في القسم 8)
 الورقة تتضمن بالفعل القسم **8 (`Reproducibility, Authorship, and AI Assistance Disclosure`)** الذي:
 - يثبتك **كمؤلف وحيد (`Sole Author`)** يتحمّل المسؤولية العلمية الكاملة (حيث لا تسمح المجلات بإدراج AI كمؤلف مشارك).
-- يُفصح بشفافية تامة عن الاستعانة بمساعد الذكاء الاصطناعي (*Google Antigravity*) في صياغة شيفرة المرافق التام، واستكشاف تكتيكات برهان Lean 4، وتدقيق التحقق الآلي، وتنسيق المخطوطة.
+- يُفصح بشفافية تامة عن الاستعانة بمساعد الذكاء الاصطناعي (*Google Antigravity*) في صياغة شيفرة المرافق التام ومحرك حساب الفترات الصارم، واستكشاف تكتيكات برهان Lean 4، وتدقيق التحقق الآلي، وتنسيق المخطوطة.

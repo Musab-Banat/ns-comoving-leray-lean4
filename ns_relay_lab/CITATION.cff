@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Autonomous Co-Moving R^3 Leray-Navier-Stokes Solvers, Exact Discrete Adjoints, SO(3) Symmetry Comparisons, and 35 Formal Lean 4 Proofs for Vortex-Relay Structures"
+title: "Rigorous Computer-Assisted Proof of a Continuous 3D Steady Navier-Stokes Branch and Infinite-Dimensional Lyapunov Stability on T^3, Co-Moving R^3 Leray Solvers, and 45 Formal Lean 4 Theorems"
 type: software
-version: "4.0.0"
-date-released: "2026-12-02"
+version: "6.0.0"
+date-released: "2026-12-10"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -12,16 +12,24 @@ authors:
     orcid: "https://orcid.org/0000-0001-9132-3849"
 keywords:
   - Navier-Stokes
+  - Computer-assisted proof
+  - Interval arithmetic
+  - Symmetry-breaking bifurcation
+  - Continuous branch continuation
+  - Infinite-dimensional Lyapunov stability
   - Leray self-similar coordinates
   - Discrete adjoint
-  - Hockney-Eastwood Biot-Savart
   - SO(3) equivariance
   - Lean 4 formal verification
-  - Computational fluid dynamics
 abstract: >-
-  Companion computational and formal-verification repository (Stages A-T, 35
-  sorry-free Lean 4 theorems, and peer-review-hardened preprint) investigating
-  autonomous co-moving open-space R^3 Leray-Navier-Stokes dynamics, SO(3)
-  rotational vortex-relay symmetries, and hybrid Schur-Neumann resolvent budgets.
-  Developed by the sole author with documented AI coding and proof-exploration
+  Companion computational, interval-arithmetic CAP, and formal-verification
+  repository (Stages A-V, 45 sorry-free Lean 4 theorems, and peer-review-hardened
+  preprint). Features a complete zero-gap infinite-dimensional computer-assisted
+  proof of a continuous smooth (C^infty) 3D symmetry-breaking steady branch u^*_+(Re)
+  and pitchfork twin u^*_-(Re) (plus continuous T^2 non-uniqueness, nonzero 3D vortex
+  stretching, and uniform infinite-dimensional Lyapunov/spectral stability ruling out
+  both steady and Hopf bifurcations across the entire continuum Re in [17/4, 5]) for
+  the forced 3D incompressible Navier-Stokes equations on T^3 with G_16 symmetry
+  containing Q_bridge90, alongside autonomous co-moving open-space R^3 Leray-Navier-Stokes
+  diagnostics. Developed by the sole author with documented AI coding and proof-exploration
   assistance (Google Antigravity).

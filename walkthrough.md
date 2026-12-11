@@ -1,40 +1,52 @@
-# ملخص الإنجاز الشامل للجولة الثالثة (`Walkthrough v4.0`): معادلة ليريه المتحرّكة على `R³`، بطولة تناظرات `SO(3)`، شهادة الذيل اللانهائي، و 35 مبرهنة في Lean 4
+# ملخص الإنجاز الشامل للجولة الخامسة (`Walkthrough v6.0`): شهادة الفرع المتصل الكامل $\mathrm{Re} \in [17/4, 5]$ والاستقرار الليابونوفي اللانهائي الأبعاد (Stage V) و `45` مبرهنة رسمية في Lean 4
 
-يوثّق هذا الملخص الحصيلة الكاملة **للجولة الثالثة** (المراحل **R** و**S** و**T**، والركيزتين **12** و**13** في **Lean 4** ليرتفع الإجمالي من 30 إلى **35 مبرهنة رسمية بصفر `sorry`**)، إلى جانب ترقية المحاكي التفاعلي إلى `v4.0` والورقة الأكاديمية إلى `v4` وأرشيف النشر `v4.0`.
-
----
-
-## 1. الاستعراض البصري لاختراقات الجولة الثالثة (`Stage R -> Stage S -> Stage T`)
-
-````carousel
-![المرحلة R (حلاّل معادلة ليريه المتحرّكة مع الانكماش على الفضاء المفتوح R^3): فكّ تجميد سعة السرج A_0 + صقل Vorticity-L2 Newton-Krylov يقبل خطوة كاملة step=1.0 ويكسر حاجز 0.50 هبوطاً إلى E_Leray = 0.4918 وتطابق cos = 0.8731 (و 0.8212 على شبكة 48^3/96^3 بـ 884 ألف نقطة حرة)](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/93a01f94-7c53-4dee-990b-1eba051fa347/R_comoving_leray_r3.png)
-<!-- slide -->
-![المرحلة S (البطولة التناظرية الرباعية في SO(3) على الفضاء المفتوح R^3): أول مقارنة محكومة ومحايدة بين I_3 وجسر 90° المتعامد ولولب 120° القطري والمروحة الحلزونية الخماسية D_5](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/93a01f94-7c53-4dee-990b-1eba051fa347/S_so3_symmetry_tournament_3d.png)
-<!-- slide -->
-![المرحلة T (شهادة شور-نيومان لتقسيم الذيل اللزج اللانهائي الأبعاد بدقة 133-بت): حصر M_fin و rho_tail(K) و gamma(K) < 1 وتوقيع الشهادة الثالثة بـ SHA-256](/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/93a01f94-7c53-4dee-990b-1eba051fa347/T_galerkin_tail_cap_budget.png)
-````
+يوثّق هذا الملخص الحصيلة الكاملة **للجولة الخامسة (`v6.0`)**: تمديد البرهان الحاسوبي الصارم (`Zero-Gap CAP`) من 3 نقاط متقطعة في المرحلة `U` إلى **كامل المتصل $\mathrm{Re} \in [17/4,\; 5]$** (عدد غير معدود من قيم $\mathrm{Re}$) مع **لصق حدودي دقيق** وبرهان **الاستقرار الطيفي والأسي الليابونوفي اللانهائي الأبعاد (تبادل الاستقرار)** في المرحلة **V**، وربطه بـ **5 مبرهنات جديدة في Lean 4** (الركيزة **15**: المبرهنات `41–45`) ليرتفع الإجمالي إلى **45 مبرهنة رسمية بصفر `sorry` وصفر مسلّمات مخصّصة**.
 
 ---
 
-## 2. تفاصيل الإنجازات العلمية والهندسية في الجولة الثالثة
+## 1. الاستعراض البصري لاختراقات الجولتين الرابعة والخامسة (`Stage V` و `Stage U`)
 
-1. **المرحلة R — كسر حاجز `0.50` في الفضاء المفتوح `R³` عبر معادلة ليريه المتحرّكة و `Vorticity-L² Newton–Krylov` ([stage_r_comoving_leray_r3_solver.py](file:///home/antigravity/ns_relay_lab/stage_r_comoving_leray_r3_solver.py) و [stage_r_comoving_report.json](file:///home/antigravity/ns_relay_lab/out/stage_r_comoving_report.json)):**
-   - الانتقال إلى معادلة ليريه الذاتية المستقلة عن الزمن في الزمن اللوغاريتمي $\tau = -\ln(T_* - t)$ قضى نهائياً على فقدان دقة الشبكة الناتج عن انكماش النواة، وجعل تحويلات `I_3` و`Q_bridge90` و`Q_screw120` تبديلات شبكية واحدية دقيقة **بصفر خطأ استيفاء مكاني**.
-   - تحقّق آلي صارم من تماثل مؤثر بيو-سافار الحرّ ذاتياً بدقة `1.35e-20`، وتطابق المشتقة المرافقة المشتركة مع الفروق المنتهية بدقة **`5.71e-09`** (`2.01e-10` لمشتقة الفترة $\partial J / \partial S_*$)، وتطابق التطور المتحرّك مع التطور الأويلري الفيزيائي على `R³` بفارق `0.40%`.
-   - فكّ تجميد سعة الدوامية $A_0$ جنباً إلى جنب مع $S_*$ هبط بالباقي من `0.7980` إلى `0.4990`، ثم قبلت جولتان متتاليتان من **`Vorticity-L² Newton–Krylov`** خطوة كاملة **`accepted_step = 1.0`** لتكسر حاجز النصف إلى **`E_Leray = 0.4918`** وتطابق **`cos Θ = +0.8731`** (مع هيمنة المطّ غير الخطي على اللزوجة بمقدار **`47.03x`**، وتطابق **`cos Θ = +0.8212`** على شبكة `48³/96³` بـ `884,736` نقطة حرة، وتضخيم دوامية فيزيائية **`9.26x`** عبر `4` فترات لوغاريتمية متصلة!).
+![المرحلة V (شهادة الفرع المتصل الكامل والاستقرار الليابونوفي اللانهائي الأبعاد عبر Re في [17/4, 5]): (V1) تغطية كاملة بـ 22 فترة ثنائية ملتصقة بدقة للفرع ثلاثي الأبعاد u*_+ وتوأمه u*_-؛ (V2) انكماش كانتوروفيتش المنتظم max kappa = 0.331 < 1 و Z1 <= 0.127؛ (V3) اللصق الحدودي الدقيق بهامش أدنى 2.51x؛ (V4) تبادل الاستقرار اللانهائي الأبعاد Re(lambda) <= -mu_cert < 0 مقابل عدم استقرار الحل الرقائقي +0.0620؛ (V5) قسرية سيلفستر الليابونوفية بهامش أدنى 12.5x؛ (V6) التعدّدية والمطّ الدوّامي ثلاثي الأبعاد بانتظام عبر كامل المتصل](ns_relay_lab/out/V_continuous_branch_stability_cap.png)
 
-2. **الركيزتان 12 و 13 في Lean 4 — رفع المكتبة الرسمية إلى 35 مبرهنة بصفر `sorry` ([Basic.lean](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1454-L1729)):**
-   - المبرهنة 31 [`leray_parabolic_comoving_autonomy_identity`](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1467-L1498): إثبات تفرّد الأسّ البارابولي $\alpha = 1$ بجعل اللزوجة الذاتية ثابتة $\nu_{\mathrm{eff}}(s) \equiv \nu_0$.
-   - المبرهنتان 32 و 33 ([`cyclic_120deg_screw_so3_and_leray_equivariance`](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1507-L1524) و[`dihedral_spiral_so3_and_leray_equivariance`](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1537-L1566)): إثبات حفظ `cross3` وتبادل مسقط ضغط ليريه في $SO(3)$ لكلٍّ من لولب `120°` والمراوح الحلزونية الديهدرالية $D_m$.
-   - المبرهنتان 34 و 35 ([`comoving_dss_orbit_physical_blowup_rate`](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1578-L1635) و[`galerkin_viscous_tail_neumann_resolvent_bound`](file:///home/antigravity/ns_lean_proofs/NsRelayProofs/Basic.lean#L1648-L1727)): إثبات انفجار الدوامية الفيزيائية $\frac{\Omega_0}{2T_*}e^{2nS_*}\to\infty$ وحصر المعكوس اللانهائي الأبعاد عبر متباينة شور-نيومان عند $\gamma < 1$.
+![المرحلة U (البرهان الحاسوبي النقطي الصارم في T^3): حصر Re_c بدقة 13 خانة، وتلاشي أطياف فورييه الأسي، وهوامش كانتوروفيتش 52.5x و 25.7x و 11.2x، وشريحة فيزيائية لـ u_z* ≠ 0 والمطّ الدوّامي |(ω*·∇)u*| بقمّة 8.64](ns_relay_lab/out/U_g16_3d_ns_cap_bifurcation.png)
 
-3. **المرحلة S — بطولة التناظرات الرباعية في `SO(3)` على الفضاء المفتوح `R³` ([stage_s_so3_symmetry_tournament_3d.py](file:///home/antigravity/ns_relay_lab/stage_s_so3_symmetry_tournament_3d.py) و [stage_s_symmetry_tournament.json](file:///home/antigravity/ns_relay_lab/out/stage_s_symmetry_tournament.json)):**
-   - مقارنة محكومة بميزانية مطابقة (`A_0 >= 3.80` وتدوير ديناميكي إلزامي `dyn_asym >= 0.62` لـ $Q \neq I_3$)، مع اشتقاق مرافق تام بدقة `3.49e-09` وخطأ استيفاء صفري لمروحة `D_5`:
-     - **`Q_bridge90` (الفائز الدوّار في `SO(3)`):** `E_Leray = 0.6499` بالميزانية المطابقة (`0.4918` و`cos Θ = +0.8731` بعد صقل Stage R) و`M_fin = 1.265`.
-     - **`Q_spiral_D5` (الوصيف الحلزوني الخماسي `D_5`):** `E_Leray = 0.7036` (`cos Θ = +0.7113`, `λ = 1.752`, `M_fin = 1.257`).
-     - **`Q_screw120` (أفضل تكييف خطي `M_fin = 1.130`):** `E_Leray = 0.8309` (`λ = 2.014`, ومطّ غير خطي `63.60x`).
-     - **`I_3` (خط الأساس غير الدوّار):** `E_Leray = 0.4061` (`dyn_asym = 0.0`)، لكنه مستبعَد فيزيائياً بمبرهنة Liouville (NRS/Tsai) وأسوأ تكييفاً خطياً (`M_fin = 1.477`).
+---
 
-4. **المرحلة T — شهادة شور-نيومان اللانهائية الأبعاد بدقة `133-بت` ([stage_t_galerkin_tail_cap_certificate.py](file:///home/antigravity/ns_relay_lab/stage_t_galerkin_tail_cap_certificate.py) و [comoving_leray_tail_certificate_128bit.json](file:///home/antigravity/ns_relay_lab/out/comoving_leray_tail_certificate_128bit.json)):**
-   - حصر المصفوفة المحدودة (`d = 16`): `σ_min(I - L_11) ∈ [0.790432408195862, 0.790432408195885]` و `M_fin ∈ [1.265130313017455, 1.265130313017491]` بعرض فترة `3.54e-14`.
-   - على شبكة `48³/96³` حرة (`max_strain_eig = 4.8408` و`K_quad = 40.5771`)، تنغلق متباينة غرونوال للذيل اللزج عند **`K_cert = 42`** (شبكة `126³`): `ρ_tail(42) ≤ 7.7859e-02 < 1` و`γ(42) ≤ 7.4982e-10 < 1` و`M_total(42) ≤ 1.2651303681` وهدف كانتوروفيتش `η_cert ≥ 3.8494e-03` (فارق متبقٍّ للإغلاق الحاسوبي الفائق = **`127.8x`**).
+## 2. الاختراق البرهاني في المرحلة V: استمرارية الفرع وتبادل الاستقرار اللانهائي الأبعاد
+
+تنفّذ المرحلة **V** ([stage_v_continuous_branch_and_stability_cap.py](ns_relay_lab/stage_v_continuous_branch_and_stability_cap.py) مع نوى الفترات الصارمة في C [iv_kernels.c](ns_relay_lab/iv_kernels.c) المترجمة بـ `-fno-fast-math -ffp-contract=off` والمدقَّقة بت-بـ-بت ضد `libm nextafter` و`150-bit mpmath.iv`) الشهادة الموقّعة [g16_3d_ns_continuous_branch_stability_cert_128bit.json](ns_relay_lab/out/g16_3d_ns_continuous_branch_stability_cert_128bit.json) ببصمة `SHA-256: 06faa1379f3a94ddd386ef4db35d70516f5f04000285087ca75a5c2fa61cc1d7`:
+
+### ملخص الشهادة عبر النطاقات الثنائية الثلاثة الموحَّدة (`22` فترة + `21` لصقاً حدودياً)
+
+| النطاق الثنائي الدقيق ($\mathrm{Re}$) | عدد الفترات × العرض | $\max Z_1$ | $\max \kappa_{\mathrm{cont}}$ | $\max r^*$ | $\min R_{\mathrm{uniq}}$ | $\max$ نسبة سيلفستر | معدل التضاؤل المعتمد $\mu_{\mathrm{cert}}$ | أدنى هامش مطّ ثلاثي الأبعاد (VS) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **النطاق 1: `[17/4, 35/8]` (`4.250–4.375`)** | `8 × 1/64` | `0.1250` | `0.3037` (`3.29x`) | `1.44e-3` | `4.73e-3` | `0.0369` (`27.1x`) | `[0.00256, 0.01671]` | `1.50x` |
+| **النطاق 2: `[35/8, 37/8]` (`4.375–4.625`)** | `8 × 1/32` | `0.1233` | `0.3086` (`3.24x`) | `2.52e-3` | `8.18e-3` | `0.0458` (`21.8x`) | `[0.00399, 0.02692]` | `1.34x` |
+| **النطاق 3: `[37/8, 5/1]` (`4.625–5.000`)** | `6 × 1/16` | `0.1271` | `0.3309` (`3.02x`) | `4.60e-3` | `1.39e-2` | `0.0801` (`12.5x`) | `[0.00498, 0.02943]` | `1.24x` |
+
+### أبرز الإثباتات الصارمة عبر **كامل المتصل $\mathrm{Re} \in [17/4,\; 5]$** (لكل قيمة غير معدودة $\mathrm{Re}$ دفعةً واحدة):
+1. **فرع ثلاثي الأبعاد متصل وأملس عالمياً ($C^\infty$ في المكان وفي $\mathrm{Re}$):** اجتازت جميع الفترات الثنائية الـ **22** شرط الانكماش المنتظم ($\max \kappa_{\mathrm{cont}} = 0.3309 < 1$) واجتازت جميع نقاط التلاقي الداخلية الـ **21** شرط اللصق الدقيق بالاتجاهين بهامش أمان يتراوح بين **`2.51×` و `8.83×`** (`d_glue ∈ [1.33e-5, 9.08e-4]`)، مما ينفي أي قفز بين الفروع.
+2. **تبادل الاستقرار اللانهائي الأبعاد (`Infinite-Dimensional Exchange of Stability`):**
+   - عبر وزن ليابونوف متناظر وموجب التحديد $\mathcal{P} = (P_{11}, \tfrac{5}{4} I_{22})$ معتمد بتحليل تشوليسكي للفترات (`D_11 P_11 = S_11 = S_11^T > 0`) مع متطابقة غرام الدقيقة $M_{\mathrm{cross}}^T M_{\mathrm{cross}} = P_{11}^T G_{12,\mathrm{raw}} P_{11} + \alpha(P_{11}^T G_{\mathrm{mix}} + G_{\mathrm{mix}}^T P_{11}) + \alpha^2 G_{21}$:
+   - لكل $\mathrm{Re} \in [17/4, 5]$ ولكل قيمة ذاتية **حقيقية أو مركّبة** $\lambda \in \sigma(\mathcal{L}_{\mathbf{u}^*_\pm(\mathrm{Re})})$ للمؤثر الخطي اللانهائي الأبعاد على $\mathcal{H}_{G_{16}}$:
+     $$\mathrm{Re}(\lambda) \;\le\; -\mu_{\mathrm{cert}}(\mathrm{Re}) \;\le\; -0.00255 \;<\; 0$$
+     مما ينفي قطعياً وجود أي تشعّب ثانوي ثابت أو تشعّب هوبف (`Hopf`) عبر كامل المتصل، ويثبت تضاؤلاً أسياً صريحاً لطاقة ليابونوف (واستقراراً لا خطياً محلياً في $\dot{H}^1_\sigma \cap \mathcal{H}_{G_{16}}$ بنظرية أشباه الزمر البارابولية لـ Henry 1981).
+3. **التعدّدية والمطّ الدوّامي بانتظام:** لكل $\mathrm{Re} \in [17/4, 5]$ توجد **ثلاثة حلول ملساء متمايزة** $\{\mathbf{u}_{\mathrm{lam}}(\mathrm{Re}), \mathbf{u}^*_+(\mathrm{Re}), \mathbf{u}^*_-(\mathrm{Re})\} \subset \mathcal{H}_{G_{16}}$ (هامش فصل غير رقائقي $\ge 28.9\times$ وهامش توأم $\ge 31.3\times$) مع طارة متصلة $\mathbb{T}^2$ ومطّ دوّامي ثلاثي الأبعاد غير صفري $(\boldsymbol{\omega}^*_+(\mathrm{Re})\cdot\nabla)\mathbf{u}^*_+(\mathrm{Re}) \not\equiv \mathbf{0}$ (هامش $\ge 1.24\times$).
+
+---
+
+## 3. الركيزة 15 في Lean 4: رفع المكتبة الرسمية إلى `45` مبرهنة بصفر `sorry`
+
+أُضيفت 5 مبرهنات جديدة في [Basic.lean](ns_lean_proofs/NsRelayProofs/Basic.lean#L2232-L2938) (الالتزام `83298fb`) واجتازت `lake build` وفحص `#print axioms` لجميع الـ **45/45** بالمسلّمات القياسية فقط `[propext, Classical.choice, Quot.sound]`:
+- **المبرهنة 41** [`parameter_uniform_chord_kantorovich_branch_certificate`](ns_lean_proofs/NsRelayProofs/Basic.lean#L2273-L2559): الوجود المنتظم في المعامل، وكرة التفرّد الكبيرة $R_{\mathrm{uniq}}$، واتصال ليبشيتز الصريح على $[-\delta, +\delta]$.
+- **المبرهنة 42** [`certified_branch_subinterval_gluing_uniqueness`](ns_lean_proofs/NsRelayProofs/Basic.lean#L2566-L2579): اللصق الحدودي الدقيق بين الفترات الجزئية المتجاورة.
+- **المبرهنة 43** [`preconditioned_tangent_operator_block_norm_bound`](ns_lean_proofs/NsRelayProofs/Basic.lean#L2591-L2723): حصر معيار المؤثر المماسي المسبَق التكييف $W_1 = \|L_m^{-1} B_v\|$ بلا تضخيم $M_R$.
+- **المبرهنة 44** [`infinite_dim_lyapunov_spectral_stability_and_decay`](ns_lean_proofs/NsRelayProofs/Basic.lean#L2743-L2860): قسرية الكتل الليابونوفية تحت شرط سيلفستر، استبعاد الطيف الحقيقي والمركّب ($\mathrm{Re}(\lambda) \le -\mu_{\mathrm{cert}}$)، والتضاؤل الأسي الصريح لطاقة ليابونوف.
+- **المبرهنة 45** [`uniform_interval_qualitative_branch_properties`](ns_lean_proofs/NsRelayProofs/Basic.lean#L2874-L2937): الفصل غير الرقائقي، تعدّدية التوأم الثلاثي، $u_z^* \neq 0$، والمطّ الدوّامي ثلاثي الأبعاد بانتظام لكل $s \in [-\delta, +\delta]$.
+
+---
+
+## 4. الأمانة العلمية وحدود النطاق
+
+- **نطاق البرهان:** تثبت المرحلتان U–V استمرارية الفرع وتعدّد الحلول والاستقرار الليابونوفي اللانهائي الأبعاد لمعادلة نافييه–ستوكس **الثابتة القسرية** على $\mathbb{T}^3$ داخل $\mathcal{H}_{G_{16}}$، **ولا تعالج مسألة الألفية لكلاي** (المسألة الزمنية غير القسرية على $\mathbb{R}^3$). كما أن الفضاءات الدالية الكاملة لسوبوليف تبقى خارج Lean 4.
+- **الورقة الأكاديمية `v6.0` والتحقق:** [navier_stokes_orthogonal_relay_preprint.pdf](ns_relay_lab/paper/navier_stokes_orthogonal_relay_preprint.pdf) و[verify_all.sh](ns_relay_lab/verify_all.sh).

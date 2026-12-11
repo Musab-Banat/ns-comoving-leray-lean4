@@ -17,7 +17,7 @@ for path in glob.glob("/home/antigravity/ns_lean_proofs/NsRelayProofs/**/*.lean"
 print("PASS: Zero sorry/admit/axiom in uncommented Lean code.")
 PY
 
-echo "=== [2/4] Building Lean 4 library & verifying kernel axioms for all 35 theorems ==="
+echo "=== [2/4] Building Lean 4 library & verifying kernel axioms for all 45 theorems ==="
 cd /home/antigravity/ns_lean_proofs
 lake build
 AXIOM_OUT=$(lake env lean --stdin <<'EOF'
@@ -57,6 +57,16 @@ import NsRelayProofs.Basic
 #print axioms NsRelayProofs.dihedral_spiral_so3_and_leray_equivariance
 #print axioms NsRelayProofs.comoving_dss_orbit_physical_blowup_rate
 #print axioms NsRelayProofs.galerkin_viscous_tail_neumann_resolvent_bound
+#print axioms NsRelayProofs.preconditioned_schur_neumann_block_invertibility
+#print axioms NsRelayProofs.lax_milgram_tail_coercivity_resolvent_bound
+#print axioms NsRelayProofs.g16_symmetry_group_leray_equivariance_and_laminar_exactness
+#print axioms NsRelayProofs.certified_nontriviality_pitchfork_twin_and_3d_stretching
+#print axioms NsRelayProofs.epstein_zeta_3d_shell_tail_bound
+#print axioms NsRelayProofs.parameter_uniform_chord_kantorovich_branch_certificate
+#print axioms NsRelayProofs.certified_branch_subinterval_gluing_uniqueness
+#print axioms NsRelayProofs.preconditioned_tangent_operator_block_norm_bound
+#print axioms NsRelayProofs.infinite_dim_lyapunov_spectral_stability_and_decay
+#print axioms NsRelayProofs.uniform_interval_qualitative_branch_properties
 EOF
 )
 echo "$AXIOM_OUT" | grep "depends on axioms"
@@ -65,7 +75,7 @@ if echo "$AXIOM_OUT" | grep -q "sorryAx"; then
   exit 1
 fi
 COUNT=$(echo "$AXIOM_OUT" | grep -c "depends on axioms")
-test "$COUNT" -eq 35
+test "$COUNT" -eq 45
 echo "PASS: All $COUNT Lean 4 theorems verified by kernel with standard axioms only."
 
 echo "=== [3/4] Auditing numerical, 64^3/96^3 R^3 3D DNS, Co-Moving Leray R^3 & triple 133-bit interval certificates ==="
@@ -171,16 +181,56 @@ assert t_cert["2_viscous_tail_gronwall_and_schur_small_gain_at_K_cert"]["certifi
 assert t_cert["3_infinite_dimensional_coupled_resolvent_and_kantorovich_target"]["certified_finite_coupled_resolvent_bound"] is True
 assert len(t_cert["sha256_fingerprint"]) == 64
 
-print("PASS: All numerical, 64^3/96^3 R^3 3D DNS, Stages A-T & triple 133-bit interval-arithmetic assertions passed.")
+u_cert = json.load(open(os.path.join(out, "g16_3d_ns_cap_certificate_128bit.json")))
+assert u_cert["all_branch_points_certified"] is True
+assert u_cert["2_laminar_bifurcation_and_instability_150bit"]["certified_energy_instability"] is True
+assert u_cert["2_laminar_bifurcation_and_instability_150bit"]["critical_pitchfork_Re_c_certificate"]["certified_infinite_dim_eigenpair"] is True
+assert u_cert["2_laminar_bifurcation_and_instability_150bit"]["unstable_spectral_eigenvalue_sigma_at_Re_4p25"]["certified_infinite_dim_eigenpair"] is True
+assert len(u_cert["3_certified_3d_steady_branch_points"]) == 3
+for cp in u_cert["3_certified_3d_steady_branch_points"]:
+    assert cp["audits"]["interval_adjoint_A11_T_overlap"] is True
+    assert cp["audits"]["tail_orbit_reduction_overlap"] is True
+    assert cp["summary_floats"]["kantorovich_kappa_ub"] < 0.15
+    assert cp["summary_floats"]["gamma_ub"] < 0.25
+    qp = cp["certified_qualitative_proofs"]
+    assert qp["certified_existence_and_local_uniqueness"] is True
+    assert qp["certified_non_laminar"] is True
+    assert qp["certified_three_distinct_G16_solutions"] is True
+    assert qp["certified_genuinely_3d_nonplanar"] is True
+    assert qp["vortex_stretching_witness"]["certified_nonzero_3d_vortex_stretching"] is True
+assert u_cert["3_certified_3d_steady_branch_points"][0]["audits"]["independent_150bit_mpiv_containment_audit"] is True
+assert len(u_cert["sha256_fingerprint"]) == 64
+
+v_cert = json.load(open(os.path.join(out, "g16_3d_ns_continuous_branch_stability_cert_128bit.json")))
+gs = v_cert["global_summary"]
+assert gs["all_continuum_subintervals_certified"] is True
+assert gs["all_boundary_gluings_certified"] is True
+assert gs["infinite_dim_exchange_of_stability_certified"] is True
+assert gs["max_kappa_cont_across_continuum"] < 0.60
+assert gs["max_lyapunov_sylvester_ratio_across_continuum"] < 0.55
+assert gs["min_certified_spectral_decay_rate_mu_cert"] > 0.0
+assert gs["min_gluing_margin_across_continuum"] > 1.0
+assert gs["min_uniform_3d_vortex_stretching_margin"] > 1.0
+subs = v_cert["certified_subintervals"]
+assert subs[0]["Re_a_exact"] == "17/4" and subs[-1]["Re_b_exact"] == "5/1"
+assert subs[0]["audits"]["independent_150bit_mpiv_audit"] is True
+assert subs[-1]["audits"]["independent_150bit_mpiv_audit"] is True
+for j in range(len(subs) - 1):
+    assert subs[j]["Re_b_exact"] == subs[j + 1]["Re_a_exact"]
+assert len(v_cert["certified_boundary_gluings"]) == len(subs) - 1
+assert all(g["certified_glued_unique"] for g in v_cert["certified_boundary_gluings"])
+assert len(v_cert["sha256_fingerprint"]) == 64
+
+print("PASS: All numerical, 64^3/96^3 R^3 3D DNS, Stages A-V & quintuple 133/150-bit interval-arithmetic CAP assertions passed.")
 PY
 
-echo "=== [4/4] Verifying artifact figures, PDF preprint, Git repos & v4 release archive ==="
+echo "=== [4/4] Verifying artifact figures, PDF preprint, Git repos & release archive ==="
 ART="/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/93a01f94-7c53-4dee-990b-1eba051fa347"
-for img in A_relay_map.png B_dyadic_model.png C_D_escape_walls.png E_tao_fluid_computer.png F_G_self_similar_and_3d_rings.png I_true_3d_leray_hunter.png J1_3d_vortex_reconnection.png J2_orthogonal_leray_chain.png K_hybrid_90deg_64cubed_dns.png L_backward_dss_periodic_orbit.png M_poincare_dss_3d_hunter.png N_crescent_spectral_dss_3d.png O_floquet_spectrum_resolvent_3d.png P_whole_space_r3_dss_3d.png Q_newton_gmres_tworung_64cubed.png R_comoving_leray_r3.png S_so3_symmetry_tournament_3d.png T_galerkin_tail_cap_budget.png vortex_relay_simulator.html navier_stokes_lab_dossier.md implementation_plan.md walkthrough.md navier_stokes_orthogonal_relay_preprint.pdf; do
+for img in A_relay_map.png B_dyadic_model.png C_D_escape_walls.png E_tao_fluid_computer.png F_G_self_similar_and_3d_rings.png I_true_3d_leray_hunter.png J1_3d_vortex_reconnection.png J2_orthogonal_leray_chain.png K_hybrid_90deg_64cubed_dns.png L_backward_dss_periodic_orbit.png M_poincare_dss_3d_hunter.png N_crescent_spectral_dss_3d.png O_floquet_spectrum_resolvent_3d.png P_whole_space_r3_dss_3d.png Q_newton_gmres_tworung_64cubed.png R_comoving_leray_r3.png S_so3_symmetry_tournament_3d.png T_galerkin_tail_cap_budget.png U_g16_3d_ns_cap_bifurcation.png V_continuous_branch_stability_cap.png vortex_relay_simulator.html navier_stokes_lab_dossier.md implementation_plan.md walkthrough.md navier_stokes_orthogonal_relay_preprint.pdf; do
   test -s "$ART/$img"
   echo "  OK: $img"
 done
 test -s "/home/antigravity/ns_relay_lab/paper/navier_stokes_orthogonal_relay_preprint.pdf"
-test -s "/home/antigravity/ns_vortex_relay_complete_v4_release.tar.gz"
-echo "  OK: ns_vortex_relay_complete_v4_release.tar.gz"
+test -s "/home/antigravity/ns_vortex_relay_complete_v6_release.tar.gz"
+echo "  OK: ns_vortex_relay_complete_v6_release.tar.gz"
 echo "=== ALL VERIFICATIONS PASSED SUCCESSFULLY ==="

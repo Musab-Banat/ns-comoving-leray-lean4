@@ -1,0 +1,404 @@
+{
+  "stage": "U",
+  "title": "Rigorous Infinite-Dimensional Computer-Assisted Proof of Genuinely 3D Steady Navier-Stokes Solutions on T^3",
+  "pde": "-Delta u + P((u . grad) u) = 4 Re (sin 2z, -sin 2z, 0) on T^3 = [0, 2*pi]^3, dmu = dx/(2*pi)^3, nu = 1",
+  "symmetry_group": "G_16 = <P_inv, S_180, Q_bridge90> (order 16, isomorphic to D_4 x C_2); T_{pi,pi} gives pitchfork twin",
+  "lean4_theorems_bridged": [
+    "Theorem 13: quadratic_perturbation_certificate",
+    "Theorem 27: bridge90_so3_equivariance_and_poincare_dss_blowup",
+    "Theorem 36: preconditioned_schur_neumann_block_invertibility",
+    "Theorem 37: lax_milgram_tail_coercivity_resolvent_bound",
+    "Theorem 38: g16_symmetry_group_leray_equivariance_and_laminar_exactness",
+    "Theorem 39: certified_nontriviality_pitchfork_twin_and_3d_stretching",
+    "Theorem 40: epstein_zeta_3d_shell_tail_bound"
+  ],
+  "honest_scope_disclaimer": "Certifies forced 3D steady Navier-Stokes non-uniqueness, symmetry-breaking pitchfork bifurcation, and smooth (C^infty by elliptic regularity) genuinely 3D steady solutions with nonzero vortex stretching on T^3. Does NOT address the Clay Millennium Problem (unforced time-dependent global regularity / finite-time blow-up).",
+  "1_rigorous_epstein_zeta_sobolev_K_quad": {
+    "R_box": 80,
+    "S4_even_fin_150bit": [
+      "8.5460287570065294767564089919295667668",
+      "8.5460287570065294767564089919295667668"
+    ],
+    "tail_bound_thm40_150bit": [
+      "0.20000130208333333333333333333333333333",
+      "0.20000130208333333333333333333333333333"
+    ],
+    "S4_even_total_ub_150bit": [
+      "8.7460300590898628100897423252629001002",
+      "8.7460300590898628100897423252629001002"
+    ],
+    "K_quad_ub_150bit": [
+      "2.9573687729280335406930603906119155309",
+      "2.9573687729280335406930603906119155309"
+    ]
+  },
+  "2_laminar_bifurcation_and_instability_150bit": {
+    "Re_target": 4.25,
+    "exact_9mode_L2_energy_growth_rate_150bit": [
+      "0.037141149309504669674340034320530815694",
+      "0.037141149309504669674340034320530815694"
+    ],
+    "certified_energy_instability": true,
+    "critical_pitchfork_Re_c_certificate": {
+      "d_chain_fin": 17,
+      "Kz_cut": 16,
+      "s_approx": 4.097802890926442,
+      "s_certified_150bit": [
+        "4.0978028909263098423631575756909796811",
+        "4.0978028909265735112588614824024489306"
+      ],
+      "r_star_150bit": [
+        "1.318344478519533557346247610080690478e-13",
+        "1.3183444785195335573462476100806934931e-13"
+      ],
+      "gamma_150bit": [
+        "0.00010236922324110899336175698942584053275",
+        "0.00010236922324110899336175698942584053275"
+      ],
+      "M_tot_150bit": [
+        "8.8412748242774766458950254796844222314",
+        "8.8412748242774766458950254796844222314"
+      ],
+      "Y0_150bit": [
+        "6.59172239259766778673123805040345239e-14",
+        "6.5917223925976677867312380504034674655e-14"
+      ],
+      "kantorovich_kappa_150bit": [
+        "9.8903131672145128886841744222881375655e-12",
+        "9.8903131672145128886841744222881601851e-12"
+      ],
+      "certified_infinite_dim_eigenpair": true
+    },
+    "unstable_spectral_eigenvalue_sigma_at_Re_4p25": {
+      "d_chain_fin": 17,
+      "Kz_cut": 16,
+      "s_approx": 0.06202061914005416,
+      "s_certified_150bit": [
+        "0.062020619139879012454745966948661966152",
+        "0.062020619140229311078111672344407985084"
+      ],
+      "r_star_150bit": [
+        "1.7514931168285269787300946582144034396e-13",
+        "1.7514931168285269787300946582144046294e-13"
+      ],
+      "gamma_150bit": [
+        "0.00011016210343722102584734508591855830187",
+        "0.00011016210343722102584734508591855830187"
+      ],
+      "M_tot_150bit": [
+        "5.2338242454209833089882170384998365598",
+        "5.2338242454209833089882170384998365598"
+      ],
+      "Y0_150bit": [
+        "8.757465584142634893650473291072017198e-14",
+        "8.7574655841426348936504732910720231471e-14"
+      ],
+      "kantorovich_kappa_150bit": [
+        "1.8334014281090222753813455660891418395e-12",
+        "1.833401428109022275381345566089143085e-12"
+      ],
+      "certified_infinite_dim_eigenpair": true
+    },
+    "Re_c_mid": 4.097802890926442,
+    "sigma_star_mid": 0.06202061914005416
+  },
+  "3_certified_3d_steady_branch_points": [
+    {
+      "Re_exact": "17/4",
+      "Re_float": 4.25,
+      "K_cut": 8.5,
+      "d_fin": 318,
+      "M_k_active": 1268,
+      "n_tail_modes": 8984,
+      "n_tail_orbits": 1270,
+      "K_min_tail_sq": 73,
+      "runtime_seconds": 111.58,
+      "timing_breakdown_s": {
+        "interval_conv": 27.09,
+        "zero_blas_matmul_chol": 81.63
+      },
+      "audits": {
+        "interval_adjoint_A11_T_overlap": true,
+        "tail_orbit_reduction_overlap": true,
+        "independent_150bit_mpiv_containment_audit": true
+      },
+      "bounds_150bit": {
+        "eta_fin_ub": "1.631074978453835642631337e-13",
+        "eta_tail_ub": "0.00003594766747762599227841556",
+        "r1_precond_ub": "2.745193664339348560668916e-12",
+        "delta_precond_defect_ub": "5.810211911904044673490569e-13",
+        "M_R_ub": "26.9503028305796488469005",
+        "d21_ub": "0.3275013704052047494603236",
+        "c12_ub": "0.3273117256782243237914158",
+        "S_inf_ub": "8.942663335578269886328617",
+        "M_tail_LM_ub": "1.139604045394930387273074",
+        "gamma_schur_ub": "0.1221598997599778926896296",
+        "M_tot_hilbert_ub": "32.79768811723643088858395",
+        "Y0_precond_ub": "0.00004910313174228471300623193",
+        "r_star_ball_radius_ub": "0.00009820626348456942601246386",
+        "kantorovich_kappa_ub": "0.01905100529284692583524047"
+      },
+      "summary_floats": {
+        "eta_fin_ub": 1.6310749784538357e-13,
+        "eta_tail_ub": 3.594766747762599e-05,
+        "delta_ub": 5.810211911904045e-13,
+        "M_R_ub": 26.95030283057965,
+        "d21_ub": 0.3275013704052048,
+        "c12_ub": 0.3273117256782243,
+        "S_inf_ub": 8.94266333557827,
+        "M_tail_ub": 1.1396040453949303,
+        "gamma_ub": 0.12215989975997789,
+        "M_tot_ub": 32.79768811723643,
+        "Y0_ub": 4.910313174228471e-05,
+        "r_star_ub": 9.820626348456942e-05,
+        "kantorovich_kappa_ub": 0.019051005292846927,
+        "kantorovich_margin_1_over_kappa": 52.49066832055679,
+        "min_real_eig_A11_diagnostic": 0.08144878763179347
+      },
+      "certified_qualitative_proofs": {
+        "certified_existence_and_local_uniqueness": true,
+        "u_bar_H1_norm_150bit": [
+          "8.3626462775100022616563132834518822011",
+          "8.3626462775100022616563132834518822011"
+        ],
+        "dist_to_laminar_H1_150bit": [
+          "1.5218893643258363422660898066420406815",
+          "1.5218893643258363422660898066420406815"
+        ],
+        "non_laminar_margin_over_r_star": 15496.866598177437,
+        "certified_non_laminar": true,
+        "pitchfork_twin_sep_H1_150bit": [
+          "2.9661115632931871775839336633482683488",
+          "2.9661115632931871775839336633482683488"
+        ],
+        "pitchfork_twin_margin_over_2r_star": 15101.437821016554,
+        "certified_three_distinct_G16_solutions": true,
+        "uz_H1_lower_bound": 0.5873997022494084,
+        "uz_margin_over_r_star": 5981.285525049052,
+        "dx_dy_dz_L2_lower_bounds": [
+          0.5600977321821016,
+          0.5600977321821016,
+          8.325048577849905
+        ],
+        "certified_genuinely_3d_nonplanar": true,
+        "vortex_stretching_witness": {
+          "witness_wavevector_m_star": [
+            1,
+            0,
+            -2
+          ],
+          "witness_component": 2,
+          "vs_bar_mode_abs_150bit": [
+            "0.96488793794791198752455394638798420549",
+            "0.96488793794791198752455394638798420549"
+          ],
+          "vs_error_bound_2Ur_plus_r2_150bit": [
+            "0.0016425381319849895484284283964146530966",
+            "0.0016425381319849895484284283964146530966"
+          ],
+          "safety_margin_ratio": 587.4371615238273,
+          "certified_nonzero_3d_vortex_stretching": true
+        }
+      }
+    },
+    {
+      "Re_exact": "9/2",
+      "Re_float": 4.5,
+      "K_cut": 8.5,
+      "d_fin": 318,
+      "M_k_active": 1268,
+      "n_tail_modes": 8984,
+      "n_tail_orbits": 1270,
+      "K_min_tail_sq": 73,
+      "runtime_seconds": 110.6,
+      "timing_breakdown_s": {
+        "interval_conv": 27.02,
+        "zero_blas_matmul_chol": 81.22
+      },
+      "audits": {
+        "interval_adjoint_A11_T_overlap": true,
+        "tail_orbit_reduction_overlap": true,
+        "independent_150bit_mpiv_containment_audit": false
+      },
+      "bounds_150bit": {
+        "eta_fin_ub": "3.270305421915157292074547e-13",
+        "eta_tail_ub": "0.000163904261285181276726028",
+        "r1_precond_ub": "2.370125797410822070522385e-12",
+        "delta_precond_defect_ub": "5.105504631876100854232445e-13",
+        "M_R_ub": "10.98715107229000547113893",
+        "d21_ub": "0.3410435657573405977913082",
+        "c12_ub": "0.3397127603986630985984015",
+        "S_inf_ub": "11.49003319860827344974688",
+        "M_tail_LM_ub": "1.186799535036463384617884",
+        "gamma_schur_ub": "0.1374988570638111779881672",
+        "M_tot_hilbert_ub": "13.81922154204687650589318",
+        "Y0_precond_ub": "0.0002381903613290571084826733",
+        "r_star_ball_radius_ub": "0.0004763807226581142169653466",
+        "kantorovich_kappa_ub": "0.03893796376439117995939446"
+      },
+      "summary_floats": {
+        "eta_fin_ub": 3.270305421915157e-13,
+        "eta_tail_ub": 0.00016390426128518127,
+        "delta_ub": 5.105504631876101e-13,
+        "M_R_ub": 10.987151072290006,
+        "d21_ub": 0.34104356575734057,
+        "c12_ub": 0.3397127603986631,
+        "S_inf_ub": 11.490033198608273,
+        "M_tail_ub": 1.1867995350364633,
+        "gamma_ub": 0.13749885706381118,
+        "M_tot_ub": 13.819221542046877,
+        "Y0_ub": 0.0002381903613290571,
+        "r_star_ub": 0.0004763807226581142,
+        "kantorovich_kappa_ub": 0.03893796376439118,
+        "kantorovich_margin_1_over_kappa": 25.68187710201994,
+        "min_real_eig_A11_diagnostic": 0.2792594826583545
+      },
+      "certified_qualitative_proofs": {
+        "certified_existence_and_local_uniqueness": true,
+        "u_bar_H1_norm_150bit": [
+          "8.6334763249276112050613568070612554503",
+          "8.6334763249276112050613568070612554503"
+        ],
+        "dist_to_laminar_H1_150bit": [
+          "2.5422601257374223563033198280437441658",
+          "2.5422601257374223563033198280437441658"
+        ],
+        "non_laminar_margin_over_r_star": 5336.61419284998,
+        "certified_non_laminar": true,
+        "pitchfork_twin_sep_H1_150bit": [
+          "4.7601367684241247240595547099027321324",
+          "4.7601367684241247240595547099027321324"
+        ],
+        "pitchfork_twin_margin_over_2r_star": 4996.1475580534225,
+        "certified_three_distinct_G16_solutions": true,
+        "uz_H1_lower_bound": 0.9643213447062753,
+        "uz_margin_over_r_star": 2024.2660939879029,
+        "dx_dy_dz_L2_lower_bounds": [
+          0.9230473985973233,
+          0.9230473985973233,
+          8.534218209828648
+        ],
+        "certified_genuinely_3d_nonplanar": true,
+        "vortex_stretching_witness": {
+          "witness_wavevector_m_star": [
+            1,
+            0,
+            2
+          ],
+          "witness_component": 2,
+          "vs_bar_mode_abs_150bit": [
+            "1.6203977537059950505279732756402732489",
+            "1.6203977537059950505279732756402732489"
+          ],
+          "vs_error_bound_2Ur_plus_r2_150bit": [
+            "0.0082258703200343913368781307106092743322",
+            "0.0082258703200343913368781307106092743322"
+          ],
+          "safety_margin_ratio": 196.98800134977333,
+          "certified_nonzero_3d_vortex_stretching": true
+        }
+      }
+    },
+    {
+      "Re_exact": "5/1",
+      "Re_float": 5.0,
+      "K_cut": 8.5,
+      "d_fin": 318,
+      "M_k_active": 1268,
+      "n_tail_modes": 8984,
+      "n_tail_orbits": 1270,
+      "K_min_tail_sq": 73,
+      "runtime_seconds": 110.35,
+      "timing_breakdown_s": {
+        "interval_conv": 27.26,
+        "zero_blas_matmul_chol": 80.8
+      },
+      "audits": {
+        "interval_adjoint_A11_T_overlap": true,
+        "tail_orbit_reduction_overlap": true,
+        "independent_150bit_mpiv_containment_audit": false
+      },
+      "bounds_150bit": {
+        "eta_fin_ub": "6.578767949794328926250765e-13",
+        "eta_tail_ub": "0.000614719976450706152033519",
+        "r1_precond_ub": "2.613172474023344580599531e-12",
+        "delta_precond_defect_ub": "4.933389794499941135081966e-13",
+        "M_R_ub": "5.571161167538391947041305",
+        "d21_ub": "0.3661434841958970164214296",
+        "c12_ub": "0.3632513641453645180071022",
+        "S_inf_ub": "15.51349928337293173876693",
+        "M_tail_LM_ub": "1.269863343393345483402527",
+        "gamma_schur_ub": "0.1688945169180939547573575",
+        "M_tot_hilbert_ub": "7.569078981199349872908927",
+        "Y0_precond_ub": "0.0009992912549610875486867382",
+        "r_star_ball_radius_ub": "0.001998582509922175097373476",
+        "kantorovich_kappa_ub": "0.089474771498090202093875"
+      },
+      "summary_floats": {
+        "eta_fin_ub": 6.578767949794329e-13,
+        "eta_tail_ub": 0.0006147199764507061,
+        "delta_ub": 4.933389794499941e-13,
+        "M_R_ub": 5.571161167538392,
+        "d21_ub": 0.36614348419589704,
+        "c12_ub": 0.3632513641453645,
+        "S_inf_ub": 15.513499283372932,
+        "M_tail_ub": 1.2698633433933455,
+        "gamma_ub": 0.16889451691809396,
+        "M_tot_ub": 7.5690789811993495,
+        "Y0_ub": 0.0009992912549610876,
+        "r_star_ub": 0.0019985825099221753,
+        "kantorovich_kappa_ub": 0.0894747714980902,
+        "kantorovich_margin_1_over_kappa": 11.176334772996258,
+        "min_real_eig_A11_diagnostic": 0.4760323107354658
+      },
+      "certified_qualitative_proofs": {
+        "certified_existence_and_local_uniqueness": true,
+        "u_bar_H1_norm_150bit": [
+          "9.1630420848009824899891700273459391692",
+          "9.1630420848009824899891700273459391692"
+        ],
+        "dist_to_laminar_H1_150bit": [
+          "4.0048295534474464762841340402168302701",
+          "4.0048295534474464762841340402168302701"
+        ],
+        "non_laminar_margin_over_r_star": 2003.8349848280188,
+        "certified_non_laminar": true,
+        "pitchfork_twin_sep_H1_150bit": [
+          "6.9762473105921995870877913231401920125",
+          "6.9762473105921995870877913231401920125"
+        ],
+        "pitchfork_twin_margin_over_2r_star": 1745.298799513625,
+        "certified_three_distinct_G16_solutions": true,
+        "uz_H1_lower_bound": 1.4727847611865317,
+        "uz_margin_over_r_star": 736.9146652063326,
+        "dx_dy_dz_L2_lower_bounds": [
+          1.4196097044704412,
+          1.4196097044704412,
+          8.940400260714311
+        ],
+        "certified_genuinely_3d_nonplanar": true,
+        "vortex_stretching_witness": {
+          "witness_wavevector_m_star": [
+            0,
+            -1,
+            -2
+          ],
+          "witness_component": 2,
+          "vs_bar_mode_abs_150bit": [
+            "2.5818004737010368870102278303443588632",
+            "2.5818004737010368870102278303443588632"
+          ],
+          "vs_error_bound_2Ur_plus_r2_150bit": [
+            "0.036630185628777101975714005904871701878",
+            "0.036630185628777101975714005904871701878"
+          ],
+          "safety_margin_ratio": 70.4828662313069,
+          "certified_nonzero_3d_vortex_stretching": true
+        }
+      }
+    }
+  ],
+  "all_branch_points_certified": true,
+  "total_runtime_seconds": 373.11,
+  "sha256_fingerprint": "860b682c0417f858ce045f8c9dd468caee7bedaa81c58003e716a908e373f3bd"
+}

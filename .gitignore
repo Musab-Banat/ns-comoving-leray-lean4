@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+.lake/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+out/*.npz

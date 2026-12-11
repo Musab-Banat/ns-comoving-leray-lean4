@@ -28,22 +28,22 @@
 \newcommand{\AuthorAffiliation}{Independent Researcher}
 \newcommand{\AuthorORCID}{0000-0001-9132-3849}
 
-\title{\textbf{Autonomous Co-Moving $\mathbb{R}^3$ Leray--Navier--Stokes Solvers,\\
-Exact Discrete Adjoints, $SO(3)$ Symmetry Comparisons,\\
-and 35 Formal Lean~4 Proofs for Vortex-Relay Structures}}
+\title{\textbf{Rigorous Computer-Assisted Proof of a Continuous 3D Steady\\
+Navier--Stokes Branch and Infinite-Dimensional Lyapunov Stability on $\mathbb{T}^3$,\\
+Co-Moving $\mathbb{R}^3$ Leray Solvers, and 45 Formal Lean~4 Theorems}}
 
 \author{\AuthorName\\[3pt]
 \small \AuthorAffiliation \quad$\cdot$\quad ORCID: \href{https://orcid.org/\AuthorORCID}{\texttt{\AuthorORCID}}\\[2pt]
-\small Companion Codebase: \texttt{ns\_relay\_lab/} (Stages~A--T) \quad$\cdot$\quad
-Formal Proofs: \texttt{NsRelayProofs/Basic.lean} (35 Theorems, Zero \texttt{sorry})}
+\small Companion Codebase: \texttt{ns\_relay\_lab/} (Stages~A--V)\\[1pt]
+\small Formal Proofs: \texttt{NsRelayProofs/Basic.lean} (45 Theorems, Zero \texttt{sorry})}
 
-\date{December 2, 2026}
+\date{December 10, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a computational, analytical, and formally verified framework investigating putative discrete self-similar (DSS) vortex-relay mechanisms for the unforced three-dimensional incompressible Navier--Stokes equations ($\nu > 0$, $f \equiv 0$) on $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$. First, we analyze an idealized 1D Reynolds renormalization map $\mathrm{Re}_{n+1} = \mathrm{Re}_n \sqrt{\lambda r}\,e^{-1/(2\mathrm{Re}_n)}$, proving a sharp dichotomy at $\lambda r = 1$ with an unstable saddle $\mathrm{Re}_* = 1/\ln(\lambda r)$ when $\lambda r > 1$, and establish in isolated inviscid 3D Euler triads that $90^\circ$-rotated Catalyst--Payload shear configurations ($xy \to xz \to yz$) satisfy $\mathbb{P}_{\mathbf{k}}\mathbf{n} = \mathbf{n}$ without Leray pressure projection loss ($r \to 1$ in the isolated triad, and a $15.22\times$ viscous 3D enstrophy surge in 4-shell DNS). Second, we develop an autonomous co-moving zoomed open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver in logarithmic time $\tau = -\ln(T_* - t)$ using $(2N)^3$ zero-padded Hockney--Eastwood Biot--Savart convolution (self-adjoint to $1.35\times 10^{-20}$), skew-symmetric drift, cell-centered unitary grid-permutation $SO(3)$ symmetries, and an exact reverse-mode discrete adjoint over $(\boldsymbol{\theta}, \ln A_0, S_*)$ verified to $5.71\times 10^{-9}$ against central finite differences. Unfreezing the core amplitude $A_0$ and applying a 12-DOF Vorticity-$L^2$ subspace Gauss--Newton polish achieves a 1-period relative residual $\mathcal{E}_{\mathrm{Leray}} = 0.4918$ ($\cos\Theta = +0.8731$) on $32^3/64^3$-padded $\mathbb{R}^3$; independent $48^3/96^3$ re-evaluation yields $\mathcal{E}_{\mathrm{Leray}} = 0.5706$ ($\cos\Theta = +0.8212$), and multi-period evolution reveals core norm decay and decorrelation after Period~1, demonstrating that the current $32^3$ iterate remains well outside any perturbative fixed-point basin. Third, we conduct a controlled four-topology $SO(3)$ comparison ($I_3$, $Q_{\mathrm{bridge90}}$, $Q_{\mathrm{screw120}}$, and $D_5$ dihedral spirals with exact Catmull--Rom VJP error $0.0$) and assemble a preliminary hybrid Schur--Neumann resolvent-scaling budget combining a 133-bit working-precision interval SVD enclosure of the $16\times 16$ gauge-fixed Galerkin block with empirical $48^3/96^3$ tail/coupling diagnostics. Finally, 35 foundational theorems covering the 1D renormalization dichotomy, triad/helicity identities, $SO(3)$ equivariance, and abstract Banach-space Kantorovich and Schur--Neumann templates are formally verified in \texttt{Lean~4} without \texttt{sorry} (while the full 3D Navier--Stokes PDE on Sobolev spaces remains outside Lean). We emphasize explicitly that this work does not solve the Navier--Stokes regularity problem and makes no claim of proving a 3D singularity.
+We present a computational, computer-assisted proof (CAP), and formally verified Lean~4 framework investigating three-dimensional incompressible Navier--Stokes structures on $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$, culminating in three distinct contributions with sharply delineated rigor boundaries. \textbf{First (Rigorous Infinite-Dimensional 3D PDE Continuous-Branch \& Stability CAP, Stages~U--V):} For the forced steady 3D incompressible Navier--Stokes equations $-\Delta \mathbf{u} + \mathbb{P}((\mathbf{u}\cdot\nabla)\mathbf{u}) = 4\,\mathrm{Re}\,(\sin 2z, -\sin 2z, 0)$ on $\mathbb{T}^3 = [0, 2\pi]^3$ ($\nu = 1$) inside the 16-element symmetry subspace $G_{16} = \langle P_{\mathrm{inv}}, S_{180}, Q_{\mathrm{bridge90}}\rangle$, we execute a complete, zero-gap infinite-dimensional computer-assisted proof combining an exact algebraic $G_{16}$ orbit basis ($K_{\mathrm{cut}} = 8.5$, $d_{\mathrm{fin}} = 318$), ZERO-BLAS outward-rounded IEEE-754 interval sparse Fourier convolution (zero FFT aliasing, audited against \texttt{libm nextafter} and 150-bit \texttt{mpmath.iv}), Alefeld--Mayer/Rump Interval Cholesky spectral-norm certification, exact Lax--Milgram tail coercivity ($K_{\min}^2 = 73$), and a self-contained Epstein-zeta Sobolev constant $K_{\mathrm{quad}} \le \sqrt{S_{4,\mathrm{even}}} \le 2.957369$. In Stage~U we certify the laminar pitchfork threshold $\mathrm{Re}_c \in [4.0978028909, 4.0978028910]$, spectral linear instability of $\mathbf{u}_{\mathrm{lam}}$ at $\mathrm{Re} = 17/4$ ($\sigma^* \approx +0.062021 > 0$), and pointwise existence/uniqueness/stretching at $\mathrm{Re} \in \{17/4, 9/2, 5\}$ (Kantorovich margins $52.5\times, 25.7\times, 11.2\times$). In Stage~V we extend certification across the \emph{entire continuum} $\mathrm{Re} \in [17/4, 5]$ via 22 glued exact dyadic chord-continuation subintervals ($\max \kappa_{\mathrm{cont}} = 0.3309 < 1$, minimum boundary-gluing margin $2.51\times$), establishing a single globally continuous smooth ($C^\infty$ in space and $\mathrm{Re}$) genuinely 3D branch $\mathbf{u}^*_+(\mathrm{Re})$ and pitchfork twin $\mathbf{u}^*_-(\mathrm{Re})$ (yielding three pairwise distinct smooth solutions in $\mathcal{H}_{G_{16}}$ plus a continuous $\mathbb{T}^2$ torus) with uniform nonzero 3D vortex stretching $(\boldsymbol{\omega}^*\cdot\nabla)\mathbf{u}^* \not\equiv \mathbf{0}$, AND proving \textbf{infinite-dimensional asymptotic linear/Lyapunov stability (Exchange of Stability)} across ALL $\mathrm{Re}\in [17/4, 5]$: every real or complex eigenvalue of the full infinite-dimensional linearized 3D Navier--Stokes operator $\mathcal{L}_{\mathbf{u}^*_\pm(\mathrm{Re})}$ on $\mathcal{H}_{G_{16}}$ satisfies $\mathrm{Re}(\lambda) \le -\mu_{\mathrm{cert}}(\mathrm{Re}) \le -0.00255 < 0$ (Sylvester margin $\ge 12.5\times$, ruling out both secondary steady and complex Hopf instabilities). \textbf{Second (Unforced Open-Space $\mathbb{R}^3$ DSS Program, Stages~A--T):} For the unforced problem ($\nu > 0$, $f \equiv 0$), we analyze 1D renormalization, $90^\circ$ Catalyst--Payload unlock, an autonomous co-moving open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver ($1.35\times 10^{-20}$ Biot--Savart self-adjointness, $5.71\times 10^{-9}$ discrete adjoint), four $SO(3)$ symmetry comparisons, and transparent negative diagnostics ($\mathcal{E}_{\mathrm{Leray}} = 0.4918$ on $32^3/64^3$, $0.5706$ on $48^3/96^3$). \textbf{Third (Lean~4 Formalization):} All 45 foundational theorems---including Pillars~14--15 covering constructive Schur--Neumann invertibility, Lax--Milgram coercivity, $G_{16}$ equivariance, Epstein-zeta tail bounds, parameter-uniform chord continuation, boundary gluing, sharp tangent block norms, and infinite-dimensional block Lyapunov spectral exclusion and exponential decay---are machine-checked in \texttt{Lean~4} with zero \texttt{sorry} (full 3D Sobolev PDE spaces remain outside Lean). Stages~U--V prove forced steady bifurcation, continuation, and stability on $\mathbb{T}^3$ and do \textbf{not} address the unforced Clay Millennium regularity/blow-up problem.
 \end{abstract}
 
 \tableofcontents
@@ -60,7 +60,7 @@ can develop a finite-time singularity remains one of the Clay Millennium Prize P
   \item \textbf{The Nonlocal Dispersion \& Pressure Leakage Wall:} Unlike wired logic circuits, real fluids conserve momentum through the nonlocal Leray projector $\mathbb{P} = I - \nabla\Delta^{-1}\mathrm{div}$, while reality $\mathbf{u}(\mathbf{x}) \in \mathbb{R}^3$ couples $+\mathbf{p}$ and $-\mathbf{p}$ simultaneously, dispersing energy across Raman sidebands $\mathbf{q} \pm m\mathbf{p}$ and flattening vortex tubes into sheets~\cite{constantin1996,tao2016}.
 \end{enumerate}
 
-This paper presents a unified theoretical, numerical, and formally machine-checked investigation dissecting both barriers across twenty progressive stages (Stages~A--T).
+This paper presents a unified theoretical, numerical, interval-arithmetic CAP, and formally machine-checked investigation across twenty-two progressive stages (Stages~A--V), culminating in a complete zero-gap infinite-dimensional continuous-branch and asymptotic Lyapunov stability computer-assisted proof (Stages~U--V) for the forced 3D steady Navier--Stokes PDE on $\mathbb{T}^3$ under our signature $Q_{\mathrm{bridge90}} \in G_{16}$ symmetry.
 
 \section{Exact Renormalization Theory and Viscous Obstructions}
 
@@ -260,7 +260,7 @@ $I_3$ (non-rotating baseline) & $0.4061$ & $+0.9280$ & $1.599$ & $0.000$ & $1.47
 
 \subsection{Stage~T: Preliminary Hybrid Schur--Neumann Resolvent-Scaling Budget}
 
-To benchmark the computational scale required by Lean Theorems~28 and~35 (\code{poincare_resolvent_kantorovich_certificate} and \code{galerkin_viscous_tail_neumann_resolvent_bound}), Stage~T (\code{stage_t_galerkin_tail_cap_certificate.py}, artifact \code{out/comoving_leray_tail_certificate_128bit.json}) combines one rigorous finite-matrix interval enclosure with empirical high-resolution PDE scaling estimates:
+To benchmark the computational scale required by Lean Theorems~28 and~35 (\texttt{poincare\_}\allowbreak\texttt{resolvent\_}\allowbreak\texttt{kantorovich\_}\allowbreak\texttt{certificate} and \texttt{galerkin\_}\allowbreak\texttt{viscous\_}\allowbreak\texttt{tail\_}\allowbreak\texttt{neumann\_}\allowbreak\texttt{resolvent\_}\allowbreak\texttt{bound}), Stage~T (\texttt{stage\_t\_}\allowbreak\texttt{galerkin\_}\allowbreak\texttt{tail\_cap\_}\allowbreak\texttt{certificate.py}, artifact \texttt{out/comoving\_}\allowbreak\texttt{leray\_tail\_}\allowbreak\texttt{certificate\_128bit.json}) combines one rigorous finite-matrix interval enclosure with empirical high-resolution PDE scaling estimates:
 \begin{enumerate}
   \item \textbf{Rigorous finite-matrix SVD enclosure ($16\times 16$ float64 block):} Using \texttt{mpmath.iv} at 133-bit working precision (\texttt{dps=45}), Gershgorin/Weyl bounds with verified orthogonality defects ($\varepsilon_U, \varepsilon_V \le 5.82\times 10^{-15}$) rigorously enclose the saved $16\times 16$ float64 matrix $I - L_{11}$ from Stage~S:
   \begin{align}
@@ -286,19 +286,153 @@ Stage~T is \textbf{not} a rigorous infinite-dimensional computer-assisted proof 
   \label{fig:stage_s_t}
 \end{figure}
 
-\section{Machine-Checked Formalization in Lean 4 (35 Theorems)}
+\section{Stage~U: Rigorous Infinite-Dimensional Computer-Assisted Proof of Genuinely 3D Steady Navier--Stokes Solutions on $\mathbb{T}^3$}
 
-All thirteen foundational pillars are formalized in \code{NsRelayProofs/Basic.lean} on \texttt{Mathlib4} (Lean \texttt{v4.37.0-rc1}) and verified by \texttt{lake build} and \texttt{\#print axioms} to depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero custom axioms. Table~\ref{tab:lean} summarizes all 35 theorems.
+Stage~T explicitly identified three obstructions preventing a rigorous CAP in the unforced open-space $\mathbb{R}^3$ DSS problem: (a) uncertified intermediate modes, (b) empirical PDE constants, and (c) an unmet Kantorovich threshold. In Stage~U (\code{stage_u_g16_3d_ns_cap.py}, artifact \code{out/g16_3d_ns_cap_certificate_128bit.json}), we close all three obstructions with \textbf{zero gaps, zero empirical PDE constants, zero FFT aliasing, and zero BLAS black-box assumptions} for a genuinely three-dimensional forced steady Navier--Stokes bifurcation problem on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ invariant under our signature $SO(3)$ symmetry $Q_{\mathrm{bridge90}}$.
 
-\paragraph{Scope Boundary Between Lean~4 and the Full 3D PDE.}
-While every theorem in Table~\ref{tab:lean} is mathematically nontrivial---in particular Theorem~28 (Banach-space Newton--Kantorovich existence/uniqueness) and Theorem~35 (abstract normed-group Schur--Neumann small-gain resolvent bound)---\textbf{the full three-dimensional Navier--Stokes PDE on Sobolev/vorticity function spaces is not formalized inside Lean~4}. The Lean library certifies the 1D renormalization map, finite-mode triad/helicity/CFM algebraic identities, point-wise $SO(3)$ Leray-projector equivariance, scalar parabolic autonomy and blow-up rates, and the abstract conditional functional-analytic CAP templates.
+\subsection{Exact PDE, $G_{16}$ Symmetry Subspace, and Main Rigorous Theorem}
+Equip $\mathbb{T}^3$ with the normalized Lebesgue probability measure $d\mu(\mathbf{x}) = (2\pi)^{-3}\,d\mathbf{x}$, so Parseval's identity holds without $(2\pi)^3$ prefactors:
+$\|\mathbf{u}\|_{L^2(\mu)}^2 = \sum_{\mathbf{k}\ne\mathbf{0}} |\hat{\mathbf{u}}_{\mathbf{k}}|^2$ and
+$\|\mathbf{u}\|_{\dot{H}^1(\mu)}^2 = \sum_{\mathbf{k}\ne\mathbf{0}} |\mathbf{k}|^2 |\hat{\mathbf{u}}_{\mathbf{k}}|^2$.
+We study the steady incompressible 3D Navier--Stokes equations ($\nu = 1$) driven by the $45^\circ$-rotated Kolmogorov shear force
+\begin{equation}\label{eq:stage_u_pde}
+-\Delta \mathbf{u} + \mathbb{P}\bigl((\mathbf{u}\cdot\nabla)\mathbf{u}\bigr) = \mathbf{f}, \qquad
+\mathbf{f}(x,y,z) = 4\,\mathrm{Re}\,(\sin 2z,\; -\sin 2z,\; 0),
+\end{equation}
+which admits the exact laminar solution $\mathbf{u}_{\mathrm{lam}}(x,y,z) = \mathrm{Re}\,(\sin 2z, -\sin 2z, 0)$ since $(\mathbf{u}_{\mathrm{lam}}\cdot\nabla)\mathbf{u}_{\mathrm{lam}} \equiv \mathbf{0}$ identically (Lean Theorem~38). In Stokes-preconditioned form on $\dot{H}^1_\sigma(\mu)$, equation~\eqref{eq:stage_u_pde} reads
+\begin{equation}\label{eq:stage_u_F}
+F(\mathbf{u}) := \mathbf{u} + Q(\mathbf{u},\mathbf{u}) - (-\Delta)^{-1}\mathbf{f} = \mathbf{0}, \qquad Q(\mathbf{u},\mathbf{v}) := (-\Delta)^{-1}\mathbb{P}\bigl((\mathbf{u}\cdot\nabla)\mathbf{v}\bigr).
+\end{equation}
+We restrict to the closed Hilbert subspace $\mathcal{H}_{G_{16}} \subset \dot{H}^1_\sigma(\mu)$ fixed by the 16-element symmetry group $G_{16} = \langle P_{\mathrm{inv}}, S_{180}, Q_{\mathrm{bridge90}} \rangle \cong D_4 \times C_2$:
+\begin{align*}
+(P_{\mathrm{inv}}\mathbf{u})(x,y,z) &= -\mathbf{u}(-x,-y,-z), \\
+(S_{180}\mathbf{u})(x,y,z) &= \mathrm{diag}(-1,-1,+1)\,\mathbf{u}(\pi-x,\;\pi-y,\;z+\tfrac{\pi}{2}), \\
+(Q_{\mathrm{bridge90}}\mathbf{u})(x,y,z) &= R_Q\,\mathbf{u}(y,x,-z), \quad R_Q(a,b,c) = (b,a,-c).
+\end{align*}
+Every element of $G_{16}$ fixes $\mathbf{f}$ and commutes with~\eqref{eq:stage_u_F} (Lean Theorems~27 and~38). Crucially, $P_{\mathrm{inv}}$ enforces $\hat{\mathbf{u}}_{\mathbf{k}} = i\mathbf{c}_{\mathbf{k}}$ ($\mathbf{c}_{\mathbf{k}}\in\mathbb{R}^3$, $\mathbf{c}_{-\mathbf{k}}=-\mathbf{c}_{\mathbf{k}}$), and $S_{180}^2 = T_z(\pi)$ enforces $k_z \in 2\mathbb{Z}$ for all $\mathbf{u}\in\mathcal{H}_{G_{16}}$. Moreover, the half-period horizontal shift $(T_{\pi,\pi}\mathbf{u})(x,y,z) := \mathbf{u}(x+\pi, y+\pi, z)$ acts by $\widehat{T_{\pi,\pi}\mathbf{u}}_{\mathbf{k}} = (-1)^{k_x+k_y}\hat{\mathbf{u}}_{\mathbf{k}}$, commutes with all of $G_{16}$, and fixes $\mathbf{f}$ and $\mathbf{u}_{\mathrm{lam}}$.
+
+\begin{theorem}[Computer-Assisted Proof of 3D Symmetry-Breaking Steady Navier--Stokes Solutions on $\mathbb{T}^3$]\label{thm:stage_u_cap}
+For the forced steady 3D incompressible Navier--Stokes equations~\eqref{eq:stage_u_pde} on $\mathbb{T}^3$:
+\begin{enumerate}
+  \item \textbf{Certified Laminar Pitchfork Threshold \& Linear Instability:} On the $L_{\mathrm{lam}}$-invariant 1D $k_z$-chain $(|k_x|, |k_y|) = (0, 1)$ in $\mathcal{H}_{G_{16}}$, the laminar state $\mathbf{u}_{\mathrm{lam}}$ undergoes a zero-eigenvalue crossing at
+  \[
+  \mathrm{Re}_c \in [4.0978028909263,\; 4.0978028909266].
+  \]
+  At $\mathrm{Re} = 17/4 = 4.25$, $\mathbf{u}_{\mathrm{lam}}$ is rigorously linearly unstable: an exact 9-mode witness $\mathbf{v}_{\mathrm{wit}}\in\mathcal{H}_{G_{16}}$ yields instantaneous $L^2(\mu)$ energy growth $\langle\mathcal{L}_{\mathrm{lam}}\mathbf{v}_{\mathrm{wit}},\mathbf{v}_{\mathrm{wit}}\rangle_{L^2(\mu)} \ge +0.0371411 > 0$, and the full infinite-dimensional linearized operator $\mathcal{L}_{\mathrm{lam}} = \Delta - \mathbb{P}B_{\mathbf{u}_{\mathrm{lam}}}$ admits a certified positive real eigenvalue $\sigma^* \in [0.0620206191398,\; 0.0620206191403] > 0$.
+  \item \textbf{Existence, Smoothness, and Local Uniqueness of 3D Solutions:} At each exact dyadic Reynolds number $\mathrm{Re} \in \{17/4,\; 9/2,\; 5\}$, there exists a smooth ($C^\infty(\mathbb{T}^3)$) solution $\mathbf{u}^*_+ \in \mathcal{H}_{G_{16}}$ to~\eqref{eq:stage_u_pde}, unique inside the certified ball $B_{\dot{H}^1}(\bar{\mathbf{u}}, r^*)$ listed in Table~\ref{tab:stage_u}.
+  \item \textbf{Non-Laminar Multiplicity \& Continuous $\mathbb{T}^2$ Torus:} At all three Reynolds numbers, $\mathbf{u}^*_+$, its pitchfork twin $\mathbf{u}^*_- := T_{\pi,\pi}\mathbf{u}^*_+ \in \mathcal{H}_{G_{16}}$, and $\mathbf{u}_{\mathrm{lam}}$ are \textbf{three pairwise distinct} smooth solutions inside $\mathcal{H}_{G_{16}}$. Because $\mathbf{f}$ is $(x,y)$-translation invariant while $\partial_x\mathbf{u}^*_+, \partial_y\mathbf{u}^*_+ \not\equiv \mathbf{0}$, translating $\mathbf{u}^*_+$ yields an entire continuous 2-torus $\{\mathbf{u}^*_+(x+a, y+b, z) : (a,b)\in\mathbb{T}^2\}$ of smooth 3D steady solutions.
+  \item \textbf{Genuine 3D Structure \& Nonzero Vortex Stretching:} At all three Reynolds numbers, $\mathbf{u}^*_+$ satisfies $u_z^* \not\equiv 0$, $\partial_x \mathbf{u}^*_+, \partial_y \mathbf{u}^*_+, \partial_z \mathbf{u}^*_+ \not\equiv \mathbf{0}$, and strictly nonzero 3D vortex stretching $(\boldsymbol{\omega}^*_+ \cdot \nabla)\mathbf{u}^*_+ \not\equiv \mathbf{0}$ (certified with $587.4\times$ safety margin at $\mathrm{Re} = 17/4$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Zero-Gap Proof Architecture and Verification Audit}
+Every analytical and computational ingredient of Theorem~\ref{thm:stage_u_cap} is self-contained and audited without unverified floating-point heuristics:
+\begin{itemize}
+  \item \textbf{Exact Algebraic Orbit Basis ($K_{\mathrm{cut}} = 8.5, d_{\mathrm{fin}} = 318$):} Partitioning $\Lambda_{\mathrm{even}} \cap \{0 < |\mathbf{k}| \le 8.5\}$ ($M_k = 1{,}268$ wavevectors) into disjoint $G_8$-orbits yields an exact rational nullspace and Gram--Schmidt basis $\mathbf{c}^{(\alpha)}_{\mathbf{k}} = \mathbf{p}^{(\alpha)}_{\mathbf{k}}/\sqrt{N_\alpha}$ ($\mathbf{p}^{(\alpha)}_{\mathbf{k}}\in\mathbb{Q}^3, N_\alpha\in\mathbb{Q}_{>0}$), enclosed in 150-bit \texttt{mpmath.iv} and outward-rounded IEEE-754 binary64 intervals.
+  \item \textbf{Elementary Epstein-Zeta Quadratic Constant $K_{\mathrm{quad}}$ (Lean Theorem~40):} For any $\mathbf{u},\mathbf{v},\boldsymbol{\varphi}\in\mathcal{H}_{G_{16}}$, integration by parts gives $|\langle Q(\mathbf{u},\mathbf{v}),\boldsymbol{\varphi}\rangle_{\dot{H}^1}| = |\int (\mathbf{u}\otimes\mathbf{v}):\nabla\boldsymbol{\varphi}\,d\mu| \le \|\mathbf{u}\|_{L^4(\mu)}\|\mathbf{v}\|_{L^4(\mu)}\|\boldsymbol{\varphi}\|_{\dot{H}^1(\mu)}$. By Parseval, discrete Young convolution ($\ell^{4/3}*\ell^{4/3}\to\ell^2$, constant $1$), and H\"older ($3/2, 3$), $\|\mathbf{u}\|_{L^4(\mu)} \le S_{4,\mathrm{even}}^{1/4}\|\mathbf{u}\|_{\dot{H}^1(\mu)}$, where $S_{4,\mathrm{even}} = \sum_{\mathbf{k}\in\Lambda_{\mathrm{even}}} |\mathbf{k}|^{-4}$. Exact integer-multiplicity summation over $|\mathbf{k}|_\infty \le 80$ in 150-bit \texttt{mpmath.iv} plus Lean Theorem~40's telescoping shell bound $16/R + 2/(3R^3)$ certifies
+  \begin{equation}
+  S_{4,\mathrm{even}} \le 8.746030, \qquad K_{\mathrm{quad}} \le \sqrt{S_{4,\mathrm{even}}} \le 2.95736877.
+  \end{equation}
+  \item \textbf{Zero-Aliasing Sparse Fourier Interval Convolution \& Exact Finite-Rank Tail Couplings:} Because $\bar{\mathbf{u}}\in\mathcal{H}_{\mathrm{fin}}$ has exact finite support $|\mathbf{k}| \le K_{\mathrm{cut}}$, the residual $F(\bar{\mathbf{u}})$ and the off-diagonal linear operators $L_{21} = P_{\mathrm{tail}}DF(\bar{\mathbf{u}})P_{\mathrm{fin}}$ and $L_{12}^* = P_{\mathrm{tail}}DF(\bar{\mathbf{u}})^*P_{\mathrm{fin}}$ vanish \emph{identically} for $|\mathbf{k}| > 2K_{\mathrm{cut}}$. We evaluate $F(\bar{\mathbf{u}})$, $A_{11}$, $L_{21}$, and $L_{12}^*$ directly in Fourier space via pure IEEE-754 outward-rounded intervals (\texttt{nextafter}), avoiding FFTs and aliasing entirely, and cross-audit sample entries directly against 150-bit \texttt{mpmath.iv} (100\% strict containment), alongside entrywise interval overlap of $A_{11}^T$ with $A_{11,\mathrm{adj}}$.
+  \item \textbf{ZERO-BLAS Interval Matrix Products \& Interval Cholesky Certification:} With approximate inverse $R_{11}$ frozen as an exact point matrix, we compute $E_L = I - R_{11}A_{11}$, $E_R = I - A_{11}R_{11}$, $G_R = R_{11}^T R_{11}$, $G_{21} = L_{21}^T L_{21}$, and $G_{12} = R_{11}(L_{12}^{*T} L_{12}^*)R_{11}^T$ via explicit ZERO-BLAS outer-product interval accumulation. Upper bounds $M_R, d_{21}, c_{12}$ are certified by Alefeld--Mayer/Rump Interval Cholesky positive-definiteness tests~\cite{rump2006} on $\Lambda I - G$.
+  \item \textbf{Lax--Milgram Tail Coercivity \& Constructive Schur--Neumann/Kantorovich Closure:} On $\mathcal{H}_{\mathrm{tail}}$ ($K_{\min}^2 = 73$), skew-symmetry $\langle(\bar{\mathbf{u}}\cdot\nabla)\boldsymbol{\varphi},\boldsymbol{\varphi}\rangle_{L^2} = 0$ and Lean Theorem~38's exact mode-strain bound yield $S_\infty \le \frac{1}{2}\sum_{\mathbf{k}}|\mathbf{k}||\hat{\bar{\mathbf{u}}}_{\mathbf{k}}|$ and $M_{\mathrm{tail}} = (1 - S_\infty/K_{\min}^2)^{-1}$ (Lean Theorem~37). Lean Theorem~36 then establishes constructive bijectivity of $DF(\bar{\mathbf{u}})$ with block residual $Y_0$ and Hilbert Frobenius inverse bound $M_{\mathrm{tot}}$ under $\gamma = \delta + c_{12}M_{\mathrm{tail}}d_{21} < 1$, Lean Theorem~13 certifies $\mathbf{u}^*_+\in B_{\dot{H}^1}(\bar{\mathbf{u}}, 2Y_0)$ under $\kappa = 4M_{\mathrm{tot}}K_{\mathrm{quad}}Y_0 < 1$, classical elliptic bootstrapping~\cite{galdi2011} upgrades $\mathbf{u}^*_+\in C^\infty(\mathbb{T}^3)$, and Lean Theorem~39 certifies all four qualitative properties (Table~\ref{tab:stage_u} and Figure~\ref{fig:stage_u}).
+\end{itemize}
+
+\paragraph{Literature Context and Honest Scope.}
+Computer-assisted proofs for forced Navier--Stokes equilibria and periodic orbits form a mature, active field, notably van den Berg--Breden--Lessard--van Veen~\cite{vandenberg2021} (3D Taylor--Green spontaneous periodic orbits) and Nakao--Plum--Watanabe~\cite{nakao2019} (finite-element elliptic/Navier--Stokes verification). Stage~U contributes a self-contained, zero-gap $G_{16} \ni Q_{\mathrm{bridge90}}$ steady 3D bifurcation CAP featuring an elementary Epstein-zeta $K_{\mathrm{quad}}$, ZERO-BLAS Interval Cholesky norm certification, an explicit certified 3D vortex-stretching witness, and direct linkage to Lean~4 Theorems~13 and~36--40. We reiterate that Theorem~\ref{thm:stage_u_cap} establishes forced steady non-uniqueness on $\mathbb{T}^3$ and does \textbf{not} address the unforced Clay Millennium Problem.
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\caption{Summary of the 35 machine-checked theorems in \texttt{NsRelayProofs/Basic.lean} (zero \texttt{sorry}; full 3D PDE evolution remains outside Lean).}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Rigorous 150-bit / ZERO-BLAS CAP bounds for Stage~U ($K_{\mathrm{cut}}=8.5$, $d_{\mathrm{fin}}=318$, $K_{\min}^2=73$, $K_{\mathrm{quad}}\le 2.957369$; SHA-256 prefix \texttt{860b682c}). All inequalities $\gamma < 1$, $\kappa = 4 M_{\mathrm{tot}} K_{\mathrm{quad}} Y_0 < 1$, separation, and 3D vortex stretching hold strictly.}
+\label{tab:stage_u}
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$\mathrm{Re}$ & $M_R$ & $M_{\mathrm{tail}}$ & $\gamma$ & $M_{\mathrm{tot}}$ & $Y_0$ & $r^* = 2Y_0$ & $\kappa$ (Margin) & $\|\bar{\mathbf{u}}-\mathbf{u}_{\mathrm{lam}}\|_{\dot{H}^1}$ & VS Margin \\
+\midrule
+$17/4$ ($4.25$) & $26.95$ & $1.140$ & $0.1222$ & $32.80$ & $4.91\times 10^{-5}$ & $9.82\times 10^{-5}$ & $\mathbf{0.01905}$ ($52.5\times$) & $1.522$ & $587.4\times$ \\
+$9/2$ ($4.50$) & $10.99$ & $1.187$ & $0.1375$ & $13.82$ & $2.38\times 10^{-4}$ & $4.76\times 10^{-4}$ & $\mathbf{0.03894}$ ($25.7\times$) & $2.542$ & $197.0\times$ \\
+$5/1$ ($5.00$) & $5.57$ & $1.270$ & $0.1689$ & $7.57$ & $9.99\times 10^{-4}$ & $2.00\times 10^{-3}$ & $\mathbf{0.08948}$ ($11.2\times$) & $4.005$ & $70.5\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../out/U_g16_3d_ns_cap_bifurcation.png}
+  \caption{Stage~U rigorous infinite-dimensional CAP for forced 3D steady Navier--Stokes on $\mathbb{T}^3$: (U1) supercritical pitchfork bifurcation with certified $\mathrm{Re}_c$ and certified branch points $\mathbf{u}^*_\pm$ at $\mathrm{Re}\in\{17/4, 9/2, 5\}$; (U2) exponential Fourier decay and exact tail residual shell; (U3) certified Kantorovich $\kappa$ and Schur small-gain $\gamma \ll 1$; (U4) qualitative separation and 3D vortex-stretching margins at $\mathrm{Re}=17/4$; (U5--U6) physical-space 3D velocity slice ($u_z^*\not\equiv 0$) and localized 3D vortex stretching $|(\boldsymbol{\omega}^*\cdot\nabla)\mathbf{u}^*|$.}
+  \label{fig:stage_u}
+\end{figure}
+
+\section{Stage~V: Rigorous Continuous-Branch Continuation and Infinite-Dimensional Lyapunov Stability Across $\mathrm{Re} \in [17/4, 5]$}
+
+Stage~U certified smooth 3D steady Navier--Stokes solutions at three discrete Reynolds numbers $\mathrm{Re} \in \{17/4, 9/2, 5\}$. In Stage~V (\texttt{stage\_v\_}\allowbreak\texttt{continuous\_branch\_}\allowbreak\texttt{and\_stability\_cap.py}, ZERO-BLAS IEEE-754 interval C kernels \code{iv_kernels.c}, certificate \texttt{out/g16\_3d\_ns\_continuous\_}\allowbreak\texttt{branch\_stability\_cert\_128bit.json}), we elevate the proof from discrete points to an \emph{entire uncountable continuum} of Reynolds numbers AND establish \textbf{infinite-dimensional asymptotic linear/Lyapunov stability (Exchange of Stability)} across the full interval $\mathrm{Re} \in [17/4, 5]$.
+
+\begin{theorem}[Continuous 3D Steady Branch \& Infinite-Dimensional Exchange of Stability on $\mathbb{T}^3$]\label{thm:stage_v_cap}
+For the forced 3D incompressible Navier--Stokes equations~\eqref{eq:stage_u_pde} on $\mathbb{T}^3$ inside $\mathcal{H}_{G_{16}}$ across the entire continuum $\mathrm{Re} \in [17/4,\; 5] = [4.25,\; 5.00]$:
+\begin{enumerate}
+  \item \textbf{Globally Glued Smooth Continuous 3D Branch:} There exists a single globally continuous (piecewise Lipschitz, hence $C^\infty$ in both $\mathbf{x} \in \mathbb{T}^3$ and $\mathrm{Re} \in [17/4, 5]$ by elliptic regularity~\cite{galdi2011} and the Implicit Function Theorem) curve $\mathrm{Re} \mapsto \mathbf{u}^*_+(\mathrm{Re}) \in \mathcal{H}_{G_{16}}$ solving~\eqref{eq:stage_u_pde} for every $\mathrm{Re} \in [17/4, 5]$, certified across $22$ exact dyadic subintervals with $21$ verified boundary gluings (minimum gluing margin $2.51\times$, zero branch jumping).
+  \item \textbf{Uniform 3D Multiplicity \& Nonzero Vortex Stretching:} Simultaneously for \emph{every} $\mathrm{Re} \in [17/4, 5]$, $\{\mathbf{u}_{\mathrm{lam}}(\mathrm{Re}),\; \mathbf{u}^*_+(\mathrm{Re}),\; \mathbf{u}^*_-(\mathrm{Re}) := T_{\pi,\pi}\mathbf{u}^*_+(\mathrm{Re})\}$ are three pairwise distinct smooth solutions inside $\mathcal{H}_{G_{16}}$ (non-laminar margin $\ge 28.9\times$, twin margin $\ge 31.3\times$, plus a continuous $\mathbb{T}^2$ horizontal-translation torus), satisfying $u^*_{+,z}(\mathrm{Re}) \not\equiv 0$, $\partial_x,\partial_y,\partial_z \mathbf{u}^*_+(\mathrm{Re}) \not\equiv \mathbf{0}$, and strictly nonzero 3D vortex stretching $(\boldsymbol{\omega}^*_+(\mathrm{Re})\cdot\nabla)\mathbf{u}^*_+(\mathrm{Re}) \not\equiv \mathbf{0}$ (uniform witness margin $\ge 1.24\times$).
+  \item \textbf{Infinite-Dimensional Spectral \& Lyapunov Stability (Exchange of Stability):} For \emph{every} $\mathrm{Re} \in [17/4, 5]$, every real \emph{or complex} eigenvalue $\lambda \in \sigma(\mathcal{L}_{\mathbf{u}^*_+(\mathrm{Re})}) = \sigma(\mathcal{L}_{\mathbf{u}^*_-(\mathrm{Re})})$ of the full infinite-dimensional linearized 3D Navier--Stokes operator $\mathcal{L}_{\mathbf{u}^*} = \Delta - \mathbb{P}B_{\mathbf{u}^*}$ on $\mathcal{H}_{G_{16}}$ satisfies
+  \begin{equation}\label{eq:stage_v_stability}
+  \mathrm{Re}(\lambda) \;\le\; -\mu_{\mathrm{cert}}(\mathrm{Re}) \;\le\; -0.00255 \;<\; 0
+  \end{equation}
+  (with $\mu_{\mathrm{cert}}(\mathrm{Re}) \in [0.00256, 0.02943]$; Sylvester safety margin $\ge 12.5\times$), ruling out both secondary steady bifurcations and complex Hopf bifurcations throughout $[17/4, 5]$. Moreover, every linearized perturbation decays exponentially in the certified $L^2$-equivalent Lyapunov norm $\mathcal{V}(\mathbf{v}(t)) \le e^{-2\mu_{\mathrm{cert}} t}\mathcal{V}(\mathbf{v}(0))$, implying local nonlinear exponential stability of $\mathbf{u}^*_\pm(\mathrm{Re})$ inside $\dot{H}^1_\sigma(\mathbb{T}^3) \cap \mathcal{H}_{G_{16}}$ by parabolic semigroup theory~\cite{henry1981}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Chord Continuation, Boundary Gluing, and Infinite-Dimensional Block Lyapunov Proof}
+\begin{itemize}
+  \item \textbf{Parameter-Uniform Chord Kantorovich \& Sharp Preconditioned Tangent Norm (Lean Theorems~41 \&~43):} On each exact dyadic subinterval $I_j = [\mathrm{Re}_m - \delta, \mathrm{Re}_m + \delta]$, we freeze a midpoint approximation $\bar{\mathbf{u}}_m$ and tangent $\mathbf{v}_j \approx \frac{d\mathbf{u}^*}{d\mathrm{Re}}(\mathrm{Re}_m)$ along the chord $\bar{\mathbf{u}}(s) = \bar{\mathbf{u}}_m + s\mathbf{v}_j$ ($|s|\le\delta$). Because $F(\bar{\mathbf{u}}(s) + \mathbf{w};\, \mathrm{Re}_m + s)$ is exact degree~$2$ in $s$, the fixed-midpoint Newton operator $T_s(\mathbf{w}) = \mathbf{w} - L_m^{-1} F(\bar{\mathbf{u}}(s) + \mathbf{w};\, \mathrm{Re}_m + s)$ has residual bound $Y_0(\delta) = y_0 + \delta y_1 + \delta^2 y_2$ and linear perturbation bound $Z_1(\delta) = \delta W_1$, where $W_1 = \|L_m^{-1} B_{\mathbf{v}_j}\|_{\dot{H}^1\to\dot{H}^1}$ is bounded via the sharp preconditioned blocks $\beta_{11} = \|R_{11} B^{(v)}_{11}\|_2$, $\beta_{12} = \|R_{11} B^{(v)}_{12}\|_2$, $\beta_{21} = \|B^{(v)}_{21}\|_2$, and $\beta_{22} = V_\infty/K_{\min} + G_\infty/K_{\min}^2$ (avoiding $50\times$ $M_R$ inflation; cf.\ radii-polynomial continuation~\cite{vandenberg2015}). Whenever $Z_1 < 1$ and $\kappa_{\mathrm{cont}} := 4 M_{\mathrm{tot}} K_{\mathrm{quad}} Y_0(\delta) / (1 - Z_1)^2 < 1$, Lean Theorem~41 certifies existence inside $\overline{B}(0, r^*)$, large-ball uniqueness inside $B(0, R_{\mathrm{uniq}})$ with $R_{\mathrm{uniq}} = (1-Z_1)/(2 M_{\mathrm{tot}} K_{\mathrm{quad}})$, and explicit Lipschitz continuity in $s \in [-\delta, +\delta]$.
+  \item \textbf{Exact Adjacent-Subinterval Gluing (Lean Theorem~42):} At each of the $21$ interior dyadic junctions $b_j$, we compute the $150$-bit center discrepancy $d_{\mathrm{glue}} = \|(\bar{\mathbf{u}}_j + \delta_j \mathbf{v}_j) - (\bar{\mathbf{u}}_{j+1} - \delta_{j+1}\mathbf{v}_{j+1})\|_{\dot{H}^1}$ and verify both $d_{\mathrm{glue}} + r^*_{j+1} < R_{\mathrm{uniq}, j}$ and $d_{\mathrm{glue}} + r^*_j < R_{\mathrm{uniq}, j+1}$, guaranteeing $\mathbf{u}^*_j(b_j) = \mathbf{u}^*_{j+1}(b_j)$ identically.
+  \item \textbf{Infinite-Dimensional Block Lyapunov Coercivity (Lean Theorem~44):} Using the exact identity $\langle -\mathcal{L}_{\mathbf{u}^*} \mathbf{x}, \mathbf{w} \rangle_{L^2} \equiv \langle DF(\mathbf{u}^*) \mathbf{x}, \mathbf{w} \rangle_{\dot{H}^1}$, we introduce the block Lyapunov operator $\mathcal{P}(\mathbf{x}_1, \mathbf{x}_2) = (P_{11}\mathbf{x}_1, \alpha \mathbf{x}_2)$ ($\alpha = 5/4$), where $S_{11} = S_{11}^T \succ 0$ is frozen from the finite continuous Lyapunov equation, certified SPD by Interval Cholesky ($S_{\min} > 0$, $S_{\max} < \infty$), and $P_{11} = D_{11}^{-1} S_{11}$ satisfies $D_{11} P_{11} \equiv S_{11}$ exactly. Expanding $DF(\mathbf{u}^*(s)) = DF(\bar{\mathbf{u}}_m) + s B_{\mathbf{v}} + B_{\mathbf{w}^*(s)}$ and certifying the cross-coupling via the exact symmetric Gram identity
+  \[
+  M_{\mathrm{cross}}^T M_{\mathrm{cross}} = P_{11}^T (L_{12}^{*T} L_{12}^*) P_{11} + \alpha\bigl(P_{11}^T L_{12}^{*T} L_{21} + L_{21}^T L_{12}^* P_{11}\bigr) + \alpha^2 (L_{21}^T L_{21})
+  \]
+  yields strict block Sylvester coercivity $C_{\mathrm{lyap},\mathrm{eff}}^2 < 4(h_{\min,\mathrm{eff}} - \varepsilon_{\mathrm{rem}})(h_{\mathrm{tail},\mathrm{eff}} - \varepsilon_{\mathrm{rem}})$ uniformly across every subinterval $I_j$. Because $DF(\mathbf{u}^*)$ and $\mathcal{P}$ are real and $\mathcal{P}$ is $L^2$-symmetric, real coercivity automatically excludes \emph{both real and complex} eigenvalues with $\mathrm{Re}(\lambda) > -\mu_{\mathrm{cert}}$ (Lean Theorem~44).
+  \item \textbf{Audited ZERO-BLAS IEEE-754 C Kernels (\code{iv_kernels.c}):} All interval matrix products, sparse Fourier convolutions, and Interval Cholesky tests execute in C compiled with \texttt{-fno-fast-math -ffp-contract=off} (strictly disabling FMA contraction) using bit-level outward $1$-ulp rounding verified bit-for-bit against \texttt{libm nextafter} and cross-audited against $150$-bit \texttt{mpmath.iv} at both endpoints (Table~\ref{tab:stage_v} and Figure~\ref{fig:stage_v}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Rigorous Stage~V continuum bounds across $\mathrm{Re} \in [17/4, 5]$ ($22$ exact dyadic subintervals, $21$ verified boundary gluings with margins $2.51\times\text{--}8.83\times$; SHA-256 prefix \texttt{06faa137}).}
+\label{tab:stage_v}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Dyadic Zone & Grid & $\max Z_1$ & $\max \kappa_{\mathrm{cont}}$ & $\max r^*$ & $\min R_{\mathrm{uniq}}$ & $\max$ Sylv.\ & $\mu_{\mathrm{cert}}$ Range & Min VS \\
+\midrule
+$[17/4, 35/8]$ & $8\times\tfrac{1}{64}$ & $0.125$ & $\mathbf{0.304}$ ($3.3\times$) & $1.44{\times}10^{-3}$ & $4.73{\times}10^{-3}$ & $\mathbf{0.0369}$ ($27.1\times$) & $[0.0026, 0.0167]$ & $1.50\times$ \\
+$[35/8, 37/8]$ & $8\times\tfrac{1}{32}$ & $0.123$ & $\mathbf{0.309}$ ($3.2\times$) & $2.52{\times}10^{-3}$ & $8.18{\times}10^{-3}$ & $\mathbf{0.0458}$ ($21.8\times$) & $[0.0040, 0.0269]$ & $1.34\times$ \\
+$[37/8, 5/1]$ & $6\times\tfrac{1}{16}$ & $0.127$ & $\mathbf{0.331}$ ($3.0\times$) & $4.60{\times}10^{-3}$ & $1.39{\times}10^{-2}$ & $\mathbf{0.0801}$ ($12.5\times$) & $[0.0050, 0.0294]$ & $1.24\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../out/V_continuous_branch_stability_cap.png}
+  \caption{Stage~V rigorous continuous-branch and infinite-dimensional Lyapunov stability CAP across $\mathrm{Re}\in [17/4, 5]$: (V1) 22 glued exact dyadic subintervals covering $\mathbf{u}^*_\pm(\mathrm{Re})$; (V2) uniform chord contraction $\kappa_{\mathrm{cont}} \le 0.331 < 1$ and $Z_1 \le 0.127 < 1$; (V3) large uniqueness radius $R_{\mathrm{uniq}} \gg r^* + d_{\mathrm{glue}}$ guaranteeing zero branch jumping across all 21 junctions; (V4) infinite-dimensional Exchange of Stability contrasting laminar instability $\sigma^*(17/4) = +0.0620$ against certified $\sup\mathrm{Re}\,\sigma(\mathcal{L}_{\mathbf{u}^*}) \le -\mu_{\mathrm{cert}} < 0$; (V5) block Lyapunov Sylvester ratio ($\ge 12.5\times$ margin); (V6) uniform-in-$\mathrm{Re}$ 3D multiplicity and nonzero 3D vortex-stretching margins.}
+  \label{fig:stage_v}
+\end{figure}
+
+\section{Machine-Checked Formalization in Lean 4 (45 Theorems)}
+
+All fifteen foundational pillars are formalized in \code{NsRelayProofs/Basic.lean} on \texttt{Mathlib4} (Lean \texttt{v4.37.0-rc1}) and verified by \texttt{lake build} and \texttt{\#print axioms} to depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero custom axioms. Table~\ref{tab:lean} summarizes all 45 theorems.
+
+\paragraph{Scope Boundary Between Lean~4 and the Full 3D PDE.}
+While every theorem in Table~\ref{tab:lean} is mathematically nontrivial---in particular Theorem~13 (Banach contraction perturbation certificate), Theorem~28 (resolvent-Kantorovich template), Theorem~35 (Schur--Neumann small-gain bound), Pillar~14 Theorems~36--40 (constructive preconditioned Schur--Neumann block invertibility, Lax--Milgram tail coercivity, $G_{16}$ Leray equivariance and exact mode-strain bound, qualitative separation/stretching witnesses, and exact telescoping 3D Epstein-zeta tail bound), and Pillar~15 Theorems~41--45 (parameter-uniform chord continuation with large-ball uniqueness and explicit Lipschitz continuity, exact subinterval boundary gluing, sharp preconditioned tangent block norm bounds, infinite-dimensional block Lyapunov coercivity with real/complex spectral exclusion and exponential semigroup decay, and uniform-in-parameter qualitative 3D branch properties)---\textbf{the full three-dimensional Navier--Stokes PDE on Sobolev/vorticity function spaces is not formalized inside Lean~4}. The Lean library certifies the 1D renormalization map, finite-mode triad/helicity/CFM algebraic identities, point-wise $SO(3)$ and $G_{16}$ Leray-projector equivariance, exact rank-2 mode strain norms, telescoping lattice tail bounds, and the abstract infinite-dimensional Banach/Hilbert-space CAP and Lyapunov stability templates invoked by Stages~U--V.
+
+\begin{table}[htbp]
+\centering
+\tiny
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.5pt}
+\caption{Summary of the 45 machine-checked theorems in \texttt{NsRelayProofs/Basic.lean} (zero \texttt{sorry}; full 3D PDE function spaces remain outside Lean).}
 \label{tab:lean}
-\begin{tabular}{@{}clp{7.0cm}@{}}
+\begin{tabular}{@{}clp{8.6cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Lean~4 Identifier} & \textbf{Formally Verified Statement} \\
 \midrule
@@ -330,33 +464,51 @@ While every theorem in Table~\ref{tab:lean} is mathematically nontrivial---in pa
 33 & \texttt{dihedral\_spiral\_so3\_and\_leray\_equivariance} & Involution, $SO(3)$ curl preservation \& Leray equivariance of dihedral spirals $D_m$ ($c^2+s^2=1$). \\
 34 & \texttt{comoving\_dss\_orbit\_physical\_blowup\_rate} & Scalar geometric progression: $S_*>0 \implies t_n \uparrow T_*$ and $\frac{\Omega_0}{2(T_*-t_n)}\to\infty$. \\
 35 & \texttt{galerkin\_viscous\_tail\_neumann\_resolvent\_bound} & Abstract coupled Schur--Neumann resolvent bound \& uniqueness under $M_{\mathrm{fin}}(1-\rho_{\mathrm{tail}})^{-1}d_{12}d_{21}<1$. \\
+\midrule
+36 & \texttt{preconditioned\_schur\_neumann\_block\_invertibility} & Constructive Banach-contraction block bijectivity, block residual $Y_0$, and Hilbert Frobenius $M_{\mathrm{tot}}$ under $\gamma < 1$. \\
+37 & \texttt{lax\_milgram\_tail\_coercivity\_resolvent\_bound} & Inner-product Lax--Milgram coercivity $(1 - S_\infty/K_{\min}^2)\|\varphi\|^2 \le \langle A_{22}\varphi,\varphi\rangle \implies \|\varphi\| \le M_{\mathrm{tail}}\|A_{22}\varphi\|$. \\
+38 & \texttt{g16\_symmetry\_group\_leray\_equivariance\_and\_*} & Full $G_{16} = \langle P_{\mathrm{inv}}, S_{180}, Q_{\mathrm{bridge90}}\rangle$ Leray equivariance, laminar cancellation, and exact mode strain bound $\|S(\mathbf{k},\mathbf{c})\mathbf{v}\|^2 \le \frac{1}{4}|\mathbf{k}|^2|\mathbf{c}|^2|\mathbf{v}|^2$. \\
+39 & \texttt{certified\_nontriviality\_pitchfork\_twin\_and\_*} & Certified ball implies $u^* \neq u_{\mathrm{lam}}$, pitchfork twins $T u^* \neq u^*$, $u_z^* \neq 0$, and 3D stretching $(\boldsymbol{\omega}^*\cdot\nabla)\mathbf{u}^* \neq 0$. \\
+40 & \texttt{epstein\_zeta\_3d\_shell\_tail\_bound} & Exact telescoping proof $\sum_{m>R}(16m^2+2)/m^4 \le 16/R + 2/(3R^3)$ for $K_{\mathrm{quad}} \le \sqrt{S_{4,\mathrm{even}}}$. \\
+\midrule
+41 & \texttt{parameter\_uniform\_chord\_kantorovich\_branch\_*} & Parameter-uniform chord contraction, large-ball uniqueness $R_{\mathrm{uniq}}$, and explicit Lipschitz continuity in $s \in [-\delta, +\delta]$. \\
+42 & \texttt{certified\_branch\_subinterval\_gluing\_uniqueness} & Adjacent subinterval gluing: $\|\bar{u}_2 - \bar{u}_1\| + r^*_2 < R_{\mathrm{uniq},1} \implies u^*_2(b) = u^*_1(b)$ identically. \\
+43 & \texttt{preconditioned\_tangent\_operator\_block\_norm\_bound} & Sharp preconditioned block norm $W_1 = \|L_m^{-1} B_v\|$ without $M_R$ inflation from $\beta_{11}, \beta_{12}, \beta_{21}, \beta_{22}$. \\
+44 & \texttt{infinite\_dim\_lyapunov\_spectral\_stability\_and\_*} & Block Sylvester coercivity $C^2 < 4ab \implies c_{\mathrm{stab}}>0$, real \& complex spectral exclusion $\mathrm{Re}(\lambda) \le -\mu_{\mathrm{cert}} < 0$, and exponential Lyapunov decay $E(t) \le e^{-2\mu_{\mathrm{cert}} t} E(0)$. \\
+45 & \texttt{uniform\_interval\_qualitative\_branch\_properties} & Parameter-uniform non-laminar separation, pitchfork twin multiplicity, $u_z^* \neq 0$, and 3D stretching across all $s \in [-\delta, +\delta]$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Conclusion and Open Computational Challenges}
 
-Across Stages~A--T, this work delivers three concrete, reproducible contributions: (i) a machine-checked library of 35 \texttt{sorry}-free Lean~4 theorems codifying the 1D renormalization dichotomy, 3D orthogonal triad catalysis, proper $SO(3)$ Leray equivariance, and abstract Banach-space Kantorovich and Schur--Neumann templates; (ii) an open-source, verified autonomous co-moving open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver with self-adjoint Hockney--Eastwood Biot--Savart convolution ($1.35\times 10^{-20}$), exact reverse-mode discrete adjoints ($5.71\times 10^{-9}$), and an exact zero-error Catmull--Rom VJP for off-lattice $D_5$ symmetries; and (iii) transparent empirical diagnostics across four $SO(3)$ topologies and mesh refinements.
+Across Stages~A--V, this work delivers four concrete, reproducible contributions: (i) a \textbf{complete, zero-gap infinite-dimensional computer-assisted proof} (Stages~U--V) establishing a globally continuous smooth ($C^\infty$ in space and $\mathrm{Re}$) genuinely 3D symmetry-breaking steady branch $\mathbf{u}^*_+(\mathrm{Re})$ and pitchfork twin $\mathbf{u}^*_-(\mathrm{Re})$ (yielding three pairwise distinct smooth solutions in $\mathcal{H}_{G_{16}}$ plus a continuous $\mathbb{T}^2$ torus of smooth 3D steady solutions) with certified nonzero 3D vortex stretching and \textbf{certified infinite-dimensional asymptotic linear/Lyapunov stability} ($\sup \mathrm{Re}\,\sigma(\mathcal{L}_{\mathbf{u}^*_\pm(\mathrm{Re})}) \le -\mu_{\mathrm{cert}}(\mathrm{Re}) < 0$, ruling out both secondary steady and Hopf bifurcations across the entire continuum $\mathrm{Re} \in [17/4, 5]$) for the forced 3D incompressible Navier--Stokes equations on $\mathbb{T}^3$ under $G_{16} \ni Q_{\mathrm{bridge90}}$ symmetry, together with certified laminar instability and $\mathrm{Re}_c$; (ii) a machine-checked library of 45 \texttt{sorry}-free Lean~4 theorems spanning 1D renormalization, 3D triad catalysis, $SO(3)/G_{16}$ equivariance, and the complete constructive Schur--Neumann/Lax--Milgram/Kantorovich/chord-continuation/gluing/Lyapunov-stability CAP foundations; (iii) an open-source, verified autonomous co-moving open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver with self-adjoint Hockney--Eastwood Biot--Savart convolution ($1.35\times 10^{-20}$), exact reverse-mode discrete adjoints ($5.71\times 10^{-9}$), and an exact zero-error Catmull--Rom VJP for off-lattice $D_5$ symmetries; and (iv) transparent empirical and negative resolution diagnostics for the unforced $\mathbb{R}^3$ DSS program.
 
-Equally importantly, our negative diagnostics quantify the major obstacles that remain completely open before any genuine 3D Navier--Stokes DSS profile or computer-assisted proof could be attempted: (1) eliminating $32^3 \to 48^3$ under-resolution ($0.4918 \to 0.5706$) and Period~2--4 co-moving core collapse via GPU-accelerated full Newton--GMRES on $\ge 128^3$ open-space $\mathbb{R}^3$ grids; (2) closing the uncertified intermediate Galerkin subspace gap between $16$ DOFs and $K \approx 42$ with rigorous PDE operator enclosures (cf.~\cite{alpogebuckmaster2026}); and (3) determining whether a true viscous $\mathbb{R}^3$ DSS fixed point exists in this symmetry basin at all, which remains entirely unproven.
+Equally importantly, our negative diagnostics in Stages~R--T quantify the major obstacles that remain completely open before any genuine \emph{unforced} 3D Navier--Stokes DSS blow-up profile or computer-assisted proof could be attempted: (1) eliminating $32^3 \to 48^3$ under-resolution ($0.4918 \to 0.5706$) and Period~2--4 co-moving core collapse via GPU-accelerated full Newton--GMRES on $\ge 128^3$ open-space $\mathbb{R}^3$ grids; (2) closing the uncertified intermediate Galerkin subspace gap between $16$ DOFs and $K \approx 42$ with rigorous PDE operator enclosures (cf.~\cite{alpogebuckmaster2026}); and (3) determining whether a true viscous $\mathbb{R}^3$ DSS fixed point exists in this symmetry basin at all, which remains entirely unproven.
 
 \section{Reproducibility, Authorship, and AI Assistance Disclosure}
 
 \paragraph{Code and Verification Availability.}
-All Python numerical scripts (Stages~A--T), Lean~4 proofs (\code{NsRelayProofs/Basic.lean}), JSON diagnostics, and the automated audit script \code{verify_all.sh} are released under the MIT License in the companion archive \code{ns_vortex_relay_complete_v4_release.tar.gz}. Running \texttt{bash verify\_all.sh} independently rebuilds all 35 Lean~4 theorems via \texttt{lake build}, audits \texttt{\#print axioms} for zero \texttt{sorryAx}, and checks all numerical JSON assertions.
+All Python numerical and CAP scripts (Stages~A--V), ZERO-BLAS IEEE-754 interval C kernels (\code{iv_kernels.c}), Lean~4 proofs (\code{NsRelayProofs/Basic.lean}), JSON certificates, and the automated audit script \code{verify_all.sh} are released under the MIT License in the companion archive. Running \texttt{bash verify\_all.sh} independently rebuilds all 45 Lean~4 theorems via \texttt{lake build}, audits \texttt{\#print axioms} for zero \texttt{sorryAx}, and checks all numerical and SHA-256 CAP certificate assertions.
 
 \paragraph{Authorship and AI Assistance Disclosure.}
-In accordance with editorial policies of arXiv, SIAM, Elsevier, and Springer Nature regarding generative artificial intelligence, \AuthorName{} is the sole author of this manuscript and assumes full scientific, mathematical, and ethical responsibility for all claims, proofs, code, and reported limitations. The author gratefully acknowledges the assistance of an AI coding and mathematical-research assistant (\emph{Google Antigravity}) in drafting and refactoring the Python/FFT discrete-adjoint solvers, exploring Lean~4 proof tactics, executing automated verification audits, and typesetting the manuscript. Every mathematical statement, negative diagnostic, and Lean~4 proof kernel check was audited and verified prior to release.
+In accordance with editorial policies of arXiv, SIAM, Elsevier, and Springer Nature regarding generative artificial intelligence, \AuthorName{} is the sole author of this manuscript and assumes full scientific, mathematical, and ethical responsibility for all claims, proofs, code, and reported limitations. The author gratefully acknowledges the assistance of an AI coding and mathematical-research assistant (\emph{Google Antigravity}) in drafting and refactoring the Python/FFT discrete-adjoint solvers and interval-arithmetic CAP engine, exploring Lean~4 proof tactics, executing automated verification audits, and typesetting the manuscript. Every mathematical statement, CAP inequality, negative diagnostic, and Lean~4 proof kernel check was audited and verified prior to release.
 
 \begin{thebibliography}{99}
 \bibitem{leray1934} J.~Leray, ``Sur le mouvement d'un liquide visqueux emplissant l'espace,'' \emph{Acta Math.} \textbf{63} (1934), 193--248.
+\bibitem{henry1981} D.~Henry, \emph{Geometric Theory of Semilinear Parabolic Equations}, Lecture Notes in Math.\ \textbf{840}, Springer-Verlag, 1981.
 \bibitem{bkm1984} J.~T.~Beale, T.~Kato, and A.~Majda, ``Remarks on the breakdown of smooth solutions for the 3-D Euler equations,'' \emph{Commun.\ Math.\ Phys.} \textbf{94} (1984), 61--66.
 \bibitem{constantin1996} P.~Constantin, C.~Fefferman, and A.~J.~Majda, ``Geometric constraints on potentially singular solutions for the 3-D Euler equations,'' \emph{Commun.\ PDE} \textbf{21} (1996), 559--571.
 \bibitem{nrs1996} J.~Ne\v{c}as, M.~R\r{u}\v{z}i\v{c}ka, and V.~\v{S}ver\'ak, ``On Leray's self-similar solutions of the Navier--Stokes equations,'' \emph{Acta Math.} \textbf{176} (1996), 283--294.
 \bibitem{tsai1998} T.-P.~Tsai, ``On Leray's self-similar solutions of the Navier--Stokes equations satisfying local energy estimates,'' \emph{Arch.\ Ration.\ Mech.\ Anal.} \textbf{143} (1998), 29--51.
 \bibitem{ess2003} L.~Escauriaza, G.~A.~Seregin, and V.~\v{S}ver\'ak, ``$L_{3,\infty}$-solutions of Navier--Stokes equations and backward uniqueness,'' \emph{Russ.\ Math.\ Surv.} \textbf{58} (2003), 211--250.
 \bibitem{fefferman2006} C.~L.~Fefferman, ``Existence and smoothness of the Navier--Stokes equation,'' \emph{The Millennium Prize Problems}, Clay Math.\ Inst., 2006, 57--67.
+\bibitem{rump2006} S.~M.~Rump, ``Verification of positive definiteness,'' \emph{BIT Numer.\ Math.} \textbf{46} (2006), 433--452.
+\bibitem{galdi2011} G.~P.~Galdi, \emph{An Introduction to the Mathematical Theory of the Navier--Stokes Equations: Steady-State Problems}, 2nd ed., Springer, 2011.
+\bibitem{vandenberg2015} J.~B.~van den Berg and J.-P.~Lessard, ``Rigorous numerics in dynamics,'' \emph{Notices Amer.\ Math.\ Soc.} \textbf{62} (2015), 1057--1061.
 \bibitem{tao2016} T.~Tao, ``Finite time blowup for an averaged three-dimensional Navier--Stokes equation,'' \emph{J.\ Amer.\ Math.\ Soc.} \textbf{29} (2016), 601--674.
+\bibitem{nakao2019} M.~T.~Nakao, M.~Plum, and Y.~Watanabe, \emph{Numerical Verification Methods and Computer-Assisted Proofs for Partial Differential Equations}, Springer Ser.\ Comput.\ Math.\ \textbf{53}, Springer, 2019.
+\bibitem{vandenberg2021} J.~B.~van den Berg, M.~Breden, J.-P.~Lessard, and L.~van Veen, ``Spontaneous periodic orbits in the Navier--Stokes flow,'' \emph{J.\ Nonlinear Sci.} \textbf{31} (2021), 41.
 \bibitem{elgindi2021} T.~M.~Elgindi, ``Finite-time singularity formation for $C^{1,\alpha}$ solutions to the incompressible Euler equations on $\mathbb{R}^3$,'' \emph{Ann.\ of Math.} \textbf{194} (2021), 647--727.
 \bibitem{chenhou2025} J.~Chen and T.~Y.~Hou, ``Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data,'' \emph{PNAS} / \emph{Invent.\ Math.} (2023--2025).
 \bibitem{alpogebuckmaster2026} L.~Alp\"oge and T.~Buckmaster, ``Backward discrete self-similar blow-up for unforced 3D Navier--Stokes'' (announced preprint \& CAP program, Nov.\ 2026; under peer review).
