@@ -1,0 +1,96 @@
+{
+  "pillar": "W3a_Complementary_Sector_Saddle_CAP",
+  "lean4_theorem": "Theorem 47 (complementary_sector_eigenpair_and_saddle_cap)",
+  "K_quad_150bit_ub": 2.9573687729280334,
+  "goldstone_separation_proof": {
+    "dx_character": "(-1, -1, +1) and (-1, -1, -1) (s_P = -1 exclusively)",
+    "dy_character": "(-1, -1, +1) and (-1, -1, -1) (s_P = -1 exclusively)",
+    "target_sectors": [
+      "(+1, +1, -1)",
+      "(+1, -1, +1)"
+    ],
+    "Goldstone_projection_norm": 0.0
+  },
+  "certified_saddle_modes": [
+    {
+      "case_id": "sb3_Re_17_4",
+      "character": "(1, 1, -1)",
+      "Re_exact": "17/4",
+      "Re_float": 4.25,
+      "K_cut": 9.5,
+      "d_sector": 471,
+      "u_plus_uncertainty_ru": 3.8141843528885514e-05,
+      "lam_bar": 0.04323298432710654,
+      "lam_cert_interval": [
+        0.04213410602773822,
+        0.04433186262647486
+      ],
+      "lam_cert_lb": 0.04213410602773822,
+      "gamma_schur_ub": 0.17702123921133903,
+      "M_tot_ub": 4.740802091563729,
+      "M_tail_ub": 1.106388792030866,
+      "Z1_ub": 0.0010695201825551947,
+      "Y0_ub": 0.0010862536720045945,
+      "Z2_ub": 9.481604183127457,
+      "r_star_ub": 0.0010988782993683163,
+      "kappa_ub": 0.02190777834263242,
+      "res_tail_ub": 1.152147896985453e-05,
+      "phi_chi_150bit_check": 1.405671255121377e-14,
+      "certified_exponentially_unstable_saddle": true
+    },
+    {
+      "case_id": "sb3_Re_5_1",
+      "character": "(1, 1, -1)",
+      "Re_exact": "5/1",
+      "Re_float": 5.0,
+      "K_cut": 9.5,
+      "d_sector": 471,
+      "u_plus_uncertainty_ru": 0.00026119653690862964,
+      "lam_bar": 0.25667046228096363,
+      "lam_cert_interval": [
+        0.24574957338951228,
+        0.267591351172415
+      ],
+      "lam_cert_lb": 0.24574957338951228,
+      "gamma_schur_ub": 0.2107350910097652,
+      "M_tot_ub": 6.014301160481585,
+      "M_tail_ub": 1.2002411454537465,
+      "Z1_ub": 0.009291547773225639,
+      "Y0_ub": 0.009384815881340146,
+      "Z2_ub": 12.02860232096317,
+      "r_star_ub": 0.010920888891451357,
+      "kappa_ub": 0.27201760670661107,
+      "res_tail_ub": 5.640177061727288e-05,
+      "phi_chi_150bit_check": 1.4946952324739292e-14,
+      "certified_exponentially_unstable_saddle": true
+    },
+    {
+      "case_id": "sb1_Re_5_1",
+      "character": "(1, -1, 1)",
+      "Re_exact": "5/1",
+      "Re_float": 5.0,
+      "K_cut": 9.5,
+      "d_sector": 465,
+      "u_plus_uncertainty_ru": 0.00026119653690862964,
+      "lam_bar": 0.37930881613899825,
+      "lam_cert_interval": [
+        0.3707357117370082,
+        0.3878819205409883
+      ],
+      "lam_cert_lb": 0.3707357117370082,
+      "gamma_schur_ub": 0.22974370840007854,
+      "M_tot_ub": 4.936660882395391,
+      "M_tail_ub": 1.2002411454537465,
+      "Z1_ub": 0.007626691647964984,
+      "Y0_ub": 0.007782049399393248,
+      "Z2_ub": 9.873321764790782,
+      "r_star_ub": 0.008573104401990059,
+      "kappa_ub": 0.1769167282159492,
+      "res_tail_ub": 9.141732257588458e-05,
+      "phi_chi_150bit_check": 7.11465116112964e-15,
+      "certified_exponentially_unstable_saddle": true
+    }
+  ],
+  "two_tier_conclusion": "u_+^* is a certified local exponential Lyapunov attractor inside H_{G16}, yet simultaneously an exponentially unstable saddle in full H^1_sigma(T^3) with strictly positive real growth rates certified across Goldstone-free sectors.",
+  "runtime_seconds": 268.14
+}

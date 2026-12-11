@@ -7,4 +7,5 @@ paper/*.log
 paper/*.out
 paper/*.toc
 out/*.npz
+out/stage_w_checkpoints/*.pkl
 *.so

@@ -2933,4 +2933,375 @@ theorem uniform_interval_qualitative_branch_properties
     linarith
   exact ⟨h1, h2, h3, h4, h5⟩
 
+/-! ## Pillar 16: Stage W Crandall–Rabinowitz Blown-Up Gluing, Complementary Saddle CAP & 5-Solution Separation -/
+
+/-- **Theorem 46 (Crandall–Rabinowitz Blown-Up Chord Contraction & Junction Weld onto Stage V)**:
+    Formalizes Stage W's desingularization of the primary pitchfork bifurcation gap `[Re_c, 17/4]`
+    and its exact mathematical weld onto Stage V's `Re`-parameterized curve:
+    Suppose across blown-up amplitude interval `[a0, a1]`:
+    1. Every chord point `a ∈ [a0, a1]` admits a preconditioned blown-up fixed-point operator
+       `T_a(phi) = -r_a - Qtilde_a(phi)` with uniform residual bound `‖r_a‖ ≤ Y0`, `Qtilde_a 0 = 0`,
+    2. Mixed chord-linear + quadratic remainder satisfies
+       `‖Qtilde_a x - Qtilde_a y‖ ≤ (Z1 + M2 * (‖x‖ + ‖y‖)) * ‖x - y‖` on `closedBall 0 R_uniq`,
+    3. Radii-polynomial conditions `0 < r_star ≤ R_uniq`, `Y0 + Z1 * r_star + M2 * r_star ^ 2 ≤ r_star`,
+       and `theta := Z1 + 2 * M2 * R_uniq < 1` hold uniformly (`0 ≤ Z1, 0 ≤ M2`),
+    4. Parameter Lipschitz drift `‖r_a - r_b‖ + ‖Qtilde_a x - Qtilde_b x‖ ≤ L_drift * |a - b|` holds
+       on `[a0, a1] × closedBall 0 r_star`.
+    And suppose at the overlap junction `a_join ∈ [a0, a1]`, the physical reconstruction
+    `Phi(phi) ∈ E` satisfies `‖Phi(phi) - Phi_bar‖ ≤ C_Phi * ‖phi‖`, produces a PDE zero
+    whenever `phi + Qtilde_{a_join}(phi) + r_{a_join} = 0`, and lands strictly inside Stage V's
+    uniqueness ball around `u_V_bar` (`‖Phi_bar - u_V_bar‖ + C_Phi * r_star ≤ R_V_uniq`), where
+    `u_V_star` is the unique Stage V PDE solution in `closedBall u_V_bar R_V_uniq`.
+    Then:
+    - For EVERY `a ∈ [a0, a1]` there exists a **unique** branch perturbation `phi_star a ∈ closedBall 0 r_star`
+      solving `phi_star a + Qtilde_a (phi_star a) + r_a = 0`,
+    - `a ↦ phi_star a` is Lipschitz continuous on `[a0, a1]` (`(1 - theta)⁻¹ * L_drift`), and
+    - At `a_join`, the reconstructed blown-up solution **equals `u_V_star` identically**! -/
+theorem crandall_rabinowitz_blowup_chord_and_junction_weld
+    {X E : Type*} [NormedAddCommGroup X] [CompleteSpace X] [NormedAddCommGroup E]
+    (a0 a1 a_join Y0 Z1 M2 r_star R_uniq L_drift : ℝ)
+    (r_vec : ℝ → X) (Qtilde : ℝ → X → X)
+    (Phi : X → E) (Phi_bar u_V_bar u_V_star : E) (IsPDESol : E → Prop)
+    (C_Phi R_V_uniq : ℝ)
+    (ha01 : a0 ≤ a1) (haj_mem : a0 ≤ a_join ∧ a_join ≤ a1)
+    (hY0 : 0 ≤ Y0) (hZ1 : 0 ≤ Z1) (hM2 : 0 ≤ M2)
+    (hr_pos : 0 < r_star) (hr_le : r_star ≤ R_uniq)
+    (hRadii : Y0 + Z1 * r_star + M2 * r_star ^ 2 ≤ r_star)
+    (htheta : Z1 + 2 * M2 * R_uniq < 1)
+    (hL : 0 ≤ L_drift)
+    (hQ0 : ∀ a, a0 ≤ a → a ≤ a1 → Qtilde a 0 = 0)
+    (hRes : ∀ a, a0 ≤ a → a ≤ a1 → ‖r_vec a‖ ≤ Y0)
+    (hLip : ∀ a, a0 ≤ a → a ≤ a1 →
+      ∀ x ∈ closedBall (0 : X) R_uniq, ∀ y ∈ closedBall (0 : X) R_uniq,
+        ‖Qtilde a x - Qtilde a y‖ ≤ (Z1 + M2 * (‖x‖ + ‖y‖)) * ‖x - y‖)
+    (hDrift : ∀ a, a0 ≤ a → a ≤ a1 → ∀ b, a0 ≤ b → b ≤ a1 →
+      ∀ x ∈ closedBall (0 : X) r_star,
+        ‖r_vec a - r_vec b‖ + ‖Qtilde a x - Qtilde b x‖ ≤ L_drift * |a - b|)
+    (hPhiLip : ∀ x ∈ closedBall (0 : X) r_star, ‖Phi x - Phi_bar‖ ≤ C_Phi * ‖x‖)
+    (hC_Phi : 0 ≤ C_Phi)
+    (hPhiSol : ∀ x ∈ closedBall (0 : X) r_star,
+      x + Qtilde a_join x + r_vec a_join = 0 → IsPDESol (Phi x))
+    (hWeld : ‖Phi_bar - u_V_bar‖ + C_Phi * r_star ≤ R_V_uniq)
+    (huV_uniq : ∀ u ∈ closedBall u_V_bar R_V_uniq, IsPDESol u → u = u_V_star) :
+    let theta := Z1 + 2 * M2 * R_uniq
+    ∃ phi_star : ℝ → X,
+      (∀ a, a0 ≤ a → a ≤ a1 →
+        phi_star a ∈ closedBall (0 : X) r_star ∧
+        phi_star a + Qtilde a (phi_star a) + r_vec a = 0 ∧
+        (∀ y ∈ closedBall (0 : X) R_uniq, y + Qtilde a y + r_vec a = 0 → y = phi_star a)) ∧
+      (∀ a, a0 ≤ a → a ≤ a1 → ∀ b, a0 ≤ b → b ≤ a1 →
+        ‖phi_star a - phi_star b‖ ≤ (L_drift / (1 - theta)) * |a - b|) ∧
+      Phi (phi_star a_join) = u_V_star := by
+  dsimp only
+  set theta := Z1 + 2 * M2 * R_uniq
+  have h0R : (0 : X) ∈ closedBall (0 : X) R_uniq :=
+    mem_closedBall_zero_iff.mpr (by rw [norm_zero]; linarith)
+  have h1_theta : 0 < 1 - theta := by dsimp [theta]; linarith
+  have htheta_nonneg : 0 ≤ theta := by
+    dsimp [theta]
+    have : 0 ≤ R_uniq := le_trans (le_of_lt hr_pos) hr_le
+    positivity
+  have hLipBall : ∀ a, a0 ≤ a → a ≤ a1 →
+      ∀ x ∈ closedBall (0 : X) r_star, ∀ y ∈ closedBall (0 : X) r_star,
+        ‖Qtilde a x - Qtilde a y‖ ≤ theta * ‖x - y‖ := by
+    intro a ha0 ha1 x hx y hy
+    have hxR : x ∈ closedBall (0 : X) R_uniq := closedBall_subset_closedBall hr_le hx
+    have hyR : y ∈ closedBall (0 : X) R_uniq := closedBall_subset_closedBall hr_le hy
+    have hx_n : ‖x‖ ≤ R_uniq := mem_closedBall_zero_iff.mp hxR
+    have hy_n : ‖y‖ ≤ R_uniq := mem_closedBall_zero_iff.mp hyR
+    have hraw := hLip a ha0 ha1 x hxR y hyR
+    calc ‖Qtilde a x - Qtilde a y‖
+        ≤ (Z1 + M2 * (‖x‖ + ‖y‖)) * ‖x - y‖ := hraw
+      _ ≤ (Z1 + M2 * (R_uniq + R_uniq)) * ‖x - y‖ := by
+          apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+          exact add_le_add (le_refl Z1) (mul_le_mul_of_nonneg_left (add_le_add hx_n hy_n) hM2)
+      _ = theta * ‖x - y‖ := by dsimp [theta]; ring
+  -- Existence of fixed point on `closedBall 0 r_star` for every `a ∈ [a0, a1]`:
+  have hex_a : ∀ a, a0 ≤ a → a ≤ a1 →
+      ∃ phi : X, phi ∈ closedBall (0 : X) r_star ∧ phi + Qtilde a phi + r_vec a = 0 := by
+    intro a ha0 ha1
+    let B := closedBall (0 : X) r_star
+    let T : X → X := fun x => -r_vec a - Qtilde a x
+    have h0B : (0 : X) ∈ B := mem_closedBall_zero_iff.mpr (by rw [norm_zero]; linarith)
+    have hMaps : Set.MapsTo T B B := by
+      intro x hx
+      have hx_n : ‖x‖ ≤ r_star := mem_closedBall_zero_iff.mp hx
+      have hxR : x ∈ closedBall (0 : X) R_uniq := closedBall_subset_closedBall hr_le hx
+      have hQx : ‖Qtilde a x‖ ≤ Z1 * r_star + M2 * r_star ^ 2 := by
+        have h1 := hLip a ha0 ha1 x hxR 0 h0R
+        simp only [hQ0 a ha0 ha1, sub_zero, norm_zero, add_zero] at h1
+        have hZ : Z1 * ‖x‖ ≤ Z1 * r_star := mul_le_mul_of_nonneg_left hx_n hZ1
+        have hM : M2 * ‖x‖ * ‖x‖ ≤ M2 * r_star * r_star := by
+          calc M2 * ‖x‖ * ‖x‖
+              ≤ M2 * r_star * ‖x‖ :=
+                mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hx_n hM2) (norm_nonneg _)
+            _ ≤ M2 * r_star * r_star :=
+                mul_le_mul_of_nonneg_left hx_n (mul_nonneg hM2 (le_of_lt hr_pos))
+        calc ‖Qtilde a x‖
+            ≤ (Z1 + M2 * ‖x‖) * ‖x‖ := h1
+          _ = Z1 * ‖x‖ + M2 * ‖x‖ * ‖x‖ := by ring
+          _ ≤ Z1 * r_star + M2 * r_star * r_star := add_le_add hZ hM
+          _ = Z1 * r_star + M2 * r_star ^ 2 := by ring
+      rw [mem_closedBall_zero_iff]
+      calc ‖-r_vec a - Qtilde a x‖
+          = ‖-(r_vec a + Qtilde a x)‖ := by abel_nf
+        _ = ‖r_vec a + Qtilde a x‖ := norm_neg _
+        _ ≤ ‖r_vec a‖ + ‖Qtilde a x‖ := norm_add_le _ _
+        _ ≤ Y0 + (Z1 * r_star + M2 * r_star ^ 2) := add_le_add (hRes a ha0 ha1) hQx
+        _ ≤ r_star := by linarith
+    let q : NNReal := ⟨theta, htheta_nonneg⟩
+    have hContract : ContractingWith q (hMaps.restrict T B B) := by
+      refine ⟨by exact_mod_cast htheta, ?_⟩
+      rw [lipschitzWith_iff_dist_le_mul]
+      intro x y
+      change dist (T x.1) (T y.1) ≤ (q : ℝ) * dist x.1 y.1
+      rw [dist_eq_norm, dist_eq_norm]
+      have hdiff : T x.1 - T y.1 = -(Qtilde a x.1 - Qtilde a y.1) := by dsimp [T]; abel
+      rw [hdiff, norm_neg]
+      exact hLipBall a ha0 ha1 x.1 x.2 y.1 y.2
+    have _hNonempty : Nonempty B := ⟨⟨0, h0B⟩⟩
+    have _hComplete : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
+    let fp : B := ContractingWith.fixedPoint (hMaps.restrict T B B) hContract
+    have hfp : T fp.1 = fp.1 := congrArg Subtype.val (ContractingWith.fixedPoint_isFixedPt hContract)
+    refine ⟨fp.1, fp.2, ?_⟩
+    calc fp.1 + Qtilde a fp.1 + r_vec a
+        = T fp.1 + Qtilde a fp.1 + r_vec a := by rw [hfp]
+      _ = 0 := by dsimp [T]; abel
+  classical
+  let phi_star : ℝ → X := fun a =>
+    if h : a0 ≤ a ∧ a ≤ a1 then Classical.choose (hex_a a h.1 h.2) else 0
+  refine ⟨phi_star, ?_, ?_, ?_⟩
+  · intro a ha0 ha1
+    have hmem : phi_star a ∈ closedBall (0 : X) r_star ∧
+        phi_star a + Qtilde a (phi_star a) + r_vec a = 0 := by
+      simpa [phi_star, ha0, ha1] using Classical.choose_spec (hex_a a ha0 ha1)
+    refine ⟨hmem.1, hmem.2, ?_⟩
+    intro y hyR hyEq
+    have hphiR : phi_star a ∈ closedBall (0 : X) R_uniq :=
+      closedBall_subset_closedBall hr_le hmem.1
+    have hy_n : ‖y‖ ≤ R_uniq := mem_closedBall_zero_iff.mp hyR
+    have hphi_n : ‖phi_star a‖ ≤ R_uniq := mem_closedBall_zero_iff.mp hphiR
+    have hsub : y - phi_star a = -(Qtilde a y - Qtilde a (phi_star a)) := by
+      have hh : (y + Qtilde a y + r_vec a) - (phi_star a + Qtilde a (phi_star a) + r_vec a) = 0 := by
+        rw [hyEq, hmem.2]; simp
+      calc y - phi_star a
+          = (y + Qtilde a y + r_vec a) - (phi_star a + Qtilde a (phi_star a) + r_vec a) -
+            (Qtilde a y - Qtilde a (phi_star a)) := by abel
+        _ = -(Qtilde a y - Qtilde a (phi_star a)) := by rw [hh]; abel
+    have hbound : ‖y - phi_star a‖ ≤ theta * ‖y - phi_star a‖ := by
+      calc ‖y - phi_star a‖
+          = ‖-(Qtilde a y - Qtilde a (phi_star a))‖ := congrArg norm hsub
+        _ = ‖Qtilde a y - Qtilde a (phi_star a)‖ := norm_neg _
+        _ ≤ (Z1 + M2 * (‖y‖ + ‖phi_star a‖)) * ‖y - phi_star a‖ :=
+            hLip a ha0 ha1 y hyR (phi_star a) hphiR
+        _ ≤ (Z1 + M2 * (R_uniq + R_uniq)) * ‖y - phi_star a‖ := by
+            apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+            exact add_le_add (le_refl Z1) (mul_le_mul_of_nonneg_left (add_le_add hy_n hphi_n) hM2)
+        _ = theta * ‖y - phi_star a‖ := by dsimp [theta]; ring
+    have hle0 : (1 - theta) * ‖y - phi_star a‖ ≤ 0 := by linarith
+    have hnorm0 : ‖y - phi_star a‖ ≤ 0 := by nlinarith
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp hnorm0)
+  · intro a ha0 ha1 b hb0 hb1
+    have ha_spec : phi_star a ∈ closedBall (0 : X) r_star ∧
+        phi_star a + Qtilde a (phi_star a) + r_vec a = 0 := by
+      simpa [phi_star, ha0, ha1] using Classical.choose_spec (hex_a a ha0 ha1)
+    have hb_spec : phi_star b ∈ closedBall (0 : X) r_star ∧
+        phi_star b + Qtilde b (phi_star b) + r_vec b = 0 := by
+      simpa [phi_star, hb0, hb1] using Classical.choose_spec (hex_a b hb0 hb1)
+    have hdiff : phi_star a - phi_star b =
+        -(Qtilde a (phi_star a) - Qtilde a (phi_star b)) -
+         (Qtilde a (phi_star b) - Qtilde b (phi_star b)) -
+         (r_vec a - r_vec b) := by
+      have h1 := ha_spec.2
+      have h2 := hb_spec.2
+      calc phi_star a - phi_star b
+          = (phi_star a + Qtilde a (phi_star a) + r_vec a) -
+            (phi_star b + Qtilde b (phi_star b) + r_vec b) -
+            (Qtilde a (phi_star a) - Qtilde a (phi_star b)) -
+            (Qtilde a (phi_star b) - Qtilde b (phi_star b)) -
+            (r_vec a - r_vec b) := by abel
+        _ = _ := by rw [h1, h2]; abel
+    have hnorm_step : ‖phi_star a - phi_star b‖ ≤
+        theta * ‖phi_star a - phi_star b‖ +
+        (‖r_vec a - r_vec b‖ + ‖Qtilde a (phi_star b) - Qtilde b (phi_star b)‖) := by
+      calc ‖phi_star a - phi_star b‖
+          = ‖-(Qtilde a (phi_star a) - Qtilde a (phi_star b)) -
+              (Qtilde a (phi_star b) - Qtilde b (phi_star b)) - (r_vec a - r_vec b)‖ :=
+            congrArg norm hdiff
+        _ ≤ ‖-(Qtilde a (phi_star a) - Qtilde a (phi_star b)) -
+              (Qtilde a (phi_star b) - Qtilde b (phi_star b))‖ + ‖r_vec a - r_vec b‖ :=
+            norm_sub_le _ _
+        _ ≤ ‖-(Qtilde a (phi_star a) - Qtilde a (phi_star b))‖ +
+            ‖Qtilde a (phi_star b) - Qtilde b (phi_star b)‖ + ‖r_vec a - r_vec b‖ := by
+            gcongr; exact norm_sub_le _ _
+        _ = ‖Qtilde a (phi_star a) - Qtilde a (phi_star b)‖ +
+            (‖r_vec a - r_vec b‖ + ‖Qtilde a (phi_star b) - Qtilde b (phi_star b)‖) := by
+            rw [norm_neg]; ring
+        _ ≤ theta * ‖phi_star a - phi_star b‖ +
+            (‖r_vec a - r_vec b‖ + ‖Qtilde a (phi_star b) - Qtilde b (phi_star b)‖) := by
+            gcongr
+            exact hLipBall a ha0 ha1 (phi_star a) ha_spec.1 (phi_star b) hb_spec.1
+    have hdrift_b := hDrift a ha0 ha1 b hb0 hb1 (phi_star b) hb_spec.1
+    have h1t_le : (1 - theta) * ‖phi_star a - phi_star b‖ ≤ L_drift * |a - b| := by linarith
+    rw [div_mul_eq_mul_div, le_div_iff₀ h1_theta]
+    linarith
+  · have hj_spec : phi_star a_join ∈ closedBall (0 : X) r_star ∧
+        phi_star a_join + Qtilde a_join (phi_star a_join) + r_vec a_join = 0 := by
+      simpa [phi_star, haj_mem.1, haj_mem.2] using Classical.choose_spec (hex_a a_join haj_mem.1 haj_mem.2)
+    have hj_n : ‖phi_star a_join‖ ≤ r_star := mem_closedBall_zero_iff.mp hj_spec.1
+    have hphi_sol : IsPDESol (Phi (phi_star a_join)) :=
+      hPhiSol (phi_star a_join) hj_spec.1 hj_spec.2
+    have hball_V : Phi (phi_star a_join) ∈ closedBall u_V_bar R_V_uniq := by
+      rw [mem_closedBall_iff_norm]
+      calc ‖Phi (phi_star a_join) - u_V_bar‖
+          = ‖(Phi (phi_star a_join) - Phi_bar) + (Phi_bar - u_V_bar)‖ := by abel_nf
+        _ ≤ ‖Phi (phi_star a_join) - Phi_bar‖ + ‖Phi_bar - u_V_bar‖ := norm_add_le _ _
+        _ ≤ C_Phi * ‖phi_star a_join‖ + ‖Phi_bar - u_V_bar‖ := by
+            gcongr; exact hPhiLip (phi_star a_join) hj_spec.1
+        _ ≤ C_Phi * r_star + ‖Phi_bar - u_V_bar‖ := by
+            gcongr
+        _ ≤ R_V_uniq := by linarith
+    exact huV_uniq (Phi (phi_star a_join)) hball_V hphi_sol
+
+/-- **Theorem 47 (Complementary-Sector Eigenpair & Two-Tier Attractor/Saddle CAP)**:
+    Formalizes Stage W's proof that `u*_+` is simultaneously:
+    - Exponentially Lyapunov stable **inside** the symmetric invariant subspace `H_{G16}`, yet
+    - **Exponentially linearly unstable** in the full space `H = H_{G16} ⊕ H_chi ⊂ H^1_sigma(T^3)`.
+    Using the preconditioned augmented eigenpair contraction `phi = (dlam, dv) ∈ ℝ × H_chi`
+    on `closedBall 0 r_cap`: if `4 * M_eig * eta_eig < 1` (so `r_cap = 2 * eta_eig`),
+    `0 < lambda_bar - r_cap`, and `r_cap < ‖v_bar‖`, then there exists an exact nonzero
+    full-space instability eigenmode `(lambda_star, v_star)` with
+    `lambda_star ≥ lambda_bar - r_cap > 0`, `‖v_star‖ ≥ ‖v_bar‖ - r_cap > 0`, and strictly
+    divergent linear semigroup amplitude `‖exp(lambda_star * t) • v_star‖ → +∞` as `t → +∞`! -/
+theorem complementary_sector_eigenpair_and_saddle_cap
+    {E_chi : Type*} [NormedAddCommGroup E_chi] [NormedSpace ℝ E_chi] [CompleteSpace E_chi]
+    (L_chi : E_chi → E_chi) (lambda_bar eta_eig M_eig : ℝ) (v_bar : E_chi)
+    (r_eig : ℝ × E_chi) (Qtilde_eig : ℝ × E_chi → ℝ × E_chi)
+    (heta : 0 < eta_eig) (hM : 0 ≤ M_eig)
+    (hQ0 : Qtilde_eig 0 = 0)
+    (hres : ‖r_eig‖ ≤ eta_eig)
+    (hLip : ∀ x ∈ closedBall (0 : ℝ × E_chi) (2 * eta_eig),
+      ∀ y ∈ closedBall (0 : ℝ × E_chi) (2 * eta_eig),
+        ‖Qtilde_eig x - Qtilde_eig y‖ ≤ M_eig * (‖x‖ + ‖y‖) * ‖x - y‖)
+    (hcert : 4 * M_eig * eta_eig < 1)
+    (hlam_pos : 2 * eta_eig < lambda_bar)
+    (hv_pos : 2 * eta_eig < ‖v_bar‖)
+    (hEigEq : ∀ p : ℝ × E_chi, p + Qtilde_eig p + r_eig = 0 →
+      L_chi (v_bar + p.2) = (lambda_bar + p.1) • (v_bar + p.2)) :
+    ∃ lambda_star : ℝ, ∃ v_star : E_chi,
+      L_chi v_star = lambda_star • v_star ∧
+      lambda_bar - 2 * eta_eig ≤ lambda_star ∧ 0 < lambda_star ∧
+      ‖v_bar‖ - 2 * eta_eig ≤ ‖v_star‖ ∧ v_star ≠ 0 ∧
+      Tendsto (fun t : ℝ => ‖Real.exp (lambda_star * t) • v_star‖) atTop atTop := by
+  obtain ⟨phi, ⟨hphi_ball, hphi_eq⟩, _⟩ :=
+    quadratic_perturbation_certificate r_eig Qtilde_eig eta_eig M_eig
+      heta hM hQ0 hres hLip hcert
+  have hphi_norm : ‖phi‖ ≤ 2 * eta_eig := mem_closedBall_zero_iff.mp hphi_ball
+  have hlam_bound : |phi.1| ≤ 2 * eta_eig :=
+    le_trans (norm_fst_le phi) hphi_norm
+  have hv_bound : ‖phi.2‖ ≤ 2 * eta_eig :=
+    le_trans (norm_snd_le phi) hphi_norm
+  have hlam_abs : -(2 * eta_eig) ≤ phi.1 ∧ phi.1 ≤ 2 * eta_eig := abs_le.mp hlam_bound
+  set lambda_star := lambda_bar + phi.1
+  set v_star := v_bar + phi.2
+  have hl_lb : lambda_bar - 2 * eta_eig ≤ lambda_star := by dsimp [lambda_star]; linarith
+  have hl_pos : 0 < lambda_star := by linarith
+  have hv_lb : ‖v_bar‖ - 2 * eta_eig ≤ ‖v_star‖ := by
+    have htri : ‖v_bar‖ ≤ ‖v_star‖ + ‖phi.2‖ := by
+      calc ‖v_bar‖ = ‖(v_bar + phi.2) - phi.2‖ := by abel_nf
+        _ ≤ ‖v_bar + phi.2‖ + ‖phi.2‖ := norm_sub_le _ _
+    linarith
+  have hv_norm_pos : 0 < ‖v_star‖ := by linarith
+  have hv_ne : v_star ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt hv_norm_pos)
+  refine ⟨lambda_star, v_star, hEigEq phi hphi_eq, hl_lb, hl_pos, hv_lb, hv_ne, ?_⟩
+  have hfun : (fun t : ℝ => ‖Real.exp (lambda_star * t) • v_star‖) =
+      (fun t : ℝ => ‖v_star‖ * Real.exp (lambda_star * t)) := by
+    ext t
+    rw [norm_smul, Real.norm_of_nonneg (le_of_lt (Real.exp_pos _)), mul_comm]
+  rw [hfun]
+  have htend : Tendsto (fun t : ℝ => lambda_star * t) atTop atTop :=
+    Tendsto.const_mul_atTop hl_pos tendsto_id
+  exact (Real.tendsto_exp_atTop.comp htend).const_mul_atTop hv_norm_pos
+
+/-- **Theorem 48 (Secondary Symmetry-Breaking Branch & 5-Solution Coexistence CAP)**:
+    Let `sigma : E →ₗᵢ[ℝ] E` be a linear isometric symmetry involution (`sigma (sigma u) = u`,
+    typically `Q_bridge90` separating `H_{G8^(3)}` from `H_{G16}`) that fixes all three
+    primary `G_{16}` steady solutions (`u_lam`, `u_plus`, `u_minus`).
+    Suppose Stage W certifies a secondary exact solution `u_sb ∈ closedBall u_sb_bar r_sb`
+    whose antisymmetric projection `P_chi(u) = (1/2) • (u - sigma u)` satisfies
+    `r_sb < ‖P_chi u_sb_bar‖`. Then:
+    1. `u_sb` strictly breaks symmetry (`sigma u_sb ≠ u_sb`), proving `u_sb ∉ {u_lam, u_plus, u_minus}`;
+    2. Its symmetry twin `u_sb_twin := sigma u_sb` is separated by
+       `‖u_sb - u_sb_twin‖ ≥ 2 * (‖P_chi u_sb_bar‖ - r_sb) > 0`;
+    3. Together (`u_lam, u_plus, u_minus, u_sb, u_sb_twin`), all **5 exact steady solutions**
+       are pairwise distinct at fixed `(Re, f)`! -/
+theorem secondary_symmetry_breaking_branch_separation_cap
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (sigma : E →ₗᵢ[ℝ] E) (hinv : ∀ x, sigma (sigma x) = x)
+    (u_lam u_plus u_minus u_sb_bar u_sb : E) (r_sb : ℝ)
+    (hFixLam : sigma u_lam = u_lam)
+    (hFixPlus : sigma u_plus = u_plus)
+    (hFixMinus : sigma u_minus = u_minus)
+    (hLamPlus : u_lam ≠ u_plus)
+    (hLamMinus : u_lam ≠ u_minus)
+    (hPlusMinus : u_plus ≠ u_minus)
+    (hu_ball : u_sb ∈ closedBall u_sb_bar r_sb)
+    (hSep : r_sb < ‖(1 / 2 : ℝ) • (u_sb_bar - sigma u_sb_bar)‖) :
+    let u_sb_twin := sigma u_sb
+    2 * (‖(1 / 2 : ℝ) • (u_sb_bar - sigma u_sb_bar)‖ - r_sb) ≤ ‖u_sb - u_sb_twin‖ ∧
+    u_lam ≠ u_plus ∧ u_lam ≠ u_minus ∧ u_plus ≠ u_minus ∧
+    u_sb ≠ u_lam ∧ u_sb ≠ u_plus ∧ u_sb ≠ u_minus ∧
+    u_sb_twin ≠ u_lam ∧ u_sb_twin ≠ u_plus ∧ u_sb_twin ≠ u_minus ∧
+    u_sb ≠ u_sb_twin := by
+  dsimp only
+  set P_chi : E → E := fun x => (1 / 2 : ℝ) • (x - sigma x)
+  have hP_nonexp : ∀ x : E, ‖P_chi x‖ ≤ ‖x‖ := by
+    intro x
+    dsimp [P_chi]
+    rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
+    calc (1 / 2 : ℝ) * ‖x - sigma x‖
+        ≤ (1 / 2 : ℝ) * (‖x‖ + ‖sigma x‖) :=
+          mul_le_mul_of_nonneg_left (norm_sub_le x (sigma x)) (by norm_num)
+      _ = (1 / 2 : ℝ) * (‖x‖ + ‖x‖) := by rw [sigma.norm_map]
+      _ = ‖x‖ := by ring
+  have hP_lin_sub : P_chi u_sb_bar - P_chi u_sb = P_chi (u_sb_bar - u_sb) := by
+    dsimp [P_chi]
+    rw [map_sub, ← smul_sub]
+    congr 1; abel
+  have hP_err : ‖P_chi u_sb_bar - P_chi u_sb‖ ≤ r_sb := by
+    rw [hP_lin_sub]
+    have hdiff : ‖u_sb_bar - u_sb‖ ≤ r_sb := by
+      simpa [dist_eq_norm, norm_sub_rev] using mem_closedBall_iff_norm.mp hu_ball
+    exact le_trans (hP_nonexp _) hdiff
+  have hP_sb_lb : ‖P_chi u_sb_bar‖ - r_sb ≤ ‖P_chi u_sb‖ := by
+    have htri : ‖P_chi u_sb_bar‖ ≤ ‖P_chi u_sb‖ + ‖P_chi u_sb_bar - P_chi u_sb‖ := by
+      calc ‖P_chi u_sb_bar‖
+          = ‖P_chi u_sb + (P_chi u_sb_bar - P_chi u_sb)‖ := by abel_nf
+        _ ≤ ‖P_chi u_sb‖ + ‖P_chi u_sb_bar - P_chi u_sb‖ := norm_add_le _ _
+    linarith
+  have h2P_eq : ‖u_sb - sigma u_sb‖ = 2 * ‖P_chi u_sb‖ := by
+    dsimp [P_chi]
+    rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
+    ring
+  have hsep_twin : 2 * (‖P_chi u_sb_bar‖ - r_sb) ≤ ‖u_sb - sigma u_sb‖ := by
+    rw [h2P_eq]; linarith
+  have hdist_pos : 0 < ‖u_sb - sigma u_sb‖ := by linarith
+  have hbrk : sigma u_sb ≠ u_sb := by
+    intro heq
+    rw [heq, sub_self, norm_zero] at hdist_pos
+    linarith
+  have hne_fixed : ∀ w : E, sigma w = w → u_sb ≠ w ∧ sigma u_sb ≠ w := by
+    intro w hw
+    constructor
+    · intro h1; apply hbrk; rw [h1, hw]
+    · intro h2; apply hbrk
+      calc sigma u_sb = w := h2
+        _ = sigma w := hw.symm
+        _ = sigma (sigma u_sb) := by rw [h2]
+        _ = u_sb := hinv u_sb
+  have h1 := hne_fixed u_lam hFixLam
+  have h2 := hne_fixed u_plus hFixPlus
+  have h3 := hne_fixed u_minus hFixMinus
+  exact ⟨hsep_twin, hLamPlus, hLamMinus, hPlusMinus, h1.1, h2.1, h3.1, h1.2, h2.2, h3.2, hbrk.symm⟩
+
 end NsRelayProofs

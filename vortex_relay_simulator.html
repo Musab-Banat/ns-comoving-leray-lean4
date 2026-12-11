@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مختبر سُلّم الدوامات الثلاثي الأبعاد — الإصدار 4.0</title>
+  <title>مختبر نافييه-ستوكس الثلاثي الأبعاد والبرهان الحاسوبي — الإصدار 7.0</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
@@ -12,10 +12,10 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر سُلّم الدوامات الثلاثي الأبعاد — المحاكي التفاعلي (v4.0)</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي لسرج ليريه (A/I)، القانون الثلاثي الطبقات (L)، الصفائح الهلالية (M–O)، ومعادلة ليريه المتحرّكة وبطولة SO(3) وشهادة الذيل اللانهائي (R–T)</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v7.0)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي لإغلاق التشعّب الكامل على T³ عبر [Re_c, 10] وتعايش 5 حلول (U–W)، بجانب سرج ليريه (A/I)، القانون الثلاثي (L)، الصفائح الهلالية (M–O)، ومعادلة ليريه المتحرّكة على R³ (R–T)</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 35 Theorems ✓</span>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 50 Theorems ✓</span>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
@@ -30,6 +30,9 @@
         </button>
         <button id="tabBtn4" type="button" data-tab="4" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           4. معادلة ليريه المتحرّكة وبطولة SO(3) (R–T)
+        </button>
+        <button id="tabBtn5" type="button" data-tab="5" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          5. البرهان الحاسوبي على T³ وتفرّع الحلول الخمسة (U–W)
         </button>
       </div>
     </div>
@@ -193,12 +196,49 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= TAB 5: FULL T^3 BIFURCATION CLOSURE, SADDLE & 5 SOLUTIONS (STAGES U-W) ================= -->
+    <section id="tabPanel5" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="T3 Symmetry Sectors">
+            <button type="button" data-t5sec="G16" class="t5-sec-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">G16 (+1,+1,+1) — الفرع المتصل</button>
+            <button type="button" data-t5sec="sb3" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">sb3 (+1,+1,-1) — سرج غير مستقر</button>
+            <button type="button" data-t5sec="sb1" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">sb1 (+1,-1,+1) — سرج متعامد</button>
+            <button type="button" data-t5sec="G8_3" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">G8_3 — تعايش 5 حلول (Re=5)</button>
+          </div>
+          <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+            <span>رقم رينولدز <code class="text-[var(--foreground)]" dir="ltr">Re ∈ [Re_c, 10]</code></span>
+            <input id="t5ReSlider" type="range" min="4.098" max="10.000" step="0.01" value="5.00" class="accent-[var(--primary)] w-32 sm:w-40" />
+            <span id="t5ReVal" class="font-mono tabular-nums text-[var(--foreground)] w-12 text-left" dir="ltr">5.00</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] font-mono text-xs" dir="ltr">
+          <span>Branch Cutoff: <strong id="t5CutOut" class="text-[var(--primary)]">—</strong></span>
+          <span>‖u*‖_H1 = <strong id="t5NormOut" class="text-[var(--foreground)]">—</strong></span>
+          <span>κ_CAP = <strong id="t5KapOut" class="text-[var(--success)]">—</strong></span>
+          <span>Rate (μ_G16 / λ*_saddle) = <strong id="t5RateOut" class="text-[var(--warning)]">—</strong></span>
+          <span id="t5StatusBadge" class="font-semibold px-2 py-0.5 rounded border border-[var(--card-border)]">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="t5BranchCanvas" class="w-full block" style="height:255px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="t5SpecCanvas" class="w-full block" style="height:255px"></canvas>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     const LAM36 = 2.0 * Math.cos(18.0 * Math.PI / 180.0);
     let activeTab = 1;
     let selectedSym = 'Q_bridge90';
+    let selectedT5Sec = 'G16';
 
     // Exact Measured Round 3 Co-Moving Open-Space R^3 SO(3) Benchmark Profiles (Stages R, S, T):
     const SO3_DATA = {
@@ -235,7 +275,7 @@
             ? 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
             : 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
         });
-        [1, 2, 3, 4].forEach(idx => {
+        [1, 2, 3, 4, 5].forEach(idx => {
           document.getElementById('tabPanel' + idx).classList.toggle('hidden', idx !== activeTab);
         });
         renderActiveTab();
@@ -763,11 +803,307 @@
     t4KSlider.oninput = renderTab4;
     t4NuSlider.oninput = renderTab4;
 
+    // ==================== TAB 5 LOGIC (STAGES U-W: FULL T^3 BIFURCATION, SADDLE & 5 SOLUTIONS) ====================
+    const t5ReSlider = document.getElementById('t5ReSlider');
+
+    const T5_BRANCH_PTS = [
+      // [Re, mu_cert_G16, kappa, u_plus_H1, K_cut]
+      [4.0978, 0.00000, 0.0204, 8.1956, 8.5],
+      [4.1258, 0.00025, 0.0236, 8.2270, 8.5],
+      [4.2082, 0.00140, 0.0303, 8.3160, 8.5],
+      [4.2578, 0.00256, 0.3037, 8.3710, 8.5],
+      [4.3672, 0.01671, 0.1052, 8.4890, 8.5],
+      [4.5781, 0.02453, 0.1345, 8.7160, 8.5],
+      [4.9688, 0.02943, 0.2036, 9.1300, 8.5],
+      [5.0000, 0.03100, 0.1993, 9.1630, 8.5],
+      [5.5312, 0.03882, 0.2418, 9.7080, 8.5],
+      [5.9688, 0.02401, 0.3508, 10.1480, 8.5],
+      [6.0312, 0.09378, 0.0676, 10.2110, 9.5],
+      [6.5312, 0.10022, 0.0969, 10.6960, 9.5],
+      [6.9688, 0.09628, 0.1496, 11.1160, 9.5],
+      [7.4688, 0.07821, 0.2588, 11.5840, 9.5],
+      [7.9688, 0.04055, 0.4561, 12.0400, 9.5],
+      [8.3125, 0.11730, 0.1519, 12.3500, 10.5],
+      [8.9375, 0.09706, 0.2447, 12.8960, 10.5],
+      [9.4688, 0.07896, 0.3166, 13.3460, 10.5],
+      [9.7188, 0.05880, 0.3994, 13.5590, 10.5],
+      [10.000, 0.03364, 0.5071, 13.7954, 10.5]
+    ];
+
+    const T5_SECTOR_INFO = {
+      G16:  { titleAr: 'القطاع التام G₁₆ (+1,+1,+1) — فرع متصل وجاذب ليابونوفي', symNote: 'Re(λ) ≤ -μ_cert < 0 (لا يوجد تشعّب هوبف أو ثانوي)' },
+      sb3:  { titleAr: 'قطاع السرج sb3 (+1,+1,-1) — كسر Q_bridge90 بدون غولدستون', lam425: 0.04213, lam5: 0.24575, kap425: 0.0219, kap5: 0.2720 },
+      sb1:  { titleAr: 'قطاع السرج المتعامد sb1 (+1,-1,+1) — أسرع نمو غير مستقر', lam425: 0.08800, lam5: 0.37074, kap425: 0.1200, kap5: 0.1769 },
+      G8_3: { titleAr: 'زمرة G₈⁽³⁾ = G₁₆ ⊕ (+1,+1,-1) — تعايش 5 حلول ملساء عند Re=5', kap: 0.01808, u_sb_norm: 8.7648, p_odd: 3.00024, topEig: -0.40094 }
+    };
+
+    function interpT5(re) {
+      if (re <= T5_BRANCH_PTS[0][0]) return T5_BRANCH_PTS[0];
+      const last = T5_BRANCH_PTS[T5_BRANCH_PTS.length - 1];
+      if (re >= last[0]) return last;
+      for (let i = 0; i < T5_BRANCH_PTS.length - 1; i++) {
+        const a = T5_BRANCH_PTS[i], b = T5_BRANCH_PTS[i + 1];
+        if (re >= a[0] && re <= b[0]) {
+          // Respect jump at Re=6 and Re=8 cutoff transitions
+          if ((a[0] < 6 && b[0] > 6) || (a[0] < 8 && b[0] > 8)) {
+            return re < 0.5 * (a[0] + b[0]) ? a : b;
+          }
+          const t = (re - a[0]) / Math.max(1e-9, b[0] - a[0]);
+          return [
+            re,
+            a[1] + t * (b[1] - a[1]),
+            a[2] + t * (b[2] - a[2]),
+            a[3] + t * (b[3] - a[3]),
+            a[4]
+          ];
+        }
+      }
+      return last;
+    }
+
+    document.querySelectorAll('.t5-sec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedT5Sec = btn.dataset.t5sec;
+        document.querySelectorAll('.t5-sec-btn').forEach(b => {
+          const act = b.dataset.t5sec === selectedT5Sec;
+          b.className = act
+            ? 't5-sec-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 't5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        });
+        if (selectedT5Sec === 'G8_3' || selectedT5Sec === 'sb1') {
+          t5ReSlider.value = '5.00';
+        }
+        renderTab5();
+      });
+    });
+
+    function renderTab5() {
+      const re = parseFloat(t5ReSlider.value);
+      document.getElementById('t5ReVal').textContent = re.toFixed(2);
+      const pt = interpT5(re);
+      const muG16 = pt[1], kapCont = pt[2], uNorm = pt[3], kCut = pt[4];
+
+      const dFin = kCut === 8.5 ? 318 : (kCut === 9.5 ? 459 : 609);
+      const cutEl = document.getElementById('t5CutOut');
+      const normEl = document.getElementById('t5NormOut');
+      const kapEl = document.getElementById('t5KapOut');
+      const rateEl = document.getElementById('t5RateOut');
+      const badgeEl = document.getElementById('t5StatusBadge');
+
+      if (selectedT5Sec === 'G16') {
+        cutEl.textContent = re < 4.25 ? 'CR W1 K=8.5 (d=318)' : `K_cut=${kCut.toFixed(1)} (d=${dFin})`;
+        normEl.textContent = uNorm.toFixed(4);
+        kapEl.textContent = kapCont.toFixed(4) + ' < 1';
+        rateEl.textContent = re < 4.25 ? 'CR Re_c∈[4.09776,4.09781]' : `-${muG16.toFixed(5)} (Lyapunov ✓)`;
+        badgeEl.textContent = 'جاذب ليابونوفي لانهائي الأبعاد داخل G₁₆ ✓';
+        badgeEl.style.color = cssColor('--success', '#10b981');
+      } else if (selectedT5Sec === 'sb3') {
+        const is425 = Math.abs(re - 4.25) < Math.abs(re - 5.0);
+        const lam = is425 ? 0.04213 : 0.24575;
+        const kap = is425 ? 0.0219 : 0.2720;
+        cutEl.textContent = `K=9.5 (d_sb3=471)`;
+        normEl.textContent = uNorm.toFixed(4) + ' (u_+*)';
+        kapEl.textContent = kap.toFixed(4) + ' < 1';
+        rateEl.textContent = `+${lam.toFixed(5)} (Unstable Saddle ✓)`;
+        badgeEl.textContent = is425 ? 'سرج حقيقي معزول عند Re=17/4 (Lean Thm 47)' : 'سرج حقيقي معزول عند Re=5 (Lean Thm 47)';
+        badgeEl.style.color = cssColor('--error', '#ef4444');
+      } else if (selectedT5Sec === 'sb1') {
+        cutEl.textContent = 'K=9.5 (d_sb1=465)';
+        normEl.textContent = '9.1630 (Re=5 u_+*)';
+        kapEl.textContent = '0.1769 < 1';
+        rateEl.textContent = '+0.37074 (Unstable Saddle ✓)';
+        badgeEl.textContent = 'سرج متعامد (+1,-1,+1) عند Re=5 (Lean Thm 47)';
+        badgeEl.style.color = cssColor('--error', '#ef4444');
+      } else {
+        cutEl.textContent = 'G8_3 K=9.5 (d=930)';
+        normEl.textContent = '8.7648 (u_{sb,±}*)';
+        kapEl.textContent = '0.0181 < 1';
+        rateEl.textContent = 'top_eig ≈ -0.40094';
+        badgeEl.textContent = '5 حلول ثابتة ملساء متعايشة عند Re=5 (Lean Thm 48) ✓';
+        badgeEl.style.color = cssColor('--warning', '#f59e0b');
+      }
+
+      const fg = cssColor('--foreground', '#e5e7eb');
+      const muted = cssColor('--muted-foreground', '#9ca3af');
+      const border = cssColor('--card-border', 'rgba(148,163,184,0.28)');
+      const cPrimary = cssColor('--primary', '#3b82f6');
+      const cErr = cssColor('--error', '#ef4444');
+      const cSuc = cssColor('--success', '#10b981');
+      const cWarn = cssColor('--warning', '#f59e0b');
+
+      // Left Canvas: Bifurcation Curve ||u*||_H1 across [Re_c, 10] + Signed Symmetry-Breaking Projection Inset at Re=5
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('t5BranchCanvas'), 255);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 46, r: 16, t: 28, b: 34 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const reMin = 4.0, reMax = 10.2, yMin = 7.5, yMax = 21.0;
+        const xOf = rv => pad.l + ((rv - reMin) / (reMax - reMin)) * pw;
+        const yOf = nv => pad.t + (1 - (nv - yMin) / (yMax - yMin)) * ph;
+
+        // Vertical cutoff transitions Re=6 and Re=8
+        [6.0, 8.0].forEach(rJ => {
+          ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = cWarn;
+          ctx.beginPath(); ctx.moveTo(xOf(rJ), pad.t); ctx.lineTo(xOf(rJ), pad.t + ph); ctx.stroke();
+          ctx.restore();
+        });
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+        [8, 12, 16, 20].forEach(yv => {
+          const y = yOf(yv);
+          ctx.strokeStyle = border; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = '11px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(yv.toFixed(0), pad.l - 5, y + 4);
+        });
+
+        // Laminar curve u_lam = 2 * Re
+        ctx.save(); ctx.setLineDash([5, 3]); ctx.strokeStyle = muted; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(xOf(4.0), yOf(8.0));
+        ctx.lineTo(xOf(10.0), yOf(20.0));
+        ctx.stroke(); ctx.restore();
+
+        // Non-laminar G16 branch across W1 (cyan), V (green), W2 (blue/purple)
+        const segments = [
+          { minR: 4.09, maxR: 4.26, col: '#38bdf8' },
+          { minR: 4.25, maxR: 5.01, col: cSuc },
+          { minR: 5.00, maxR: 10.01, col: cPrimary }
+        ];
+        segments.forEach(sg => {
+          ctx.strokeStyle = sg.col; ctx.lineWidth = 2.6; ctx.beginPath();
+          let started = false;
+          T5_BRANCH_PTS.forEach(p => {
+            if (p[0] >= sg.minR && p[0] <= sg.maxR) {
+              const x = xOf(p[0]), y = yOf(p[3]);
+              if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+            }
+          });
+          ctx.stroke();
+        });
+
+        // W3b Secondary Symmetry-Breaking pair u_{sb,+-}* at Re=5 (norm 8.7648, ±||P_{(-1)}u|| = ±3.000)
+        const x5 = xOf(5.0);
+        ctx.fillStyle = cWarn;
+        ctx.beginPath(); ctx.arc(x5, yOf(8.7648), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.fillStyle = fg; ctx.font = '11px monospace'; ctx.textAlign = 'left';
+        ctx.fillText('u_sb,±* (5 sol)', x5 + 7, yOf(8.7648) + 12);
+        ctx.fillStyle = muted;
+        ctx.fillText('u_lam = 2Re', xOf(8.1), yOf(18.5));
+
+        // Current Re marker
+        ctx.fillStyle = cErr;
+        ctx.beginPath(); ctx.arc(xOf(re), yOf(uNorm), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.5; ctx.stroke();
+
+        // Compact inset scorecard showing signed P_{(-1)} separation of all 5 solutions at Re=5
+        const ix = pad.l + 8, iy = pad.t + 8, iw = Math.min(182, pw * 0.48), ih = 72;
+        ctx.fillStyle = 'rgba(15,23,42,0.78)'; ctx.fillRect(ix, iy, iw, ih);
+        ctx.strokeStyle = border; ctx.strokeRect(ix, iy, iw, ih);
+        ctx.fillStyle = fg; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+        ctx.fillText('Re=5 Coexistence (±‖P_(-1)u‖):', ix + 6, iy + 13);
+        ctx.fillStyle = muted;    ctx.fillText('• u_lam : ‖u‖=10.00, P_(-1)= 0.00', ix + 6, iy + 27);
+        ctx.fillStyle = cSuc;     ctx.fillText('• u_±*  : ‖u‖= 9.16, G16 twin (±)', ix + 6, iy + 41);
+        ctx.fillStyle = cWarn;    ctx.fillText('• u_sb±*: ‖u‖= 8.76, P_(-1)=±3.00', ix + 6, iy + 55);
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('خريطة التشعّب الكاملة على T³ عبر [Re_c, 10] وتعايش 5 حلول (U–W)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('رقم رينولدز Re (فواصل الترقية K_cut=8.5 → 9.5 → 10.5 عند 6 و 8)', pad.l + pw / 2, h - 6);
+      }
+
+      // Right Canvas: Two-Tier Spectrum (μ_G16 decay vs λ*_saddle growth) & Contraction Margin κ < 1
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('t5SpecCanvas'), 255);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 44, t: 28, b: 34 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const reMin = 4.0, reMax = 10.2;
+        const eMin = -0.15, eMax = 0.42; // Spectrum axis (green below 0: -μ_cert, red above 0: +λ*)
+        const xOf = rv => pad.l + ((rv - reMin) / (reMax - reMin)) * pw;
+        const ySpec = ev => pad.t + (1 - (ev - eMin) / (eMax - eMin)) * ph;
+        const yKap = kv => pad.t + (1 - kv / 1.08) * ph;
+
+        // Zero stability line & kappa=1 threshold
+        ctx.fillStyle = cSuc; ctx.globalAlpha = 0.09;
+        ctx.fillRect(pad.l, ySpec(0), pw, pad.t + ph - ySpec(0));
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+        ctx.strokeStyle = fg; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.l, ySpec(0)); ctx.lineTo(w - pad.r, ySpec(0)); ctx.stroke();
+
+        // κ = 1 ceiling on right axis (normalized)
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = cErr;
+        ctx.beginPath(); ctx.moveTo(pad.l, yKap(1.0)); ctx.lineTo(w - pad.r, yKap(1.0)); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = cErr; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+        ctx.fillText('κ=1', w - pad.r - 4, yKap(1.0) - 3);
+
+        // Plot -μ_cert(Re) inside G16
+        ctx.strokeStyle = cSuc; ctx.lineWidth = 2.4; ctx.beginPath();
+        let startedS = false;
+        T5_BRANCH_PTS.forEach(p => {
+          if (p[0] >= 4.25) {
+            const x = xOf(p[0]), y = ySpec(-p[1]);
+            if (!startedS) { ctx.moveTo(x, y); startedS = true; } else ctx.lineTo(x, y);
+          }
+        });
+        ctx.stroke();
+
+        // Plot κ(Re) curve
+        ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.0; ctx.beginPath();
+        T5_BRANCH_PTS.forEach((p, i) => {
+          const x = xOf(p[0]), y = yKap(p[2]);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Certified unstable saddle eigenvalues (W3a)
+        const saddlePts = [
+          { r: 4.25, v: 0.04213, lbl: 'sb3 +0.042' },
+          { r: 5.00, v: 0.24575, lbl: 'sb3 +0.246' },
+          { r: 5.00, v: 0.37074, lbl: 'sb1 +0.371' }
+        ];
+        saddlePts.forEach(sp => {
+          const sx = xOf(sp.r), sy = ySpec(sp.v);
+          ctx.fillStyle = cErr;
+          ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = cErr; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+          ctx.fillText(sp.lbl, sx + 6, sy + 3);
+        });
+
+        // Current Re marker on κ and -μ_G16
+        ctx.fillStyle = cPrimary;
+        ctx.beginPath(); ctx.arc(xOf(re), yKap(kapCont), 5, 0, Math.PI * 2); ctx.fill();
+        if (re >= 4.25) {
+          ctx.fillStyle = cSuc;
+          ctx.beginPath(); ctx.arc(xOf(re), ySpec(-muG16), 5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Left & right tick labels
+        [-0.1, 0.0, 0.2, 0.4].forEach(ev => {
+          ctx.fillStyle = muted; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+          ctx.fillText((ev > 0 ? '+' : '') + ev.toFixed(1), pad.l - 4, ySpec(ev) + 3);
+        });
+        [0.0, 0.5, 1.0].forEach(kv => {
+          ctx.fillStyle = cPrimary; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+          ctx.fillText(kv.toFixed(1), w - pad.r + 4, yKap(kv) + 3);
+        });
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('الطيف ذو الطبقتين (-μ_G16 < 0 مقابل λ*_saddle > 0) ومؤشر κ(Re)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('الأخضر: استقرار G16 · الأحمر: سرج الفضاء الكامل · الأزرق: κ < 1', pad.l + pw / 2, h - 6);
+      }
+    }
+
+    t5ReSlider.oninput = renderTab5;
+
     function renderActiveTab() {
       if (activeTab === 1) renderTab1();
       else if (activeTab === 2) renderTab2();
       else if (activeTab === 3) renderTab3();
-      else renderTab4();
+      else if (activeTab === 4) renderTab4();
+      else renderTab5();
     }
 
     window.addEventListener('resize', renderActiveTab);

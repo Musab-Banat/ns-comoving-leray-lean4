@@ -1,0 +1,61 @@
+{
+  "pillar": "W3b_Secondary_Symmetry_Breaking_3D_CAP",
+  "lean4_theorem": "Theorem 48 (secondary_symmetry_breaking_branch_separation_cap)",
+  "K_quad_150bit_ub": 2.9573687729280334,
+  "subgroup": "G_8^(3) = <P_inv, S_180> = (+1,+1,+1) (+) (+1,+1,-1)",
+  "Re_exact": "5/1",
+  "K_cut": 9.5,
+  "d_fin": 930,
+  "M_k_active": 1860,
+  "K_min_tail_sq": 93,
+  "u_sb3_H1_norm": 8.764798312960714,
+  "P_odd_Qb90_norm": 3.0002401325355095,
+  "M_R_ub": 12.92017159076512,
+  "M_tail_ub": 1.146954142828271,
+  "S_inf_ub": 11.915677159793368,
+  "gamma_schur_ub": 0.18229498947165781,
+  "M_tot_ub": 17.383825954085133,
+  "c12_ub": 0.40633583287539693,
+  "d21_ub": 0.3911501985371919,
+  "res_11_ub": 1.2815079096146556e-12,
+  "res_tail_ub": 5.807754202908428e-05,
+  "Y0_ub": 8.793077584317575e-05,
+  "r_star_ub": 0.0001758615516863515,
+  "R_uniq_lb": 0.009715935980996127,
+  "kappa_ub": 0.01808221981683467,
+  "linear_stability_inside_G8_3": {
+    "diagnostic_top_eig_L_NS_G8_3": -0.4009416102356846,
+    "min_eig_A11_G8_3": 0.39174197771244285,
+    "linearly_stable_inside_G8_3": true
+  },
+  "five_solution_coexistence_Re5": {
+    "solutions": [
+      "u_lam",
+      "u_+^*",
+      "u_-^*",
+      "u_{sb,+}^*",
+      "u_{sb,-}^*"
+    ],
+    "count": 5,
+    "u_lam_H1_norm": 10.0,
+    "u_pm_H1_norm": 9.163042034794449,
+    "u_sb_pm_H1_norm": 8.764798312960714,
+    "min_dist_u_sb_pm_to_G16_lb": 2.999664270983823,
+    "dist_u_sb_plus_to_minus_lb": 6.000128541967646,
+    "min_dist_u_pm_to_lam_lb": 4.004429667862292,
+    "min_dist_u_sb_pm_to_lam_lb": 4.814209928257955,
+    "all_10_pairs_strictly_separated": true
+  },
+  "independent_150bit_audit": {
+    "audit_target": "W3b_u_sb3_plus_Re5_K95",
+    "sampled_modes_150bit_exact": 64,
+    "max_B_150bit_diff": 1.7763568394002505e-15,
+    "max_H_150bit_diff": 3.885780586188048e-16,
+    "tail_norm_C_ub": 5.807754202908428e-05,
+    "Q_H1_sample_150bit_lb": 4.80693790413248,
+    "u3_L1_Fourier_lb": 3.2276973226457186,
+    "enstrophy_150bit_lb": 76.821689466879,
+    "certified_150bit_audit": true
+  },
+  "runtime_seconds": 158.04
+}

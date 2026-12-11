@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 PYTHON := python3
 
-.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 clean-tex
+.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 stages-round6 clean-tex
 
 all: verify
 
@@ -47,6 +47,9 @@ stages-round4:
 
 stages-round5:
 	$(PYTHON) stage_v_continuous_branch_and_stability_cap.py
+
+stages-round6:
+	$(PYTHON) stage_w_crandall_rabinowitz_and_full_t3_cap.py --phase verify
 
 clean-tex:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc
