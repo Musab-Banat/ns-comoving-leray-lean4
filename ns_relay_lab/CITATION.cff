@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Autonomous Co-Moving R^3 Leray-Navier-Stokes Solvers, Exact Discrete Adjoints, SO(3) Symmetry Comparisons, and 35 Formal Lean 4 Proofs for Vortex-Relay Structures"
+title: "Autonomous Co-Moving R^3 Leray-Navier-Stokes Solvers, Multiscale Dyadic Matrix-Bezout CAP, and 53 Formal Lean 4 Proofs for Vortex-Relay Structures"
 type: software
-version: "4.0.0"
-date-released: "2026-12-02"
+version: "5.0.0"
+date-released: "2026-12-13"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -16,12 +16,14 @@ keywords:
   - Discrete adjoint
   - Hockney-Eastwood Biot-Savart
   - SO(3) equivariance
+  - Kronecker Matrix-Bezout preconditioning
   - Lean 4 formal verification
   - Computational fluid dynamics
 abstract: >-
-  Companion computational and formal-verification repository (Stages A-T, 35
-  sorry-free Lean 4 theorems, and peer-review-hardened preprint) investigating
-  autonomous co-moving open-space R^3 Leray-Navier-Stokes dynamics, SO(3)
-  rotational vortex-relay symmetries, and hybrid Schur-Neumann resolvent budgets.
-  Developed by the sole author with documented AI coding and proof-exploration
-  assistance (Google Antigravity).
+  Companion computational and formal-verification repository (Stages A-U, 53
+  sorry-free Lean 4 theorems combining 35 Mathlib4 + 18 standalone VerifiedCAP
+  theorems, and 18-page preprint) investigating autonomous co-moving open-space
+  R^3 Leray-Navier-Stokes dynamics, SO(3) rotational vortex-relay symmetries,
+  and kernel-certified 16-to-128-DOF Kronecker Matrix-Bezout resolvent and
+  Schur-Neumann budgets. Developed by the sole author with documented AI
+  coding and proof-exploration assistance (Google Antigravity).

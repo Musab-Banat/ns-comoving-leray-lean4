@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مختبر سُلّم الدوامات الثلاثي الأبعاد — الإصدار 4.0</title>
+  <title>مختبر سُلّم الدوامات الثلاثي الأبعاد — الإصدار 5.0 (Stage U &amp; VerifiedCAP)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
@@ -12,10 +12,10 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر سُلّم الدوامات الثلاثي الأبعاد — المحاكي التفاعلي (v4.0)</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي لسرج ليريه (A/I)، القانون الثلاثي الطبقات (L)، الصفائح الهلالية (M–O)، ومعادلة ليريه المتحرّكة وبطولة SO(3) وشهادة الذيل اللانهائي (R–T)</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر سُلّم الدوامات الثلاثي الأبعاد — المحاكي التفاعلي (v5.0)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف سرج ليريه (A/I)، القانون الثلاثي (L)، الصفائح الهلالية (M–O)، معادلة ليريه المتحرّكة وSO(3) (R–T)، والتصعيد الموثّق لغاليركين بمصفوفة بيزو الثنائية حتى 128–156 بُعدًا (U &amp; VerifiedCAP)</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 35 Theorems ✓</span>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 53 Theorems (35 Mathlib4 + 18 VerifiedCAP) ✓</span>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
@@ -30,6 +30,9 @@
         </button>
         <button id="tabBtn4" type="button" data-tab="4" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           4. معادلة ليريه المتحرّكة وبطولة SO(3) (R–T)
+        </button>
+        <button id="tabBtn5" type="button" data-tab="5" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          5. المرحلة U وشهادات بيزو الثنائية (16–156 DOFs)
         </button>
       </div>
     </div>
@@ -193,12 +196,61 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= TAB 5: STAGE U MULTISCALE & VERIFIEDCAP ================= -->
+    <section id="tabPanel5" class="space-y-3 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Multiscale Galerkin Dimensions">
+            <button type="button" data-udim="16" class="udim-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">d = 16 (Cholesky + Kronecker ✓)</button>
+            <button type="button" data-udim="32" class="udim-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">d = 32 (Weyl SVD تجريبي)</button>
+            <button type="button" data-udim="60" class="udim-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">d = 60 (Kronecker 2×30 ✓)</button>
+            <button type="button" data-udim="128" class="udim-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">d = 128 (Kronecker 4×32 ✓)</button>
+            <button type="button" data-udim="156" class="udim-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">d = 156 (Weyl SVD تجريبي)</button>
+          </div>
+          <span id="uCertBadge" class="font-semibold px-2.5 py-1 rounded border border-[var(--card-border)]">—</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-2 border-t border-[var(--card-border)] font-mono text-xs" dir="ltr">
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">k_gal / d_raw</div><strong id="uKgalOut" class="text-[var(--foreground)]">—</strong></div>
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">σ_min (133-bit)</div><strong id="uSigMinOut" class="text-[var(--foreground)]">—</strong></div>
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">M_fin (SVD)</div><strong id="uMsvdOut" class="text-[var(--primary)]">—</strong></div>
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">M_fin (Lean 4)</div><strong id="uMleanOut" class="text-[var(--success)]">—</strong></div>
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">η_cert_lo</div><strong id="uEtaOut" class="text-[var(--warning)]">—</strong></div>
+          <div class="p-2 rounded border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Packed Width / Def</div><strong id="uPackOut" class="text-[var(--foreground)]">—</strong></div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--warning)] p-2.5 text-xs text-[var(--foreground)] leading-relaxed">
+          <strong class="text-[var(--warning)]">تدقيق الأمانة العلمية (Stage U &amp; VerifiedCAP):</strong>
+          تُثبت نواة <code dir="ltr">Lean 4.36.0</code> خالية من أي <code dir="ltr">sorry</code> قيود بيزو الثنائية المترابطة عند <code dir="ltr">d ∈ {16, 60, 128}</code> وحدود تشوليسكي الحادة عند <code dir="ltr">d = 16</code> (<code dir="ltr">1.2679 vs 1.2651 SVD</code>)، بينما تبقى الأبعاد <code dir="ltr">d ∈ {32, 156}</code> فحوص SVD تجريبية بدقة 133 بت، وتبقى مدخلات فلوكيه (<code dir="ltr">L₁₁</code>، الأنماط الوسيطة <code dir="ltr">2.50 &lt; |k| &lt; 42</code>، وثوابت <code dir="ltr">48³/96³</code>) عددية، ولا تزال فجوة كانتوروفتش (<code dir="ltr">E_Leray = 0.4918 ≫ η_cert_lo</code>) مفتوحة دون إغلاق.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="stageUSpectrumCanvas" class="w-full block" style="height:245px"></canvas>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 min-w-0">
+          <canvas id="stageUBezoutCanvas" class="w-full block" style="height:245px"></canvas>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     const LAM36 = 2.0 * Math.cos(18.0 * Math.PI / 180.0);
     let activeTab = 1;
     let selectedSym = 'Q_bridge90';
+    let selectedUDim = 128;
+
+    // Exact Measured Stage U Data (from ns_relay_lab/out/stage_u_galerkin_cap_report.json & stage_u_dyadic_bezout_certificate.json):
+    const STAGEU_DATA = {
+      16:  { d_raw: 20,  k_gal: 1.50, certified: true,  theorem: 'Thm 13+14 (Cholesky + Kronecker)', sigma_min: 0.790432, sigma_max: 1.248381, m_svd: 1.265130, m_bezout: 1.586500, m_chol: 1.267881, m_lean: 1.267881, m_total: 1.268413, eta_lo: 0.00382945, gamma: 9.522e-10, w: 40, s: 28, M: 131072, rRatio: '1.133e-3', uInf: 6488,  uOne: 6492,  bits: '640b (1×16)', sv: [1.2484,1.1870,1.1545,1.0981,1.0493,1.0199,1.0126,1.0025,1.0010,0.9903,0.9817,0.9298,0.9211,0.8412,0.8180,0.7904] },
+      32:  { d_raw: 36,  k_gal: 1.50, certified: false, theorem: 'Empirical 133-bit Weyl SVD',        sigma_min: 0.692051, sigma_max: 1.437499, m_svd: 1.444981, m_bezout: null,     m_chol: null,     m_lean: null,     m_total: null,     eta_lo: null,       gamma: null,      w: null, s: null, M: null,   rRatio: '—',        uInf: null,  uOne: null,  bits: 'Empirical',   sv: [1.4375,1.3232,1.2559,1.2165,1.1656,1.1349,1.1022,1.0641,1.0507,1.0298,1.0188,0.9910,0.9689,0.9545,0.9366,0.9030,0.8490,0.8097,0.7684,0.7311,0.6921] },
+      60:  { d_raw: 64,  k_gal: 2.05, certified: true,  theorem: 'Thm 15 (Kronecker 2×30 + Budget)',  sigma_min: 0.561001, sigma_max: 1.714538, m_svd: 1.782528, m_bezout: 3.435296, m_chol: null,     m_lean: 3.435296, m_total: 3.435726, eta_lo: 0.00052194, gamma: 2.580e-9,  w: 38, s: 26, M: 32768,  rRatio: '4.479e-3', uInf: 14087, uOne: 13819, bits: '2280b (2×30)', sv: [1.7145,1.5149,1.3588,1.2864,1.2315,1.2045,1.1583,1.1126,1.0886,1.0709,1.0492,1.0411,1.0319,1.0190,1.0125,0.9995,0.9853,0.9739,0.9622,0.9494,0.9313,0.9118,0.8975,0.8588,0.8204,0.7798,0.7402,0.7031,0.6708,0.6320,0.5610] },
+      128: { d_raw: 132, k_gal: 2.50, certified: true,  theorem: 'Thm 16+18 (Kronecker 4×32 Master)', sigma_min: 0.393063, sigma_max: 2.175030, m_svd: 2.544123, m_bezout: 6.158800, m_chol: null,     m_lean: 6.158800, m_total: 6.159517, eta_lo: 0.00016239, gamma: 4.625e-9,  w: 39, s: 26, M: 32768,  rRatio: '9.702e-3', uInf: 22716, uOne: 26705, bits: '4992b (4×32)', sv: [2.1750,1.9310,1.6163,1.4886,1.3539,1.2993,1.2241,1.1642,1.1407,1.1190,1.0968,1.0867,1.0758,1.0685,1.0566,1.0473,1.0355,1.0270,1.0188,1.0125,1.0083,1.0040,1.0012,0.9991,0.9958,0.9914,0.9855,0.9798,0.9710,0.9644,0.9509,0.9379,0.9244,0.9048,0.8759,0.8539,0.8220,0.7834,0.7412,0.6473,0.5399,0.4797,0.4219,0.3931] },
+      156: { d_raw: 160, k_gal: 2.50, certified: false, theorem: 'Empirical 133-bit Weyl SVD',        sigma_min: 0.310979, sigma_max: 2.452196, m_svd: 3.215646, m_bezout: null,     m_chol: null,     m_lean: null,     m_total: null,     eta_lo: null,       gamma: null,      w: null, s: null, M: null,   rRatio: '—',        uInf: null,  uOne: null,  bits: 'Empirical',   sv: [2.4522,2.2033,1.7458,1.5773,1.4376,1.3646,1.2623,1.2007,1.1666,1.1353,1.1170,1.1043,1.0911,1.0752,1.0660,1.0546,1.0465,1.0400,1.0314,1.0258,1.0209,1.0161,1.0112,1.0074,1.0052,1.0019,1.0002,0.9982,0.9953,0.9924,0.9879,0.9839,0.9779,0.9729,0.9658,0.9574,0.9475,0.9349,0.9250,0.9080,0.8869,0.8698,0.8431,0.8128,0.7619,0.7289,0.6716,0.6444,0.6055,0.4831,0.4082,0.3710,0.3110] }
+    };
 
     // Exact Measured Round 3 Co-Moving Open-Space R^3 SO(3) Benchmark Profiles (Stages R, S, T):
     const SO3_DATA = {
@@ -235,7 +287,7 @@
             ? 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
             : 'tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
         });
-        [1, 2, 3, 4].forEach(idx => {
+        [1, 2, 3, 4, 5].forEach(idx => {
           document.getElementById('tabPanel' + idx).classList.toggle('hidden', idx !== activeTab);
         });
         renderActiveTab();
@@ -763,11 +815,151 @@
     t4KSlider.oninput = renderTab4;
     t4NuSlider.oninput = renderTab4;
 
+    // ==================== TAB 5 LOGIC ====================
+    document.querySelectorAll('.udim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedUDim = Number(btn.dataset.udim);
+        document.querySelectorAll('.udim-btn').forEach(b => {
+          const isAct = Number(b.dataset.udim) === selectedUDim;
+          b.className = isAct
+            ? 'udim-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'udim-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        });
+        renderTab5();
+      });
+    });
+
+    function renderTab5() {
+      const d = STAGEU_DATA[selectedUDim];
+      const badge = document.getElementById('uCertBadge');
+      badge.textContent = d.theorem;
+      badge.className = d.certified
+        ? 'font-semibold px-2.5 py-1 rounded border border-[var(--success)] text-[var(--success)]'
+        : 'font-semibold px-2.5 py-1 rounded border border-[var(--warning)] text-[var(--warning)]';
+
+      document.getElementById('uKgalOut').textContent = `${d.k_gal.toFixed(2)} (${d.d_raw}→${selectedUDim})`;
+      document.getElementById('uSigMinOut').textContent = d.sigma_min.toFixed(6);
+      document.getElementById('uMsvdOut').textContent = d.m_svd.toFixed(6);
+      document.getElementById('uMleanOut').textContent = d.m_lean !== null ? d.m_lean.toFixed(6) : 'Empirical';
+      document.getElementById('uEtaOut').textContent = d.eta_lo !== null ? d.eta_lo.toExponential(3) : 'Empirical';
+      document.getElementById('uPackOut').textContent = d.w !== null ? `${d.bits} | ${d.rRatio}` : 'Empirical SVD';
+
+      const fg = cssColor('--foreground', '#e2e8f0');
+      const muted = cssColor('--muted-foreground', '#94a3b8');
+      const grid = cssColor('--card-border', '#334155');
+      const cPrim = cssColor('--primary', '#38bdf8');
+      const cSuc = cssColor('--success', '#22c55e');
+      const cWarn = cssColor('--warning', '#f59e0b');
+      const cErr = cssColor('--error', '#ef4444');
+
+      // Left Canvas: Singular Value Spectra σ_k(I - L_11) across all 5 dimensions
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('stageUSpectrumCanvas'), 245);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 16, t: 30, b: 36 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const xOf = u => pad.l + u * pw;
+        const sMin = 0.25, sMax = 2.60;
+        const yOf = s => pad.t + ph * (1 - (Math.min(sMax, Math.max(sMin, s)) - sMin) / (sMax - sMin));
+
+        ctx.strokeStyle = grid; ctx.lineWidth = 1;
+        [0.4, 0.8, 1.0, 1.4, 1.8, 2.2].forEach(yv => {
+          const y = yOf(yv);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(yv.toFixed(1), pad.l - 6, y + 4);
+        });
+
+        const cols = { 16: cSuc, 32: '#a78bfa', 60: cPrim, 128: cWarn, 156: cErr };
+        [16, 32, 60, 128, 156].forEach(kDim => {
+          const arr = STAGEU_DATA[kDim].sv;
+          const isSel = kDim === selectedUDim;
+          ctx.strokeStyle = cols[kDim];
+          ctx.globalAlpha = isSel ? 1.0 : 0.42;
+          ctx.lineWidth = isSel ? 2.8 : 1.5;
+          ctx.beginPath();
+          arr.forEach((sv, idx) => {
+            const u = arr.length > 1 ? idx / (arr.length - 1) : 0;
+            idx === 0 ? ctx.moveTo(xOf(u), yOf(sv)) : ctx.lineTo(xOf(u), yOf(sv));
+          });
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1.0;
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`أطياف القيم الشاذة σₖ(I - L₁₁) لـ Q_bridge90 (المحدّد: d=${selectedUDim})`, w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('المؤشر القياسي المنظَّم k/(d-1)', pad.l + pw / 2, h - 6);
+      }
+
+      // Right Canvas: Resolvent M_fin Scaling (SVD vs Kronecker Bezout vs Cholesky 16-DOF)
+      {
+        const { ctx, w, h } = setupCanvas(document.getElementById('stageUBezoutCanvas'), 245);
+        ctx.clearRect(0, 0, w, h);
+        const pad = { l: 48, r: 16, t: 30, b: 36 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const dims = [16, 32, 60, 128, 156];
+        const xOf = dim => pad.l + ((dim - 10) / 154) * pw;
+        const mMax = 6.6;
+        const yOf = mv => pad.t + ph * (1 - mv / mMax);
+
+        ctx.strokeStyle = grid; ctx.lineWidth = 1;
+        [1, 2, 3, 4, 5, 6].forEach(mv => {
+          const y = yOf(mv);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(mv.toFixed(0), pad.l - 6, y + 4);
+        });
+
+        dims.forEach(dm => {
+          ctx.fillStyle = dm === selectedUDim ? fg : muted;
+          ctx.font = '12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(String(dm), xOf(dm), pad.t + ph + 16);
+        });
+
+        // SVD curve
+        ctx.strokeStyle = cPrim; ctx.lineWidth = 2.4; ctx.beginPath();
+        dims.forEach((dm, i) => {
+          const px = xOf(dm), py = yOf(STAGEU_DATA[dm].m_svd);
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Lean Kronecker Bezout curve
+        ctx.strokeStyle = cWarn; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.beginPath();
+        [16, 60, 128].forEach((dm, i) => {
+          const px = xOf(dm), py = yOf(STAGEU_DATA[dm].m_bezout);
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        });
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Markers + selected highlight
+        dims.forEach(dm => {
+          const item = STAGEU_DATA[dm];
+          const isSel = dm === selectedUDim;
+          ctx.fillStyle = cPrim;
+          ctx.beginPath(); ctx.arc(xOf(dm), yOf(item.m_svd), isSel ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+          if (item.m_bezout !== null) {
+            ctx.fillStyle = cWarn;
+            ctx.beginPath(); ctx.arc(xOf(dm), yOf(item.m_bezout), isSel ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+          if (item.m_chol !== null) {
+            ctx.fillStyle = cSuc;
+            ctx.beginPath(); ctx.arc(xOf(dm), yOf(item.m_chol), isSel ? 7 : 5, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('حد المقلوب المحدود M_fin: SVD (أزرق) مقابل بيزو Lean 4 (ذهبي) وتشوليسكي (أخضر)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('أبعاد غاليركين المعيارية d_gauge (16–156)', pad.l + pw / 2, h - 6);
+      }
+    }
+
     function renderActiveTab() {
       if (activeTab === 1) renderTab1();
       else if (activeTab === 2) renderTab2();
       else if (activeTab === 3) renderTab3();
-      else renderTab4();
+      else if (activeTab === 4) renderTab4();
+      else renderTab5();
     }
 
     window.addEventListener('resize', renderActiveTab);

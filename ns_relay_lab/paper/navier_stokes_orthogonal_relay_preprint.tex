@@ -29,21 +29,21 @@
 \newcommand{\AuthorORCID}{0000-0001-9132-3849}
 
 \title{\textbf{Autonomous Co-Moving $\mathbb{R}^3$ Leray--Navier--Stokes Solvers,\\
-Exact Discrete Adjoints, $SO(3)$ Symmetry Comparisons,\\
-and 35 Formal Lean~4 Proofs for Vortex-Relay Structures}}
+Exact Discrete Adjoints, Multiscale Dyadic Matrix--B\'ezout CAP,\\
+and 53 Formal Lean~4 Proofs for Vortex-Relay Structures}}
 
 \author{\AuthorName\\[3pt]
 \small \AuthorAffiliation \quad$\cdot$\quad ORCID: \href{https://orcid.org/\AuthorORCID}{\texttt{\AuthorORCID}}\\[2pt]
-\small Companion Codebase: \texttt{ns\_relay\_lab/} (Stages~A--T) \quad$\cdot$\quad
-Formal Proofs: \texttt{NsRelayProofs/Basic.lean} (35 Theorems, Zero \texttt{sorry})}
+\small Companion Codebase: \texttt{ns\_relay\_lab/} (Stages~A--U) \quad$\cdot$\quad
+Formal Proofs: \texttt{NsRelayProofs} (35 Thms) + \texttt{VerifiedCAP} (18 Thms), Zero \texttt{sorry}}
 
-\date{December 2, 2026}
+\date{December 13, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a computational, analytical, and formally verified framework investigating putative discrete self-similar (DSS) vortex-relay mechanisms for the unforced three-dimensional incompressible Navier--Stokes equations ($\nu > 0$, $f \equiv 0$) on $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$. First, we analyze an idealized 1D Reynolds renormalization map $\mathrm{Re}_{n+1} = \mathrm{Re}_n \sqrt{\lambda r}\,e^{-1/(2\mathrm{Re}_n)}$, proving a sharp dichotomy at $\lambda r = 1$ with an unstable saddle $\mathrm{Re}_* = 1/\ln(\lambda r)$ when $\lambda r > 1$, and establish in isolated inviscid 3D Euler triads that $90^\circ$-rotated Catalyst--Payload shear configurations ($xy \to xz \to yz$) satisfy $\mathbb{P}_{\mathbf{k}}\mathbf{n} = \mathbf{n}$ without Leray pressure projection loss ($r \to 1$ in the isolated triad, and a $15.22\times$ viscous 3D enstrophy surge in 4-shell DNS). Second, we develop an autonomous co-moving zoomed open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver in logarithmic time $\tau = -\ln(T_* - t)$ using $(2N)^3$ zero-padded Hockney--Eastwood Biot--Savart convolution (self-adjoint to $1.35\times 10^{-20}$), skew-symmetric drift, cell-centered unitary grid-permutation $SO(3)$ symmetries, and an exact reverse-mode discrete adjoint over $(\boldsymbol{\theta}, \ln A_0, S_*)$ verified to $5.71\times 10^{-9}$ against central finite differences. Unfreezing the core amplitude $A_0$ and applying a 12-DOF Vorticity-$L^2$ subspace Gauss--Newton polish achieves a 1-period relative residual $\mathcal{E}_{\mathrm{Leray}} = 0.4918$ ($\cos\Theta = +0.8731$) on $32^3/64^3$-padded $\mathbb{R}^3$; independent $48^3/96^3$ re-evaluation yields $\mathcal{E}_{\mathrm{Leray}} = 0.5706$ ($\cos\Theta = +0.8212$), and multi-period evolution reveals core norm decay and decorrelation after Period~1, demonstrating that the current $32^3$ iterate remains well outside any perturbative fixed-point basin. Third, we conduct a controlled four-topology $SO(3)$ comparison ($I_3$, $Q_{\mathrm{bridge90}}$, $Q_{\mathrm{screw120}}$, and $D_5$ dihedral spirals with exact Catmull--Rom VJP error $0.0$) and assemble a preliminary hybrid Schur--Neumann resolvent-scaling budget combining a 133-bit working-precision interval SVD enclosure of the $16\times 16$ gauge-fixed Galerkin block with empirical $48^3/96^3$ tail/coupling diagnostics. Finally, 35 foundational theorems covering the 1D renormalization dichotomy, triad/helicity identities, $SO(3)$ equivariance, and abstract Banach-space Kantorovich and Schur--Neumann templates are formally verified in \texttt{Lean~4} without \texttt{sorry} (while the full 3D Navier--Stokes PDE on Sobolev spaces remains outside Lean). We emphasize explicitly that this work does not solve the Navier--Stokes regularity problem and makes no claim of proving a 3D singularity.
+We present a computational, analytical, and formally verified framework investigating putative discrete self-similar (DSS) vortex-relay mechanisms for the unforced three-dimensional incompressible Navier--Stokes equations ($\nu > 0$, $f \equiv 0$) on $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$. First, we analyze an idealized 1D Reynolds renormalization map $\mathrm{Re}_{n+1} = \mathrm{Re}_n \sqrt{\lambda r}\,e^{-1/(2\mathrm{Re}_n)}$, proving a sharp dichotomy at $\lambda r = 1$ with an unstable saddle $\mathrm{Re}_* = 1/\ln(\lambda r)$ when $\lambda r > 1$, and establish in isolated inviscid 3D Euler triads that $90^\circ$-rotated Catalyst--Payload shear configurations ($xy \to xz \to yz$) satisfy $\mathbb{P}_{\mathbf{k}}\mathbf{n} = \mathbf{n}$ without Leray pressure projection loss ($r \to 1$ in the isolated triad, and a $15.22\times$ viscous 3D enstrophy surge in 4-shell DNS). Second, we develop an autonomous co-moving zoomed open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver in logarithmic time $\tau = -\ln(T_* - t)$ using $(2N)^3$ zero-padded Hockney--Eastwood Biot--Savart convolution (self-adjoint to $1.35\times 10^{-20}$), skew-symmetric drift, cell-centered unitary grid-permutation $SO(3)$ symmetries, and an exact reverse-mode discrete adjoint over $(\boldsymbol{\theta}, \ln A_0, S_*)$ verified to $5.71\times 10^{-9}$ against central finite differences. Unfreezing the core amplitude $A_0$ and applying a 12-DOF Vorticity-$L^2$ subspace Gauss--Newton polish achieves a 1-period relative residual $\mathcal{E}_{\mathrm{Leray}} = 0.4918$ ($\cos\Theta = +0.8731$) on $32^3/64^3$-padded $\mathbb{R}^3$; independent $48^3/96^3$ re-evaluation yields $\mathcal{E}_{\mathrm{Leray}} = 0.5706$ ($\cos\Theta = +0.8212$), and multi-period evolution reveals core norm decay and decorrelation after Period~1, demonstrating that the current $32^3$ iterate remains well outside any perturbative fixed-point basin. Third, we conduct a controlled four-topology $SO(3)$ comparison ($I_3$, $Q_{\mathrm{bridge90}}$, $Q_{\mathrm{screw120}}$, and $D_5$ dihedral spirals with exact Catmull--Rom VJP error $0.0$) and, in Stage~U, scale Galerkin resolvent verification from $d=16$ up to $156$ DOFs ($|\mathbf{k}|_{\mathrm{gal}} \le 2.50$): a zero-Mathlib pure Lean~4.36 kernel suite (\texttt{VerifiedCAP}, 18 theorems) formally certifies Kronecker-packed Dyadic Matrix--B\'ezout resolvent bounds and $2\times 2$ Schur--Neumann tail budgets at $d\in\{16, 60, 128\}$ (plus sharp Cholesky spectral normalization at $d=16$, $M_{\mathrm{fin}}^{\mathrm{Chol}} = 1.2679$ vs.\ $1.2651$ SVD), while empirical 133-bit Weyl SVD extends the spectral sweep to $d\in\{32, 156\}$. Finally, combined with the 35 Mathlib4 theorems in \texttt{NsRelayProofs}, 53 theorems are machine-checked without \texttt{sorry} (while the full 3D Navier--Stokes PDE on Sobolev spaces, numerical Floquet Jacobians, intermediate modes $2.50 < |\mathbf{k}| < 42$, and the unclosed Kantorovich gap $\mathcal{E}_{\mathrm{Leray}} = 0.4918 \gg \eta_{\mathrm{cert}}$ remain open). We emphasize explicitly that this work does not solve the Navier--Stokes regularity problem and makes no claim of proving a 3D singularity.
 \end{abstract}
 
 \tableofcontents
@@ -60,7 +60,7 @@ can develop a finite-time singularity remains one of the Clay Millennium Prize P
   \item \textbf{The Nonlocal Dispersion \& Pressure Leakage Wall:} Unlike wired logic circuits, real fluids conserve momentum through the nonlocal Leray projector $\mathbb{P} = I - \nabla\Delta^{-1}\mathrm{div}$, while reality $\mathbf{u}(\mathbf{x}) \in \mathbb{R}^3$ couples $+\mathbf{p}$ and $-\mathbf{p}$ simultaneously, dispersing energy across Raman sidebands $\mathbf{q} \pm m\mathbf{p}$ and flattening vortex tubes into sheets~\cite{constantin1996,tao2016}.
 \end{enumerate}
 
-This paper presents a unified theoretical, numerical, and formally machine-checked investigation dissecting both barriers across twenty progressive stages (Stages~A--T).
+This paper presents a unified theoretical, numerical, and formally machine-checked investigation dissecting both barriers across twenty-one progressive stages (Stages~A--U).
 
 \section{Exact Renormalization Theory and Viscous Obstructions}
 
@@ -286,12 +286,50 @@ Stage~T is \textbf{not} a rigorous infinite-dimensional computer-assisted proof 
   \label{fig:stage_s_t}
 \end{figure}
 
-\section{Machine-Checked Formalization in Lean 4 (35 Theorems)}
+\subsection{Stage~U: Multiscale Galerkin Resolvent Scaling (16--156 DOFs) and Kronecker Matrix--B\'ezout Preconditioning}
 
-All thirteen foundational pillars are formalized in \code{NsRelayProofs/Basic.lean} on \texttt{Mathlib4} (Lean \texttt{v4.37.0-rc1}) and verified by \texttt{lake build} and \texttt{\#print axioms} to depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero custom axioms. Table~\ref{tab:lean} summarizes all 35 theorems.
+While Stage~T certified only $d_{\mathrm{gauge}} = 16$ degrees of freedom inside an external float64 SVD enclosure, Stage~U (\code{stage_u_dyadic_bezout_galerkin.py}, artifacts \code{out/stage_u_galerkin_cap_report.json} and \code{out/stage_u_dyadic_bezout_certificate.json}) constructs a nested $160$-mode orthogonal probe $B = \mathrm{diag}(Q_{20}, I_{140})$ for $Q_{\mathrm{bridge90}}$ up to wavevector radius $|\mathbf{k}|_{\mathrm{gal}} \le 2.50$ and exports exact integer/dyadic B\'ezout inverse certificates directly into a pure Lean~4.36 verification kernel (\code{verified_cap_lean/VerifiedCAP/}). Using Kronecker polynomial packing over base $B = 2^W$ ($640$--$4992$-bit integers), the kernel checks rows of $\mathbf{U}_q \mathbf{A}_q$ in a single natural-number product via exact middle-coefficient extraction (\code{kronecker_packed_middle_coeff_eq_dotNat}) without any \texttt{Mathlib4} dependency.
+
+Table~\ref{tab:stageU} summarizes the multiscale scaling from $16$ to $156$ DOFs, and Figure~\ref{fig:stageU} visualizes the spectral conditioning, Kronecker packing efficiency, and honest Kantorovich residual gap.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Stage~U multiscale Galerkin resolvent bounds for $Q_{\mathrm{bridge90}}$ ($16$--$156$ DOFs). Dimensions $d\in\{16,60,128\}$ are kernel-certified in pure Lean~4.36 (\texttt{VerifiedCAP}); $d\in\{32,156\}$ are empirical 133-bit Weyl SVD benchmarks.}
+\label{tab:stageU}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d_{\mathrm{gauge}}$ ($d_{\mathrm{raw}}$) & $|\mathbf{k}|_{\mathrm{gal}}$ & $\sigma_{\min}$ (133-bit) & $M_{\mathrm{fin}}^{\mathrm{SVD}}$ & $M_{\mathrm{fin}}^{\mathrm{Lean}}$ & $\eta_{\mathrm{cert,lo}}$ & Packing / Bits & Status \\
+\midrule
+$16$ ($20$)   & $1.50$ & $0.790432$ & $1.265130$ & $1.267881$ (Chol) / $1.586500$ (Bez) & $3.829\times 10^{-3}$ & $1\times 16$ ($640$\,b)  & Lean Thms 13--14, 17 \\
+$32$ ($36$)   & $1.50$ & $0.692051$ & $1.444981$ & ---                                  & ---                   & Weyl SVD                 & Empirical only \\
+$60$ ($64$)   & $2.05$ & $0.561001$ & $1.782528$ & $3.435296$ (Kronecker Bezout)        & $5.219\times 10^{-4}$ & $2\times 30$ ($2280$\,b) & Lean Thms 15, 17 \\
+$128$ ($132$) & $2.50$ & $0.393063$ & $2.544123$ & $6.158800$ (Kronecker Bezout)        & $1.624\times 10^{-4}$ & $4\times 32$ ($4992$\,b) & Lean Thms 16--18 \\
+$156$ ($160$) & $2.50$ & $0.310979$ & $3.215646$ & ---                                  & ---                   & Weyl SVD                 & Empirical only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../out/U_dyadic_bezout_galerkin_cap.png}
+  \caption{Stage~U multiscale Kronecker Matrix--B\'ezout Galerkin verification: (A) $M_{\mathrm{fin}}(d)$ across $16$--$156$ DOFs comparing 133-bit Weyl SVD, Lean~4 Kronecker B\'ezout bounds ($d=16,60,128$), and the sharp $16$-DOF Cholesky certificate ($1.2679$ vs.\ $1.2651$ SVD); (B) normalized singular spectra; (C) packed integer row width vs.\ Frobenius defect; (D) Lean-certified Kantorovich threshold $\eta_{\mathrm{cert,lo}}$ vs.\ actual PDE residual $\mathcal{E}_{\mathrm{Leray}} = 0.4918$.}
+  \label{fig:stageU}
+\end{figure}
+
+\paragraph{Honest Scientific Scope of Stage~U.}
+Stage~U rigorously proves inside Lean~4's kernel that the finite quantized operators $\mathbf{A}_{16}, \mathbf{A}_{60}, \mathbf{A}_{128}$ satisfy concrete resolvent bounds, sharp $16$-DOF Cholesky spectral normalization, continuous perturbation transfer tolerances, and rational $2\times 2$ Schur--Neumann coupled budgets ($\gamma \le 4.63\times 10^{-9} < 1$) via Theorems~1--18 of \texttt{VerifiedCAP}. However, three frontiers remain strictly outside formal Lean~4 closure: (1) $d\in\{32, 156\}$ are empirical 133-bit SVD sweeps rather than kernel-checked proofs; (2) the discrete Floquet operator $L_{11}$, intermediate shells $2.50 < |\mathbf{k}| < 42$, and $48^3/96^3$ tail/nonlinear constants ($\rho_{\mathrm{tail}}, d_{12}, d_{21}, K_{\mathrm{quad}}$) are numerical inputs; and (3) $\mathcal{E}_{\mathrm{Leray}} = 0.4918$ remains $128\times$--$3{,}029\times$ above $\eta_{\mathrm{cert,lo}}$, leaving PDE existence open.
+
+\section{Machine-Checked Formalization in Lean~4 (53 Theorems: 35 Mathlib4 + 18 VerifiedCAP)}
+
+All foundation and CAP verification suites combine into 53 zero-\texttt{sorry} theorems audited via \texttt{\#print axioms} to depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero custom axioms and zero compiler-trust axioms (\texttt{Lean.ofReduceBool}):
+\begin{enumerate}
+  \item \textbf{Analytical & Algebraic Foundation (\texttt{ns\_lean\_proofs/NsRelayProofs/Basic.lean}, 35 Theorems, Mathlib4 / Lean \texttt{v4.37.0-rc1}):} Formalizes the 1D renormalization dichotomy, triad/helicity/CFM identities, $SO(3)$ Leray equivariance, and abstract Banach-space Kantorovich and Schur--Neumann templates (Table~\ref{tab:lean}).
+  \item \textbf{Pure Standalone Kronecker--B\'ezout CAP Kernel (\texttt{verified\_cap\_lean/VerifiedCAP/}, 18 Theorems, Lean \texttt{v4.36.0}, Zero Mathlib4):} Formalizes packed natural-number Kronecker matrix multiplication, Frobenius/Schur/Cholesky operator bounds, rational $2\times 2$ Sylvester Schur--Neumann small-gain transfer, and kernel-\texttt{decide} certificates for Stages~T--U at $16, 60, 128$ DOFs (Table~\ref{tab:verifiedcap}).
+\end{enumerate}
 
 \paragraph{Scope Boundary Between Lean~4 and the Full 3D PDE.}
-While every theorem in Table~\ref{tab:lean} is mathematically nontrivial---in particular Theorem~28 (Banach-space Newton--Kantorovich existence/uniqueness) and Theorem~35 (abstract normed-group Schur--Neumann small-gain resolvent bound)---\textbf{the full three-dimensional Navier--Stokes PDE on Sobolev/vorticity function spaces is not formalized inside Lean~4}. The Lean library certifies the 1D renormalization map, finite-mode triad/helicity/CFM algebraic identities, point-wise $SO(3)$ Leray-projector equivariance, scalar parabolic autonomy and blow-up rates, and the abstract conditional functional-analytic CAP templates.
+While every theorem in Tables~\ref{tab:lean} and~\ref{tab:verifiedcap} is mathematically nontrivial---in particular Theorem~28 (\texttt{poincare\_resolvent\_kantorovich\_certificate}), Theorem~35 (\texttt{galerkin\_viscous\_tail\_neumann\_resolvent\_bound}), and \texttt{VerifiedCAP} Theorems~6--18---\textbf{the full three-dimensional Navier--Stokes PDE on Sobolev/vorticity function spaces is not formalized inside Lean~4}. The two Lean libraries certify the 1D renormalization map, finite-mode triad/helicity/CFM algebraic identities, point-wise $SO(3)$ Leray-projector equivariance, abstract conditional CAP templates, and the $16/60/128$-DOF quantized resolvent matrices emitted by Stage~U.
 
 \begin{table}[htbp]
 \centering
@@ -334,19 +372,43 @@ While every theorem in Table~\ref{tab:lean} is mathematically nontrivial---in pa
 \end{tabular}
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Summary of the 18 pure \texttt{Lean 4.36.0} machine-checked theorems in \texttt{verified\_cap\_lean/VerifiedCAP/} (zero Mathlib4 dependencies, zero \texttt{sorry}, pure kernel \texttt{decide}).}
+\label{tab:verifiedcap}
+\begin{tabular}{@{}clp{6.7cm}@{}}
+\toprule
+\textbf{\#} & \textbf{VerifiedCAP Identifier} & \textbf{Formally Verified Mathematical Statement} \\
+\midrule
+1--2 & \texttt{matVec\_assoc}, \texttt{cauchy\_schwarz\_fin\_sq} & Exact $\mathbb{Z}$-bilinear associativity $(\mathbf{U}\mathbf{A})\mathbf{x} = \mathbf{U}(\mathbf{A}\mathbf{x})$ and finite-sum Cauchy--Schwarz. \\
+3--5 & \texttt{frobenius\_*}, \texttt{schur\_*}, \texttt{cholesky\_spectral\_*} & Operator $\ell^2$ upper bounds via Frobenius norm, Schur test ($\|\mathbf{U}\|_\infty\|\mathbf{U}\|_1$), and LDL$^\top$/Cholesky PSD quadratic forms. \\
+6 & \texttt{dyadic\_bezout\_l2\_resolvent\_and\_injective} & Matrix--B\'ezout lower resolvent bound $(S - r)^2\|\mathbf{x}\|_2^2 \le M_U^2\|\mathbf{A}\mathbf{x}\|_2^2$ and strict kernel injectivity. \\
+7--8 & \texttt{kronecker\_packed\_middle\_*}, \texttt{valid\_kronecker\_*} & Kronecker polynomial packing identity extracting $\sum_k U_{ik}A_{kj}$ from a single \texttt{Nat} product and chunk soundness. \\
+9 & \texttt{quantized\_operator\_perturbation\_bound} & Triangle transfer from dyadic $\mathbf{A}_q$ to continuous $\mathbf{A}_{\mathrm{cont}}$ whenever $M_U \varepsilon_{\mathrm{quant}} < S - r$. \\
+10 & \texttt{rational\_schur\_small\_gain\_coupled\_resolvent} & Exact $2\times 2$ Sylvester minor verification closing coupled Schur--Neumann norm bound $\gamma < 1 \implies M_{\mathrm{total}}$. \\
+11 & \texttt{rational\_kantorovich\_and\_honest\_gap\_audit} & Certified budget $\eta_{\mathrm{cert,lo}} \le (4 M_{\mathrm{total}}^2 K_{\mathrm{quad}})^{-1} < \mathcal{E}_{\mathrm{Leray}}$ recording the open PDE gap. \\
+12 & \texttt{monotone\_tail\_cutoff\_preserves\_small\_gain} & Monotonicity invariance: tighter tail/coupling cutoffs preserve $\gamma' < 1$ and $M_{\mathrm{total}}$ without degradation. \\
+13--14 & \texttt{cert16\_kronecker\_*}, \texttt{cert16\_cholesky\_sharp\_l2\_*} & 16-DOF Kronecker B\'ezout bound ($1.5865$), sharp Cholesky $M_{\mathrm{fin}}^{\mathrm{Chol}} = 1.2679$ ($0.22\%$ of SVD), and continuous margin. \\
+15--16 & \texttt{cert60\_kronecker\_*}, \texttt{cert128\_kronecker\_*} & Kernel-verified 60-DOF ($2\times 30$ chunks, $2280$-bit rows) and 128-DOF ($4\times 32$ chunks, $4992$-bit rows) resolvent bounds. \\
+17--18 & \texttt{stage\_u\_all\_three\_*}, \texttt{stage\_u\_multiscale\_*\_master} & Master theorems unifying all $16/60/128$-DOF Kronecker, Cholesky, rational Schur--Neumann budgets, and cutoff monotonicity. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Conclusion and Open Computational Challenges}
 
-Across Stages~A--T, this work delivers three concrete, reproducible contributions: (i) a machine-checked library of 35 \texttt{sorry}-free Lean~4 theorems codifying the 1D renormalization dichotomy, 3D orthogonal triad catalysis, proper $SO(3)$ Leray equivariance, and abstract Banach-space Kantorovich and Schur--Neumann templates; (ii) an open-source, verified autonomous co-moving open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver with self-adjoint Hockney--Eastwood Biot--Savart convolution ($1.35\times 10^{-20}$), exact reverse-mode discrete adjoints ($5.71\times 10^{-9}$), and an exact zero-error Catmull--Rom VJP for off-lattice $D_5$ symmetries; and (iii) transparent empirical diagnostics across four $SO(3)$ topologies and mesh refinements.
+Across Stages~A--U, this work delivers four concrete, reproducible contributions: (i) a unified formalized library of 53 \texttt{sorry}-free Lean~4 theorems combining 35 Mathlib4 structural theorems (\code{NsRelayProofs}) and 18 pure Lean~4.36 Kronecker--B\'ezout / Cholesky / Schur--Neumann theorems (\code{VerifiedCAP}); (ii) Stage~U multiscale Galerkin resolvent certification scaling exact finite-block enclosures from $16$ DOFs to $60$ and $128$ DOFs ($|\mathbf{k}|_{\mathrm{gal}} \le 2.50$) inside the Lean~4 kernel plus an empirical 133-bit Weyl SVD sweep to $156$ DOFs; (iii) an autonomous co-moving open-space $\mathbb{R}^3$ Leray--Navier--Stokes solver with self-adjoint Hockney--Eastwood Biot--Savart convolution ($1.35\times 10^{-20}$), exact reverse-mode discrete adjoints ($5.71\times 10^{-9}$), and an exact zero-error Catmull--Rom VJP for off-lattice $D_5$ symmetries; and (iv) transparent empirical diagnostics across four $SO(3)$ topologies and mesh refinements.
 
-Equally importantly, our negative diagnostics quantify the major obstacles that remain completely open before any genuine 3D Navier--Stokes DSS profile or computer-assisted proof could be attempted: (1) eliminating $32^3 \to 48^3$ under-resolution ($0.4918 \to 0.5706$) and Period~2--4 co-moving core collapse via GPU-accelerated full Newton--GMRES on $\ge 128^3$ open-space $\mathbb{R}^3$ grids; (2) closing the uncertified intermediate Galerkin subspace gap between $16$ DOFs and $K \approx 42$ with rigorous PDE operator enclosures (cf.~\cite{alpogebuckmaster2026}); and (3) determining whether a true viscous $\mathbb{R}^3$ DSS fixed point exists in this symmetry basin at all, which remains entirely unproven.
+Equally importantly, our negative diagnostics quantify the major obstacles that remain completely open before any genuine 3D Navier--Stokes DSS profile or computer-assisted proof could be attempted: (1) eliminating $32^3 \to 48^3$ under-resolution ($0.4918 \to 0.5706$) and Period~2--4 co-moving core collapse via GPU-accelerated full Newton--GMRES on $\ge 128^3$ open-space $\mathbb{R}^3$ grids; (2) closing the still-uncertified intermediate Galerkin subspace gap between $|\mathbf{k}|_{\mathrm{gal}} = 2.50$ ($128$--$156$ DOFs) and $K_{\mathrm{cut}} = 42$ with rigorous PDE operator enclosures (cf.~\cite{alpogebuckmaster2026}); and (3) closing the $128\times\text{--}3{,}029\times$ Kantorovich residual gap ($\mathcal{E}_{\mathrm{Leray}} = 0.4918 \gg \eta_{\mathrm{cert,lo}} \le 3.83\times 10^{-3}$) to determine whether a true viscous $\mathbb{R}^3$ DSS fixed point exists in this symmetry basin at all.
 
 \section{Reproducibility, Authorship, and AI Assistance Disclosure}
 
 \paragraph{Code and Verification Availability.}
-All Python numerical scripts (Stages~A--T), Lean~4 proofs (\code{NsRelayProofs/Basic.lean}), JSON diagnostics, and the automated audit script \code{verify_all.sh} are released under the MIT License in the companion archive \code{ns_vortex_relay_complete_v4_release.tar.gz}. Running \texttt{bash verify\_all.sh} independently rebuilds all 35 Lean~4 theorems via \texttt{lake build}, audits \texttt{\#print axioms} for zero \texttt{sorryAx}, and checks all numerical JSON assertions.
+All Python numerical scripts (Stages~A--U), Mathlib4 proofs (\code{ns\_lean\_proofs/NsRelayProofs/Basic.lean}, 35 theorems), standalone Kronecker--B\'ezout CAP proofs (\code{verified\_cap\_lean/VerifiedCAP/}, 18 theorems), JSON diagnostics, and the automated audit script \code{ns\_relay\_lab/verify\_all.sh} are released under the MIT License in \texttt{Musab-Banat/ns-comoving-leray-lean4} (\texttt{v5.0.0}). Running \texttt{bash ns\_relay\_lab/verify\_all.sh} independently rebuilds \texttt{VerifiedCAP} via \texttt{lake build}, runs \texttt{lake env lean VerifiedCAP.lean} and \texttt{lake exe verifiedcap}, audits all 53 theorem declarations for zero \texttt{sorryAx}, and validates all Stage~A--U JSON and figure deliverables.
 
 \paragraph{Authorship and AI Assistance Disclosure.}
-In accordance with editorial policies of arXiv, SIAM, Elsevier, and Springer Nature regarding generative artificial intelligence, \AuthorName{} is the sole author of this manuscript and assumes full scientific, mathematical, and ethical responsibility for all claims, proofs, code, and reported limitations. The author gratefully acknowledges the assistance of an AI coding and mathematical-research assistant (\emph{Google Antigravity}) in drafting and refactoring the Python/FFT discrete-adjoint solvers, exploring Lean~4 proof tactics, executing automated verification audits, and typesetting the manuscript. Every mathematical statement, negative diagnostic, and Lean~4 proof kernel check was audited and verified prior to release.
+In accordance with editorial policies of arXiv, SIAM, Elsevier, and Springer Nature regarding generative artificial intelligence, \AuthorName{} is the sole author of this manuscript and assumes full scientific, mathematical, and ethical responsibility for all claims, proofs, code, and reported limitations. The author gratefully acknowledges the assistance of an AI coding and mathematical-research assistant (\emph{Google Antigravity}) in drafting and refactoring the Python/FFT discrete-adjoint solvers, developing the Kronecker-packed Lean~4 proof kernel modules, executing automated verification audits, and typesetting the manuscript. Every mathematical statement, negative diagnostic, and Lean~4 proof kernel check was audited and verified prior to release.
 
 \begin{thebibliography}{99}
 \bibitem{leray1934} J.~Leray, ``Sur le mouvement d'un liquide visqueux emplissant l'espace,'' \emph{Acta Math.} \textbf{63} (1934), 193--248.

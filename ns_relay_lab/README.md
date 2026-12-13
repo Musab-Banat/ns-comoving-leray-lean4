@@ -1,14 +1,14 @@
-# 3D Navier–Stokes Orthogonal Vortex-Relay & Lean 4 Formal Verification Suite (Stages A–T, 35 Theorems)
+# 3D Navier–Stokes Orthogonal Vortex-Relay & Lean 4 Formal Verification Suite (Stages A–U, 53 Theorems)
 
-**مختبر سُلّم الدوامات المتعامدة لمعادلات نافييه-ستوكس الثلاثية الأبعاد والبرهنة الرسمية في Lean 4 (الإصدار v4.0)**
+**مختبر سُلّم الدوامات المتعامدة لمعادلات نافييه-ستوكس الثلاثية الأبعاد والبرهنة الرسمية في Lean 4 (الإصدار v5.0.0)**
 
-A self-contained computational fluid dynamics (CFD), autonomous co-moving zoomed $\mathbb{R}^3$ Leray–Navier–Stokes solver, exact discrete-adjoint spectral optimization, $SO(3)$ symmetry tournament, 133-bit interval arithmetic, and **Lean 4 (`Mathlib4`) formal verification** research suite investigating multi-scale singularity mechanisms for the unforced 3D incompressible Navier–Stokes equations ($\nu > 0, f \equiv 0$) on both $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$.
+A self-contained computational fluid dynamics (CFD), autonomous co-moving zoomed $\mathbb{R}^3$ Leray–Navier–Stokes solver, exact discrete-adjoint spectral optimization, $SO(3)$ symmetry tournament, 133-bit interval arithmetic, and dual **Lean 4 formal verification** (`Mathlib4` + standalone `VerifiedCAP`) research suite investigating multi-scale singularity mechanisms for the unforced 3D incompressible Navier–Stokes equations ($\nu > 0, f \equiv 0$) on both $\mathbb{T}^3$ and open whole-space $\mathbb{R}^3$.
 
 ---
 
 ## Key Architecture & Scientific Highlights
 
-1. **17 Reproducible Python Laboratories (Stages A through T):**
+1. **18 Reproducible Python Laboratories (Stages A through U):**
    - `relay_lab.py` (Stages A–B): Exact 1D Reynolds renormalization map $\mathrm{Re}_{n+1} = \mathrm{Re}_n\sqrt{\lambda r}\,e^{-1/(2\mathrm{Re}_n)}$, Leray saddle $\mathrm{Re}_* = 1/\ln(\lambda r)$, and Katz–Pavlović dyadic baseline.
    - `escape_walls_lab.py` (Stages C–D): Looi waiting-runner pre-dissipation ceiling, viscous nonlocal CLM blow-up, and first 133-bit interval certificate (`out/certificate_128bit.json`).
    - `tao_fluid_gate_lab.py` (Stage E): Autonomous 4-mode quadratic pump/rotor delay gates achieving $r = 99.9988\%$ and overcoming $\gamma = 2/5$ unforced 3D viscous scaling.
@@ -26,12 +26,14 @@ A self-contained computational fluid dynamics (CFD), autonomous co-moving zoomed
    - `stage_r_comoving_leray_r3_solver.py` (Stage R): Autonomous co-moving zoomed open-space $\mathbb{R}^3$ Leray–Navier–Stokes solver in logarithmic time $\tau = -\ln(T_* - t)$ with unfrozen saddle amplitude $A_0$, exact joint discrete adjoint ($5.71\times 10^{-9}$), 12-DOF Vorticity-$L^2$ subspace Gauss–Newton polish ($\mathcal{E} = 0.4918$ on $32^3/64^3$, $0.5706$ on $48^3/96^3$), and transparent 4-period diagnostic decay.
    - `stage_s_so3_symmetry_tournament_3d.py` (Stage S): Controlled 4-topology $SO(3)$ comparison on open-space $\mathbb{R}^3$ comparing `I_3`, `Q_bridge90`, `Q_screw120`, and `Q_spiral_D5` ($D_5$ dihedral spiral, exact Catmull–Rom VJP error `0.0`) with truncated 16-DOF Galerkin Floquet diagnostics.
    - `stage_t_galerkin_tail_cap_certificate.py` (Stage T): Preliminary hybrid Schur–Neumann resolvent-scaling budget combining a rigorous `mpmath.iv` SVD enclosure of the $16\times 16$ float64 Galerkin block with empirical $48^3/96^3$ tail/coupling diagnostics (`out/comoving_leray_tail_certificate_128bit.json`).
+   - `stage_u_dyadic_bezout_galerkin.py` (Stage U, **`v5.0.0`**): Nested $160$-mode orthogonal probe scaling Galerkin resolvent bounds across `16, 32, 60, 128, 156` DOFs (`out/stage_u_galerkin_cap_report.json`, `out/stage_u_dyadic_bezout_certificate.json`, `out/U_dyadic_bezout_galerkin_cap.png`), emitting kernel-verified Kronecker Matrix–Bézout certificates (`16, 60, 128` DOFs) and sharp `16`-DOF Cholesky normalization ($M_{\mathrm{fin}}^{\mathrm{Chol}} = 1.2679$ vs.\ $1.2651$ SVD) into `verified_cap_lean/VerifiedCAP/NSStageUCertificates.lean`.
 
-2. **35 Machine-Checked Formal Theorems in Lean 4 (`../ns_lean_proofs/NsRelayProofs/Basic.lean`):**
-   - Zero `sorry`, zero `admit`, and zero custom axioms (`#print axioms` verifies `[propext, Classical.choice, Quot.sound]` exclusively across all 35 theorems covering 1D renormalization, triad/helicity identities, $SO(3)$ equivariance, and abstract Banach-space CAP templates; the full 3D Navier–Stokes PDE remains outside Lean).
+2. **53 Machine-Checked Formal Theorems in Lean 4 (`35 NsRelayProofs` + `18 VerifiedCAP`):**
+   - `../ns_lean_proofs/NsRelayProofs/Basic.lean` (**35 Theorems**, Mathlib4 on `v4.37.0-rc1`): 1D renormalization dichotomy, triad/helicity identities, $SO(3)$ equivariance, and abstract Banach-space CAP templates.
+   - `../verified_cap_lean/VerifiedCAP/` (**18 Theorems**, zero Mathlib4 on `v4.36.0`): Kronecker-packed Matrix–Bézout bounds, sharp Cholesky normalization, rational $2\times 2$ Sylvester Schur–Neumann small-gain transfer, honest Kantorovich gap audit (`E_Leray = 0.4918 >> eta_cert_lo`), and kernel-certified instances at `d ∈ {16, 60, 128}` (`#print axioms` verifies `[propext, Classical.choice, Quot.sound]` exclusively; full 3D Navier–Stokes PDE evolution remains outside Lean).
 
 3. **Peer-Review-Hardened Preprint (`paper/navier_stokes_orthogonal_relay_preprint.tex` & `.pdf`):**
-   - Self-contained 15-page LaTeX manuscript with full negative diagnostics, sole-author metadata macros, and AI-assistance disclosure compiling cleanly via `make paper`.
+   - Self-contained 18-page LaTeX manuscript covering Stages A–U and all 53 theorems, compiling cleanly via `make paper`.
 
 ---
 
