@@ -3304,4 +3304,146 @@ theorem secondary_symmetry_breaking_branch_separation_cap
   have h3 := hne_fixed u_minus hFixMinus
   exact ⟨hsep_twin, hLamPlus, hLamMinus, hPlusMinus, h1.1, h2.1, h3.1, h1.2, h2.2, h3.2, hbrk.symm⟩
 
+/-! ## Pillar 18: Stage X — Secondary Bifurcation Crossing, 7-Solution Multi-Involution Coexistence, and Multi-Sector Goldstone-Free Lyapunov Attractor -/
+
+/-- **Theorem 51 (Secondary Pitchfork Threshold Enclosure via Interval Crossing)**:
+    Suppose `R_L < R_R`, `lam : ℝ → ℝ` is continuous on `[R_L, R_R]` (tracking a smooth isolated
+    real eigenvalue branch along the certified continuum branch `u_+*(Re)`), and rigorous CAP
+    eigenpair enclosures give `lam R_L ∈ [lam_L_bar - r_L, lam_L_bar + r_L]` strictly below `0`
+    and `lam R_R ∈ [lam_R_bar - r_R, lam_R_bar + r_R]` strictly above `0`.
+    Then `lam R_L < 0 < lam R_R` and there exists a secondary bifurcation threshold
+    `Re_sbc ∈ (R_L, R_R)` satisfying `lam Re_sbc = 0` identically. -/
+theorem secondary_eigenvalue_crossing_bifurcation_threshold_enclosure
+    (lam : ℝ → ℝ) (R_L R_R lam_L_bar r_L lam_R_bar r_R : ℝ)
+    (hRL : R_L < R_R)
+    (hCont : ContinuousOn lam (Set.Icc R_L R_R))
+    (hEncL : lam_L_bar - r_L ≤ lam R_L ∧ lam R_L ≤ lam_L_bar + r_L)
+    (hNegL : lam_L_bar + r_L < 0)
+    (hEncR : lam_R_bar - r_R ≤ lam R_R ∧ lam R_R ≤ lam_R_bar + r_R)
+    (hPosR : 0 < lam_R_bar - r_R) :
+    (lam R_L < 0 ∧ 0 < lam R_R) ∧
+    ∃ Re_sbc ∈ Set.Ioo R_L R_R, lam Re_sbc = 0 := by
+  have hL_lt : lam R_L < 0 := lt_of_le_of_lt hEncL.2 hNegL
+  have hR_gt : 0 < lam R_R := lt_of_lt_of_le hPosR hEncR.1
+  have h0_mem : (0 : ℝ) ∈ Set.Icc (lam R_L) (lam R_R) := ⟨le_of_lt hL_lt, le_of_lt hR_gt⟩
+  rcases intermediate_value_Icc (le_of_lt hRL) hCont h0_mem with ⟨Re_sbc, hmem, hzero⟩
+  have hneL : Re_sbc ≠ R_L := by
+    intro h
+    have hlamL : lam R_L = 0 := h ▸ hzero
+    linarith
+  have hneR : Re_sbc ≠ R_R := by
+    intro h
+    have hlamR : lam R_R = 0 := h ▸ hzero
+    linarith
+  have hIoo : Re_sbc ∈ Set.Ioo R_L R_R :=
+    ⟨lt_of_le_of_ne hmem.1 (Ne.symm hneL), lt_of_le_of_ne hmem.2 hneR⟩
+  exact ⟨⟨hL_lt, hR_gt⟩, ⟨Re_sbc, hIoo, hzero⟩⟩
+
+/-- **Theorem 52 (7-Solution Multi-Involution Coexistence CAP)**:
+    Suppose `sigma3 sigma1 : E →ₗᵢ[ℝ] E` are commuting isometric symmetry involutions on `E`
+    (e.g., `Q_bridge90` and `S_180`) that both fix the three primary `G_{16}` steady solutions
+    `{u_lam, u_plus, u_minus}`. If Stage W certifies `u_sb3` fixed by `sigma1` and strictly breaking
+    `sigma3`, and Stage X certifies `u_sb1` fixed by `sigma3` and strictly breaking `sigma1`,
+    then `{u_lam, u_plus, u_minus, u_sb3, sigma3 u_sb3, u_sb1, sigma1 u_sb1}` are **7 pairwise
+    distinct steady solutions** (all 21 pairs strictly unequal) at fixed `(Re, f)`. -/
+theorem seven_solution_multi_involution_coexistence_cap
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (sigma3 sigma1 : E →ₗᵢ[ℝ] E)
+    (hinv3 : ∀ x, sigma3 (sigma3 x) = x)
+    (hinv1 : ∀ x, sigma1 (sigma1 x) = x)
+    (hcomm : ∀ x, sigma3 (sigma1 x) = sigma1 (sigma3 x))
+    (u_lam u_plus u_minus u_sb3_bar u_sb3 u_sb1_bar u_sb1 : E) (r_3 r_1 : ℝ)
+    (hFix3Lam : sigma3 u_lam = u_lam) (hFix3Plus : sigma3 u_plus = u_plus)
+    (hFix3Minus : sigma3 u_minus = u_minus)
+    (hFix1Lam : sigma1 u_lam = u_lam) (hFix1Plus : sigma1 u_plus = u_plus)
+    (hFix1Minus : sigma1 u_minus = u_minus)
+    (hLamPlus : u_lam ≠ u_plus) (hLamMinus : u_lam ≠ u_minus) (hPlusMinus : u_plus ≠ u_minus)
+    (hFix3Sb1 : sigma3 u_sb1 = u_sb1)
+    (hu3_ball : u_sb3 ∈ closedBall u_sb3_bar r_3)
+    (hSep3 : r_3 < ‖(1 / 2 : ℝ) • (u_sb3_bar - sigma3 u_sb3_bar)‖)
+    (hu1_ball : u_sb1 ∈ closedBall u_sb1_bar r_1)
+    (hSep1 : r_1 < ‖(1 / 2 : ℝ) • (u_sb1_bar - sigma1 u_sb1_bar)‖) :
+    let u_sb3_twin := sigma3 u_sb3
+    let u_sb1_twin := sigma1 u_sb1
+    -- All 21 pairwise inequalities among the 7 steady solutions:
+    u_lam ≠ u_plus ∧ u_lam ≠ u_minus ∧ u_plus ≠ u_minus ∧
+    u_sb3 ≠ u_lam ∧ u_sb3 ≠ u_plus ∧ u_sb3 ≠ u_minus ∧
+    u_sb3_twin ≠ u_lam ∧ u_sb3_twin ≠ u_plus ∧ u_sb3_twin ≠ u_minus ∧
+    u_sb3 ≠ u_sb3_twin ∧
+    u_sb1 ≠ u_lam ∧ u_sb1 ≠ u_plus ∧ u_sb1 ≠ u_minus ∧
+    u_sb1_twin ≠ u_lam ∧ u_sb1_twin ≠ u_plus ∧ u_sb1_twin ≠ u_minus ∧
+    u_sb1 ≠ u_sb1_twin ∧
+    u_sb3 ≠ u_sb1 ∧ u_sb3 ≠ u_sb1_twin ∧
+    u_sb3_twin ≠ u_sb1 ∧ u_sb3_twin ≠ u_sb1_twin := by
+  dsimp only
+  have h5_3 := secondary_symmetry_breaking_branch_separation_cap
+    sigma3 hinv3 u_lam u_plus u_minus u_sb3_bar u_sb3 r_3
+    hFix3Lam hFix3Plus hFix3Minus hLamPlus hLamMinus hPlusMinus hu3_ball hSep3
+  have h5_1 := secondary_symmetry_breaking_branch_separation_cap
+    sigma1 hinv1 u_lam u_plus u_minus u_sb1_bar u_sb1 r_1
+    hFix1Lam hFix1Plus hFix1Minus hLamPlus hLamMinus hPlusMinus hu1_ball hSep1
+  have hsb3_not_fix3 : sigma3 u_sb3 ≠ u_sb3 := fun h => h5_3.2.2.2.2.2.2.2.2.2.2 h.symm
+  have hsb3t_not_fix3 : sigma3 (sigma3 u_sb3) ≠ sigma3 u_sb3 := by
+    rw [hinv3]; exact fun h => hsb3_not_fix3 h.symm
+  have hFix3Sb1t : sigma3 (sigma1 u_sb1) = sigma1 u_sb1 := by
+    rw [hcomm, hFix3Sb1]
+  have hne_cross : ∀ {a b : E}, sigma3 a ≠ a → sigma3 b = b → a ≠ b := by
+    intro a b ha hb heq
+    rw [heq, hb] at ha
+    exact ha rfl
+  refine ⟨hLamPlus, hLamMinus, hPlusMinus,
+    h5_3.2.2.2.2.1, h5_3.2.2.2.2.2.1, h5_3.2.2.2.2.2.2.1,
+    h5_3.2.2.2.2.2.2.2.1, h5_3.2.2.2.2.2.2.2.2.1, h5_3.2.2.2.2.2.2.2.2.2.1,
+    h5_3.2.2.2.2.2.2.2.2.2.2,
+    h5_1.2.2.2.2.1, h5_1.2.2.2.2.2.1, h5_1.2.2.2.2.2.2.1,
+    h5_1.2.2.2.2.2.2.2.1, h5_1.2.2.2.2.2.2.2.2.1, h5_1.2.2.2.2.2.2.2.2.2.1,
+    h5_1.2.2.2.2.2.2.2.2.2.2,
+    hne_cross hsb3_not_fix3 hFix3Sb1,
+    hne_cross hsb3_not_fix3 hFix3Sb1t,
+    hne_cross hsb3t_not_fix3 hFix3Sb1,
+    hne_cross hsb3t_not_fix3 hFix3Sb1t⟩
+
+/-- **Theorem 53 (Multi-Sector Goldstone-Free Infinite-Dimensional Lyapunov Attractor)**:
+    Suppose the full Goldstone-free linearized subspace decomposes orthogonally into three
+    invariant sector-pairs `H_1 ⊕ H_2 ⊕ H_3` (plus their infinite viscous tails), each
+    certified via Theorem 44 with Lyapunov decay rates `mu1, mu2, mu3 > 0` and sector Lyapunov
+    energies `E1, E2, E3 : ℝ → ℝ` decaying as `E_i(t) ≤ exp(-2 * mu_i * t) * E_i(0)`.
+    Then `mu_min := min mu1 (min mu2 mu3) > 0` governs global exponential decay of the total
+    Goldstone-free energy `E_tot(t) := E1(t) + E2(t) + E3(t) ≤ exp(-2 * mu_min * t) * E_tot(0)`. -/
+theorem multi_sector_goldstone_free_lyapunov_attractor_certificate
+    (mu1 mu2 mu3 : ℝ) (E1 E2 E3 : ℝ → ℝ)
+    (hmu1 : 0 < mu1) (hmu2 : 0 < mu2) (hmu3 : 0 < mu3)
+    (hE1_0 : 0 ≤ E1 0) (hE2_0 : 0 ≤ E2 0) (hE3_0 : 0 ≤ E3 0)
+    (hdec1 : ∀ t ≥ 0, 0 ≤ E1 t ∧ E1 t ≤ Real.exp (-2 * mu1 * t) * E1 0)
+    (hdec2 : ∀ t ≥ 0, 0 ≤ E2 t ∧ E2 t ≤ Real.exp (-2 * mu2 * t) * E2 0)
+    (hdec3 : ∀ t ≥ 0, 0 ≤ E3 t ∧ E3 t ≤ Real.exp (-2 * mu3 * t) * E3 0) :
+    let mu_min := min mu1 (min mu2 mu3)
+    let E_tot := fun t => E1 t + E2 t + E3 t
+    0 < mu_min ∧ ∀ t ≥ 0, E_tot t ≤ Real.exp (-2 * mu_min * t) * E_tot 0 := by
+  dsimp only
+  set mu_min := min mu1 (min mu2 mu3)
+  have hmu_min_pos : 0 < mu_min := lt_min hmu1 (lt_min hmu2 hmu3)
+  refine ⟨hmu_min_pos, ?_⟩
+  intro t ht
+  have hle1 : mu_min ≤ mu1 := min_le_left _ _
+  have hle23 : mu_min ≤ min mu2 mu3 := min_le_right _ _
+  have hle2 : mu_min ≤ mu2 := le_trans hle23 (min_le_left _ _)
+  have hle3 : mu_min ≤ mu3 := le_trans hle23 (min_le_right _ _)
+  have hexp1 : Real.exp (-2 * mu1 * t) ≤ Real.exp (-2 * mu_min * t) :=
+    Real.exp_le_exp.mpr (by nlinarith)
+  have hexp2 : Real.exp (-2 * mu2 * t) ≤ Real.exp (-2 * mu_min * t) :=
+    Real.exp_le_exp.mpr (by nlinarith)
+  have hexp3 : Real.exp (-2 * mu3 * t) ≤ Real.exp (-2 * mu_min * t) :=
+    Real.exp_le_exp.mpr (by nlinarith)
+  have h1 := (hdec1 t ht).2
+  have h2 := (hdec2 t ht).2
+  have h3 := (hdec3 t ht).2
+  have hb1 : E1 t ≤ Real.exp (-2 * mu_min * t) * E1 0 :=
+    le_trans h1 (mul_le_mul_of_nonneg_right hexp1 hE1_0)
+  have hb2 : E2 t ≤ Real.exp (-2 * mu_min * t) * E2 0 :=
+    le_trans h2 (mul_le_mul_of_nonneg_right hexp2 hE2_0)
+  have hb3 : E3 t ≤ Real.exp (-2 * mu_min * t) * E3 0 :=
+    le_trans h3 (mul_le_mul_of_nonneg_right hexp3 hE3_0)
+  linarith
+
 end NsRelayProofs

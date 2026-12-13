@@ -331,6 +331,37 @@ class ExactEvenKzSymmetryCAP:
             self.tail_orb_w_lo = np.array(w_los, dtype=np.float64)
             self.tail_orb_w_hi = np.array(w_his, dtype=np.float64)
             self.n_tail_orb = len(rep_flats)
+        elif group_tail_mode == "G8_1":
+            # Canonical tail orbits under <P_inv, Q_bridge90> = {k, -k, (ky,kx,-kz), (-ky,-kx,kz)}:
+            half_xy = (self.Sxy - 1) // 2
+            half_z = self.Sz - 1
+            visited_tail = set()
+            rep_flats = []
+            w_los = []
+            w_his = []
+            for fi in self.tail_indices:
+                fi = int(fi)
+                if fi in visited_tail:
+                    continue
+                kx, ky, kz = [int(x) for x in self.K_box_int[fi]]
+                k2 = kx * kx + ky * ky + kz * kz
+                orb_k = {(kx, ky, kz), (-kx, -ky, -kz), (ky, kx, -kz), (-ky, -kx, kz)}
+                orb_fi = []
+                for kk in orb_k:
+                    if abs(kk[0]) <= half_xy and abs(kk[1]) <= half_xy and abs(kk[2]) <= half_z and kk[2] % 2 == 0:
+                        f2 = int(cap_base.k_to_flat(*kk))
+                        orb_fi.append(f2)
+                        visited_tail.add(f2)
+                rep_fi = min(orb_fi)
+                w_iv = iv.sqrt(iv.mpf(len(orb_fi) * k2))
+                w_l, w_h = su.mpiv_enclose_f64(w_iv)
+                rep_flats.append(rep_fi)
+                w_los.append(w_l)
+                w_his.append(w_h)
+            self.tail_orb_flat = np.array(rep_flats, dtype=np.int32)
+            self.tail_orb_w_lo = np.array(w_los, dtype=np.float64)
+            self.tail_orb_w_hi = np.array(w_his, dtype=np.float64)
+            self.n_tail_orb = len(rep_flats)
         else:
             raise ValueError(group_tail_mode)
 

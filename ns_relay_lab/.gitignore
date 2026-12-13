@@ -8,4 +8,6 @@ paper/*.out
 paper/*.toc
 out/*.npz
 out/stage_w_checkpoints/*.pkl
+out/stage_x_checkpoints/*.pkl
+out/stage_x_checkpoints/*.npz
 *.so

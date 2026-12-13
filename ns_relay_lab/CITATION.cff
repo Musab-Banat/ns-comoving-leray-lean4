@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Rigorous Computer-Assisted Proof of a Continuous 3D Steady Navier-Stokes Branch on T^3 from Re_c to Re=10, Saddle Instability, Secondary Symmetry Breaking, Co-Moving R^3 Leray Solvers, and 50 Formal Lean 4 Theorems"
+title: "Rigorous Computer-Assisted Proof of Secondary Pitchfork Enclosure, Seven Coexisting Steady 3D Navier-Stokes Solutions on T^3, Multi-Sector Goldstone-Free Lyapunov Stability, and 53 Formal Lean 4 Theorems"
 type: software
-version: "7.0.0"
-date-released: "2026-12-11"
+version: "8.0.0"
+date-released: "2026-12-13"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -24,15 +24,15 @@ keywords:
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (Stages A-W, 50 sorry-free Lean 4 theorems across 17 pillars, and
-  peer-review-hardened preprint v7.0.0). Features a complete zero-gap infinite-dimensional
+  repository (Stages A-X, 53 sorry-free Lean 4 theorems across 18 pillars, and
+  peer-review-hardened preprint v8.0.0). Features a complete zero-gap infinite-dimensional
   computer-assisted proof closing the full T^3 forced 3D Navier-Stokes pitchfork
-  branch u^*_+(Re) and twin u^*_-(Re) across the entire continuum Re in [Re_c, 10]
-  via a 50-interval desingularized Crandall-Rabinowitz weld (W1), a 94-interval
-  multi-cutoff chord continuation and infinite-dimensional H_{G16} Lyapunov stability
-  certificate (V+W2), certified unstable saddle eigenpairs in Goldstone-free
-  complementary sectors of H^1_sigma(T^3) (W3a), and a secondary G_8^(3) symmetry-breaking
-  branch u^*_{sb,+-} yielding five coexisting smooth steady 3D solutions at Re=5 (W3b),
-  alongside autonomous co-moving open-space R^3 Leray-Navier-Stokes diagnostics (Track 4,
-  open). Developed by the sole author with documented AI coding and proof-exploration
+  branch u^*_+(Re) and twin u^*_-(Re) across Re in [Re_c, 10] (V+W1+W2), certified
+  unstable saddle eigenpairs and secondary threshold Re_{sb1,c} enclosure (W3a+X1a),
+  genuinely 3D mixed-mode bridge u^*_{mm} (X1b), seven pairwise-separated steady solutions
+  via dual S_{180}/Q_{b90} symmetry breaking (W3b+X2), and infinite-dimensional block
+  Lyapunov stability both for u^*_{sb3} in G_8^(3) and across all Goldstone-free
+  sectors of the full Klein decomposition for u^*_{sb1} at Re=5 (X3), alongside
+  autonomous co-moving open-space R^3 Leray-Navier-Stokes diagnostics (Track 4, open).
+  Developed by the sole author with documented AI coding and proof-exploration
   assistance (Google Antigravity).
