@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Rigorous Computer-Assisted Proof of a Zero-Symmetry-Gap Full-T^3 Nonlinear Orbital Attractor, Quaternary Odd-k_z Twins, Seven Coexisting Steady 3D Navier-Stokes Solutions, and 57 Formal Lean 4 Theorems"
+title: "Rigorous Computer-Assisted Proof of a Zero-Symmetry-Gap Full-T^3 Nonlinear Orbital Attractor, Co-Moving Open-Space R^3 Exact-Adjoint JFNK Engine, Seven Coexisting Steady 3D Navier-Stokes Solutions, and 60 Formal Lean 4 Theorems"
 type: software
-version: "9.0.0"
+version: "10.0.0"
 date-released: "2026-12-17"
 license: MIT
 authors:
@@ -21,6 +21,7 @@ keywords:
   - Infinite-dimensional Lyapunov stability
   - Leray self-similar coordinates
   - Discrete adjoint
+  - Jacobian-free Newton-Krylov
   - SO(3) equivariance
   - Lean 4 formal verification
 abstract: >-

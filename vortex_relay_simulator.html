@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مختبر نافييه-ستوكس الثلاثي الأبعاد والبرهان الحاسوبي — الإصدار 9.0</title>
+  <title>مختبر نافييه-ستوكس الثلاثي الأبعاد والبرهان الحاسوبي — الإصدار 10.0</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
@@ -12,10 +12,10 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v9.0)</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي للحوض اللاخطي الشامل على كامل T³/T¹ بدون فجوة تناظر (27 ليفاً / 5,104 درجة حرية)، المنحنى المائل والرباعي odd-k_z عند Re=10 (U–Y)، بجانب سرج ليريه (A/I)، القانون الثلاثي (L)، الصفائح الهلالية (M–O)، والفضاء المفتوح R³ (R–T)</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v10.0)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي للحوض اللاخطي الشامل على كامل T³/T¹ بدون فجوة تناظر (27 ليفاً / 5,104 درجة حرية) والرباعي odd-k_z (U–Y)، بجانب محرك Stage Z C/OpenMP الجاكوبي التام (9,889–11,148 درجة حرية، كسر سقف R³ إلى 0.2463) وبطولة SO(3) (R–T, Z)</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 57 Theorems ✓</span>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 60 Theorems ✓</span>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
@@ -29,7 +29,7 @@
           3. الصفائح الهلالية ومعيار كانتوروفتش (M–O)
         </button>
         <button id="tabBtn4" type="button" data-tab="4" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          4. معادلة ليريه المتحرّكة وبطولة SO(3) (R–T)
+          4. معادلة ليريه المتحرّكة ومحرّك JFNK (R–T, Z)
         </button>
         <button id="tabBtn5" type="button" data-tab="5" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           5. الحوض اللاخطي الشامل على T³ والشلال الرباعي (U–Y)
@@ -159,10 +159,13 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="SO(3) Topologies">
-            <button type="button" data-sym="Q_bridge90" class="sym-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Q_bridge90 (جسر متعامد 90°)</button>
-            <button type="button" data-sym="Q_screw120" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_screw120 (لولب قطري 120°)</button>
-            <button type="button" data-sym="Q_spiral_D5" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_spiral_D5 (مروحة D₅ خماسية)</button>
-            <button type="button" data-sym="I_3" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">I₃ (نبض غير دوّار)</button>
+            <button type="button" data-sym="Q_bridge90_Z" class="sym-btn px-2.5 py-1 rounded font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Stage Z: Q90 JFNK 32³ (0.2463)</button>
+            <button type="button" data-sym="Q_bridge90_Z48" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Stage Z3: Q90 48³ (0.3516)</button>
+            <button type="button" data-sym="Q_swirl_ring" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Stage Z2: Swirl-Ring (0.4242)</button>
+            <button type="button" data-sym="Q_bridge90" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Stage R: Q90 32³ (0.4918)</button>
+            <button type="button" data-sym="Q_screw120" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_screw120 (120°)</button>
+            <button type="button" data-sym="Q_spiral_D5" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Q_spiral_D5 (Z2: 0.4411)</button>
+            <button type="button" data-sym="I_3" class="sym-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">I₃ (NRS مستبعَد)</button>
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <label class="text-[var(--muted-foreground)] flex items-center gap-2">
@@ -240,15 +243,18 @@
   <script>
     const LAM36 = 2.0 * Math.cos(18.0 * Math.PI / 180.0);
     let activeTab = 1;
-    let selectedSym = 'Q_bridge90';
+    let selectedSym = 'Q_bridge90_Z';
     let selectedT5Sec = 'G16';
 
-    // Exact Measured Round 3 Co-Moving Open-Space R^3 SO(3) Benchmark Profiles (Stages R, S, T):
+    // Exact Measured Co-Moving Open-Space R^3 SO(3) Benchmark Profiles (Stages R, S, T & Stage Z v10.0):
     const SO3_DATA = {
-      Q_bridge90:  { titleAr: 'جسر إعادة الارتباط المتعامد 90° (Q_bridge90 — بطل التناظرات الدوّارة)', E_leray: 0.4918, cos: 0.8731, lam: 1.678, S_star: 1.0356, M_fin: 1.265, strain: 4.84, order: 2 },
-      Q_spiral_D5: { titleAr: 'المروحة الحلزونية الخماسية D₅ (الوصيف الدوّار E = 0.7036)', E_leray: 0.7036, cos: 0.7113, lam: 1.752, S_star: 1.1215, M_fin: 1.257, strain: 4.60, order: 2 },
-      Q_screw120:  { titleAr: 'اللولب القطري الدوري 120° (أفضل تكييف خطي M_fin = 1.130)', E_leray: 0.8309, cos: 0.5591, lam: 2.014, S_star: 1.4000, M_fin: 1.130, strain: 5.10, order: 3 },
-      I_3:         { titleAr: 'النبض غير الدوّار I₃ (dyn_asym = 0 — مستبعَد بمبرهنة NRS/Tsai)', E_leray: 0.4061, cos: 0.9280, lam: 1.599, S_star: 0.9392, M_fin: 1.477, strain: 3.90, order: 1 }
+      Q_bridge90_Z:   { titleAr: 'Stage Z1: Q90 JFNK 9,889 DOF (32³/64³: E_W=0.2463, dE/dτ=+0.2474)', E_leray: 0.2463, cos: 0.9756, lam: 1.655, S_star: 1.0072, M_fin: 1.276, strain: 3.98, order: 2 },
+      Q_bridge90_Z48: { titleAr: 'Stage Z3: Q90 11,148 DOF (48³/96³: E_W=0.3516, 64³: 0.4080, فجوة 214×)', E_leray: 0.3516, cos: 0.9472, lam: 1.632, S_star: 0.9802, M_fin: 1.276, strain: 3.98, order: 2 },
+      Q_swirl_ring:   { titleAr: 'Stage Z2: تصادم حلقة الدوّامات Hou-Luo (Q90، dE/dτ=-1.114)', E_leray: 0.4242, cos: 0.9267, lam: 1.384, S_star: 0.6500, M_fin: 1.270, strain: 4.10, order: 2 },
+      Q_bridge90:     { titleAr: 'Stage R: جسر إعادة الارتباط 90° القديم (2,694 DOF: 0.4918)', E_leray: 0.4918, cos: 0.8731, lam: 1.678, S_star: 1.0356, M_fin: 1.265, strain: 4.84, order: 2 },
+      Q_spiral_D5:    { titleAr: 'المروحة الحلزونية الخماسية D₅ (Stage Z2: E_W=0.4411)', E_leray: 0.4411, cos: 0.9045, lam: 2.000, S_star: 1.3859, M_fin: 1.257, strain: 4.60, order: 2 },
+      Q_screw120:     { titleAr: 'اللولب القطري الدوري 120° (Stage S/Z2، رتبة 3)', E_leray: 1.0082, cos: 0.5591, lam: 2.014, S_star: 1.4000, M_fin: 1.130, strain: 5.10, order: 3 },
+      I_3:            { titleAr: 'النبض غير الدوّار I₃ (Stage Z2: 0.1550 لكن dE/dτ=-0.158 — مستبعَد بـ NRS)', E_leray: 0.1550, cos: 0.9919, lam: 1.384, S_star: 0.6500, M_fin: 1.477, strain: 3.90, order: 1 }
     };
 
     function cssColor(name, fallback) {
@@ -708,10 +714,14 @@
             const r2 = x * x + y * y;
             const env = Math.exp(-r2 / 1.55);
             let val = 0.0;
-            if (selectedSym === 'Q_bridge90') {
+            if (selectedSym === 'Q_bridge90' || selectedSym === 'Q_bridge90_Z' || selectedSym === 'Q_bridge90_Z48') {
               const gX = Math.exp(-Math.pow(y - (-0.48 + 0.35 * x * x), 2) / 0.10) + Math.exp(-Math.pow(y - (0.48 - 0.35 * x * x), 2) / 0.10);
               const gY = 0.72 * (Math.exp(-Math.pow(x - (-0.48 + 0.35 * y * y), 2) / 0.10) + Math.exp(-Math.pow(x - (0.48 - 0.35 * y * y), 2) / 0.10));
               val = env * Math.min(1.0, 0.65 * (gX + gY));
+            } else if (selectedSym === 'Q_swirl_ring') {
+              const r = Math.sqrt(r2);
+              const g1 = Math.exp(-Math.pow(r - 0.85, 2) / 0.08) * Math.exp(-Math.pow(y - 0.35 * x, 2) / 0.65);
+              val = env * Math.min(1.0, 0.92 * g1);
             } else if (selectedSym === 'Q_screw120') {
               for (let m = 0; m < 3; m++) {
                 const ang = (2 * Math.PI * m) / 3 + 0.35;

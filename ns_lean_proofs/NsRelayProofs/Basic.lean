@@ -3829,4 +3829,153 @@ theorem odd_kz_quaternary_pitchfork_hopf_and_heteroclinic_separation
       exact norm_add_le _ _
     linarith
 
+/-!
+## Pillar 20: Autonomous Co-Moving `ℝ³` Enstrophy Balance & Exact-Adjoint JFNK Descent (Stage Z)
+
+These formal theorems underpin Stage Z's matrix-free C/OpenMP exact-adjoint Gauss–Newton–Krylov
+(`JFNK`/`LSMR`) solver in autonomous co-moving open-space `ℝ³` Leray coordinates:
+  - **Theorem 58 (`comoving_r3_zoom_dissipation_and_stretching_threshold`)**: Derives the exact
+    `ℝ³` integration-by-parts dilation energy `⟪(y·∇)w, w⟫ = -(3/2)‖w‖²`, the net linear +
+    zoom damping identity `-(1/4)‖w‖² - ν‖∇w‖²`, strict small-amplitude orbital exclusion,
+    and the strict vortex-stretching threshold `stretch/visc > 1` required for `dE/dτ ≥ 0`.
+  - **Theorem 59 (`damped_gauss_newton_jfnk_normal_equation_descent`)**: Proves unconditionally
+    for every Levenberg–Marquardt damping `μ ≥ 0` and exact adjoint pair `(J, Jᵀ)` that solving
+    `(Jᵀ J + μ I) d = -Jᵀ r` with `Jᵀ r ≠ 0` forces `J d ≠ 0`, `⟪r, J d⟫ < 0`, and strict
+    monotonic residual decrease `‖r + α (J d)‖² < ‖r‖²` for every step `α ∈ (0, 2)` (including `α = 1`).
+-/
+
+/-- **Theorem 58 (`comoving_r3_zoom_dissipation_and_stretching_threshold`)**:
+    Formal co-moving `ℝ³` Leray–Navier–Stokes enstrophy identity: from `div(y) = 3` integration
+    by parts `⟪(y·∇)u, v⟫ + ⟪u, (y·∇)v⟫ = -3⟪u, v⟫`, the linear + zoom operator contributes
+    `-(1/4)‖w‖² - ν‖∇w‖²`, strictly negative for every `w ≠ 0` (barring non-trivial zero-stretching
+    orbits), so non-negative total enstrophy growth `dE/dτ ≥ 0` demands supercritical 3D vortex
+    stretching exceeding `(1/4)‖w‖² + ν‖∇w‖²` (`stretch/visc > 1`). -/
+theorem comoving_r3_zoom_dissipation_and_stretching_threshold
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (yGrad : E →ₗ[ℝ] E)
+    (h_ibp : ∀ u v : E, inner ℝ (yGrad u) v + inner ℝ u (yGrad v) = -3 * inner ℝ u v)
+    (nu : ℝ) (hnu : 0 < nu) (w gradW : E) (strRate : ℝ) :
+    let dE_lin : ℝ := -‖w‖ ^ 2 - (1 / 2 : ℝ) * inner ℝ (yGrad w) w - nu * ‖gradW‖ ^ 2
+    let dE_tot : ℝ := dE_lin + strRate
+    (inner ℝ (yGrad w) w = -(3 / 2 : ℝ) * ‖w‖ ^ 2) ∧
+    (dE_lin = -(1 / 4 : ℝ) * ‖w‖ ^ 2 - nu * ‖gradW‖ ^ 2) ∧
+    (w ≠ 0 → dE_lin < 0) ∧
+    (0 ≤ dE_tot → (1 / 4 : ℝ) * ‖w‖ ^ 2 + nu * ‖gradW‖ ^ 2 ≤ strRate) ∧
+    (0 ≤ dE_tot → w ≠ 0 → gradW ≠ 0 →
+      1 + ‖w‖ ^ 2 / (4 * nu * ‖gradW‖ ^ 2) ≤ strRate / (nu * ‖gradW‖ ^ 2) ∧
+      1 < strRate / (nu * ‖gradW‖ ^ 2)) := by
+  dsimp only
+  have hself : inner ℝ (yGrad w) w = -(3 / 2 : ℝ) * ‖w‖ ^ 2 := by
+    have hibp_ww := h_ibp w w
+    rw [real_inner_self_eq_norm_sq, real_inner_comm (yGrad w) w] at hibp_ww
+    linarith
+  have hdE : -‖w‖ ^ 2 - (1 / 2 : ℝ) * inner ℝ (yGrad w) w - nu * ‖gradW‖ ^ 2 =
+      -(1 / 4 : ℝ) * ‖w‖ ^ 2 - nu * ‖gradW‖ ^ 2 := by
+    rw [hself]
+    ring
+  refine ⟨hself, hdE, ?_, ?_, ?_⟩
+  · intro hw
+    have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw
+    have hwsq : 0 < ‖w‖ ^ 2 := sq_pos_of_pos hwpos
+    have hnu_pos : 0 ≤ nu * ‖gradW‖ ^ 2 := by positivity
+    linarith
+  · intro htot
+    linarith
+  · intro htot hw hgradW
+    have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw
+    have hgpos : 0 < ‖gradW‖ := norm_pos_iff.mpr hgradW
+    have hden : 0 < nu * ‖gradW‖ ^ 2 := by positivity
+    have hstr_ge : (1 / 4 : ℝ) * ‖w‖ ^ 2 + nu * ‖gradW‖ ^ 2 ≤ strRate := by linarith
+    have hratio1 : 1 + ‖w‖ ^ 2 / (4 * nu * ‖gradW‖ ^ 2) ≤ strRate / (nu * ‖gradW‖ ^ 2) := by
+      rw [← mul_le_mul_iff_left₀ hden]
+      have hL : (nu * ‖gradW‖ ^ 2) * (1 + ‖w‖ ^ 2 / (4 * nu * ‖gradW‖ ^ 2)) =
+          nu * ‖gradW‖ ^ 2 + (1 / 4 : ℝ) * ‖w‖ ^ 2 := by
+        field_simp [hden.ne']
+      have hR : (nu * ‖gradW‖ ^ 2) * (strRate / (nu * ‖gradW‖ ^ 2)) = strRate := by
+        field_simp [hden.ne']
+      linarith
+    have hterm_pos : 0 < ‖w‖ ^ 2 / (4 * nu * ‖gradW‖ ^ 2) := by positivity
+    exact ⟨hratio1, by linarith⟩
+
+/-- **Theorem 59 (`damped_gauss_newton_jfnk_normal_equation_descent`)**:
+    Formal Levenberg–Marquardt / Krylov normal-equation descent theorem for exact-adjoint JFNK:
+    whenever `(J, Jᵀ)` is an exact Hilbert-space adjoint pair (`⟪J u, v⟫ = ⟪u, Jᵀ v⟫`) and
+    `(Jᵀ J + μ I) d = -Jᵀ r` with `μ ≥ 0`:
+    1. `⟪r, J d⟫ = -(‖J d‖² + μ ‖d‖²) ≤ 0` and `‖J d‖² + μ ‖d‖² ≤ ‖Jᵀ r‖ ‖d‖`;
+    2. Every step `α ∈ (0, 2]` obeys `‖r + α J d‖² = ‖r‖² - α(2 - α)‖J d‖² - 2αμ‖d‖²`;
+    3. Whenever the normal-equation gradient `Jᵀ r ≠ 0`, necessarily `J d ≠ 0`, `⟪r, J d⟫ < 0`,
+       and `‖r + α J d‖² < ‖r‖²` for every `α ∈ (0, 2)` (including unit step `α = 1`)! -/
+theorem damped_gauss_newton_jfnk_normal_equation_descent
+    {E M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup M] [InnerProductSpace ℝ M]
+    (J : E →ₗ[ℝ] M) (JT : M →ₗ[ℝ] E)
+    (hAdj : ∀ (u : E) (v : M), inner ℝ (J u) v = inner ℝ u (JT v))
+    (r : M) (d : E) (μ : ℝ) (hμ : 0 ≤ μ)
+    (hNE : JT (J d) + μ • d = -(JT r)) :
+    (inner ℝ r (J d) = -(‖J d‖ ^ 2 + μ * ‖d‖ ^ 2)) ∧
+    (inner ℝ r (J d) ≤ 0 ∧ ‖J d‖ ^ 2 + μ * ‖d‖ ^ 2 ≤ ‖JT r‖ * ‖d‖) ∧
+    (∀ α : ℝ, 0 < α → α ≤ 2 →
+      ‖r + α • (J d)‖ ^ 2 = ‖r‖ ^ 2 - α * (2 - α) * ‖J d‖ ^ 2 - 2 * α * μ * ‖d‖ ^ 2) ∧
+    (JT r ≠ 0 →
+      J d ≠ 0 ∧ inner ℝ r (J d) < 0 ∧
+      (∀ α : ℝ, 0 < α → α < 2 → ‖r + α • (J d)‖ ^ 2 < ‖r‖ ^ 2) ∧
+      ‖r + J d‖ ^ 2 < ‖r‖ ^ 2) := by
+  have hJTr_eq : JT r = -(JT (J d) + μ • d) := by
+    calc JT r = -(-(JT r)) := by abel
+      _ = -(JT (J d) + μ • d) := by rw [← hNE]
+  have hrJd : inner ℝ r (J d) = -(‖J d‖ ^ 2 + μ * ‖d‖ ^ 2) := by
+    rw [real_inner_comm, hAdj d r, hJTr_eq, inner_neg_right, inner_add_right,
+      ← hAdj d (J d), inner_smul_right, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
+  have hnonpos : inner ℝ r (J d) ≤ 0 := by
+    rw [hrJd]
+    have h1 : 0 ≤ ‖J d‖ ^ 2 := sq_nonneg _
+    have h2 : 0 ≤ μ * ‖d‖ ^ 2 := mul_nonneg hμ (sq_nonneg _)
+    linarith
+  have hcs : ‖J d‖ ^ 2 + μ * ‖d‖ ^ 2 ≤ ‖JT r‖ * ‖d‖ := by
+    have h_eq : ‖J d‖ ^ 2 + μ * ‖d‖ ^ 2 = inner ℝ (-(JT r)) d := by
+      have hc := hrJd
+      rw [real_inner_comm, hAdj d r] at hc
+      rw [inner_neg_left, real_inner_comm]
+      linarith
+    rw [h_eq]
+    calc inner ℝ (-(JT r)) d ≤ ‖-(JT r)‖ * ‖d‖ := real_inner_le_norm (-(JT r)) d
+      _ = ‖JT r‖ * ‖d‖ := by rw [norm_neg]
+  have hquad : ∀ α : ℝ, 0 < α → α ≤ 2 →
+      ‖r + α • (J d)‖ ^ 2 = ‖r‖ ^ 2 - α * (2 - α) * ‖J d‖ ^ 2 - 2 * α * μ * ‖d‖ ^ 2 := by
+    intro α hα0 _hα2
+    rw [norm_add_sq_real, norm_smul, Real.norm_of_nonneg hα0.le, inner_smul_right, hrJd]
+    ring
+  refine ⟨hrJd, ⟨hnonpos, hcs⟩, hquad, ?_⟩
+  intro hJTr
+  have hJd_ne : J d ≠ 0 := by
+    intro hJd0
+    have hr0 : inner ℝ r (J d) = 0 := by rw [hJd0, inner_zero_right]
+    have hnorm0 : ‖J d‖ = 0 := by rw [hJd0, norm_zero]
+    rw [hr0, hnorm0] at hrJd
+    have hmul0 : μ * ‖d‖ ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp hmul0 with hμ0 | hd0
+    · rw [hJd0, map_zero, hμ0, zero_smul, add_zero] at hJTr_eq
+      exact hJTr (by rw [hJTr_eq, neg_zero])
+    · have hdn0 : ‖d‖ = 0 := sq_eq_zero_iff.mp hd0
+      have hd_zero : d = 0 := norm_eq_zero.mp hdn0
+      rw [hJd0, hd_zero, map_zero, smul_zero, add_zero, neg_zero] at hJTr_eq
+      exact hJTr hJTr_eq
+  have hJdsq : 0 < ‖J d‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hJd_ne)
+  have h_mud : 0 ≤ μ * ‖d‖ ^ 2 := mul_nonneg hμ (sq_nonneg _)
+  have hrJd_neg : inner ℝ r (J d) < 0 := by
+    rw [hrJd]
+    linarith
+  have hstep : ∀ α : ℝ, 0 < α → α < 2 → ‖r + α • (J d)‖ ^ 2 < ‖r‖ ^ 2 := by
+    intro α hα0 hα2
+    rw [hquad α hα0 hα2.le]
+    have hα_rem : 0 < α * (2 - α) * ‖J d‖ ^ 2 := by
+      have h2a : 0 < 2 - α := by linarith
+      exact mul_pos (mul_pos hα0 h2a) hJdsq
+    have h_m : 0 ≤ 2 * α * μ * ‖d‖ ^ 2 := by positivity
+    linarith
+  have hunit : ‖r + J d‖ ^ 2 < ‖r‖ ^ 2 := by
+    simpa only [one_smul] using hstep 1 (by norm_num) (by norm_num)
+  exact ⟨hJd_ne, hrJd_neg, hstep, hunit⟩
+
+
 end NsRelayProofs
