@@ -35,14 +35,14 @@ bash /home/antigravity/ns_relay_lab/verify_all.sh
 ## الخطوة 3: توثيق الأولوية والملكية الفكرية فوراً عبر GitHub + Zenodo (DOI دائم)
 1. أنشئ مستودعاً عاماً على **GitHub** (مثلاً `ns-comoving-leray-lean4`) وارفع محتويات `ns_relay_lab/` و`ns_lean_proofs/` (باستثناء مجلد `.lake`).
 2. ادخل إلى `https://zenodo.org` وسجّل الدخول بحساب GitHub، ثم فعّل زر الربط للمستودع من `Settings -> GitHub`.
-3. أنشئ Release جديداً على GitHub بالوسم `v8.0.0` (وأرفق معه ملف الورقة `navier_stokes_orthogonal_relay_preprint.pdf` وحزمة `arxiv_source_v8.tar.gz` والأرشيف الكامل).
-4. سيُصدر **Zenodo** تلقائياً رقماً معرّفاً دائماً (**DOI**) مؤرّخاً باسمك يثبت أسبقية البحث والشيفرة والبرهان الحاسوبي الصارم (`Stages U–X`: إغلاق التشعّب الكامل على $[\mathrm{Re}_c, 10]$ وحصر عتبة التشعّب الثانوي $\mathrm{Re}_{\mathrm{sb1,c}}$ وتعدّدية الحلول السبعة والاستقرار الليابونوفي اللانهائي الأبعاد عبر القطاعات الخالية من وضع غولدستون) والـ 53 مبرهنة في Lean 4.
+3. أنشئ Release جديداً على GitHub بالوسم `v9.0.0` (وأرفق معه ملف الورقة `navier_stokes_orthogonal_relay_preprint.pdf` وحزمة `arxiv_source_v9.tar.gz` والأرشيف الكامل).
+4. سيُصدر **Zenodo** تلقائياً رقماً معرّفاً دائماً (**DOI**) مؤرّخاً باسمك يثبت أسبقية البحث والشيفرة والبرهان الحاسوبي الصارم (`Stages U–Y`: إغلاق التشعّب الكامل على $[\mathrm{Re}_c, 10]$، الحوض اللاخطي الشامل بدون فجوة تناظر عبر 27 ليفاً / 5,104 درجة حرية على كامل $\dot{H}^1_\sigma(\mathbb{T}^3)/\mathbb{T}^1$، والشلال الرباعي الكاسر لـ $T_z(\pi)$ عند $\mathrm{Re}=10$) والـ 57 مبرهنة في Lean 4.
 
 ---
 
 ## الخطوة 4: رفع المسودة البحثية (Preprint) على arXiv أو Zenodo / HAL
 - **لرفعها على arXiv:**
-  - يتوفّر الآن الأرشيف المسطّح الجاهز مباشرةً للرفع في `paper/arxiv_source_v8.tar.gz` (ويشمل ملف TeX وجميع الصور المطلوبة بمسارات مسطّحة).
+  - يتوفّر الآن الأرشيف المسطّح الجاهز مباشرةً للرفع في `paper/arxiv_source_v9.tar.gz` (ويشمل ملف TeX وجميع الصور المطلوبة بمسارات مسطّحة).
   - التصنيف المقترح: **`math.AP`** (Primary) مع **`math.NA`** و **`physics.flu-dyn`** (Cross-list).
   - في النشر الأول يحتاج الحساب تزكية (`Endorsement`) من باحث منشور سابقاً في `math.AP` أو `math.NA`.
 - **بديل فوري بدون تزكية:** رفع PDF على **Zenodo** (`Publication -> Preprint` مع DOI مباشر) أو **HAL Science**.
@@ -50,9 +50,9 @@ bash /home/antigravity/ns_relay_lab/verify_all.sh
 ---
 
 ## الخطوة 5: الإرسال للمجلات المحكَّمة المناسبة
-- **للبرهان الحاسوبي الصارم (`Stages U–X` CAP) وتعدّدية الحلول السبعة والاستقرار متعدد القطاعات:** *Journal of Nonlinear Science*, *SIAM Journal on Applied Dynamical Systems (SIADS)*, أو *Nonlinearity*.
+- **للبرهان الحاسوبي الصارم (`Stages U–Y` CAP) والحوض اللاخطي الشامل والشلال الرباعي:** *Journal of Nonlinear Science*, *SIAM Journal on Applied Dynamical Systems (SIADS)*, أو *Nonlinearity*.
 - **للمنهجية العددية والمرافق التام على $\mathbb{R}^3$:** *Journal of Computational Physics (JCP)* أو *SIAM Journal on Scientific Computing (SISC)*.
-- **لمكتبة Lean 4 (53 مبرهنة في `Basic.lean` و `VerifiedInterval.lean`):** *Journal of Automated Reasoning* أو مؤتمر *CPP / ITP*.
+- **لمكتبة Lean 4 (57 مبرهنة في `Basic.lean` و `VerifiedInterval.lean`):** *Journal of Automated Reasoning* أو مؤتمر *CPP / ITP*.
 
 ---
 

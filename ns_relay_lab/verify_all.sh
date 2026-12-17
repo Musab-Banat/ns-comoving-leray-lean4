@@ -17,7 +17,7 @@ for path in glob.glob("/home/antigravity/ns_lean_proofs/NsRelayProofs/**/*.lean"
 print("PASS: Zero sorry/admit/axiom in uncommented Lean code.")
 PY
 
-echo "=== [2/4] Building Lean 4 library & verifying kernel axioms for all 53 theorems ==="
+echo "=== [2/4] Building Lean 4 library & verifying kernel axioms for all 57 theorems ==="
 cd /home/antigravity/ns_lean_proofs
 lake build
 AXIOM_OUT=$(lake env lean --stdin <<'EOF'
@@ -76,6 +76,10 @@ import NsRelayProofs.VerifiedInterval
 #print axioms NsRelayProofs.secondary_eigenvalue_crossing_bifurcation_threshold_enclosure
 #print axioms NsRelayProofs.seven_solution_multi_involution_coexistence_cap
 #print axioms NsRelayProofs.multi_sector_goldstone_free_lyapunov_attractor_certificate
+#print axioms NsRelayProofs.diag_oblique_fourier_invariance_and_orthogonal_fiber_coercivity
+#print axioms NsRelayProofs.goldstone_quotient_modulation_and_nonlinear_orbital_basin_decay
+#print axioms NsRelayProofs.odd_kz_quaternary_pitchfork_hopf_and_heteroclinic_separation
+#print axioms NsRelayProofs.verified_stage_y_rational_interval_witness
 EOF
 )
 echo "$AXIOM_OUT"
@@ -84,7 +88,7 @@ if echo "$AXIOM_OUT" | grep -q -E "sorryAx|trustCompiler|ofReduceBool"; then
   exit 1
 fi
 COUNT=$(echo "$AXIOM_OUT" | grep -c "depends on axioms")
-test "$COUNT" -eq 53
+test "$COUNT" -eq 57
 echo "PASS: All $COUNT Lean 4 theorems verified by kernel with standard axioms only."
 
 echo "=== [3/4] Auditing numerical, 64^3/96^3 R^3 3D DNS, Co-Moving Leray R^3 & triple 133-bit interval certificates ==="
@@ -266,24 +270,48 @@ assert x_cert["X3a_u_sb3_lyapunov_G8_3"]["lyapunov_stability_G8_3"]["certified_i
 assert x_cert["X3b_u_sb1_multi_sector_lyapunov"]["certified_multi_sector_goldstone_free_attractor"] is True
 assert len(x_cert["sha256_fingerprint"]) == 64
 
-print("PASS: All numerical, 64^3/96^3 R^3 3D DNS, Stages A-X & 133/150-bit interval-arithmetic CAP assertions passed.")
+y_cert = json.load(open(os.path.join(out, "stage_y_full_t3_orbital_basin_cap_128bit.json")))
+assert y_cert["stage"] == "Y" and y_cert["version"] == "9.0.0"
+assert len(y_cert["lean4_theorems"]) == 4
+y1 = y_cert["Y1_oblique_invariance_branch_and_saddles"]
+y2 = y_cert["Y2_full_t3_orbital_nonlinear_attractor_basin"]
+y3 = y_cert["Y3_quaternary_odd_kz_cascade_and_u_quat_Re10"]
+assert y1["weld_to_Stage_X2"]["proved_exact_identity_dx_plus_dy_u_sb1_eq_0"] is True
+assert y1["Y1b_continuous_oblique_branch_to_Re10"]["Re_range"] == ["569/128", "10/1"]
+assert y1["Y1b_continuous_oblique_branch_to_Re10"]["max_kappa_ub"] < 1.0
+assert y1["Y1c_u_sb3_unstable_3d_saddle"]["lam_lb"] > 0.23
+assert y2["num_finite_fibers_certified"] == 27
+assert y2["total_finite_real_dofs_covered"] == 5104
+assert y2["linear_full_t3_decay_rate_mu_lb"] > 0.019
+assert y2["nonlinear_orbital_basin"]["certified_rho_init_H1_lb"] > 9.0e-5
+assert y2["nonlinear_orbital_basin"]["certified_nonlinear_exp_decay_rate_mu_nl_lb"] > 0.012
+assert y3["Y3a_odd_m0_Re10_unstable_eig"]["lam_lb"] > 0.44
+assert y3["Y3b_odd_m1_quaternary_Hopf_crossing"]["certified_Hopf_crossing"] is True
+assert y3["Y3c_u_quat_pm_Re10_steady_odd_kz_CAP"]["kappa_ub"] < 1.0
+assert y3["Y3c_u_quat_pm_Re10_steady_odd_kz_CAP"]["u_quat_plus_minus_twin_H1_separation_lb"] > 5.4
+assert y3["Y3d_Re5_heteroclinic_diagnostic"]["trajectory"][-1]["F_res"] < 1e-12
+
+print("PASS: All numerical, 64^3/96^3 R^3 3D DNS, Stages A-Y & 133/150-bit interval-arithmetic CAP assertions passed.")
 PY
 
-echo "=== [3b/4] Verifying Stage W & Stage X canonical SHA-256 & closure invariants ==="
+echo "=== [3b/4] Verifying Stage W, Stage X, Stage Y C-helper & canonical SHA-256 closure invariants ==="
+(cd /home/antigravity/ns_relay_lab && gcc -O3 -march=native -mavx2 -mfma -fopenmp -Wall -Wextra -Werror -fPIC -shared stage_y_iv_helper.c -lm -o /tmp/libstage_y_iv_test.so && rm -f /tmp/libstage_y_iv_test.so)
 (cd /home/antigravity/ns_relay_lab && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 stage_w_crandall_rabinowitz_and_full_t3_cap.py --phase verify)
 (cd /home/antigravity/ns_relay_lab && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 stage_x_secondary_bifurcation_7sol_and_full_lyapunov_cap.py --phase verify)
+(cd /home/antigravity/ns_relay_lab && OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python3 stage_y_full_t3_orbital_nonlinear_attractor_and_cascade_cap.py --phase verify)
 
 echo "=== [4/4] Verifying artifact figures, PDF preprint, arXiv source & release archive ==="
 ART="/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/93a01f94-7c53-4dee-990b-1eba051fa347"
-for img in A_relay_map.png B_dyadic_model.png C_D_escape_walls.png E_tao_fluid_computer.png F_G_self_similar_and_3d_rings.png I_true_3d_leray_hunter.png J1_3d_vortex_reconnection.png J2_orthogonal_leray_chain.png K_hybrid_90deg_64cubed_dns.png L_backward_dss_periodic_orbit.png M_poincare_dss_3d_hunter.png N_crescent_spectral_dss_3d.png O_floquet_spectrum_resolvent_3d.png P_whole_space_r3_dss_3d.png Q_newton_gmres_tworung_64cubed.png R_comoving_leray_r3.png S_so3_symmetry_tournament_3d.png T_galerkin_tail_cap_budget.png U_g16_3d_ns_cap_bifurcation.png V_continuous_branch_stability_cap.png W_full_t3_cr_and_symbreak_cap.png X_secondary_bifurcation_7sol_lyapunov_cap.png vortex_relay_simulator.html navier_stokes_lab_dossier.md implementation_plan.md walkthrough.md navier_stokes_orthogonal_relay_preprint.pdf; do
+for img in A_relay_map.png B_dyadic_model.png C_D_escape_walls.png E_tao_fluid_computer.png F_G_self_similar_and_3d_rings.png I_true_3d_leray_hunter.png J1_3d_vortex_reconnection.png J2_orthogonal_leray_chain.png K_hybrid_90deg_64cubed_dns.png L_backward_dss_periodic_orbit.png M_poincare_dss_3d_hunter.png N_crescent_spectral_dss_3d.png O_floquet_spectrum_resolvent_3d.png P_whole_space_r3_dss_3d.png Q_newton_gmres_tworung_64cubed.png R_comoving_leray_r3.png S_so3_symmetry_tournament_3d.png T_galerkin_tail_cap_budget.png U_g16_3d_ns_cap_bifurcation.png V_continuous_branch_stability_cap.png W_full_t3_cr_and_symbreak_cap.png X_secondary_bifurcation_7sol_lyapunov_cap.png Y_full_t3_orbital_basin_and_quaternary_cap.png vortex_relay_simulator.html navier_stokes_lab_dossier.md implementation_plan.md walkthrough.md navier_stokes_orthogonal_relay_preprint.pdf; do
   test -s "$ART/$img"
   echo "  OK: $img"
 done
 test -s "/home/antigravity/ns_relay_lab/out/W_full_t3_cr_and_symbreak_cap.png"
 test -s "/home/antigravity/ns_relay_lab/out/X_secondary_bifurcation_7sol_lyapunov_cap.png"
+test -s "/home/antigravity/ns_relay_lab/out/Y_full_t3_orbital_basin_and_quaternary_cap.png"
 test -s "/home/antigravity/ns_relay_lab/paper/navier_stokes_orthogonal_relay_preprint.pdf"
-test -s "/home/antigravity/ns_relay_lab/paper/arxiv_source_v8.tar.gz"
-echo "  OK: arxiv_source_v8.tar.gz"
-test -s "/home/antigravity/ns_vortex_relay_complete_v8_release.tar.gz"
-echo "  OK: ns_vortex_relay_complete_v8_release.tar.gz"
+test -s "/home/antigravity/ns_relay_lab/paper/arxiv_source_v9.tar.gz"
+echo "  OK: arxiv_source_v9.tar.gz"
+test -s "/home/antigravity/ns_vortex_relay_complete_v9_release.tar.gz"
+echo "  OK: ns_vortex_relay_complete_v9_release.tar.gz"
 echo "=== ALL VERIFICATIONS PASSED SUCCESSFULLY ==="

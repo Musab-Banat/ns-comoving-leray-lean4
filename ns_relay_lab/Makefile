@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 PYTHON := python3
 
-.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 stages-round6 stages-round7 clean-tex
+.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 stages-round6 stages-round7 stages-round8 clean-tex
 
 all: verify
 
@@ -53,6 +53,9 @@ stages-round6:
 
 stages-round7:
 	$(PYTHON) stage_x_secondary_bifurcation_7sol_and_full_lyapunov_cap.py --phase verify
+
+stages-round8:
+	$(PYTHON) stage_y_full_t3_orbital_nonlinear_attractor_and_cascade_cap.py --phase verify
 
 clean-tex:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc

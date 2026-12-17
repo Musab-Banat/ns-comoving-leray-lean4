@@ -10,4 +10,5 @@ out/*.npz
 out/stage_w_checkpoints/*.pkl
 out/stage_x_checkpoints/*.pkl
 out/stage_x_checkpoints/*.npz
+out/stage_y_checkpoints/*.npz
 *.so

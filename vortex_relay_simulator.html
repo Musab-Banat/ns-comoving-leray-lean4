@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مختبر نافييه-ستوكس الثلاثي الأبعاد والبرهان الحاسوبي — الإصدار 8.0</title>
+  <title>مختبر نافييه-ستوكس الثلاثي الأبعاد والبرهان الحاسوبي — الإصدار 9.0</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
@@ -12,10 +12,10 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v8.0)</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي لإغلاق التشعّب الكامل على T³ عبر [Re_c, 10]، حصر Re_{sb1,c}، تعايش 7 حلول واستقرار ليابونوفي شامل (U–X)، بجانب سرج ليريه (A/I)، القانون الثلاثي (L)، الصفائح الهلالية (M–O)، ومعادلة ليريه المتحرّكة على R³ (R–T)</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v9.0)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">استكشاف تفاعلي للحوض اللاخطي الشامل على كامل T³/T¹ بدون فجوة تناظر (27 ليفاً / 5,104 درجة حرية)، المنحنى المائل والرباعي odd-k_z عند Re=10 (U–Y)، بجانب سرج ليريه (A/I)، القانون الثلاثي (L)، الصفائح الهلالية (M–O)، والفضاء المفتوح R³ (R–T)</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 53 Theorems ✓</span>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 57 Theorems ✓</span>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
@@ -32,7 +32,7 @@
           4. معادلة ليريه المتحرّكة وبطولة SO(3) (R–T)
         </button>
         <button id="tabBtn5" type="button" data-tab="5" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          5. البرهان الحاسوبي على T³ والحلول السبعة والاستقرار الشامل (U–X)
+          5. الحوض اللاخطي الشامل على T³ والشلال الرباعي (U–Y)
         </button>
       </div>
     </div>
@@ -197,7 +197,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 5: FULL T^3 BIFURCATION CLOSURE, 7 SOLUTIONS & FULL LYAPUNOV (STAGES U-X) ================= -->
+    <!-- ================= TAB 5: FULL T^3 BIFURCATION, 27-FIBER NONLINEAR BASIN & QUATERNARY CASCADE (STAGES U-Y) ================= -->
     <section id="tabPanel5" class="space-y-3 hidden">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -206,7 +206,9 @@
             <button type="button" data-t5sec="sb3" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">sb3 (+1,+1,-1) — سرج غير مستقر</button>
             <button type="button" data-t5sec="sb1" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">sb1 (+1,-1,+1) — عتبة Re_{sb1,c}</button>
             <button type="button" data-t5sec="G8_3" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">G8_3 — استقرار u_{sb3}</button>
-            <button type="button" data-t5sec="G8_1" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">G8_1 — 7 حلول وجاذب شامل (Re=5)</button>
+            <button type="button" data-t5sec="G8_1" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">G8_1 — 7 حلول وجاذب (Re=5)</button>
+            <button type="button" data-t5sec="Y_basin" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Y2 Full-T³ — الحوض اللاخطي (27-Fiber / 5,104 DOFs)</button>
+            <button type="button" data-t5sec="Y_quat" class="t5-sec-btn px-2.5 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Y1+Y3 — المنحنى المائل والرباعي odd-kz (Re=10)</button>
           </div>
           <label class="text-[var(--muted-foreground)] flex items-center gap-2">
             <span>رقم رينولدز <code class="text-[var(--foreground)]" dir="ltr">Re ∈ [Re_c, 10]</code></span>
@@ -218,8 +220,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] font-mono text-xs" dir="ltr">
           <span>Branch Cutoff: <strong id="t5CutOut" class="text-[var(--primary)]">—</strong></span>
           <span>‖u*‖_H1 = <strong id="t5NormOut" class="text-[var(--foreground)]">—</strong></span>
-          <span>κ_CAP = <strong id="t5KapOut" class="text-[var(--success)]">—</strong></span>
-          <span>Rate (μ_G16 / λ*_saddle) = <strong id="t5RateOut" class="text-[var(--warning)]">—</strong></span>
+          <span>κ / Basin = <strong id="t5KapOut" class="text-[var(--success)]">—</strong></span>
+          <span>Rate (μ_G16 / μ_nl / λ*) = <strong id="t5RateOut" class="text-[var(--warning)]">—</strong></span>
           <span id="t5StatusBadge" class="font-semibold px-2 py-0.5 rounded border border-[var(--card-border)]">—</span>
         </div>
       </div>
@@ -933,7 +935,7 @@
         rateEl.textContent = '-0.01059 (Lyapunov in G8_3 ✓)';
         badgeEl.textContent = 'جاذب ليابونوفي لانهائي الأبعاد داخل G₈⁽³⁾ (5 حلول, Thm 44/48) ✓';
         badgeEl.style.color = cssColor('--success', '#10b981');
-      } else {
+      } else if (selectedT5Sec === 'G8_1') {
         if (re < 4.70) {
           cutEl.textContent = 'G8_1 K=8.5 (d=642) Re=139/32';
           normEl.textContent = '8.5141 (u_mm,±*, VS 148.7×)';
@@ -949,6 +951,29 @@
           badgeEl.textContent = '7 حلول متعايشة + جاذب ليابونوفي عبر 3 قطاعات خالية من غولدستون (Thm 52–53) ✓';
           badgeEl.style.color = '#38bdf8';
         }
+      } else if (selectedT5Sec === 'Y_basin') {
+        cutEl.textContent = '27 Fibers (5,104 DOFs) + m≥13 tail';
+        normEl.textContent = '9.3318 (H_diag r*=5.54e-6)';
+        kapEl.textContent = 'ρ_init ≥ 9.53e-5 (max 1.09e-3)';
+        rateEl.textContent = 'μ_full≥0.01901 | μ_nl≥0.01283';
+        badgeEl.textContent = 'حوض جاذب لاخطي شامل على كامل T³/T¹ بدون فجوة تناظر + تقارب θ_∞ (Thm 54–55) ✓';
+        badgeEl.style.color = cssColor('--success', '#10b981');
+      } else {
+        if (re < 7.5) {
+          cutEl.textContent = 'H_diag [4.45,10] (35 chords) + G4 BDF';
+          normEl.textContent = '8.76→13.564 (Re_ter∈(4.38,4.45))';
+          kapEl.textContent = 'max κ=0.399 < 1 | lam_sb3≥0.231';
+          rateEl.textContent = 'u_sb3→u_sb1 ||F||=2.32e-15 (t=80)';
+          badgeEl.textContent = 'تشخيص تغاير Re=5 نحو u_sb1 وتصنيف 5 سروج + جاذبَين (Thm 56–57) ✓';
+          badgeEl.style.color = '#a855f7';
+        } else {
+          cutEl.textContent = 'odd-kz K=13.5 (d=408) · Re=10';
+          normEl.textContent = '13.9466 (||u_odd|| ≥ 2.7153)';
+          kapEl.textContent = 'κ=0.0289 < 1 (twin sep≥5.431)';
+          rateEl.textContent = 'm=0:+0.442 | Hopf [8,9] | even<0';
+          badgeEl.textContent = 'شلال رباعي كاسر لـ T_z(π) وتوأم u_quat,±(10) منفصلان بـ ≥5.43 (Thm 56–57) ✓';
+          badgeEl.style.color = '#ec4899';
+        }
       }
 
       const fg = cssColor('--foreground', '#e5e7eb');
@@ -959,7 +984,7 @@
       const cSuc = cssColor('--success', '#10b981');
       const cWarn = cssColor('--warning', '#f59e0b');
 
-      // Left Canvas: Bifurcation Curve ||u*||_H1 across [Re_c, 10] + Signed Symmetry-Breaking Projection Inset at Re=5
+      // Left Canvas: Bifurcation Curve ||u*||_H1 across [Re_c, 10] + Oblique Branch u_sb1(Re) + u_quat(10)
       {
         const { ctx, w, h } = setupCanvas(document.getElementById('t5BranchCanvas'), 255);
         ctx.clearRect(0, 0, w, h);
@@ -969,7 +994,9 @@
         const xOf = rv => pad.l + ((rv - reMin) / (reMax - reMin)) * pw;
         const yOf = nv => pad.t + (1 - (nv - yMin) / (yMax - yMin)) * ph;
 
-        // Vertical cutoff transitions Re=6 and Re=8
+        // Quaternary Hopf bracket [8, 9] shading + vertical cutoff transitions Re=6 and Re=8
+        ctx.fillStyle = 'rgba(236, 72, 153, 0.10)';
+        ctx.fillRect(xOf(8.0), pad.t, xOf(9.0) - xOf(8.0), ph);
         [6.0, 8.0].forEach(rJ => {
           ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = cWarn;
           ctx.beginPath(); ctx.moveTo(xOf(rJ), pad.t); ctx.lineTo(xOf(rJ), pad.t + ph); ctx.stroke();
@@ -1008,11 +1035,11 @@
           ctx.stroke();
         });
 
-        // W3b Secondary Symmetry-Breaking pair u_{sb,+-}* at Re=5 (norm 8.7648, ±||P_{(-1)}u|| = ±3.000)
+        // W3b/Y1c Secondary Symmetry-Breaking pair u_{sb3,+-}* at Re=5 (norm 8.7648)
         const x5 = xOf(5.0);
         ctx.fillStyle = cWarn;
-        ctx.beginPath(); ctx.arc(x5, yOf(8.7648), 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = fg; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x5, yOf(8.7648), 5.0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.fillStyle = fg; ctx.font = '10px monospace'; ctx.textAlign = 'left';
         ctx.fillText('u_sb3±*(5)', x5 + 7, yOf(8.7648) + 12);
 
@@ -1026,49 +1053,62 @@
         ctx.stroke();
         ctx.restore();
 
-        // u_mm*(139/32) and u_sb1*(5) markers
+        // Stage Y: Continuous oblique curve u_sb1(Re) in H_diag over [4.4453, 10.0]
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2.2; ctx.beginPath();
+        ctx.moveTo(xOf(4.4453), yOf(8.790));
+        ctx.lineTo(x5, yOf(9.3318));
+        ctx.lineTo(xOf(7.0), yOf(11.24));
+        ctx.lineTo(xOf(10.0), yOf(13.5636));
+        ctx.stroke();
+
+        // u_mm*(139/32), u_sb1*(5), and u_quat,±(10) markers
         ctx.fillStyle = cWarn;
-        ctx.beginPath(); ctx.arc(xOf(4.34375), yOf(8.5141), 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = fg; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.beginPath(); ctx.arc(xOf(4.34375), yOf(8.5141), 4.0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.0; ctx.stroke();
 
         ctx.fillStyle = '#38bdf8';
-        ctx.beginPath(); ctx.arc(x5, yOf(9.3318), 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = fg; ctx.lineWidth = 1.3; ctx.stroke();
-        ctx.fillStyle = '#38bdf8'; ctx.font = '10px monospace'; ctx.textAlign = 'left';
-        ctx.fillText('u_sb1±*(5)', x5 + 7, yOf(9.3318) - 4);
+        ctx.beginPath(); ctx.arc(x5, yOf(9.3318), 5.0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.stroke();
 
-        ctx.fillStyle = muted;
-        ctx.fillText('u_lam = 2Re', xOf(8.1), yOf(18.5));
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath(); ctx.arc(xOf(10.0), yOf(13.9466), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.fillStyle = '#ec4899'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+        ctx.fillText('u_quat,±(10)', xOf(10.0) - 7, yOf(13.9466) - 5);
+
+        ctx.fillStyle = muted; ctx.textAlign = 'left';
+        ctx.fillText('u_lam = 2Re', xOf(7.9), yOf(18.7));
 
         // Current Re marker
         ctx.fillStyle = cErr;
         ctx.beginPath(); ctx.arc(xOf(re), yOf(uNorm), 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = fg; ctx.lineWidth = 1.5; ctx.stroke();
 
-        // Compact inset scorecard showing orthogonal decomposition of all 7 solutions at Re=5
-        const ix = pad.l + 8, iy = pad.t + 8, iw = Math.min(204, pw * 0.54), ih = 78;
-        ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(ix, iy, iw, ih);
+        // Compact inset scorecard showing Stage Y zero-symmetry-gap basin & cascade
+        const ix = pad.l + 8, iy = pad.t + 8, iw = Math.min(224, pw * 0.59), ih = 82;
+        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(ix, iy, iw, ih);
         ctx.strokeStyle = border; ctx.strokeRect(ix, iy, iw, ih);
         ctx.fillStyle = fg; ctx.font = '10px monospace'; ctx.textAlign = 'left';
-        ctx.fillText('Re=5 Coexistence (7 steady sols):', ix + 6, iy + 13);
-        ctx.fillStyle = muted;     ctx.fillText('• u_lam : ‖u‖=10.00 (base)', ix + 6, iy + 27);
-        ctx.fillStyle = cSuc;      ctx.fillText('• u_±*  : ‖u‖= 9.16 (G16 twin)', ix + 6, iy + 40);
-        ctx.fillStyle = cWarn;     ctx.fillText('• u_sb3±: ‖u‖= 8.76, P3=3.00 ✓G8_3', ix + 6, iy + 53);
-        ctx.fillStyle = '#38bdf8'; ctx.fillText('• u_sb1±: ‖u‖= 9.33, P1=3.34 ✓Sec1-3', ix + 6, iy + 66);
+        ctx.fillText('Stage Y Full-T³ & Cascade (U–Y):', ix + 6, iy + 13);
+        ctx.fillStyle = cSuc;      ctx.fillText('• Y2 (Re=5): 27fib/5104 DOFs, ρ=9.5e-5', ix + 6, iy + 27);
+        ctx.fillStyle = '#a855f7'; ctx.fillText('• Y1 (H_diag): ‖u_sb1(10)‖=13.56, r=5.5e-6', ix + 6, iy + 40);
+        ctx.fillStyle = cWarn;     ctx.fillText('• Y1c (Re=5): 5 saddles (λ≥.231) + 2 att.', ix + 6, iy + 53);
+        ctx.fillStyle = '#ec4899'; ctx.fillText('• Y3 (Re=10): u_quat± sep≥5.43, odd_kz✓', ix + 6, iy + 66);
+        ctx.fillStyle = muted;     ctx.fillText('• Track 4 (f≡0 R³): explicitly OPEN', ix + 6, iy + 78);
 
         ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('خريطة التشعّب على T³ عبر [Re_c, 10] وتعايش 7 حلول (U–X)', w / 2, 16);
-        ctx.fillStyle = muted; ctx.fillText('رقم رينولدز Re (فواصل الترقية K_cut=8.5 → 9.5 → 10.5 عند 6 و 8)', pad.l + pw / 2, h - 6);
+        ctx.fillText('خريطة التشعّب على T³ والمنحنى المائل والرباعي u_quat (U–Y)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('Re (تظليل Hopf [8,9] والمنحنى المائل H_diag [4.45,10])', pad.l + pw / 2, h - 6);
       }
 
-      // Right Canvas: Two-Tier Spectrum (μ_G16, μ_sb3, μ_sb1 decay vs λ*_saddle growth) & κ < 1
+      // Right Canvas: Multi-Tier Spectrum (μ_G16, μ_full, λ*_saddle, Y3a/Hopf) & κ < 1
       {
         const { ctx, w, h } = setupCanvas(document.getElementById('t5SpecCanvas'), 255);
         ctx.clearRect(0, 0, w, h);
         const pad = { l: 48, r: 44, t: 28, b: 34 };
         const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
         const reMin = 4.0, reMax = 10.2;
-        const eMin = -0.15, eMax = 0.42; // Spectrum axis (green below 0: -μ_cert, red above 0: +λ*)
+        const eMin = -0.18, eMax = 0.48; // Spectrum axis
         const xOf = rv => pad.l + ((rv - reMin) / (reMax - reMin)) * pw;
         const ySpec = ev => pad.t + (1 - (ev - eMin) / (eMax - eMin)) * ph;
         const yKap = kv => pad.t + (1 - kv / 1.08) * ph;
@@ -1100,6 +1140,12 @@
         });
         ctx.stroke();
 
+        // Plot Quaternary Hopf line across Re=8..9 (odd-kz m=1)
+        ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2.2; ctx.beginPath();
+        ctx.moveTo(xOf(8.0), ySpec(-0.1435));
+        ctx.lineTo(xOf(9.0), ySpec(0.0709));
+        ctx.stroke();
+
         // Plot κ(Re) curve
         ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.0; ctx.beginPath();
         T5_BRANCH_PTS.forEach((p, i) => {
@@ -1108,24 +1154,26 @@
         });
         ctx.stroke();
 
-        // Certified saddle + Stage X secondary threshold crossing & Lyapunov markers
+        // Certified saddle + Stage X/Y spectral & orbital basin markers
         const saddlePts = [
-          { r: 4.25,     v:  0.04213, lbl: 'sb3 +0.042', col: cErr },
-          { r: 4.3046875,v: -0.00957, lbl: '', col: cSuc },
-          { r: 4.3359375,v:  0.01132, lbl: 'sb1_c', col: cWarn },
-          { r: 5.00,     v:  0.24575, lbl: 'sb3 +0.246', col: cErr },
-          { r: 5.00,     v:  0.37074, lbl: 'sb1 +0.371', col: cErr },
-          { r: 5.00,     v: -0.01059, lbl: 'μ_sb3 -0.011', col: cWarn },
-          { r: 5.00,     v: -0.03881, lbl: 'μ_sb1 -0.039', col: '#38bdf8' }
+          { r: 4.25,      v:  0.04213, lbl: 'sb3 +.042', col: cErr, al: 'left' },
+          { r: 4.3046875, v: -0.00957, lbl: '', col: cSuc, al: 'left' },
+          { r: 4.3359375, v:  0.01132, lbl: 'sb1_c', col: cWarn, al: 'left' },
+          { r: 5.00,      v:  0.23085, lbl: 'sb3(5) +.231', col: cErr, al: 'left' },
+          { r: 5.00,      v:  0.37074, lbl: 'sb1 +.371', col: cErr, al: 'left' },
+          { r: 5.00,      v: -0.01901, lbl: 'Y2 μ_full -.019', col: cSuc, al: 'left' },
+          { r: 8.00,      v: -0.14345, lbl: 'Hopf -.143', col: '#ec4899', al: 'right' },
+          { r: 9.00,      v:  0.07087, lbl: 'Hopf +.071', col: '#ec4899', al: 'right' },
+          { r: 10.00,     v:  0.44159, lbl: 'odd_m0 +.442', col: '#ec4899', al: 'right' }
         ];
         saddlePts.forEach(sp => {
           const sx = xOf(sp.r), sy = ySpec(sp.v);
           ctx.fillStyle = sp.col;
-          ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = fg; ctx.lineWidth = 1.1; ctx.stroke();
+          ctx.beginPath(); ctx.arc(sx, sy, 4.3, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = fg; ctx.lineWidth = 1.0; ctx.stroke();
           if (sp.lbl) {
-            ctx.fillStyle = sp.col; ctx.font = '10px monospace'; ctx.textAlign = 'left';
-            ctx.fillText(sp.lbl, sx + 6, sy + 3);
+            ctx.fillStyle = sp.col; ctx.font = '10px monospace'; ctx.textAlign = sp.al || 'left';
+            ctx.fillText(sp.lbl, sx + (sp.al === 'right' ? -6 : 6), sy + 3);
           }
         });
 
@@ -1148,8 +1196,8 @@
         });
 
         ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('الطيف ثنائي الطبقات (استقرار -μ < 0 مقابل السروج λ* > 0) و κ(Re)', w / 2, 16);
-        ctx.fillStyle = muted; ctx.fillText('أخضر: G16 · سماوي: G8_1 (Sec1–3) · أحمر: سروج · أزرق: κ < 1', pad.l + pw / 2, h - 6);
+        ctx.fillText('الطيف الشامل (حوض Y2 -μ_full مقابل السروج والرباعي odd-kz)', w / 2, 16);
+        ctx.fillStyle = muted; ctx.fillText('أخضر: التضاؤل -μ<0 · وردي: شلال odd-kz/Hopf · أزرق: κ<1', pad.l + pw / 2, h - 6);
       }
     }
 

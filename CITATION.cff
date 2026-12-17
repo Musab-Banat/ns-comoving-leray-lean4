@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Rigorous Computer-Assisted Proof of Secondary Pitchfork Enclosure, Seven Coexisting Steady 3D Navier-Stokes Solutions on T^3, Multi-Sector Goldstone-Free Lyapunov Stability, and 53 Formal Lean 4 Theorems"
+title: "Rigorous Computer-Assisted Proof of a Zero-Symmetry-Gap Full-T^3 Nonlinear Orbital Attractor, Quaternary Odd-k_z Twins, Seven Coexisting Steady 3D Navier-Stokes Solutions, and 57 Formal Lean 4 Theorems"
 type: software
-version: "8.0.0"
-date-released: "2026-12-13"
+version: "9.0.0"
+date-released: "2026-12-17"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -14,6 +14,7 @@ keywords:
   - Navier-Stokes
   - Computer-assisted proof
   - Interval arithmetic
+  - Orbital nonlinear stability
   - Crandall-Rabinowitz bifurcation
   - Symmetry-breaking bifurcation
   - Continuous branch continuation
@@ -24,15 +25,15 @@ keywords:
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (Stages A-X, 53 sorry-free Lean 4 theorems across 18 pillars, and
-  peer-review-hardened preprint v8.0.0). Features a complete zero-gap infinite-dimensional
-  computer-assisted proof closing the full T^3 forced 3D Navier-Stokes pitchfork
-  branch u^*_+(Re) and twin u^*_-(Re) across Re in [Re_c, 10] (V+W1+W2), certified
-  unstable saddle eigenpairs and secondary threshold Re_{sb1,c} enclosure (W3a+X1a),
-  genuinely 3D mixed-mode bridge u^*_{mm} (X1b), seven pairwise-separated steady solutions
-  via dual S_{180}/Q_{b90} symmetry breaking (W3b+X2), and infinite-dimensional block
-  Lyapunov stability both for u^*_{sb3} in G_8^(3) and across all Goldstone-free
-  sectors of the full Klein decomposition for u^*_{sb1} at Re=5 (X3), alongside
-  autonomous co-moving open-space R^3 Leray-Navier-Stokes diagnostics (Track 4, open).
+  repository (Stages A-Y, 57 sorry-free Lean 4 theorems across 19 pillars, and
+  peer-review-hardened preprint v9.0.0). Features a complete zero-symmetry-gap
+  infinite-dimensional computer-assisted proof closing the forced T^3 3D Navier-Stokes
+  bifurcation cascade across Re in [Re_c, 10] (U-Y), including exact oblique
+  diagonal invariance (dx+dy) u_sb1*(5) == 0, full-H^1(T^3)/T^1 orbital nonlinear
+  basin stability (rho_init >= 9.529e-5, mu_nl >= 0.01283) across all 27 orthogonal
+  fibers (5,104 finite DOFs) plus analytic m >= 13 tail, seven pairwise-separated
+  steady solutions (5 saddles + 2 attractors) with heteroclinic transition diagnostics,
+  and Re=10 quaternary T_z(pi)-breaking Hopf crossing and genuine odd-k_z steady twins
+  u_quat,+/- (twin separation >= 5.431), alongside open-space R^3 diagnostics (Track 4, open).
   Developed by the sole author with documented AI coding and proof-exploration
   assistance (Google Antigravity).

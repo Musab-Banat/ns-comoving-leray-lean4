@@ -3446,4 +3446,387 @@ theorem multi_sector_goldstone_free_lyapunov_attractor_certificate
     le_trans h3 (mul_le_mul_of_nonneg_right hexp3 hE3_0)
   linarith
 
+/-! ## Pillar 19: Stage Y — Zero-Symmetry-Gap Full-`H^1(T^3)/T^1` Orbital Nonlinear Attractor,
+    27-Fiber Decomposition, and Quaternary `T_z(π)`-Breaking Odd-`k_z` Cascade -/
+
+/-- **Theorem 54 (`diag_oblique_fourier_invariance_and_orthogonal_fiber_coercivity`)**:
+    (1) Exact Fourier triad closure of the oblique diagonal subspace `H_diag = {k_x + k_y = 0}`
+        and exact vanishing of diagonal shift phases `(k_x + k_y) * θ = 0`.
+    (2) Exact integer oblique-quantum-number shell cutoff (`2*(kx^2+ky^2) ≥ (kx+ky)^2`):
+        every even-`k_z` mode with `m = |k_x+k_y| ≥ 13` and every odd-`k_z` (`k_z ≠ 0`) mode
+        with `m ≥ 12` satisfies `72.25 < k_x^2 + k_y^2 + k_z^2`, placing all such modes strictly
+        inside the analytical `|k| > 8.5` viscous tail and leaving `27` finite fibers (`even m=0..12`,
+        `odd m=0..11`).
+    (3) Orthogonal-fiber plus viscous-tail coercivity assembly (`μ_f i ≥ μ_low`, `μ_tail ≥ μ_low`). -/
+theorem diag_oblique_fourier_invariance_and_orthogonal_fiber_coercivity
+    (px py qx qy : ℤ) (hdiag_p : px + py = 0) (hdiag_q : qx + qy = 0) (θ : ℝ) :
+    ((px + qx) + (py + qy) = 0) ∧
+    (((px : ℝ) + (py : ℝ)) * θ = 0) ∧
+    (∀ kx ky kz : ℤ, (13 : ℤ) ≤ |kx + ky| →
+      ((289 : ℝ) / 4 < (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2)) ∧
+    (∀ kx ky kz : ℤ, (12 : ℤ) ≤ |kx + ky| → kz ≠ 0 →
+      ((289 : ℝ) / 4 < (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2)) ∧
+    (∀ {N : ℕ} (Ef μ_f : Fin N → ℝ) (Et μ_tail μ_low : ℝ),
+      (∀ i, 0 ≤ Ef i) → (∀ i, μ_low ≤ μ_f i) → 0 ≤ Et → μ_low ≤ μ_tail →
+      (∑ i : Fin N, (-2 * μ_f i) * Ef i) + (-2 * μ_tail) * Et ≤
+        -2 * μ_low * ((∑ i : Fin N, Ef i) + Et)) := by
+  refine ⟨by omega, ?_, ?_, ?_, ?_⟩
+  · have hpr : (px : ℝ) + (py : ℝ) = 0 := by exact_mod_cast hdiag_p
+    rw [hpr, zero_mul]
+  · intro kx ky kz hm
+    have habs_sq : (169 : ℤ) ≤ (kx + ky) ^ 2 := by
+      rw [← sq_abs (kx + ky)]
+      nlinarith
+    have h2 : (kx + ky) ^ 2 ≤ 2 * (kx ^ 2 + ky ^ 2) := by
+      have : 0 ≤ (kx - ky) ^ 2 := sq_nonneg _
+      linarith
+    have hkz : 0 ≤ kz ^ 2 := sq_nonneg _
+    have hsum : (85 : ℤ) ≤ kx ^ 2 + ky ^ 2 + kz ^ 2 := by omega
+    have hsum_r : (85 : ℝ) ≤ (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2 := by
+      exact_mod_cast hsum
+    linarith
+  · intro kx ky kz hm hkz_ne
+    have habs_sq : (144 : ℤ) ≤ (kx + ky) ^ 2 := by
+      rw [← sq_abs (kx + ky)]
+      nlinarith
+    have h2 : (kx + ky) ^ 2 ≤ 2 * (kx ^ 2 + ky ^ 2) := by
+      have : 0 ≤ (kx - ky) ^ 2 := sq_nonneg _
+      linarith
+    have hkz1 : 1 ≤ |kz| := Int.one_le_abs hkz_ne
+    have hkz_sq : (1 : ℤ) ≤ kz ^ 2 := by
+      rw [← sq_abs kz]
+      nlinarith
+    have hsum : (73 : ℤ) ≤ kx ^ 2 + ky ^ 2 + kz ^ 2 := by omega
+    have hsum_r : (73 : ℝ) ≤ (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2 := by
+      exact_mod_cast hsum
+    linarith
+  · intro N Ef μ_f Et μ_tail μ_low hEf hμf hEt hμt
+    have hfin : (∑ i : Fin N, (-2 * μ_f i) * Ef i) ≤ ∑ i : Fin N, (-2 * μ_low) * Ef i := by
+      refine Finset.sum_le_sum ?_
+      intro i _
+      exact mul_le_mul_of_nonneg_right (by linarith [hμf i]) (hEf i)
+    have hfin2 : (∑ i : Fin N, (-2 * μ_low) * Ef i) = -2 * μ_low * (∑ i : Fin N, Ef i) := by
+      rw [← Finset.mul_sum]
+    have htail : (-2 * μ_tail) * Et ≤ (-2 * μ_low) * Et :=
+      mul_le_mul_of_nonneg_right (by linarith) hEt
+    linarith
+
+lemma sy_exp_decay_of_linear_deriv
+    (V V' : ℝ → ℝ) (μ : ℝ)
+    (hV_cont : ContinuousOn V (Set.Ici 0))
+    (hV_deriv : ∀ t ∈ Set.Ici (0 : ℝ), HasDerivAt V (V' t) t)
+    (hineq : ∀ t ∈ Set.Ici (0 : ℝ), V' t ≤ -2 * μ * V t) :
+    ∀ t : ℝ, 0 ≤ t → V t ≤ Real.exp (-2 * μ * t) * V 0 := by
+  intro t ht
+  let W : ℝ → ℝ := fun s => Real.exp (2 * μ * s) * V s
+  have hW_cont : ContinuousOn W (Set.Ici 0) :=
+    (Continuous.continuousOn (by fun_prop)).mul hV_cont
+  have hW_hasDeriv : ∀ s ∈ Set.Ioo (0 : ℝ) t,
+      HasDerivAt W ((Real.exp (2 * μ * s) * (2 * μ)) * V s + Real.exp (2 * μ * s) * V' s) s := by
+    intro s hs
+    have hexp : HasDerivAt (fun x : ℝ => Real.exp (2 * μ * x)) (Real.exp (2 * μ * s) * (2 * μ)) s := by
+      simpa using ((hasDerivAt_id' s).const_mul (2 * μ)).exp
+    exact hexp.mul (hV_deriv s (le_of_lt hs.1))
+  have hW_deriv_le : ∀ s ∈ Set.Ioo (0 : ℝ) t, deriv W s ≤ 0 := by
+    intro s hs
+    have hWs := hW_hasDeriv s hs
+    rw [hWs.deriv]
+    have hring : (Real.exp (2 * μ * s) * (2 * μ)) * V s + Real.exp (2 * μ * s) * V' s =
+        Real.exp (2 * μ * s) * (V' s + 2 * μ * V s) := by ring
+    rw [hring]
+    exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le (by linarith [hineq s (le_of_lt hs.1)])
+  have hanti : AntitoneOn W (Set.Icc 0 t) := by
+    refine antitoneOn_of_deriv_nonpos (convex_Icc 0 t) (hW_cont.mono Set.Icc_subset_Ici_self) ?_ ?_
+    · intro s hs
+      rw [interior_Icc] at hs
+      exact (hW_hasDeriv s hs).differentiableAt.differentiableWithinAt
+    · intro s hs
+      rw [interior_Icc] at hs
+      exact hW_deriv_le s hs
+  have hWt : W t ≤ W 0 := hanti (Set.left_mem_Icc.mpr ht) (Set.right_mem_Icc.mpr ht) ht
+  have hWt' : V t * Real.exp (2 * μ * t) ≤ V 0 := by simpa [W, mul_comm] using hWt
+  have hmul := mul_le_mul_of_nonneg_right hWt' (Real.exp_pos (-2 * μ * t)).le
+  have hexp_id : Real.exp (2 * μ * t) * Real.exp (-2 * μ * t) = 1 := by
+    rw [← Real.exp_add]
+    have : 2 * μ * t + -2 * μ * t = 0 := by ring
+    rw [this, Real.exp_zero]
+  calc
+    V t = V t * (Real.exp (2 * μ * t) * Real.exp (-2 * μ * t)) := by rw [hexp_id, mul_one]
+    _ = (V t * Real.exp (2 * μ * t)) * Real.exp (-2 * μ * t) := by ring
+    _ ≤ V 0 * Real.exp (-2 * μ * t) := hmul
+    _ = Real.exp (-2 * μ * t) * V 0 := by ring
+
+/-- **Theorem 55 (`goldstone_quotient_modulation_and_nonlinear_orbital_basin_decay`)**:
+    Global invariant orbital basin, exponential decay, and Goldstone phase convergence
+    along the quotient slice `⟨v, l_eff⟩_{H^1} = 0`:
+    if `0 < μ_nl := μ_lin - C_nl * ρ_max`, `V 0 < ρ_max ^ 2`, and along `[0, ∞)` the Lyapunov
+    energy `0 ≤ V t` satisfies the nonlinear modulation differential inequality
+    `V' t ≤ -2 * μ_lin * V t + 2 * C_nl * Real.sqrt (V t) * V t` whenever `V t ≤ ρ_max ^ 2`,
+    then (1) the ball `V t < ρ_max ^ 2` is positively invariant for all `t ≥ 0` and enjoys
+    exponential orbital decay `V t ≤ exp (-2 * μ_nl * t) * V 0`, and
+    (2) any modulation phase `θ(t)` bounded by `|θ t - θ s| ≤ C_θ * exp (-μ_nl * s)` converges
+    to a unique asymptotic translation frame `θ_inf` at rate `|θ t - θ_inf| ≤ C_θ * exp (-μ_nl * t)`. -/
+theorem goldstone_quotient_modulation_and_nonlinear_orbital_basin_decay
+    (V V' θ : ℝ → ℝ) (μ_lin C_nl ρ_max C_θ : ℝ)
+    (_hμ_lin : 0 < μ_lin) (hC_nl : 0 < C_nl) (hρ_pos : 0 < ρ_max)
+    (hsub : C_nl * ρ_max < μ_lin) (hCθ : 0 ≤ C_θ)
+    (hV_nn : ∀ t : ℝ, 0 ≤ t → 0 ≤ V t)
+    (hV_cont : ContinuousOn V (Set.Ici 0))
+    (hV_deriv : ∀ t ∈ Set.Ici (0 : ℝ), HasDerivAt V (V' t) t)
+    (hV0 : V 0 < ρ_max ^ 2)
+    (hODE : ∀ t : ℝ, 0 ≤ t → V t ≤ ρ_max ^ 2 →
+      V' t ≤ -2 * μ_lin * V t + 2 * C_nl * Real.sqrt (V t) * V t)
+    (hθ : ∀ s t : ℝ, 0 ≤ s → s ≤ t →
+      |θ t - θ s| ≤ C_θ * Real.exp (-(μ_lin - C_nl * ρ_max) * s)) :
+    (0 < μ_lin - C_nl * ρ_max) ∧
+    (∀ t : ℝ, 0 ≤ t → V t ≤ Real.exp (-2 * (μ_lin - C_nl * ρ_max) * t) * V 0 ∧ V t < ρ_max ^ 2) ∧
+    (∃ θ_inf : ℝ, Filter.Tendsto θ Filter.atTop (nhds θ_inf) ∧
+      ∀ t : ℝ, 0 ≤ t → |θ t - θ_inf| ≤ C_θ * Real.exp (-(μ_lin - C_nl * ρ_max) * t)) := by
+  set μ_nl : ℝ := μ_lin - C_nl * ρ_max
+  have hμ_nl_pos : 0 < μ_nl := sub_pos.mpr hsub
+  have h_in_ball : ∀ t : ℝ, 0 ≤ t → V t < ρ_max ^ 2 := by
+    by_contra h_exit
+    push Not at h_exit
+    rcases h_exit with ⟨T, hT0, hVT⟩
+    let S : Set ℝ := {t ∈ Set.Icc 0 T | ρ_max ^ 2 ≤ V t}
+    have hS_ne : S.Nonempty := ⟨T, ⟨⟨hT0, le_rfl⟩, hVT⟩⟩
+    have hS_bdd : BddBelow S := ⟨0, fun _ hx => hx.1.1⟩
+    have hS_closed : IsClosed S := by
+      have h_eq : S = Set.Icc 0 T ∩ (Set.Ici 0 ∩ V ⁻¹' Set.Ici (ρ_max ^ 2)) := by
+        ext x
+        simp only [S, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_Icc, Set.mem_Ici,
+          Set.mem_preimage]
+        exact ⟨fun ⟨h1, h2⟩ => ⟨h1, h1.1, h2⟩, fun ⟨h1, _, h2⟩ => ⟨h1, h2⟩⟩
+      rw [h_eq]
+      exact isClosed_Icc.inter (hV_cont.preimage_isClosed_of_isClosed isClosed_Ici isClosed_Ici)
+    set t_star : ℝ := sInf S
+    have ht_mem : t_star ∈ S := hS_closed.csInf_mem hS_ne hS_bdd
+    have ht0 : 0 ≤ t_star := ht_mem.1.1
+    have hV_ts : ρ_max ^ 2 ≤ V t_star := ht_mem.2
+    have hV_le_on : ∀ t ∈ Set.Icc 0 t_star, V t ≤ ρ_max ^ 2 := by
+      intro t ⟨ht_a, ht_b⟩
+      by_cases h_eq_ts : t = t_star
+      · subst h_eq_ts
+        have hV_lt_before : ∀ n : ℕ, V (max (0 : ℝ) (t_star - 1 / ((n : ℝ) + 1))) ≤ ρ_max ^ 2 := by
+          intro n
+          have hstep_gt : 0 < t_star := lt_of_le_of_ne ht0 (by
+            intro h0; rw [← h0] at hV_ts; linarith)
+          set x : ℝ := max (0 : ℝ) (t_star - 1 / ((n : ℝ) + 1))
+          have hx_ge0 : 0 ≤ x := le_max_left _ _
+          have hx_lt : x < t_star := by
+            rw [max_lt_iff]
+            exact ⟨hstep_gt, sub_lt_self _ (one_div_pos.mpr (by positivity))⟩
+          have hx_not : x ∉ S := fun hx => not_le.mpr hx_lt (csInf_le hS_bdd hx)
+          have hx_leT : x ≤ T := le_trans hx_lt.le ht_mem.1.2
+          by_contra hx_gt
+          exact hx_not ⟨⟨hx_ge0, hx_leT⟩, (lt_of_not_ge hx_gt).le⟩
+        have h_lim : Filter.Tendsto (fun n : ℕ => max (0 : ℝ) (t_star - 1 / ((n : ℝ) + 1)))
+            Filter.atTop (nhds t_star) := by
+          have h1 : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1))
+              Filter.atTop (nhds 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+          have h2 : Filter.Tendsto (fun n : ℕ => t_star - 1 / ((n : ℝ) + 1))
+              Filter.atTop (nhds (t_star - 0)) := tendsto_const_nhds.sub h1
+          have h3 : Filter.Tendsto (fun n : ℕ => max (0 : ℝ) (t_star - 1 / ((n : ℝ) + 1)))
+              Filter.atTop (nhds (max (0 : ℝ) (t_star - 0))) :=
+            (tendsto_const_nhds (x := (0 : ℝ))).max h2
+          simpa [sub_zero, max_eq_right ht0] using h3
+        have hV_seq : Filter.Tendsto (fun n : ℕ => V (max (0 : ℝ) (t_star - 1 / ((n : ℝ) + 1))))
+            Filter.atTop (nhds (V t_star)) :=
+          (hV_cont t_star ht0).tendsto.comp
+            (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ h_lim
+              (Filter.Eventually.of_forall fun _ => show (0 : ℝ) ≤ max (0 : ℝ) _ from le_max_left _ _))
+        exact le_of_tendsto hV_seq (Filter.Eventually.of_forall hV_lt_before)
+      · have h_lt : t < t_star := lt_of_le_of_ne ht_b h_eq_ts
+        have ht_not : t ∉ S := fun hx => not_le.mpr h_lt (csInf_le hS_bdd hx)
+        by_contra ht_gt
+        exact ht_not ⟨⟨ht_a, le_trans ht_b ht_mem.1.2⟩, (lt_of_not_ge ht_gt).le⟩
+    let W : ℝ → ℝ := fun s => Real.exp (2 * μ_nl * s) * V s
+    have hW_cont : ContinuousOn W (Set.Icc 0 t_star) :=
+      (Continuous.continuousOn (by fun_prop)).mul
+        (hV_cont.mono (fun _ hx => hx.1))
+    have hW_hasDeriv : ∀ s ∈ Set.Ioo (0 : ℝ) t_star,
+        HasDerivAt W ((Real.exp (2 * μ_nl * s) * (2 * μ_nl)) * V s + Real.exp (2 * μ_nl * s) * V' s) s := by
+      intro s hs
+      have hexp : HasDerivAt (fun x : ℝ => Real.exp (2 * μ_nl * x)) (Real.exp (2 * μ_nl * s) * (2 * μ_nl)) s := by
+        simpa using ((hasDerivAt_id' s).const_mul (2 * μ_nl)).exp
+      exact hexp.mul (hV_deriv s (le_of_lt hs.1))
+    have hW_anti : AntitoneOn W (Set.Icc 0 t_star) := by
+      refine antitoneOn_of_deriv_nonpos (convex_Icc 0 t_star) hW_cont ?_ ?_
+      · intro s hs
+        rw [interior_Icc] at hs
+        exact (hW_hasDeriv s hs).differentiableAt.differentiableWithinAt
+      · intro s hs
+        rw [interior_Icc] at hs
+        have hs0 : 0 ≤ s := le_of_lt hs.1
+        rw [(hW_hasDeriv s hs).deriv]
+        have hs_le : V s ≤ ρ_max ^ 2 := hV_le_on s ⟨hs0, le_of_lt hs.2⟩
+        have hsqrt : Real.sqrt (V s) ≤ ρ_max := by
+          rw [← Real.sqrt_sq hρ_pos.le]
+          exact Real.sqrt_le_sqrt hs_le
+        have hV'_le : V' s ≤ -2 * μ_nl * V s := by
+          have h1 := hODE s hs0 hs_le
+          have h2 : 2 * C_nl * Real.sqrt (V s) * V s ≤ 2 * C_nl * ρ_max * V s := by
+            refine mul_le_mul_of_nonneg_right ?_ (hV_nn s hs0)
+            exact mul_le_mul_of_nonneg_left hsqrt (by positivity)
+          linarith
+        have hring : (Real.exp (2 * μ_nl * s) * (2 * μ_nl)) * V s + Real.exp (2 * μ_nl * s) * V' s =
+            Real.exp (2 * μ_nl * s) * (V' s + 2 * μ_nl * V s) := by ring
+        rw [hring]
+        exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le (by linarith)
+    have hWts : W t_star ≤ W 0 :=
+      hW_anti (Set.left_mem_Icc.mpr ht0) (Set.right_mem_Icc.mpr ht0) ht0
+    have h1_le_exp : 1 ≤ Real.exp (2 * μ_nl * t_star) :=
+      Real.one_le_exp (by positivity)
+    have hV_ts_le0 : V t_star ≤ V 0 := by
+      calc V t_star = 1 * V t_star := (one_mul _).symm
+        _ ≤ Real.exp (2 * μ_nl * t_star) * V t_star :=
+          mul_le_mul_of_nonneg_right h1_le_exp (hV_nn t_star ht0)
+        _ = W t_star := rfl
+        _ ≤ W 0 := hWts
+        _ = V 0 := by simp [W]
+    linarith
+  have hineq_all : ∀ t ∈ Set.Ici (0 : ℝ), V' t ≤ -2 * μ_nl * V t := by
+    intro t ht
+    have hlt := (h_in_ball t ht).le
+    have hsqrt : Real.sqrt (V t) ≤ ρ_max := by
+      rw [← Real.sqrt_sq hρ_pos.le]
+      exact Real.sqrt_le_sqrt hlt
+    have h1 := hODE t ht hlt
+    have h2 : 2 * C_nl * Real.sqrt (V t) * V t ≤ 2 * C_nl * ρ_max * V t :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsqrt (by positivity)) (hV_nn t ht)
+    linarith
+  have hdec := sy_exp_decay_of_linear_deriv V V' μ_nl hV_cont hV_deriv hineq_all
+  refine ⟨hμ_nl_pos, fun t ht => ⟨hdec t ht, h_in_ball t ht⟩, ?_⟩
+  have h_cauchy : CauchySeq (fun n : ℕ => θ (n : ℝ)) := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    have hexp_lim : Filter.Tendsto (fun n : ℕ => C_θ * Real.exp (-μ_nl * (n : ℝ)))
+        Filter.atTop (nhds 0) := by
+      have h_lin : Filter.Tendsto (fun n : ℕ => -μ_nl * (n : ℝ))
+          Filter.atTop Filter.atBot :=
+        Filter.Tendsto.const_mul_atTop_of_neg (by linarith) tendsto_natCast_atTop_atTop
+      simpa using tendsto_const_nhds.mul (Real.tendsto_exp_atBot.comp h_lin)
+    rcases (Metric.tendsto_atTop.mp hexp_lim) (ε / 2) (half_pos hε) with ⟨N, hN⟩
+    refine ⟨N, fun m hm n hn => ?_⟩
+    rw [Real.dist_eq]
+    have hN_bound : C_θ * Real.exp (-μ_nl * (N : ℝ)) < ε / 2 := by
+      have h1 := hN N le_rfl
+      rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg hCθ (Real.exp_pos _).le)] at h1
+      exact h1
+    have h_m : |θ (m : ℝ) - θ (N : ℝ)| ≤ C_θ * Real.exp (-μ_nl * (N : ℝ)) :=
+      hθ (N : ℝ) (m : ℝ) (Nat.cast_nonneg N) (Nat.cast_le.mpr hm)
+    have h_n : |θ (n : ℝ) - θ (N : ℝ)| ≤ C_θ * Real.exp (-μ_nl * (N : ℝ)) :=
+      hθ (N : ℝ) (n : ℝ) (Nat.cast_nonneg N) (Nat.cast_le.mpr hn)
+    have htri : |θ (m : ℝ) - θ (n : ℝ)| ≤ |θ (m : ℝ) - θ (N : ℝ)| + |θ (n : ℝ) - θ (N : ℝ)| := by
+      rw [abs_sub_comm (θ (n : ℝ)) (θ (N : ℝ))]
+      exact abs_sub_le _ _ _
+    linarith
+  rcases cauchySeq_tendsto_of_complete h_cauchy with ⟨θ_inf, hθ_nat⟩
+  have hθ_atTop : Filter.Tendsto θ Filter.atTop (nhds θ_inf) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    rcases (Metric.tendsto_atTop.mp hθ_nat) (ε / 2) (half_pos hε) with ⟨N1, hN1⟩
+    have hexp_lim : Filter.Tendsto (fun n : ℕ => C_θ * Real.exp (-μ_nl * (n : ℝ)))
+        Filter.atTop (nhds 0) := by
+      have h_lin : Filter.Tendsto (fun n : ℕ => -μ_nl * (n : ℝ))
+          Filter.atTop Filter.atBot :=
+        Filter.Tendsto.const_mul_atTop_of_neg (by linarith) tendsto_natCast_atTop_atTop
+      simpa using tendsto_const_nhds.mul (Real.tendsto_exp_atBot.comp h_lin)
+    rcases (Metric.tendsto_atTop.mp hexp_lim) (ε / 2) (half_pos hε) with ⟨N2, hN2⟩
+    set K : ℕ := max N1 N2
+    refine ⟨(K : ℝ), fun t ht => ?_⟩
+    obtain ⟨M, hMt⟩ := exists_nat_gt t
+    have hK_le_M : K ≤ M := by
+      have : (K : ℝ) < (M : ℝ) := lt_of_le_of_lt ht hMt
+      exact_mod_cast this.le
+    have h1 : |θ (M : ℝ) - θ t| ≤ C_θ * Real.exp (-μ_nl * (K : ℝ)) := by
+      have h1a := hθ t (M : ℝ) (le_trans (Nat.cast_nonneg K) ht) hMt.le
+      have h1b : C_θ * Real.exp (-μ_nl * t) ≤ C_θ * Real.exp (-μ_nl * (K : ℝ)) := by
+        refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hCθ
+        nlinarith
+      exact le_trans h1a h1b
+    have h2 : C_θ * Real.exp (-μ_nl * (K : ℝ)) < ε / 2 := by
+      have hk := hN2 K (le_max_right N1 N2)
+      rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg hCθ (Real.exp_pos _).le)] at hk
+      exact hk
+    have h3 : dist (θ (M : ℝ)) θ_inf < ε / 2 := hN1 M (le_trans (le_max_left N1 N2) hK_le_M)
+    rw [Real.dist_eq] at h3 ⊢
+    have htri : |θ t - θ_inf| ≤ |θ t - θ (M : ℝ)| + |θ (M : ℝ) - θ_inf| := abs_sub_le _ _ _
+    have hsym : |θ t - θ (M : ℝ)| = |θ (M : ℝ) - θ t| := abs_sub_comm _ _
+    linarith
+  refine ⟨θ_inf, hθ_atTop, fun t ht => ?_⟩
+  have hbound_nat : ∀ᶠ n : ℕ in Filter.atTop,
+      |θ t - θ (n : ℝ)| ≤ C_θ * Real.exp (-μ_nl * t) := by
+    obtain ⟨N0, hN0⟩ := exists_nat_ge t
+    rw [Filter.eventually_atTop]
+    refine ⟨N0, fun n hn => ?_⟩
+    rw [abs_sub_comm]
+    exact hθ t (n : ℝ) ht (le_trans hN0 (Nat.cast_le.mpr hn))
+  have hlim_abs : Filter.Tendsto (fun n : ℕ => |θ t - θ (n : ℝ)|) Filter.atTop
+      (nhds |θ t - θ_inf|) :=
+    ((continuous_abs.comp (continuous_const.sub continuous_id)).continuousAt).tendsto.comp
+      (hθ_atTop.comp tendsto_natCast_atTop_atTop)
+  exact le_of_tendsto hlim_abs hbound_nat
+
+/-- **Theorem 56 (`odd_kz_quaternary_pitchfork_hopf_and_heteroclinic_separation`)**:
+    (1) **Quaternary Odd-`k_z` `T_z(π)`-Breaking Twin Separation**: for orthogonal parity blocks
+        `u_+ = u_even + u_odd`, `u_- = u_even - u_odd` (`⟪u_even, u_odd⟫ = 0`), any odd-`k_z` lower
+        bound `‖u_odd‖ ≥ odd_lb > 0` yields `‖u_+ - u_-‖ ≥ 2 * odd_lb > 0` and separates both
+        twins from every `T_z(π)`-invariant state `w` (`⟪w, u_odd⟫ = 0`) by `≥ odd_lb`.
+    (2) **Quaternary Hopf Crossing**: continuous real-part curve `μ` changing sign from
+        `μ(Re₁) ≤ μ_hi₁ < 0` to `μ(Re₂) ≥ μ_lo₂ > 0` on `[Re₁, Re₂]` crosses `μ(Re_H) = 0`.
+    (3) **Heteroclinic Irreversibility `u_sb3 → u_sb1`**: any basin state `v(t)` trapped inside
+        `‖v(t) - u_sb1‖ ≤ ρ_max < dist(u_sb3, u_sb1)` remains uniformly bounded away from the
+        unstable saddle `u_sb3` by `≥ dist_sb3_sb1 - ρ_max > 0`. -/
+theorem odd_kz_quaternary_pitchfork_hopf_and_heteroclinic_separation
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u_even u_odd u_plus u_minus : E) (odd_lb : ℝ)
+    (hplus : u_plus = u_even + u_odd) (hminus : u_minus = u_even - u_odd)
+    (horth : @inner ℝ E _ u_even u_odd = 0)
+    (hodd_lb : odd_lb ≤ ‖u_odd‖) (_hodd_pos : 0 < odd_lb)
+    (μ_hopf : ℝ → ℝ) (Re1 Re2 μ_hi1 μ_lo2 : ℝ)
+    (hRe : Re1 ≤ Re2) (hμ_cont : ContinuousOn μ_hopf (Set.Icc Re1 Re2))
+    (hμ1 : μ_hopf Re1 ≤ μ_hi1) (hμ1_neg : μ_hi1 < 0)
+    (hμ2 : μ_lo2 ≤ μ_hopf Re2) (hμ2_pos : 0 < μ_lo2)
+    (u_sb1 u_sb3 : E) (ρ_max : ℝ) (_hbasin_gap : ρ_max < ‖u_sb3 - u_sb1‖) :
+    (2 * odd_lb ≤ ‖u_plus - u_minus‖) ∧
+    (∀ w : E, @inner ℝ E _ w u_odd = 0 → odd_lb ≤ ‖u_plus - w‖ ∧ odd_lb ≤ ‖u_minus - w‖) ∧
+    (∃ Re_H ∈ Set.Icc Re1 Re2, Re1 < Re_H ∧ Re_H < Re2 ∧ μ_hopf Re_H = 0) ∧
+    (∀ v : E, ‖v - u_sb1‖ ≤ ρ_max → ‖u_sb3 - u_sb1‖ - ρ_max ≤ ‖u_sb3 - v‖) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hdiff : u_plus - u_minus = (2 : ℝ) • u_odd := by
+      rw [hplus, hminus]
+      module
+    rw [hdiff, norm_smul, Real.norm_of_nonneg (by norm_num)]
+    linarith
+  · intro w hw
+    have horth_diff : @inner ℝ E _ (u_even - w) u_odd = 0 := by
+      rw [inner_sub_left, horth, hw, sub_zero]
+    have hpyth_p : ‖u_plus - w‖ ^ 2 = ‖u_even - w‖ ^ 2 + ‖u_odd‖ ^ 2 := by
+      have heq : u_plus - w = (u_even - w) + u_odd := by rw [hplus]; abel
+      rw [heq, norm_add_sq_real, horth_diff]
+      ring
+    have hpyth_m : ‖u_minus - w‖ ^ 2 = ‖u_even - w‖ ^ 2 + ‖u_odd‖ ^ 2 := by
+      have heq : u_minus - w = (u_even - w) + (-u_odd) := by rw [hminus]; abel
+      have horth_m : @inner ℝ E _ (u_even - w) (-u_odd) = 0 := by
+        rw [inner_neg_right, horth_diff, neg_zero]
+      rw [heq, norm_add_sq_real, norm_neg, horth_m]
+      ring
+    have hsq_p : odd_lb ^ 2 ≤ ‖u_plus - w‖ ^ 2 := by
+      nlinarith [sq_nonneg ‖u_even - w‖]
+    have hsq_m : odd_lb ^ 2 ≤ ‖u_minus - w‖ ^ 2 := by
+      nlinarith [sq_nonneg ‖u_even - w‖]
+    exact ⟨le_of_sq_le_sq hsq_p (norm_nonneg _), le_of_sq_le_sq hsq_m (norm_nonneg _)⟩
+  · have h0_mem : (0 : ℝ) ∈ Set.Icc (μ_hopf Re1) (μ_hopf Re2) := ⟨by linarith, by linarith⟩
+    rcases intermediate_value_Icc hRe hμ_cont h0_mem with ⟨Re_H, hRe_mem, hμ_zero⟩
+    have hne1 : Re_H ≠ Re1 := by intro h; subst h; linarith
+    have hne2 : Re_H ≠ Re2 := by intro h; subst h; linarith
+    exact ⟨Re_H, hRe_mem, lt_of_le_of_ne hRe_mem.1 hne1.symm, lt_of_le_of_ne hRe_mem.2 hne2, hμ_zero⟩
+  · intro v hv
+    have htri : ‖u_sb3 - u_sb1‖ ≤ ‖u_sb3 - v‖ + ‖v - u_sb1‖ := by
+      have heq : u_sb3 - u_sb1 = (u_sb3 - v) + (v - u_sb1) := by abel
+      rw [heq]
+      exact norm_add_le _ _
+    linarith
+
 end NsRelayProofs
