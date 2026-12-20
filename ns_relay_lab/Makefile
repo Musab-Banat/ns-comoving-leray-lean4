@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 PYTHON := python3
 
-.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 stages-round6 stages-round7 stages-round8 stages-round9 clean-tex
+.PHONY: all verify lean paper stages-core stages-3d stages-phase2 stages-phase3 stages-round3 stages-round4 stages-round5 stages-round6 stages-round7 stages-round8 stages-round9 stages-round10 clean-tex
 
 all: verify
 
@@ -60,6 +60,10 @@ stages-round8:
 stages-round9:
 	gcc -O3 -march=native -fopenmp -Wall -Wextra -Werror -fPIC -shared stage_z_r3_helper.c -lm -o libstage_z_r3.so
 	$(PYTHON) stage_z_comoving_r3_jfnk.py --phase verify
+
+stages-round10:
+	gcc -O3 -ffp-contract=off -Wall -Wextra -Werror -fopenmp -fPIC -shared stage_aa_spacetime_iv.c -lm -o libstage_aa_iv.so
+	$(PYTHON) stage_aa_hopf_periodic_orbit_cap.py --phase verify
 
 clean-tex:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc

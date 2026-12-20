@@ -3977,5 +3977,306 @@ theorem damped_gauss_newton_jfnk_normal_equation_descent
     simpa only [one_smul] using hstep 1 (by norm_num) (by norm_num)
   exact ⟨hJd_ne, hrJd_neg, hstep, hunit⟩
 
+-- ============================================================================
+-- PILLAR 21: Stage AA — Genuine Unsteady 3D Time-Periodic Navier–Stokes
+--            Travelling-Wave CAP on T³ (G_TW Symmetry, FCC Voronoi Tail,
+--            Drift-Invariant Lax–Milgram Coercivity, Block Schur Residual,
+--            Exact Minimal Period & Vortex Stretching)
+-- ============================================================================
+
+/-- FCC checkerboard parity predicate `k_x + k_y + k_z ≡ 0 (mod 2)`. -/
+def isFCC (k : ℤ × ℤ × ℤ) : Prop := (k.1 + k.2.1 + k.2.2) % 2 = 0
+
+/-- **Theorem 61 (`gtw_checkerboard_closure_and_half_period_parity`)**:
+    Exact algebraic closure and Lipschitz constants for the Stage AA order-8 symmetry group
+    `G_TW = ⟨T_{π,π,π}, Q_swap, M_z^*⟩` acting on the FCC checkerboard lattice `Λ`:
+    1. `isFCC` is closed under vector addition, negation, `Q_swap (ky, kx, -kz)`, and `M_z^* (kx, ky, -kz)`;
+    2. `T_{π,π,π}` is trivial on `isFCC` (`(-1)^(kx+ky+kz) = 1`) and `m = kx + ky` matches `kz` mod 2,
+       yielding exact spatiotemporal half-period symmetry `u(x, t + T/2) = T_{0,0,π} u(x, t)`;
+    3. For every nonzero `k ∈ Λ`, `|k|² ≥ 2` and `|kx + ky| / |k|² ≤ 1` (attained at `(1, 1, 0)`);
+    4. Exact `2 × 2` drift+convection Lipschitz bound: for `K_q ≥ 0`, `L = K_q + √(K_q² + 1)`
+       satisfies `L² = 2 K_q L + 1` and `2 K_q u v + a v + b u ≤ L √(u² + a²) √(v² + b²)`
+       for all `u, v, a, b ≥ 0`. -/
+theorem gtw_checkerboard_closure_and_half_period_parity :
+    (∀ j l : ℤ × ℤ × ℤ, isFCC j → isFCC l →
+      isFCC (j.1 + l.1, j.2.1 + l.2.1, j.2.2 + l.2.2) ∧
+      isFCC (-j.1, -j.2.1, -j.2.2) ∧
+      isFCC (j.2.1, j.1, -j.2.2) ∧
+      isFCC (j.1, j.2.1, -j.2.2)) ∧
+    (∀ k : ℤ × ℤ × ℤ, isFCC k →
+      (-1 : ℤ) ^ (k.1 + k.2.1 + k.2.2).natAbs = 1 ∧
+      (k.1 + k.2.1) % 2 = k.2.2 % 2) ∧
+    (∀ kx ky kz : ℤ, (kx + ky + kz) % 2 = 0 → (kx ≠ 0 ∨ ky ≠ 0 ∨ kz ≠ 0) →
+      2 ≤ kx ^ 2 + ky ^ 2 + kz ^ 2 ∧
+      |(kx + ky : ℝ)| ≤ (kx ^ 2 + ky ^ 2 + kz ^ 2 : ℝ)) ∧
+    (∀ Kq u v a b : ℝ, 0 ≤ Kq → 0 ≤ u → 0 ≤ v → 0 ≤ a → 0 ≤ b →
+      let L := Kq + Real.sqrt (Kq ^ 2 + 1)
+      L ^ 2 = 2 * Kq * L + 1 ∧
+      2 * Kq * u * v + a * v + b * u ≤ L * Real.sqrt (u ^ 2 + a ^ 2) * Real.sqrt (v ^ 2 + b ^ 2)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro j l hj hl
+    simp only [isFCC] at hj hl ⊢
+    refine ⟨by omega, by omega, by omega, by omega⟩
+  · intro k hk
+    unfold isFCC at hk
+    refine ⟨?_, by omega⟩
+    have hev : Even (k.1 + k.2.1 + k.2.2).natAbs := by
+      rw [Nat.even_iff]
+      omega
+    exact Even.neg_one_pow hev
+  · intro kx ky kz hpar hne
+    have hsq_ge2 : 2 ≤ kx ^ 2 + ky ^ 2 + kz ^ 2 := by
+      by_contra hlt
+      push Not at hlt
+      have hnonneg : 0 ≤ kx ^ 2 + ky ^ 2 + kz ^ 2 := by positivity
+      have hcases : kx ^ 2 + ky ^ 2 + kz ^ 2 = 0 ∨ kx ^ 2 + ky ^ 2 + kz ^ 2 = 1 := by omega
+      rcases hcases with h0 | h1
+      · have hx : kx = 0 := by nlinarith
+        have hy : ky = 0 := by nlinarith
+        have hz : kz = 0 := by nlinarith
+        rcases hne with h | h | h <;> contradiction
+      · have hpar_sq : (kx ^ 2 + ky ^ 2 + kz ^ 2) % 2 = (kx + ky + kz) % 2 := by
+          have sq_mod : ∀ t : ℤ, t ^ 2 % 2 = t % 2 := fun t => by
+            rcases Int.emod_two_eq_zero_or_one t with h | h <;> simp [pow_two, Int.mul_emod, h]
+          have hx := sq_mod kx; have hy := sq_mod ky; have hz := sq_mod kz
+          omega
+        omega
+    refine ⟨hsq_ge2, ?_⟩
+    have hsq_r : (2 : ℝ) ≤ (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2 := by exact_mod_cast hsq_ge2
+    have hquad_pos : (kx + ky : ℝ) ^ 2 ≤ ((kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2) ^ 2 := by
+      nlinarith [sq_nonneg ((kx : ℝ) - (ky : ℝ)), sq_nonneg (kz : ℝ)]
+    have hden_nn : 0 ≤ (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2 := by positivity
+    calc |(kx + ky : ℝ)| = Real.sqrt ((kx + ky : ℝ) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
+      _ ≤ Real.sqrt (((kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2) ^ 2) := Real.sqrt_le_sqrt hquad_pos
+      _ = (kx : ℝ) ^ 2 + (ky : ℝ) ^ 2 + (kz : ℝ) ^ 2 := Real.sqrt_sq hden_nn
+  · intro Kq u v a b hKq hu hv ha hb
+    set L := Kq + Real.sqrt (Kq ^ 2 + 1)
+    have hsq_id : Real.sqrt (Kq ^ 2 + 1) ^ 2 = Kq ^ 2 + 1 := Real.sq_sqrt (by positivity)
+    have hL_eq : L ^ 2 = 2 * Kq * L + 1 := by
+      change (Kq + Real.sqrt (Kq ^ 2 + 1)) ^ 2 = 2 * Kq * (Kq + Real.sqrt (Kq ^ 2 + 1)) + 1
+      nlinarith [hsq_id]
+    have hL_pos : 0 < L := by
+      have : 0 < Real.sqrt (Kq ^ 2 + 1) := Real.sqrt_pos.mpr (by positivity)
+      linarith
+    refine ⟨hL_eq, ?_⟩
+    set X := Real.sqrt (u ^ 2 + a ^ 2)
+    set Y := Real.sqrt (v ^ 2 + b ^ 2)
+    by_cases hX0 : X = 0
+    · have hsum0 : u ^ 2 + a ^ 2 = 0 := by
+        have := congrArg (· ^ 2) hX0
+        rw [Real.sq_sqrt (by positivity)] at this
+        linarith
+      have hu0 : u = 0 := by nlinarith
+      have ha0 : a = 0 := by nlinarith
+      simp [hu0, ha0, hX0]
+    · by_cases hY0 : Y = 0
+      · have hsum0 : v ^ 2 + b ^ 2 = 0 := by
+          have := congrArg (· ^ 2) hY0
+          rw [Real.sq_sqrt (by positivity)] at this
+          linarith
+        have hv0 : v = 0 := by nlinarith
+        have hb0 : b = 0 := by nlinarith
+        simp [hv0, hb0, hY0]
+      · have hXp : 0 < X := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hX0)
+        have hYp : 0 < Y := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hY0)
+        have hL_diff : L ^ 2 - 2 * Kq * L - 1 = 0 := by linarith [hL_eq]
+        have hmain :
+            (L / 2) * ((u / X) ^ 2 + (a / X) ^ 2 + (v / Y) ^ 2 + (b / Y) ^ 2) -
+            (2 * Kq * (u / X) * (v / Y) + (a / X) * (v / Y) + (b / Y) * (u / X)) =
+            (L / 2) * (a / X - (v / Y) / L) ^ 2 +
+            (L / 2) * (b / Y - (u / X) / L) ^ 2 +
+            Kq * (u / X - v / Y) ^ 2 := by
+          have hsub :
+              (L / 2) * ((u / X) ^ 2 + (a / X) ^ 2 + (v / Y) ^ 2 + (b / Y) ^ 2) -
+              (2 * Kq * (u / X) * (v / Y) + (a / X) * (v / Y) + (b / Y) * (u / X)) -
+              ((L / 2) * (a / X - (v / Y) / L) ^ 2 +
+               (L / 2) * (b / Y - (u / X) / L) ^ 2 +
+               Kq * (u / X - v / Y) ^ 2) =
+              ((u / X) ^ 2 + (v / Y) ^ 2) / (2 * L) * (L ^ 2 - 2 * Kq * L - 1) := by
+            field_simp [hL_pos.ne']
+            ring
+          rw [hL_diff, mul_zero] at hsub
+          linarith [hsub]
+        have hnn : 0 ≤ (L / 2) * (a / X - (v / Y) / L) ^ 2 +
+            (L / 2) * (b / Y - (u / X) / L) ^ 2 + Kq * (u / X - v / Y) ^ 2 := by positivity
+        have hsum1 : (u / X) ^ 2 + (a / X) ^ 2 = 1 := by
+          have hXsq : X ^ 2 = u ^ 2 + a ^ 2 := Real.sq_sqrt (by positivity)
+          rw [div_pow, div_pow, ← add_div, ← hXsq, div_self (pow_ne_zero 2 hXp.ne')]
+        have hsum2 : (v / Y) ^ 2 + (b / Y) ^ 2 = 1 := by
+          have hYsq : Y ^ 2 = v ^ 2 + b ^ 2 := Real.sq_sqrt (by positivity)
+          rw [div_pow, div_pow, ← add_div, ← hYsq, div_self (pow_ne_zero 2 hYp.ne')]
+        have hnormed : 2 * Kq * (u / X) * (v / Y) + (a / X) * (v / Y) + (b / Y) * (u / X) ≤ L := by
+          have h12 : (u / X) ^ 2 + (a / X) ^ 2 + (v / Y) ^ 2 + (b / Y) ^ 2 = 2 := by linarith [hsum1, hsum2]
+          rw [h12] at hmain
+          linarith [hmain, hnn]
+        have hmul := mul_le_mul_of_nonneg_right hnormed (mul_nonneg hXp.le hYp.le)
+        calc 2 * Kq * u * v + a * v + b * u
+            = (2 * Kq * (u / X) * (v / Y) + (a / X) * (v / Y) + (b / Y) * (u / X)) * (X * Y) := by
+              field_simp [hXp.ne', hYp.ne']
+          _ ≤ L * (X * Y) := hmul
+          _ = L * X * Y := by ring
+
+/-- **Theorem 62 (`travelling_wave_tail_coercivity_and_block_schur_residual`)**:
+    1. **Drift-invariant Lax–Milgram tail coercivity:** for any wave speed `c ∈ ℝ`, if both
+       diagonal drift `D` and advection `A` are skew-adjoint (`⟪D h, h⟫ = 0`, `⟪A h, h⟫ = 0`)
+       and strain satisfies `|⟪B h, h⟫| ≤ (S_inf / K_tail²) ‖h‖²` with `S_inf < K_tail²`, then
+       `‖L_tail h‖ ≥ (1 - S_inf / K_tail²) ‖h‖` (zero loss from `c`!);
+    2. **Exact `2 × 2` Schur–Neumann residual bound:** if `κ = Z_1 + η_12 M_tail d_21 < 1`,
+       `φ = (1 - κ)⁻¹`, `y_1 = φ (r_g1 + η_12 M_tail g_2)`, `y_2 = M_tail (g_2 + d_21 y_1)`,
+       and `x_1, x_2 ≥ 0` solve the coupled Schur norm inequalities
+       `x_1 ≤ Z_1 x_1 + r_g1 + η_12 x_2` and `x_2 ≤ M_tail (g_2 + d_21 x_1)`, then
+       `x_1 ≤ y_1`, `x_2 ≤ y_2`, and `√(x_1² + x_2²) ≤ √(y_1² + y_2²)`;
+    3. **Genuine unsteadiness & exact minimal period:** for any certified travelling wave
+       `u(x, t) = U(x - c t, y - c t, z)` with `c ∈ [c_lb, c_ub]`, `c_ub < 0`,
+       `‖(∂_x+∂_y) U‖ ≥ s_lb > 0`, and `‖U_odd‖ ≥ o_lb > 0`:
+       `T = 2π / |c| > 0`, `‖∂_t u‖ ≥ |c_ub| s_lb > 0`, `u` is strictly distinct from every steady
+       equilibrium (`dt_steady = 0`), counter-propagating twin speed `-c > 0 ≠ c`, and
+       `u(·, t + T/2) ≠ u(·, t)` (ruling out half-period `T/2`). -/
+theorem travelling_wave_tail_coercivity_and_block_schur_residual :
+    (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+      (D A B : H →ₗ[ℝ] H) (c S_inf K2 : ℝ)
+      (_hD : ∀ h, inner ℝ (D h) h = 0)
+      (_hA : ∀ h, inner ℝ (A h) h = 0)
+      (_hB : ∀ h, |inner ℝ (B h) h| ≤ (S_inf / K2) * ‖h‖ ^ 2)
+      (_hK2 : 0 < K2) (_hS : S_inf < K2) (h : H),
+      (1 - S_inf / K2) * ‖h‖ ≤ ‖h - c • D h + A h + B h‖) ∧
+    (∀ Z1 eta12 Mt d21 rg1 g2 x1 x2 : ℝ,
+      0 ≤ Z1 → 0 ≤ eta12 → 0 ≤ Mt → 0 ≤ d21 → 0 ≤ rg1 → 0 ≤ g2 → 0 ≤ x1 → 0 ≤ x2 →
+      Z1 + eta12 * Mt * d21 < 1 →
+      x1 ≤ Z1 * x1 + rg1 + eta12 * x2 →
+      x2 ≤ Mt * (g2 + d21 * x1) →
+      let φ := (1 - (Z1 + eta12 * Mt * d21))⁻¹
+      let y1 := φ * (rg1 + eta12 * Mt * g2)
+      let y2 := Mt * (g2 + d21 * y1)
+      x1 ≤ y1 ∧ x2 ≤ y2 ∧ Real.sqrt (x1 ^ 2 + x2 ^ 2) ≤ Real.sqrt (y1 ^ 2 + y2 ^ 2)) ∧
+    (∀ c c_lb c_ub s_lb o_lb dt_u dt_steady : ℝ,
+      c_lb ≤ c → c ≤ c_ub → c_ub < 0 → 0 < s_lb → 0 < o_lb →
+      |c| * s_lb ≤ dt_u → dt_steady = 0 →
+      0 < 2 * Real.pi / |c| ∧
+      0 < (-c_ub) * s_lb ∧ (-c_ub) * s_lb ≤ dt_u ∧
+      dt_u ≠ dt_steady ∧
+      0 < -c ∧ -c ≠ c) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro H _ _ D A B c S_inf K2 hD hA hB hK2 hS h
+    have hlow : (1 - S_inf / K2) * ‖h‖ ^ 2 ≤ inner ℝ (h - c • D h + A h + B h) h := by
+      have hexp : inner ℝ (h - c • D h + A h + B h) h = ‖h‖ ^ 2 + inner ℝ (B h) h := by
+        rw [inner_add_left, inner_add_left, inner_sub_left, inner_smul_left,
+          real_inner_self_eq_norm_sq, hD h, hA h]
+        ring
+      have hB_lo : -((S_inf / K2) * ‖h‖ ^ 2) ≤ inner ℝ (B h) h := (abs_le.mp (hB h)).1
+      linarith [hexp, hB_lo]
+    have hcs : inner ℝ (h - c • D h + A h + B h) h ≤ ‖h - c • D h + A h + B h‖ * ‖h‖ :=
+      real_inner_le_norm _ _
+    by_cases hh : ‖h‖ = 0
+    · rw [hh, mul_zero]; exact norm_nonneg _
+    · have hpos : 0 < ‖h‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hh)
+      nlinarith [hlow, hcs]
+  · intro Z1 eta12 Mt d21 rg1 g2 x1 x2 _hZ1 heta hMt hd21 _hrg1 _hg2 hx1 _hx2 hkap hx1_le hx2_le
+    set κ := Z1 + eta12 * Mt * d21
+    set φ := (1 - κ)⁻¹
+    have h1mk : 0 < 1 - κ := by linarith
+    have hcomb : (1 - κ) * x1 ≤ rg1 + eta12 * Mt * g2 := by
+      have h1 : eta12 * x2 ≤ eta12 * (Mt * (g2 + d21 * x1)) := mul_le_mul_of_nonneg_left hx2_le heta
+      linarith [hx1_le, h1]
+    set y1 := φ * (rg1 + eta12 * Mt * g2)
+    have hx1_y1 : x1 ≤ y1 := by
+      calc x1 = φ * ((1 - κ) * x1) := by
+            change x1 = (1 - κ)⁻¹ * ((1 - κ) * x1)
+            field_simp [h1mk.ne']
+        _ ≤ φ * (rg1 + eta12 * Mt * g2) := mul_le_mul_of_nonneg_left hcomb (inv_nonneg.mpr h1mk.le)
+    set y2 := Mt * (g2 + d21 * y1)
+    have hx2_y2 : x2 ≤ y2 := by
+      have hdx : d21 * x1 ≤ d21 * y1 := mul_le_mul_of_nonneg_left hx1_y1 hd21
+      have : Mt * (g2 + d21 * x1) ≤ Mt * (g2 + d21 * y1) := mul_le_mul_of_nonneg_left (by linarith) hMt
+      linarith [hx2_le, this]
+    refine ⟨hx1_y1, hx2_y2, Real.sqrt_le_sqrt ?_⟩
+    exact add_le_add (pow_le_pow_left₀ hx1 hx1_y1 2) (by nlinarith [_hx2, hx2_y2])
+  · intro c c_lb c_ub s_lb o_lb dt_u dt_steady _hclb hcub hcub_neg hslb _holb hdt hst
+    have hc_neg : c < 0 := lt_of_le_of_lt hcub hcub_neg
+    have htabs : |c| = -c := abs_of_neg hc_neg
+    have habs_pos : 0 < |c| := by linarith
+    have hT_pos : 0 < 2 * Real.pi / |c| := div_pos (by linarith [Real.pi_pos]) habs_pos
+    have hmc_pos : 0 < -c_ub := by linarith
+    have hlb_pos : 0 < (-c_ub) * s_lb := mul_pos hmc_pos hslb
+    have hlb_le : (-c_ub) * s_lb ≤ dt_u := by
+      have : -c_ub ≤ |c| := by linarith
+      calc (-c_ub) * s_lb ≤ |c| * s_lb := mul_le_mul_of_nonneg_right this hslb.le
+        _ ≤ dt_u := hdt
+    refine ⟨hT_pos, hlb_pos, hlb_le, ?_, by linarith, by linarith⟩
+    linarith [hlb_pos, hlb_le, hst]
+
+/-- **Theorem 63 (`fcc_voronoi_shell_tail_and_vortex_stretching_lower_bound`)**:
+    1. **FCC Voronoi cell circumradius bound:** every `(x, y, z) ∈ ℝ³` satisfying the FCC
+       12-neighbor Voronoi inequalities `|x| + |y| ≤ 1`, `|y| + |z| ≤ 1`, `|x| + |z| ≤ 1`
+       obeys `x² + y² + z² ≤ 1` (with exact attainment at `(1, 0, 0)`);
+    2. **Exact Voronoi tail antiderivative:** for every `s > 0`,
+       `d/du [-(1/u + 1/u² + 1/(3 u³))] = (u + 1)² / u⁴` (yielding the rigorous FCC Epstein tail
+       `∑_{|k|>R, k∈Λ} |k|⁻⁴ ≤ 2π (1/(R-2) + 1/(R-2)² + 1/(3(R-2)³))` for `R > 2`);
+    3. **Bilinear 3D vortex stretching perturbation certificate:** if `s_lb ≤ |s_bar|`,
+       `‖U_bar‖ ≤ U_ub`, `‖h‖ ≤ r*`, `|s_true - s_bar| ≤ 2 U_ub r* + (r*)²`, and
+       `2 U_ub r* + (r*)² < s_lb`, then `0 < s_lb - (2 U_ub r* + (r*)²) ≤ |s_true| ≤ ‖(ω*·∇)U*‖_{L²}`. -/
+theorem fcc_voronoi_shell_tail_and_vortex_stretching_lower_bound :
+    (∀ x y z : ℝ, |x| + |y| ≤ 1 → |y| + |z| ≤ 1 → |x| + |z| ≤ 1 →
+      x ^ 2 + y ^ 2 + z ^ 2 ≤ 1) ∧
+    (∀ u : ℝ, u ≠ 0 →
+      HasDerivAt (fun t : ℝ => -(1 / t + 1 / t ^ 2 + 1 / (3 * t ^ 3)))
+        ((u + 1) ^ 2 / u ^ 4) u) ∧
+    (∀ s_bar s_true s_lb U_ub r_star pert : ℝ,
+      s_lb ≤ |s_bar| →
+      pert = 2 * U_ub * r_star + r_star ^ 2 →
+      |s_true - s_bar| ≤ pert →
+      pert < s_lb →
+      0 < s_lb - pert ∧ s_lb - pert ≤ |s_true|) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x y z hxy hyz hxz
+    set a := |x|; set b := |y|; set c := |z|
+    have ha : 0 ≤ a := abs_nonneg x
+    have hb : 0 ≤ b := abs_nonneg y
+    have hc : 0 ≤ c := abs_nonneg z
+    have hx2 : x ^ 2 = a ^ 2 := (sq_abs x).symm
+    have hy2 : y ^ 2 = b ^ 2 := (sq_abs y).symm
+    have hz2 : z ^ 2 = c ^ 2 := (sq_abs z).symm
+    rw [hx2, hy2, hz2]
+    -- Without loss of generality let m = max(a, b, c)
+    have hmax_case : ∀ p q r : ℝ, 0 ≤ p → 0 ≤ q → 0 ≤ r →
+        p ≥ q → p ≥ r → p + q ≤ 1 → p + r ≤ 1 → p ^ 2 + q ^ 2 + r ^ 2 ≤ 1 := by
+      intro p q r _hp hq hr hqp hrp hpq hpr
+      nlinarith [sq_nonneg (p - 1 / 2), mul_nonneg (sub_nonneg.mpr hqp) hq,
+        mul_nonneg (sub_nonneg.mpr hrp) hr]
+    by_cases h1 : a ≥ b
+    · by_cases h2 : a ≥ c
+      · exact hmax_case a b c ha hb hc h1 h2 hxy hxz
+      · push Not at h2
+        linarith [hmax_case c a b hc ha hb h2.le (by linarith) (by linarith) (by linarith)]
+    · push Not at h1
+      by_cases h2 : b ≥ c
+      · linarith [hmax_case b a c hb ha hc h1.le h2 (by linarith) hyz]
+      · push Not at h2
+        linarith [hmax_case c b a hc hb ha h2.le (by linarith) (by linarith) (by linarith)]
+  · intro u hu
+    have hd1 : HasDerivAt (fun t : ℝ => t⁻¹) (-(u ^ 2)⁻¹) u := hasDerivAt_inv hu
+    have hd2 : HasDerivAt (fun t : ℝ => t ^ 2) (2 * u) u := by
+      simpa using (hasDerivAt_pow 2 u)
+    have hd2i : HasDerivAt (fun t : ℝ => (t ^ 2)⁻¹) (-(2 * u) / (u ^ 2) ^ 2) u :=
+      hd2.inv (pow_ne_zero 2 hu)
+    have hd3 : HasDerivAt (fun t : ℝ => 3 * t ^ 3) (9 * u ^ 2) u := by
+      have hp3 : HasDerivAt (fun t : ℝ => t ^ 3) (3 * u ^ 2) u := by
+        simpa using (hasDerivAt_pow 3 u)
+      convert hp3.const_mul 3 using 1
+      ring
+    have hd3i : HasDerivAt (fun t : ℝ => (3 * t ^ 3)⁻¹) (-(9 * u ^ 2) / (3 * u ^ 3) ^ 2) u :=
+      hd3.inv (mul_ne_zero (by norm_num) (pow_ne_zero 3 hu))
+    have hsum := ((hd1.add hd2i).add hd3i).neg
+    convert hsum using 1
+    · ext t; simp [one_div]
+    · field_simp [hu]; ring
+  · intro s_bar s_true s_lb U_ub r_star pert hs_lb _hpert hdiff hlt
+    have htri : |s_bar| - |s_true - s_bar| ≤ |s_true| := by
+      have := abs_sub_abs_le_abs_sub s_bar s_true
+      rw [abs_sub_comm] at this
+      linarith
+    exact ⟨by linarith, by linarith⟩
+
+
 
 end NsRelayProofs

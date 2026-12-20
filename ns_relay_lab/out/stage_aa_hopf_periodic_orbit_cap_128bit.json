@@ -1,0 +1,179 @@
+{
+  "stage": "AA",
+  "version": "v11.0.0",
+  "title": "Rigorous Infinite-Dimensional Zero-Gap CAP of a Genuine Unsteady 3D Time-Periodic Navier-Stokes Travelling Wave on T^3",
+  "pde": "du/dt - Delta u + P(u . grad u) = 4 Re (sin 2z, -sin 2z, 0), div u = 0, int u = 0 on T^3",
+  "symmetry_group": "G_TW = <T_{pi,pi,pi}, Q_swap, M_z^*> (order 8 on T^3, order 4 on FCC checkerboard Lambda)",
+  "Re_exact": "9",
+  "K_cut": 12.5,
+  "K_tail_sq": 158,
+  "dim_finite_nh": 2046,
+  "dim_finite_Nr": 2038,
+  "dim_augmented_N": 2039,
+  "dim_collar_nh": 13572,
+  "dim_collar_Nr": 13563,
+  "elapsed_sec": 145.86,
+  "compiler_flags": "gcc -O3 -ffp-contract=off -Wall -Wextra -Werror -fopenmp -fPIC -shared (ZERO BLAS)",
+  "epstein_zeta_FCC": {
+    "R_exact": 80,
+    "n_shells": 2935,
+    "S4_ub": 6.3376248764577285,
+    "Kq_ub": 2.5174639771916754,
+    "L_lip_drift_conv_ub": 5.226269041506517,
+    "tail_method": "FCC Voronoi cell volume=2, circumradius=1"
+  },
+  "residuals": {
+    "g1_norm_ub": 8.972917178871419e-12,
+    "g2_collar_norm_ub": 0.0011144790832289832,
+    "Rg1_norm_ub": 2.686511249423237e-10
+  },
+  "finite_preconditioner": {
+    "M_R_ub": 30.02008230574425,
+    "M_R_chol_margin": 8.970432845845475e-05,
+    "Z1_ub": 4.52300124705674e-07,
+    "Z1_chol_margin": 9.999999995189239e-14
+  },
+  "tail_coercivity": {
+    "S_inf_ub": 29.92567013120452,
+    "K_tail_sq": 158,
+    "coercivity_lb": 0.8105970244860472,
+    "M_tail_ub": 1.2336586118534576
+  },
+  "collar_schur_grams": {
+    "n_chunks": 10,
+    "col_Nr": 13563,
+    "col_nh": 13572,
+    "d21": 0.36011988844719267,
+    "delta_G21": 3.4974851081961926e-11,
+    "mg_d21": 1.2912354311677647e-08,
+    "dA12": 0.3860253293465351,
+    "delta_G12": 4.0916667459292023e-11,
+    "mg_A12": 1.483696782255926e-08,
+    "eta12": 0.366116261988909,
+    "delta_R12": 3.732075018275171e-08,
+    "mg_eta12": 1.3346052286084282e-08
+  },
+  "kantorovich_cap": {
+    "kappa_schur_ub": 0.16265309404864936,
+    "phi_ub": 1.1942481579529471,
+    "w11_ub": 35.851427995230935,
+    "w12_ub": 0.5393970842097502,
+    "w21_ub": 15.927534718624372,
+    "w22_ub": 1.4732938583774842,
+    "M_tot_ub": 39.24541671635047,
+    "y1_ub": 0.00060114708874258,
+    "y2_ub": 0.0016419553311476853,
+    "Y0_ub": 0.0017485408579121006,
+    "Z2_ub": 205.10710640568482,
+    "kantorovich_2Y0Z2_ub": 0.7172763115969293,
+    "safety_margin_1_over_2Y0Z2": 1.3942,
+    "r_star_ub": 0.0022831111552370164,
+    "contraction_Z2_rstar_ub": 0.46828232265320474,
+    "certified": true
+  },
+  "qualitative_proofs": {
+    "c_interval": [
+      -3.015286889804351,
+      -3.0107206674938762
+    ],
+    "c_strictly_negative": true,
+    "T_minimal_interval": [
+      2.083776946208682,
+      2.0869373153802773
+    ],
+    "spatiotemporal_half_period_sym": "u(x, t + T*/2) = T_{0,0,pi} u(x, t) = T_{pi,pi,0} u(x, t)",
+    "U_H1_interval": [
+      13.094594894111385,
+      13.099161116421907
+    ],
+    "S_inf_ub": 29.92567013120452,
+    "odd_kz_H1_lb": 2.5397992582602993,
+    "m_nonzero_H1_lb": 2.570611606204239,
+    "uz_H1_lb": 7.377901317697193,
+    "dx_U_L2_lb": 5.331564988210227,
+    "dy_U_L2_lb": 5.331564988210227,
+    "dz_U_L2_lb": 10.704179534865041,
+    "du_dt_L2_lb": 4.553677336121192,
+    "vortex_stretching_L2_lb": 4.754331456478578,
+    "vortex_stretching_witness_k": [
+      1,
+      0,
+      1
+    ],
+    "vortex_stretching_bar_mode_lb": 4.814139925620331,
+    "vortex_stretching_pert_ub": 0.05980846914175249,
+    "strictly_unsteady_isolated_from_all_steady_states": true,
+    "counter_propagating_twin": "P_inv u_TW has speed -c* in [+3.01072067, +3.01528689] > 0",
+    "continuous_orbit_family": "1D SO(2)_diag periodic orbit + T^2 spatial-translation torus of smooth unsteady 3D NS solutions in H^1_sigma(T^3)",
+    "smoothness": "C^infty(T^3 x R) via standard 3D elliptic bootstrap (H^1 -> W^{2,3/2} -> H^2 -> H^s for all s)"
+  },
+  "mpmath_iv_cross_audit": {
+    "checked_g1": 21,
+    "checked_A11": 33,
+    "checked_g2": 4
+  },
+  "shell_max_z": {
+    "2": 9.52934519360208,
+    "3": 3.8662407622833093,
+    "4": 1.14505853147896,
+    "5": 0.22480724290294604,
+    "6": 0.11230207654182796,
+    "7": 0.058677374773407336,
+    "8": 0.04350754456188338,
+    "9": 0.016664189248382283,
+    "10": 0.005654963740773329,
+    "11": 0.002019283072948407,
+    "12": 0.0008321835503355903,
+    "13": 0.00029120837074589866
+  },
+  "stage_y3b_hopf_link": {
+    "sector": "(odd_kz, m=1)",
+    "Re_below": {
+      "Re_exact": "8",
+      "dp_sym": 104,
+      "mu_bar": -0.1434515047080479,
+      "omega_bar": 2.821685970975037,
+      "r_hopf_ub": 0.006414077973331585,
+      "M_tot_ub": 5.824277896766917,
+      "kappa_schur_ub": 0.22637874961091245,
+      "mu_interval": [
+        -0.1498655826813795,
+        -0.1370374267347163
+      ],
+      "omega_interval": [
+        2.8152718930017047,
+        2.828100048948369
+      ]
+    },
+    "Re_above": {
+      "Re_exact": "9",
+      "dp_sym": 104,
+      "mu_bar": 0.07086540770438698,
+      "omega_bar": 2.94919872174895,
+      "r_hopf_ub": 0.010295524111017942,
+      "M_tot_ub": 6.29401955018506,
+      "kappa_schur_ub": 0.26695684733285757,
+      "mu_interval": [
+        0.06056988359336903,
+        0.08116093181540494
+      ],
+      "omega_interval": [
+        2.9389031976379316,
+        2.9594942458599682
+      ]
+    },
+    "certified_Hopf_crossing": true
+  },
+  "dns_cross_validation": {
+    "grid": "24^3 dealiased IF-RK4 (dt=0.01, t=270)",
+    "E_odd_final": 2.21782611609241,
+    "E_odd_late_min": 2.2178166999177567,
+    "E_odd_late_max": 2.21782611609241,
+    "T_dns": 2.0888888888888886,
+    "omega_dns": 3.007907859820015
+  },
+  "witness_file": "stage_aa_witness_Re9_K12p5.json",
+  "witness_sha256": "f374cdb93d195c53d32d6134509a100aed57a243679c7f247639be81d1839697",
+  "honesty_note": "This rigorously certifies a smooth global unsteady time-periodic solution of the FORCED 3D incompressible Navier-Stokes equations on the periodic torus T^3 (nu=1). It does NOT solve the unforced R^3 Clay Millennium problem.",
+  "certificate_sha256": "bcc4f182182b8306b79dfdb9bfe26411195a2592692a9c2197f5ea0b46155d18"
+}

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Rigorous Computer-Assisted Proof of a Zero-Symmetry-Gap Full-T^3 Nonlinear Orbital Attractor, Co-Moving Open-Space R^3 Exact-Adjoint JFNK Engine, Seven Coexisting Steady 3D Navier-Stokes Solutions, and 60 Formal Lean 4 Theorems"
+title: "Rigorous Computer-Assisted Proof of an Unsteady 3D Time-Periodic Navier-Stokes Travelling Wave, Zero-Symmetry-Gap Full-T^3 Orbital Attractor, Co-Moving Open-Space R^3 Exact-Adjoint JFNK Engine, and 64 Formal Lean 4 Theorems"
 type: software
-version: "10.0.0"
-date-released: "2026-12-17"
+version: "11.0.0"
+date-released: "2026-12-20"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -12,6 +12,8 @@ authors:
     orcid: "https://orcid.org/0000-0001-9132-3849"
 keywords:
   - Navier-Stokes
+  - Time-periodic travelling wave
+  - Hopf bifurcation
   - Computer-assisted proof
   - Interval arithmetic
   - Orbital nonlinear stability
@@ -26,15 +28,17 @@ keywords:
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (Stages A-Y, 57 sorry-free Lean 4 theorems across 19 pillars, and
-  peer-review-hardened preprint v9.0.0). Features a complete zero-symmetry-gap
-  infinite-dimensional computer-assisted proof closing the forced T^3 3D Navier-Stokes
-  bifurcation cascade across Re in [Re_c, 10] (U-Y), including exact oblique
-  diagonal invariance (dx+dy) u_sb1*(5) == 0, full-H^1(T^3)/T^1 orbital nonlinear
-  basin stability (rho_init >= 9.529e-5, mu_nl >= 0.01283) across all 27 orthogonal
-  fibers (5,104 finite DOFs) plus analytic m >= 13 tail, seven pairwise-separated
-  steady solutions (5 saddles + 2 attractors) with heteroclinic transition diagnostics,
-  and Re=10 quaternary T_z(pi)-breaking Hopf crossing and genuine odd-k_z steady twins
-  u_quat,+/- (twin separation >= 5.431), alongside open-space R^3 diagnostics (Track 4, open).
+  repository (Stages A-AA, 64 sorry-free Lean 4 theorems across 21 pillars, and
+  peer-review-hardened preprint v11.0.0). Highlights include Stage AA's zero-gap
+  infinite-dimensional CAP of a genuine unsteady smooth global 3D time-periodic
+  travelling-wave solution u*(x-c*t,y-c*t,z) of the forced T^3 Navier-Stokes
+  equations at Re=9 (order-8 G_TW symmetry on FCC checkerboard lattice,
+  K_cut=12.5, N=2,039 finite + 13,563 collar + K_tail^2=158 tail,
+  2*Y0*Z2 <= 0.71728 < 1, r* <= 2.2831e-3, c* in [-3.015287, -3.010721],
+  minimal period T* in [2.083777, 2.086937], ||du/dt||_L2 >= 4.5537,
+  ||U_odd||_H1 >= 2.5398, 3D vortex stretching >= 4.7543); Stages U-Y steady
+  full-T^3 bifurcation closure on [Re_c, 10] and unrestricted 27-fiber orbital
+  nonlinear attractor; Stage Z C/OpenMP exact-adjoint JFNK open-space R^3 engine
+  (Track 4, open); and 64 machine-checked Lean 4 theorems.
   Developed by the sole author with documented AI coding and proof-exploration
   assistance (Google Antigravity).
