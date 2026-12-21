@@ -1,0 +1,81 @@
+{
+  "stage": "AB-Helium",
+  "domain": "Forced T^3 = [0, 2*pi)^3 (zero-mean periodic vector fields)",
+  "precision_dps": 50,
+  "epstein_Z3": {
+    "R_exact": 50,
+    "n_shells": 2085,
+    "S4_fin_ub": 16.28094165018867,
+    "S4_tail_ub": 0.2657770801492584,
+    "S4_Z3_ub": 16.54671873033793
+  },
+  "constants_normalized_dmu": {
+    "measure": "dmu = dx / (2*pi)^3",
+    "poincare_lambda1": 1,
+    "C_Agm_H2_to_Linf_ub": 4.06776581557222,
+    "C_1_interpolated_Agmon_ub": 6.80183969719384,
+    "C_4_H1_to_L4_ub": 2.0168703021196532,
+    "C_GN_L4_elementary_ub": 2.6285390342484547,
+    "agmon_details": {
+      "additive_split_R2_1": {
+        "R2": 1,
+        "A_coeff_H1_ub": 2.4494897427831783,
+        "B_coeff_H2_ub": 3.2475712048141343
+      },
+      "c1_small_lam_ub": 6.80183969719384,
+      "c1_smooth_dyadic_ub": 6.80183969719384,
+      "c1_smooth_worst_lambda": 2.6826395526823693e-05,
+      "asymptotic_2pi_ref": 6.283185307179587,
+      "C1_rigorous_ub": 6.80183969719384,
+      "lam_min_analytic": 2.6826395526823693e-05,
+      "n_dyadic_bins": 120
+    }
+  },
+  "constants_lebesgue_dx": {
+    "measure": "dx on [0, 2*pi)^3 (volume (2*pi)^3)",
+    "C_Agm_H2_to_Linf_ub": 0.25827724175969335,
+    "C_1_interpolated_Agmon_ub": 0.43187353341669354,
+    "C_4_H1_to_L4_ub": 0.5082098402822336,
+    "C_S_talenti_R3_reference_only": 0.4272605428625267,
+    "C_S_T3_conversion_note": "Talenti constant 0.427481... is for R^3 Lebesgue dx; zero-mean T^3 satisfies analogous scaling via (2*pi) factor (reference value only, NOT used in zero-external-theorem Riccati witness!).",
+    "C_S_T3_via_dx_ref": 2.6845571652514018
+  },
+  "riccati_barrier_links": {
+    "K_R_27_16_C1_4_dmu_ub": 3612.0133875937186,
+    "K_lean_27_8_C1_4_dmu_ub": 7224.026775187437,
+    "K_int_dmu": 7225,
+    "lean_witness_dmu": {
+      "nu": 11,
+      "K": 7225,
+      "Y": 1,
+      "F": 30
+    },
+    "K_R_27_16_C1_4_dx_ub": 0.05870433073130979,
+    "K_lean_27_8_C1_4_dx_ub": 0.11740866146261958,
+    "K_int_dx": 1,
+    "lean_witness_dx": {
+      "nu": 4,
+      "K": 1,
+      "Y": 10,
+      "F": 40
+    },
+    "K_GN_elem_27_8_CGN8_dmu_ub": 7691.113548602443,
+    "neon_stage_ab3_witness_check": {
+      "nu": 10,
+      "K": 5,
+      "Y": 30,
+      "F": 750,
+      "lhs_2KY2": 9000,
+      "rhs_nu4": 10000,
+      "lhs_4F": 3000,
+      "rhs_nu2Y": 3000,
+      "lhs_full": 570000,
+      "rhs_full": 600000,
+      "K_dx_from_C1": 0.11740866146261957,
+      "fits_neon_K5_in_dx": true
+    }
+  },
+  "elapsed_sec": 9.93,
+  "honesty_note": "\u0644\u0645 \u0623\u062b\u0628\u062a \u0627\u0644\u0645\u0633\u0623\u0644\u0629 \u2014 These 150-bit interval constants apply ONLY to zero-mean periodic fields on Forced T^3 = [0, 2*pi)^3 and link to the algebraic Riccati trapping barrier for small data/large viscosity. They do NOT prove global regularity for arbitrary large smooth data on T^3 and do NOT solve the Clay Millennium Problem on free R^3 (f == 0).",
+  "certificate_sha256": "de1286998c24299f8f0a5d2c2f93216e3114802929c9f306d56ed6c1c63b87d2"
+}
