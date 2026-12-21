@@ -3,6 +3,7 @@ name: Stage AB Forced T3 Lean 4 CI
 on:
   push:
     branches:
+      - main
       - neon/forced-t3-stage-ab
       - helium/stage-ab-verify
   pull_request:
@@ -22,7 +23,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Audit Stage AB Lean files for forbidden keywords
+      - name: Audit all 8 Stage AB Lean files for forbidden keywords
         run: |
           python3 - <<'PY'
           import os, re, sys
@@ -31,6 +32,11 @@ jobs:
               "StageAB_ForcedT3_RiccatiBarrier.lean",
               "StageAB_ForcedT3_DepletionBarrier.lean",
               "StageAB3_ForcedT3_GevreyAgmon.lean",
+              "StageAB4_ForcedT3_CFAlignmentBKM.lean",
+              "StageAB5_ForcedT3_ParsevalOneNinth.lean",
+              "StageAB6_ForcedT3_GevreyRadiusEnergy.lean",
+              "StageAB7_ForcedT3_LagrangeLambModeForcing.lean",
+              "StageAB8_ForcedT3_UnifiedEnvelope.lean",
           ]
           forbidden = re.compile(r"\b(sorry|admit|native_decide|bv_decide|axiom|unsafe|implemented_by|extern|partial)\b")
           for fn in files:
@@ -55,14 +61,19 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Compile Stage AB Lean 4 files and verify standard axioms only
+      - name: Compile all 8 Stage AB Lean 4 files and verify standard axioms only
         run: |
           set -euo pipefail
           OUT_LOG=$(mktemp)
           for fn in \
             StageAB_ForcedT3_RiccatiBarrier.lean \
             StageAB_ForcedT3_DepletionBarrier.lean \
-            StageAB3_ForcedT3_GevreyAgmon.lean; do
+            StageAB3_ForcedT3_GevreyAgmon.lean \
+            StageAB4_ForcedT3_CFAlignmentBKM.lean \
+            StageAB5_ForcedT3_ParsevalOneNinth.lean \
+            StageAB6_ForcedT3_GevreyRadiusEnergy.lean \
+            StageAB7_ForcedT3_LagrangeLambModeForcing.lean \
+            StageAB8_ForcedT3_UnifiedEnvelope.lean; do
             echo "=== lean ns_lean_proofs/$fn ===" | tee -a "$OUT_LOG"
             lean "ns_lean_proofs/$fn" 2>&1 | tee -a "$OUT_LOG"
           done
@@ -70,7 +81,6 @@ jobs:
           import re, sys
           txt = open(sys.argv[1], encoding="utf-8").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          # Match both multi-line and single-line #print axioms output
           dep_matches = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", txt, flags=re.S)
           empty_matches = re.findall(r"'([^']+)' does not depend on any axioms", txt)
           for thm, ax_str in dep_matches:
@@ -83,5 +93,5 @@ jobs:
           if total < 9:
               print(f"FAIL: expected at least 9 #print axioms lines, got {total}")
               sys.exit(1)
-          print(f"PASS: All {total} Stage AB theorems verified with standard axioms only (subset of {sorted(allowed)}).")
+          print(f"PASS: All {total} Stage AB #print axioms checks verified standard-only (subset of {sorted(allowed)}).")
           PY

@@ -14,10 +14,11 @@ import glob, os, re, sys
 repo = os.environ["REPO_DIR"]
 paths = (
     glob.glob(os.path.join(repo, "ns_lean_proofs", "NsRelayProofs", "**", "*.lean"), recursive=True)
+    + glob.glob(os.path.join(repo, "ns_lean_proofs", "StageAB*.lean"))
     + glob.glob(os.path.join(repo, "verified_cap_lean", "VerifiedCAP", "**", "*.lean"), recursive=True)
     + [os.path.join(repo, "verified_cap_lean", "VerifiedCAP.lean"), os.path.join(repo, "verified_cap_lean", "Main.lean")]
 )
-assert len(paths) >= 7, f"Expected >= 7 Lean files, got {len(paths)}"
+assert len(paths) >= 15, f"Expected >= 15 Lean files, got {len(paths)}"
 for path in paths:
     src = open(path).read()
     clean = re.sub(r"/-.*?-/", "", src, flags=re.S)
@@ -25,7 +26,7 @@ for path in paths:
     if re.search(r"\b(sorry|admit|axiom)\b", clean):
         print("FAIL: Forbidden keyword in", path)
         sys.exit(1)
-print(f"PASS: Zero sorry/admit/axiom across {len(paths)} uncommented Lean 4 files (both Mathlib4 & VerifiedCAP).")
+print(f"PASS: Zero sorry/admit/axiom across {len(paths)} uncommented Lean 4 files (Mathlib4, Stage AB & VerifiedCAP).")
 PY
 
 echo "=== [2/5] Live build & kernel axiom audit of VerifiedCAP (Pure Lean 4.36.0 — 36 Headline Theorems) ==="
@@ -127,6 +128,9 @@ else
   test "$NS_COUNT" -ge 64
   echo "INFO: Mathlib4 .lake/build cache absent in this VM; static audit passed ($NS_COUNT theorem declarations scanned in ns_lean_proofs/NsRelayProofs/, including Pillar 21 Stage AA TW-CAP)."
 fi
+AB_COUNT=$(grep -h -E "^theorem " "$LEAN_MATHLIB_DIR"/StageAB*.lean | wc -l)
+test "$AB_COUNT" -ge 33
+echo "PASS: Static audit passed ($AB_COUNT Stage AB Forced-T^3 theorem declarations scanned across ns_lean_proofs/StageAB*.lean; AB-1..AB-3 live-verified by Helium, AB-4..AB-8 pending CI)."
 
 echo "=== [3/5] Auditing numerical, open-space R^3 DNS, Stages A-Z, v11.0.0 TW-CAP & v12.0.0 Track 4 AA certificates ==="
 OUT_DIR="$OUT_DIR" /usr/bin/python3 - <<'PY'
@@ -266,9 +270,12 @@ for f in \
   "$VERIFIED_CAP_DIR/VerifiedCAP/OpenAIAnisotropicEnergy.lean" \
   "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageAACertificates.lean" \
   "$VERIFIED_CAP_DIR/VerifiedCAP/KroneckerCholesky.lean" \
-  "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageACCertificates.lean"; do
+  "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageACCertificates.lean" \
+  "$REPO_DIR/ns_helium_lab/out/stage_ab_lean_verification.json" \
+  "$REPO_DIR/ns_helium_lab/out/stage_ab_sobolev_agmon_constants_iv.json" \
+  "$REPO_DIR/.github/workflows/ns-stage-ab-ci.yml"; do
   test -s "$f"
   echo "  OK: $f"
 done
 
-echo "=== ALL VERIFICATIONS PASSED (v12.1.0 — 100 Lean 4 Headline Theorems: 64 Mathlib4 + 36 VerifiedCAP) ==="
+echo "=== ALL VERIFICATIONS PASSED (v13.0.0 — 133 Lean 4 Headline Theorems: 64 Mathlib4 + 33 Stage AB + 36 VerifiedCAP) ==="

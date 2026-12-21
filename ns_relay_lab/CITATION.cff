@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Unified 3D Navier-Stokes CAP Suite: Unsteady Time-Periodic Travelling-Wave CAP (Re=9), Full-T^3 Attractor, Unforced R^3 Sobolev-JFNK, KroneckerCholesky & 100 Lean 4 Theorems"
+title: "Unified 3D Navier-Stokes CAP Suite: Unsteady Travelling-Wave CAP (Re=9), Stage AB Forced-T^3 Envelope, Full-T^3 Attractor, Unforced R^3 Sobolev-JFNK, KroneckerCholesky & 133 Lean 4 Theorems"
 type: software
-version: "12.1.0"
+version: "13.0.0"
 date-released: "2026-12-21"
 license: MIT
 authors:
@@ -28,18 +28,16 @@ keywords:
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (100 sorry-free Lean 4 headline theorems: 64 Mathlib4 theorems in
-  ns_lean_proofs/ plus 36 standalone pure Lean 4.36.0 VerifiedCAP theorems in
-  verified_cap_lean/). Combines v11.0.0 Stage AA (zero-gap unsteady 3D
-  time-periodic travelling-wave CAP at Re=9 with 2*Y_0*Z_2 <= 0.71728 < 1,
-  T* in [2.083777, 2.086937], c* in [-3.015287, -3.010721]), Stages U-Y
-  (zero-symmetry-gap full-T^3 orbital attractor), and v12.0.0 Track 4 AA
-  (E_Leray(W)=0.1999/0.1924 at 32^3, OpenAI/Lei-Ren audit arXiv:2612.09131v1)
-  with v12.1.0 Stage AC: deep 48^3/96^3 unforced (f == 0) R^3 Q_bridge90
-  continuation (rel_PDE=0.2861, E_W=0.2860, cos_W=0.9689, dE/dtau=+0.0124;
-  independent 64^3/128^3 rel_PDE=0.3555, E_W=0.3607, cos_W=0.9417,
-  dE/dtau=+0.0496) and pure-kernel KroneckerCholesky scaling sharp L^2
-  spectral bounds to d=16, 60, and 128 DOFs (M_fin=1.2235, 1.7003, 2.3048;
-  honest Kantorovich gaps 69.4x, 134.0x, 246.3x). Track 4 (unforced R^3)
-  remains open. Developed by the sole author with documented AI assistance
-  (Google Antigravity).
+  repository (133 sorry-free Lean 4 headline theorems: 64 Mathlib4 theorems in
+  ns_lean_proofs/NsRelayProofs/, 33 Forced-T^3 Stage AB-1..AB-8 theorems in
+  ns_lean_proofs/StageAB*.lean, and 36 standalone pure Lean 4.36.0 VerifiedCAP
+  theorems in verified_cap_lean/). Unifies v11.0.0 Stage AA (Re=9 unsteady
+  travelling-wave CAP, 2*Y_0*Z_2 <= 0.71728 < 1), Stages U-Y (full-T^3 orbital
+  attractor), v12.0.0 Track 4 AA (E_W=0.1999/0.1924, OpenAI/Lei-Ren audit),
+  v12.1.0 Stage AC (48^3=0.2861, 64^3/128^3=0.3555, pure-kernel
+  KroneckerCholesky at d=16/60/128 with gaps 69.4x/134.0x/246.3x), and v13.0.0
+  Stage AB (merged neon/forced-t3-stage-ab 9eb9a22 + helium/stage-ab-verify
+  0f49e9c: AB-1..AB-3 live-verified by Helium, AB-4..AB-8 statically audited
+  pending CI, plus ns_helium_lab 50-dps Sobolev-Agmon constants and N=64 DNS).
+  Track 4 (unforced R^3) remains open. Developed by the sole author with
+  documented AI assistance (Google Antigravity).
