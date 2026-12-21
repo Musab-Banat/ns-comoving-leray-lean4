@@ -4,9 +4,9 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.37.0-rc1` (pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **9 files** | **39 public theorems** (`35` direct `#print axioms` checks + `4` transitively verified public helpers)
+- **Totals:** **10 files** | **45 public theorems** (`41` direct `#print axioms` checks + `4` transitively verified public helpers)
 
-## 1. Verified Reusable Lemmas (`StageAB1–StageAB9`)
+## 1. Verified Reusable Lemmas (`StageAB1–StageAB10`)
 
 | # | Theorem (Namespace.Name) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
@@ -49,6 +49,12 @@
 | 37 | `NSForcedT3.StageAB9.gevrey1_strip_survival` | `0 < q ∧ p*C_nl*A_n ≤ q*nu ∧ q*(tau_next-tau_n) = dt*(q*nu - p*C_nl*A_n) → tau_n ≤ tau_next` | `StageAB9_ForcedT3_DepletionScaling.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
 | 38 | `NSForcedT3.StageAB9.certified_depletion_nu_drop_witness` | `K=855, Y=1, p/q=1/14 (≥ 0.0673)` drops `nu_crit`: `7 → 2` (`1710 ≤ 3136`) | `StageAB9_ForcedT3_DepletionScaling.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
 | 39 | `NSForcedT3.StageAB9.certified_gevrey1_survival_witness` | `nu=2, p/q=1/14, C_nl=1, A_n=25`: `25 ≤ 28` preserves strip width | `StageAB9_ForcedT3_DepletionScaling.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
+| 40 | `NSForcedT3.StageAB10.cf_kernel_parallel_vanishes` | `det3 w (k • w) y = 0` (parallel & anti-parallel filaments) | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 41 | `NSForcedT3.StageAB10.cf_kernel_parallel_zero` | `cfKernel w (k • w) y = 0` | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #40 `[propext]` |
+| 42 | `NSForcedT3.StageAB10.cf_det_sq_le_cross_norm_sq` | `det3(a,b,c)^2 ≤ |a × b|^2 * |c|^2` | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 43 | `NSForcedT3.StageAB10.cf_kernel_sq_le_sin_sq` | `cfKernel(a,b,y)^2 ≤ |a|^2 * |a × b|^2 * |y|^4` (`|D| ≤ |sin θ|`) | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #42 `[propext, Classical.choice, Quot.sound]` |
+| 44 | `NSForcedT3.StageAB10.cf_coherence_depletion_riccati_bridge` | `0 < q ∧ q^2*S_cf ≤ p^2*S_max ∧ p^2*S_max ≤ q^2*(visc*diss) → S_cf ≤ visc*diss` | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 45 | `NSForcedT3.StageAB10.cf_witness_certified` | Parallel/anti-parallel zero + `|sin θ| ≤ 1/14` witness (`38416 ≤ 38612`) | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
 
 ## 2. Rejected Obstacles & Analytical/Numerical Dead Ends (Do Not Repeat)
 
@@ -56,3 +62,5 @@
 - **[DEAD-END-B] `1/9` Incompressibility–Parseval Reduction (`AB5`) Cannot Iterate to `1/81`:** The Leray projection $\mathbb{P}$ is idempotent ($\mathbb{P}^2 = \mathbb{P}$), and the traceless strain ceiling $3(\xi\cdot S\xi)^2 \le 2\|S\|_F^2$ (`AB4`) is already saturated on the codimension-1 solenoidal Fourier subspace $k\cdot\hat{u}_k = 0$. Re-applying Parseval or $\nabla\cdot u = 0$ yields zero additional contraction.
 - **[COUNTEREXAMPLE-C] Global Helicity Is Not Necessary for Stretching Depletion on Forced $\mathbb{T}^3$ ($\nu = 0.01, T = 3.0, N = 24, 32$):** At identical $\|f\|_{L^2(d\mu)} = 0.2598$, zero-helicity shear-vortex forcing ($|H| < 10^{-17}$) yields a **higher** Lamb ratio (`0.6986` vs `0.5975`, `+16.92%`) yet **strictly lower** $Y_{\text{peak}}$ (`1.8262` vs `1.9411`, `-5.92%`), $P_{\text{peak}}$ (`18.5433` vs `21.0519`, `-11.92%`), and $\alpha_{\text{eff,max}}$ (`0.06051` vs `0.06731`, `-10.11%`) than helical ABC forcing. Do not attempt to prove global depletion via global helicity lower bounds alone.
 - **[DISCREPANCY-D] Empirical Depletion Rational Ceiling:** Because DNS at $\nu = 0.01$ gives $\alpha_{\text{eff,max}} = 0.06731$, the rational bound `1/15 = 0.06667` is slightly *below* observed $\alpha_{\text{eff}}$; always use `p/q = 1/14 = 0.07143 ≥ 0.06731` as the rigorous empirical witness (both yield the exact same integer critical viscosity `nu_crit = 2`).
+- **[DEAD-END-E] Global $\|\nabla\xi\|_{L^\infty}$ Blows Up at Vorticity Zeros ($|\omega| = 0$):** Because $|\nabla\xi| = |\omega \times \nabla\omega| / |\omega|^2$, any generic zero $\omega(x_0)=0$ with $\nabla\omega(x_0) \neq 0$ forces $\|\nabla\xi\|_{L^\infty(\mathbb{T}^3)} = \infty$ even for smooth $C^\infty$ flows. Any valid CF bound must use an active-set cutoff $|\omega| > \Omega_0$ or the vorticity-weighted coherence integral $I_{\text{dir}} = \langle |\omega|^2 |\nabla\xi|^2 \rangle$ ($L_\xi = \sqrt{Y/I_{\text{dir}}}$).
+- **[DEAD-END-F] Subcritical Hölder Direction Coherence ($\beta < 1/2$) Fails Against the $|y|^{-3}$ Biot–Savart Singularity:** Under Navier–Stokes scaling, $[\xi_\lambda]_{C^\beta} = \lambda^\beta [\xi]_{C^\beta}$, so any Hölder coherence exponent $\beta < 1/2$ remains supercritical (Beirão da Veiga–Berselli critical threshold is $\beta = 1/2$).
