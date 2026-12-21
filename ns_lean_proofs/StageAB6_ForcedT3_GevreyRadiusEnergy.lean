@@ -80,7 +80,7 @@ theorem gevrey_radius_threshold_tripled
   have h1 : 3 * K_gev_incomp * Y ≤ K_gev_naive * Y :=
     Nat.mul_le_mul_right Y h_third
   have hrew : 3 * K_gev_incomp * Y = K_gev_incomp * (3 * Y) := by
-    simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    simp only [Nat.mul_comm, Nat.mul_left_comm]
   rw [hrew] at h1
   exact Nat.le_trans h1 h_base
 
