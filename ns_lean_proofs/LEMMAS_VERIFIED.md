@@ -1,12 +1,12 @@
 # Stage AB (Forced T³) — Verified Lemmas & Recycling Registry
 
-> **Honesty Gate (`honesty_note`):** **لم أثبت المسألة.** All lemmas listed below belong strictly to the **Forced periodic 3-torus ($\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$)** algebraic/discrete Riccati, Parseval, Lamb-helicity, and Gevrey-1 envelope track (`Stage AB`). They do **NOT** prove global regularity for arbitrary large smooth data on $\mathbb{T}^3$ and do **NOT** solve the Clay Millennium Problem on free $\mathbb{R}^3$ ($f \equiv 0$).
+> **Honesty Gate (`honesty_note`):** **لم أثبت المسألة.** All lemmas listed below belong strictly to the **Forced periodic 3-torus ($\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$)** algebraic/discrete Riccati, Parseval, Lamb-helicity, Constantin–Fefferman active-set splitting, and Gevrey-1 envelope track (`Stage AB`). They do **NOT** prove global regularity for arbitrary large smooth data on $\mathbb{T}^3$ and do **NOT** solve the Clay Millennium Problem on free $\mathbb{R}^3$ ($f \equiv 0$).
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.37.0-rc1` (pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **10 files** | **45 public theorems** (`41` direct `#print axioms` checks + `4` transitively verified public helpers)
+- **Totals:** **11 files** | **51 public theorems** (`47` direct `#print axioms` checks + `4` transitively verified public helpers)
 
-## 1. Verified Reusable Lemmas (`StageAB1–StageAB10`)
+## 1. Verified Reusable Lemmas (`StageAB1–StageAB11`)
 
 | # | Theorem (Namespace.Name) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
@@ -55,6 +55,12 @@
 | 43 | `NSForcedT3.StageAB10.cf_kernel_sq_le_sin_sq` | `cfKernel(a,b,y)^2 ≤ |a|^2 * |a × b|^2 * |y|^4` (`|D| ≤ |sin θ|`) | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #42 `[propext, Classical.choice, Quot.sound]` |
 | 44 | `NSForcedT3.StageAB10.cf_coherence_depletion_riccati_bridge` | `0 < q ∧ q^2*S_cf ≤ p^2*S_max ∧ p^2*S_max ≤ q^2*(visc*diss) → S_cf ≤ visc*diss` | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
 | 45 | `NSForcedT3.StageAB10.cf_witness_certified` | Parallel/anti-parallel zero + `|sin θ| ≤ 1/14` witness (`38416 ≤ 38612`) | `StageAB10_ForcedT3_CFDirectionCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
+| 46 | `NSForcedT3.StageAB11.young_weighted_split` | `2*(a*b)*(c*d) ≤ (a^2)*(c^2) + (b^2)*(d^2)` on `Int` | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 47 | `NSForcedT3.StageAB11.cf_low_vorticity_young_bound` | `nu*S_low ≤ Omega0^2*Y_low + nu^2*P_low` (division-free complement bound) | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #46 `[propext, Classical.choice, Quot.sound]` |
+| 48 | `NSForcedT3.StageAB11.cf_active_complement_total_split` | `nu_1+nu_2 ≤ nu → nu*(S_low+S_high) ≤ Omega0^2*Y + nu^2*P` | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 49 | `NSForcedT3.StageAB11.cf_split_eliminates_cubic_barrier` | `nu*Y_next ≤ (nu + dt*Omega0^2)*Y` (cubic blow-up eliminated) | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 50 | `NSForcedT3.StageAB11.cf_split_linear_gronwall_step` | `(∀ k, d*Y(k+1) ≤ (d+G)*Y k) → ∀ n, d^n*Y n ≤ (d+G)^n*Y 0` | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 51 | `NSForcedT3.StageAB11.cf_active_split_witness_certified` | Concrete witness `(Omega0=2, nu=10, nu_1=5, nu_2=5, Y=9, P=16, S_low=48, S_high=80)` | `StageAB11_ForcedT3_CFActiveSetSplit.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
 
 ## 2. Rejected Obstacles & Analytical/Numerical Dead Ends (Do Not Repeat)
 
@@ -64,3 +70,5 @@
 - **[DISCREPANCY-D] Empirical Depletion Rational Ceiling:** Because DNS at $\nu = 0.01$ gives $\alpha_{\text{eff,max}} = 0.06731$, the rational bound `1/15 = 0.06667` is slightly *below* observed $\alpha_{\text{eff}}$; always use `p/q = 1/14 = 0.07143 ≥ 0.06731` as the rigorous empirical witness (both yield the exact same integer critical viscosity `nu_crit = 2`).
 - **[DEAD-END-E] Global $\|\nabla\xi\|_{L^\infty}$ Blows Up at Vorticity Zeros ($|\omega| = 0$):** Because $|\nabla\xi| = |\omega \times \nabla\omega| / |\omega|^2$, any generic zero $\omega(x_0)=0$ with $\nabla\omega(x_0) \neq 0$ forces $\|\nabla\xi\|_{L^\infty(\mathbb{T}^3)} = \infty$ even for smooth $C^\infty$ flows. Any valid CF bound must use an active-set cutoff $|\omega| > \Omega_0$ or the vorticity-weighted coherence integral $I_{\text{dir}} = \langle |\omega|^2 |\nabla\xi|^2 \rangle$ ($L_\xi = \sqrt{Y/I_{\text{dir}}}$).
 - **[DEAD-END-F] Subcritical Hölder Direction Coherence ($\beta < 1/2$) Fails Against the $|y|^{-3}$ Biot–Savart Singularity:** Under Navier–Stokes scaling, $[\xi_\lambda]_{C^\beta} = \lambda^\beta [\xi]_{C^\beta}$, so any Hölder coherence exponent $\beta < 1/2$ remains supercritical (Beirão da Veiga–Berselli critical threshold is $\beta = 1/2$).
+- **[DEAD-END-G] Trivializing the Active Set via $\Omega_0(t) = c\|\omega(t)\|_\infty$ ($c \ge 1$) Is Circular and Worse Than BKM:** Choosing $\Omega_0(t) \ge \|\omega(t)\|_\infty$ empties the active set $A(t) = \{|\omega| > \Omega_0(t)\}$ trivially, bypassing direction coherence, but replaces the complement growth rate $\Omega_0^2/\nu$ with $c^2 \|\omega(t)\|_\infty^2/\nu$. Grönwall closure then requires $\int_0^T \|\omega(t)\|_\infty^2\,dt < \infty$, which is strictly stronger than the open Beale–Kato–Majda (BKM) criterion $\int_0^T \|\omega(t)\|_\infty\,dt < \infty$.
+- **[DEAD-END-H] Constant Threshold $\Omega_0$ Leaves Nonlocal Active/Complement Boundary Cross-Coupling Unclosed Without a $\delta$-Collar:** Fixing $\Omega_0$ as a time-independent constant yields clean linear Grönwall control (`StageAB11.cf_split_linear_gronwall_step`), but whenever $\|\omega(t)\|_\infty > \Omega_0$, closing $S_{\text{high}} \le \nu_2 P$ requires controlling the nonlocal Biot–Savart cross-interaction between $x \in A(t)$ and $y \in A(t)^c$ across the free boundary $\partial A(t)$, since $|\omega(y)| \le \Omega_0$ alone does not cancel the $|x-y|^{-3}$ near-field kernel singularity without extending direction coherence to a $\delta$-collar around $A(t)$.
