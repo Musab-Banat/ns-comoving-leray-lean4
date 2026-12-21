@@ -22,9 +22,15 @@ def honesty_note : String :=
 
 /-- Full 3x3 velocity gradient matrix `∇u` with entries `u_ij = ∂_j u_i`. -/
 structure VelGrad3 where
-  u11 : Int; u12 : Int; u13 : Int
-  u21 : Int; u22 : Int; u23 : Int
-  u31 : Int; u32 : Int; u33 : Int
+  u11 : Int
+  u12 : Int
+  u13 : Int
+  u21 : Int
+  u22 : Int
+  u23 : Int
+  u31 : Int
+  u32 : Int
+  u33 : Int
   deriving Repr, DecidableEq
 
 /-- Squared Frobenius norm `|∇u|^2`. -/
