@@ -1,0 +1,89 @@
+{
+  "stage": "AB-Helium-P1",
+  "base_branch": "origin/neon/forced-t3-stage-ab",
+  "base_commit": "5b942dfa5001c67f78e4edbf4aff794b7862dff0",
+  "lean_version": "leanprover/lean4:v4.37.0-rc1",
+  "files_checked": [
+    "ns_lean_proofs/StageAB_ForcedT3_RiccatiBarrier.lean",
+    "ns_lean_proofs/StageAB_ForcedT3_DepletionBarrier.lean",
+    "ns_lean_proofs/StageAB3_ForcedT3_GevreyAgmon.lean"
+  ],
+  "all_exit_codes_zero": true,
+  "forbidden_keywords_found": [],
+  "total_theorems_verified": 9,
+  "theorems": [
+    {
+      "theorem": "NSForcedT3.StageAB.riccati_barrier_trapping",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB2.poincare_spectral_gap_t3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB2.depletion_expanded_riccati_barrier",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB3.gevrey_l1_triangle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB3.gevrey_convolution_weight_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB3.palinstrophy_dominates_enstrophy_mode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB3.explicit_riccati_barrier_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB.energy_absorbing_ball_step",
+      "axioms": [],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB2.discrete_riccati_trapping_induction",
+      "axioms": [],
+      "standard_only": true
+    }
+  ],
+  "errors_found": [],
+  "ci_workflow_added": ".github/workflows/ns-stage-ab-ci.yml",
+  "honesty_note": "لم أثبت المسألة — Lean 4 verification covers ONLY the 9 algebraic/discrete Stage AB lemmas on Forced T^3 in ns_lean_proofs/StageAB*.lean. It does NOT formalize the full 3D Navier-Stokes PDE on Sobolev spaces and does NOT solve the Clay Millennium Problem on free R^3 (f == 0).",
+  "sha256": "33a3225e05e86143edda08d3cf81dbdca50ce6237a8b0c2e0ae5a825205f410f"
+}

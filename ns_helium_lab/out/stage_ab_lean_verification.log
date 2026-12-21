@@ -1,0 +1,20 @@
+=== lean-toolchain check ===
+leanprover/lean4:v4.37.0-rc1
+leanprover/lean4:v4.37.0-rc1
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+=== Compiling all 3 Stage AB Lean files via lake env lean ===
+--- StageAB_ForcedT3_RiccatiBarrier.lean ---
+'NSForcedT3.StageAB.riccati_barrier_trapping' depends on axioms: [propext]
+'NSForcedT3.StageAB.energy_absorbing_ball_step' does not depend on any axioms
+EXIT_CODE=0
+--- StageAB_ForcedT3_DepletionBarrier.lean ---
+'NSForcedT3.StageAB2.poincare_spectral_gap_t3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB2.depletion_expanded_riccati_barrier' depends on axioms: [propext]
+'NSForcedT3.StageAB2.discrete_riccati_trapping_induction' does not depend on any axioms
+EXIT_CODE=0
+--- StageAB3_ForcedT3_GevreyAgmon.lean ---
+'NSForcedT3.StageAB3.gevrey_l1_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB3.gevrey_convolution_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB3.palinstrophy_dominates_enstrophy_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB3.explicit_riccati_barrier_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0

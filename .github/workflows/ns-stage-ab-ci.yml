@@ -1,0 +1,87 @@
+name: Stage AB Forced T3 Lean 4 CI
+
+on:
+  push:
+    branches:
+      - neon/forced-t3-stage-ab
+      - helium/stage-ab-verify
+  pull_request:
+    branches:
+      - neon/forced-t3-stage-ab
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-stage-ab-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Audit Stage AB Lean files for forbidden keywords
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          base = "ns_lean_proofs"
+          files = [
+              "StageAB_ForcedT3_RiccatiBarrier.lean",
+              "StageAB_ForcedT3_DepletionBarrier.lean",
+              "StageAB3_ForcedT3_GevreyAgmon.lean",
+          ]
+          forbidden = re.compile(r"\b(sorry|admit|native_decide|bv_decide|axiom|unsafe|implemented_by|extern|partial)\b")
+          for fn in files:
+              path = os.path.join(base, fn)
+              if not os.path.isfile(path):
+                  print(f"FAIL: missing {path}")
+                  sys.exit(1)
+              src = open(path, encoding="utf-8").read()
+              clean = re.sub(r"/-[!-]?.*?-/", "", src, flags=re.S)
+              clean = re.sub(r"--[^\n]*", "", clean)
+              hits = forbidden.findall(clean)
+              if hits:
+                  print(f"FAIL: forbidden keywords in {fn}: {hits}")
+                  sys.exit(1)
+              print(f"PASS keyword audit: {fn}")
+          PY
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          TOOLCHAIN=$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)
+          echo "Using Lean toolchain: $TOOLCHAIN"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile Stage AB Lean 4 files and verify standard axioms only
+        run: |
+          set -euo pipefail
+          OUT_LOG=$(mktemp)
+          for fn in \
+            StageAB_ForcedT3_RiccatiBarrier.lean \
+            StageAB_ForcedT3_DepletionBarrier.lean \
+            StageAB3_ForcedT3_GevreyAgmon.lean; do
+            echo "=== lean ns_lean_proofs/$fn ===" | tee -a "$OUT_LOG"
+            lean "ns_lean_proofs/$fn" 2>&1 | tee -a "$OUT_LOG"
+          done
+          python3 - "$OUT_LOG" <<'PY'
+          import re, sys
+          txt = open(sys.argv[1], encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          # Match both multi-line and single-line #print axioms output
+          dep_matches = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", txt, flags=re.S)
+          empty_matches = re.findall(r"'([^']+)' does not depend on any axioms", txt)
+          for thm, ax_str in dep_matches:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              bad = axs - allowed
+              if bad:
+                  print(f"FAIL: {thm} uses disallowed axioms: {sorted(bad)}")
+                  sys.exit(1)
+          total = len(dep_matches) + len(empty_matches)
+          if total < 9:
+              print(f"FAIL: expected at least 9 #print axioms lines, got {total}")
+              sys.exit(1)
+          print(f"PASS: All {total} Stage AB theorems verified with standard axioms only (subset of {sorted(allowed)}).")
+          PY
