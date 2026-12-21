@@ -1,0 +1,467 @@
+{
+  "similarity_coordinate_checks": [
+    {
+      "h": 0.04,
+      "a": 0.08,
+      "z": 0.5,
+      "tau": 1.0,
+      "q": 1.254577375415155,
+      "q_min": 0.2216087815702805,
+      "residual": 0.0
+    },
+    {
+      "h": 0.04,
+      "a": 0.08,
+      "z": 1.2,
+      "tau": 0.25,
+      "q": 1.7563704282524608,
+      "q_min": 1.486391261991708,
+      "residual": 0.0
+    },
+    {
+      "h": 0.04,
+      "a": 0.08,
+      "z": 2.0,
+      "tau": 0.05,
+      "q": 4.566778427675666,
+      "q_min": 4.512456559321239,
+      "residual": 1.8041124150158794e-16
+    },
+    {
+      "h": 0.08,
+      "a": 0.16,
+      "z": 0.5,
+      "tau": 1.0,
+      "q": 1.2593976697329334,
+      "q_min": 0.19198262038018607,
+      "residual": 0.0
+    },
+    {
+      "h": 0.08,
+      "a": 0.16,
+      "z": 1.2,
+      "tau": 0.25,
+      "q": 1.837182473285894,
+      "q_min": 1.5435715888620296,
+      "residual": 0.0
+    },
+    {
+      "h": 0.08,
+      "a": 0.16,
+      "z": 2.0,
+      "tau": 0.05,
+      "q": 5.268274696944641,
+      "q_min": 5.208804828372927,
+      "residual": 1.8041124150158794e-16
+    },
+    {
+      "h": 0.12,
+      "a": 0.24,
+      "z": 0.5,
+      "tau": 1.0,
+      "q": 1.2644838752501737,
+      "q_min": 0.1613673997434256,
+      "residual": 0.0
+    },
+    {
+      "h": 0.12,
+      "a": 0.24,
+      "z": 1.2,
+      "tau": 0.25,
+      "q": 1.937778665857377,
+      "q_min": 1.6157408312095327,
+      "residual": 2.220446049250313e-16
+    },
+    {
+      "h": 0.12,
+      "a": 0.24,
+      "z": 2.0,
+      "tau": 0.05,
+      "q": 6.262744957856026,
+      "q_min": 6.197038569066624,
+      "residual": 1.8041124150158794e-16
+    },
+    {
+      "h": 0.16,
+      "a": 0.32,
+      "z": 0.5,
+      "tau": 1.0,
+      "q": 1.2698622418474823,
+      "q_min": 0.13020200133132295,
+      "residual": 0.0
+    },
+    {
+      "h": 0.16,
+      "a": 0.32,
+      "z": 1.2,
+      "tau": 0.25,
+      "q": 2.0665140892422014,
+      "q_min": 1.7095665740576322,
+      "residual": 4.440892098500626e-16
+    },
+    {
+      "h": 0.16,
+      "a": 0.32,
+      "z": 2.0,
+      "tau": 0.05,
+      "q": 7.753791214308081,
+      "q_min": 7.680373494838347,
+      "residual": 1.8041124150158794e-16
+    },
+    {
+      "h": 0.2,
+      "a": 0.4,
+      "z": 0.5,
+      "tau": 1.0,
+      "q": 1.2755629095676704,
+      "q_min": 0.09921256574801246,
+      "residual": 0.0
+    },
+    {
+      "h": 0.2,
+      "a": 0.4,
+      "z": 1.2,
+      "tau": 0.25,
+      "q": 2.237220141599039,
+      "q_min": 1.8362740075475519,
+      "residual": 0.0
+    },
+    {
+      "h": 0.2,
+      "a": 0.4,
+      "z": 2.0,
+      "tau": 0.05,
+      "q": 10.162564990498518,
+      "q_min": 10.079368399158986,
+      "residual": 7.077671781985373e-16
+    }
+  ],
+  "max_divergence_relative": 8.937263306439253e-05,
+  "anisotropic_energy_scaling": [
+    {
+      "h": 0.0,
+      "a_2h": 0.0,
+      "theory_beta_z": 0.5,
+      "measured_beta_z": 0.4999999977661821,
+      "theory_beta_xy": 0.5,
+      "measured_beta_xy": 0.49999999296034076,
+      "theory_visc_aniso_exp": 0.0,
+      "measured_visc_aniso_exp": 3.03450179084019e-06,
+      "finite_energy_regime": true,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.6630003247007303,
+        1.3913658957909845
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.4669123279278123,
+        0.3906468806732229
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.49524540046739507,
+        0.4952454002293457
+      ]
+    },
+    {
+      "h": 0.04,
+      "a_2h": 0.08,
+      "theory_beta_z": 0.38,
+      "measured_beta_z": 0.37999999776618315,
+      "theory_beta_xy": 0.46,
+      "measured_beta_xy": 0.4599999929603406,
+      "theory_visc_aniso_exp": 0.08,
+      "measured_visc_aniso_exp": 0.08323792398183673,
+      "finite_energy_regime": true,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.7006053737166702,
+        1.4552448471183832
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.487330481001825,
+        0.425560030360512
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.48076025988311144,
+        0.4666958677288527
+      ]
+    },
+    {
+      "h": 0.08,
+      "a_2h": 0.16,
+      "theory_beta_z": 0.26,
+      "measured_beta_z": 0.2599999977661821,
+      "theory_beta_xy": 0.42,
+      "measured_beta_xy": 0.4199999929603406,
+      "theory_visc_aniso_exp": 0.16,
+      "measured_visc_aniso_exp": 0.1665055047827193,
+      "finite_energy_regime": true,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.7393502748577467,
+        1.5230824942304293
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.5086415232757133,
+        0.46359346100073345
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.46669586876076535,
+        0.4397818811117432
+      ]
+    },
+    {
+      "h": 0.12,
+      "a_2h": 0.24,
+      "theory_beta_z": 0.14,
+      "measured_beta_z": 0.13999999776618247,
+      "theory_beta_xy": 0.38,
+      "measured_beta_xy": 0.3799999929603425,
+      "theory_visc_aniso_exp": 0.24,
+      "measured_visc_aniso_exp": 0.24980091609195143,
+      "finite_energy_regime": true,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.7792776229879248,
+        1.5951819728352876
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.5308845009412195,
+        0.5050260403933391
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.4530402823425966,
+        0.4144117757538607
+      ]
+    },
+    {
+      "h": 0.16,
+      "a_2h": 0.32,
+      "theory_beta_z": 0.020000000000000018,
+      "measured_beta_z": 0.019999997766185097,
+      "theory_beta_xy": 0.33999999999999997,
+      "measured_beta_xy": 0.3399999929603549,
+      "theory_visc_aniso_exp": 0.32,
+      "measured_visc_aniso_exp": 0.33311912394201143,
+      "finite_energy_regime": true,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.8204317714574976,
+        1.6718720442316837
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.5541001676862843,
+        0.5501615594939778
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.43978188522985406,
+        0.39049886889037144
+      ]
+    },
+    {
+      "h": 0.2,
+      "a_2h": 0.4,
+      "theory_beta_z": -0.10000000000000009,
+      "measured_beta_z": -0.10000000223379904,
+      "theory_beta_xy": 0.3,
+      "measured_beta_xy": 0.29999999296043584,
+      "theory_visc_aniso_exp": 0.4,
+      "measured_visc_aniso_exp": 0.4164549508622173,
+      "finite_energy_regime": false,
+      "E_K_total_tau": [
+        1.9876655573473436,
+        1.8628589075030306,
+        1.7535093430895103
+      ],
+      "E_K_z_tau": [
+        0.5580669715010423,
+        0.5783310593639143,
+        0.5993309598631836
+      ],
+      "visc_ratio_tau": [
+        0.4952464722691631,
+        0.42690938246726146,
+        0.36796118973042596
+      ]
+    }
+  ],
+  "annular_cancellation_and_power_audit": [
+    {
+      "h": 0.0,
+      "core_only": {
+        "R_omega_L2": 9.754613453518605,
+        "f_Leray_L2": 2.301812256253275,
+        "u_L2": 1.9938232411181522,
+        "power_injection_abs": 0.8540451718942731,
+        "visc_dissipation": 0.13978716356957785,
+        "power_over_visc_diss": 6.109610854713276,
+        "cauchy_schwarz_eff": 0.18609053720841173,
+        "R_omega_annular_shell_L2": 8.035905967712692,
+        "R_omega_inner_core_L2": 5.431259246601492
+      },
+      "core_plus_annular": {
+        "R_omega_L2": 9.754608673459643,
+        "f_Leray_L2": 2.301811397644564,
+        "u_L2": 1.9938232283759707,
+        "power_injection_abs": 0.8540470159059239,
+        "visc_dissipation": 0.13978717184492295,
+        "power_over_visc_diss": 6.109623684592362,
+        "cauchy_schwarz_eff": 0.18609100960966768,
+        "R_omega_annular_shell_L2": 8.035867156841036,
+        "R_omega_inner_core_L2": 5.431305369261819
+      },
+      "R_omega_reduction_factor": 1.0000004900308277,
+      "R_omega_annular_shell_reduction_factor": 1.0000048297054815,
+      "annular_coeff_norm": 0.00035388712921379125,
+      "unforced_Q90_f_L2": 0.0,
+      "unforced_Q90_power_over_visc_diss": 0.0
+    },
+    {
+      "h": 0.08,
+      "core_only": {
+        "R_omega_L2": 9.44481240242724,
+        "f_Leray_L2": 2.1817194421105945,
+        "u_L2": 1.9938232411181522,
+        "power_injection_abs": 0.6057412502400962,
+        "visc_dissipation": 0.13978716356957785,
+        "power_over_visc_diss": 4.33331097628713,
+        "cauchy_schwarz_eff": 0.13925204883077857,
+        "R_omega_annular_shell_L2": 7.73600322484875,
+        "R_omega_inner_core_L2": 5.326335789051538
+      },
+      "core_plus_annular": {
+        "R_omega_L2": 9.444807465299512,
+        "f_Leray_L2": 2.181718528844646,
+        "u_L2": 1.9938232283886281,
+        "power_injection_abs": 0.6057430976181639,
+        "visc_dissipation": 0.1397871718638476,
+        "power_over_visc_diss": 4.333323934818257,
+        "cauchy_schwarz_eff": 0.13925253269906032,
+        "R_omega_annular_shell_L2": 7.735961414892117,
+        "R_omega_inner_core_L2": 5.326384996758615
+      },
+      "R_omega_reduction_factor": 1.000000522734608,
+      "R_omega_annular_shell_reduction_factor": 1.0000054046232123,
+      "annular_coeff_norm": 0.00035412770551330227,
+      "unforced_Q90_f_L2": 0.0,
+      "unforced_Q90_power_over_visc_diss": 0.0
+    },
+    {
+      "h": 0.12,
+      "core_only": {
+        "R_omega_L2": 9.307314318256962,
+        "f_Leray_L2": 2.1277914855835633,
+        "u_L2": 1.9938232411181522,
+        "power_injection_abs": 0.4815892893501366,
+        "visc_dissipation": 0.13978716356957785,
+        "power_over_visc_diss": 3.4451610366242944,
+        "cauchy_schwarz_eff": 0.11351705060256354,
+        "R_omega_annular_shell_L2": 7.6012266972595794,
+        "R_omega_inner_core_L2": 5.28202789643004
+      },
+      "core_plus_annular": {
+        "R_omega_L2": 9.30730930980769,
+        "f_Leray_L2": 2.1277905460464117,
+        "u_L2": 1.9938232283816062,
+        "power_injection_abs": 0.4815911370782696,
+        "visc_dissipation": 0.13978717185333747,
+        "power_over_visc_diss": 3.4451740506170876,
+        "cauchy_schwarz_eff": 0.11351753698624663,
+        "R_omega_annular_shell_L2": 7.6011834054145515,
+        "R_omega_inner_core_L2": 5.28207859021403
+      },
+      "R_omega_reduction_factor": 1.0000005381199983,
+      "R_omega_annular_shell_reduction_factor": 1.0000056954085592,
+      "annular_coeff_norm": 0.0003539940884645133,
+      "unforced_Q90_f_L2": 0.0,
+      "unforced_Q90_power_over_visc_diss": 0.0
+    },
+    {
+      "h": 0.16,
+      "core_only": {
+        "R_omega_L2": 9.182127463758446,
+        "f_Leray_L2": 2.0783738970600982,
+        "u_L2": 1.9938232411181522,
+        "power_injection_abs": 0.3574373284307444,
+        "visc_dissipation": 0.13978716356957785,
+        "power_over_visc_diss": 2.5570110967509048,
+        "cauchy_schwarz_eff": 0.08625605115247323,
+        "R_omega_annular_shell_L2": 7.477309850080403,
+        "R_omega_inner_core_L2": 5.243345273398316
+      },
+      "core_plus_annular": {
+        "R_omega_L2": 9.182122389839616,
+        "f_Leray_L2": 2.0783729319806397,
+        "u_L2": 1.9938232283766337,
+        "power_injection_abs": 0.35743917670371284,
+        "visc_dissipation": 0.1397871718458007,
+        "power_over_visc_diss": 2.557024167410756,
+        "cauchy_schwarz_eff": 0.0862565377778438,
+        "R_omega_annular_shell_L2": 7.4772650804716045,
+        "R_omega_inner_core_L2": 5.243397434445726
+      },
+      "R_omega_reduction_factor": 1.000000552586713,
+      "R_omega_annular_shell_reduction_factor": 1.000005987431008,
+      "annular_coeff_norm": 0.0003538980017828885,
+      "unforced_Q90_f_L2": 0.0,
+      "unforced_Q90_power_over_visc_diss": 0.0
+    }
+  ],
+  "free_unforced_evolution_f_zero": [
+    {
+      "h": 0.0,
+      "tau_eval": 0.49,
+      "aspect_ratio_lz_over_lr": 1.1176470588235294,
+      "variant": "core_only_tau049",
+      "rel_PDE_L2": 1.3837407013987426,
+      "E_leray_W": 1.277662430475033,
+      "cos_W": 0.08563044666919498,
+      "norm_ratio_end": 1.022658413493674,
+      "dE_dtau": -1.2078679594666024
+    },
+    {
+      "h": 0.08,
+      "tau_eval": 0.49,
+      "aspect_ratio_lz_over_lr": 1.183284002758365,
+      "variant": "core_only_tau049",
+      "rel_PDE_L2": 1.3503397870166491,
+      "E_leray_W": 1.207038635860784,
+      "cos_W": 0.19372142124919786,
+      "norm_ratio_end": 1.0683592881456654,
+      "dE_dtau": -1.1127530269064259
+    },
+    {
+      "h": 0.12,
+      "tau_eval": 0.49,
+      "aspect_ratio_lz_over_lr": 1.217534146095334,
+      "variant": "core_only_tau049",
+      "rel_PDE_L2": 1.337898479628523,
+      "E_leray_W": 1.1768339547726858,
+      "cos_W": 0.23819985103760558,
+      "norm_ratio_end": 1.0901157628821614,
+      "dE_dtau": -1.0703408618409695
+    },
+    {
+      "h": 0.16,
+      "tau_eval": 0.49,
+      "aspect_ratio_lz_over_lr": 1.2527756594802946,
+      "variant": "core_only_tau049",
+      "rel_PDE_L2": 1.3276009292150908,
+      "E_leray_W": 1.1503289862319142,
+      "cos_W": 0.2761602976218471,
+      "norm_ratio_end": 1.1101379064066426,
+      "dE_dtau": -1.0313868287238908
+    }
+  ],
+  "note": "Demonstrates that Lei-Ren / OpenAI anisotropic cores (ell_r=tau^{1/2}, ell_z=tau^{1/2-h}) achieve vanishing kinetic energy iff h < 1/6 and viscous anisotropy tau^{2h} -> 0, and rely on substantial manufactured forcing f = P(R[u,p]) (power injection >> 0) rather than free f == 0 self-similarity. Annular modes are strictly zero-mean with zero germ at r=0."
+}
