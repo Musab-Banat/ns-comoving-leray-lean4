@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Rigorous Computer-Assisted Proof of a Zero-Symmetry-Gap Full-T^3 Nonlinear Orbital Attractor, Co-Moving Open-Space R^3 Exact-Adjoint JFNK Engine, Seven Coexisting Steady 3D Navier-Stokes Solutions, and 60 Formal Lean 4 Theorems"
+title: "Unified 3D Navier-Stokes CAP Suite: Zero-Symmetry-Gap Full-T^3 Attractor, Unforced R^3 Sobolev-JFNK, OpenAI/Lei-Ren Anisotropic Audit, and 90 Lean 4 Theorems"
 type: software
-version: "10.0.0"
-date-released: "2026-12-17"
+version: "11.0.0"
+date-released: "2026-12-21"
 license: MIT
 authors:
   - family-names: "Banat"
@@ -13,28 +13,30 @@ authors:
 keywords:
   - Navier-Stokes
   - Computer-assisted proof
+  - VerifiedCAP
+  - Dyadic Matrix-Bezout
+  - Kronecker packing
+  - Lei-Ren anisotropic scaling
   - Interval arithmetic
   - Orbital nonlinear stability
-  - Crandall-Rabinowitz bifurcation
-  - Symmetry-breaking bifurcation
-  - Continuous branch continuation
-  - Infinite-dimensional Lyapunov stability
   - Leray self-similar coordinates
+  - Sobolev-preconditioned JFNK
   - Discrete adjoint
-  - Jacobian-free Newton-Krylov
-  - SO(3) equivariance
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (Stages A-Y, 57 sorry-free Lean 4 theorems across 19 pillars, and
-  peer-review-hardened preprint v9.0.0). Features a complete zero-symmetry-gap
-  infinite-dimensional computer-assisted proof closing the forced T^3 3D Navier-Stokes
-  bifurcation cascade across Re in [Re_c, 10] (U-Y), including exact oblique
-  diagonal invariance (dx+dy) u_sb1*(5) == 0, full-H^1(T^3)/T^1 orbital nonlinear
-  basin stability (rho_init >= 9.529e-5, mu_nl >= 0.01283) across all 27 orthogonal
-  fibers (5,104 finite DOFs) plus analytic m >= 13 tail, seven pairwise-separated
-  steady solutions (5 saddles + 2 attractors) with heteroclinic transition diagnostics,
-  and Re=10 quaternary T_z(pi)-breaking Hopf crossing and genuine odd-k_z steady twins
-  u_quat,+/- (twin separation >= 5.431), alongside open-space R^3 diagnostics (Track 4, open).
-  Developed by the sole author with documented AI coding and proof-exploration
+  repository (Stages A-AA, 90 sorry-free Lean 4 headline theorems: 60 Mathlib4
+  theorems in ns_lean_proofs/ plus 30 standalone pure Lean 4.36.0 VerifiedCAP
+  theorems in verified_cap_lean/). Release v11.0.0 unifies the v10.0.0 C/OpenMP
+  exact-adjoint R^3 JFNK engine with the v5.0.0 Kronecker Matrix-Bezout
+  VerifiedCAP suite and a quantitative audit of openai/NavierStokesAndEuler
+  (arXiv:2612.09131v1, Lei-Ren anisotropic scaling forwardScalar a=2h) and
+  tristanbuckmaster/navier-stokes. Sobolev-preconditioned unforced (f == 0)
+  Q_bridge90 JFNK lowers 32^3/64^3 residuals to rel_PDE_L2=0.2243 (0.2201 at
+  nu=0.002) and E_Leray(W)=0.1999 (0.1924 at nu=0.002), polishes 48^3/96^3 to
+  0.3319/0.3220, verifies 64^3/128^3 at 0.4057/0.3957, and reduces the 16-DOF
+  Lean-certified Schur-Neumann Kantorovich gap from 213.9x to 128.6x
+  (eta_cert_lo=2.5801e-3, M_fin_chol=1.2368), while certifying 16/60/128-DOF
+  Kronecker Bezout bounds inside Lean 4.36.0. Track 4 (unforced R^3) remains
+  open. Developed by the sole author with documented AI coding and proof-exploration
   assistance (Google Antigravity).

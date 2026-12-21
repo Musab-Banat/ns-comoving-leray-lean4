@@ -1,0 +1,10 @@
+name = "VerifiedCAP"
+version = "5.0.0"
+defaultTargets = ["VerifiedCAP", "verifiedcap"]
+
+[[lean_lib]]
+name = "VerifiedCAP"
+
+[[lean_exe]]
+name = "verifiedcap"
+root = "Main"
