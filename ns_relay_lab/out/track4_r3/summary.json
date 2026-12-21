@@ -1,0 +1,735 @@
+{
+  "track": "Track 4 \u2014 Unforced 3D Navier-Stokes on Open R^3 (f == 0)",
+  "branch": "ag2/track4-r3-support",
+  "base_commit": "0b1b9ef (v12.0.0)",
+  "v12_baselines": {
+    "nu004_32_rel_PDE": 0.22431981322879446,
+    "nu004_32_E_W": 0.19993984187757485,
+    "nu004_48_transfer_rel_PDE": 0.69162,
+    "nu004_48_transfer_E_W": 0.69358,
+    "nu002_32_rel_PDE": 0.22005513962500645,
+    "nu002_32_E_W": 0.1924117151877933,
+    "nu002_48_transfer_rel_PDE": 0.728944678018198,
+    "nu002_48_transfer_E_W": 0.7288113441885659,
+    "polish_48_rel_PDE": 0.3318649105049819,
+    "polish_48_E_W": 0.32201408312974916,
+    "gap_factor_16_vs_48": 128.62532334336473,
+    "M_fin_chol_16": 1.2367655929758083,
+    "M_fin_bezout_60": 2.7447795205392813,
+    "M_fin_bezout_128": 6.532804886477312,
+    "eta_lo_16": 0.00258009
+  },
+  "artifacts_sha256": {
+    "mollification_sweep.json": {
+      "sha256": "89cb6684a9f7ef4ce9d929a0b6ecff6c52a72afba65ff2777ae9c60f5e2f9cc6",
+      "bytes": 33255
+    },
+    "multiperiod_study.json": {
+      "sha256": "d7587f6c6213bde7d21b4a127a2794e8a164726104d7a5b79dfdda5b53c750ae",
+      "bytes": 11370
+    },
+    "precond_audit.json": {
+      "sha256": "1740c2e0b0e76185de134fc45c5b9b81a6666c0024cf66d9201e8f7d3fc8ac51",
+      "bytes": 14351
+    }
+  },
+  "key_findings": {
+    "task1_mollification": {
+      "best_nu004_transfer_tag": "gauss2_fix0.16_nu004",
+      "cfl_resolved_followups": {
+        "bm4_fix0.16_nu004_N48_nsteps36": {
+          "eps": 0.16,
+          "rel_PDE_L2": 0.48067,
+          "E_leray_W": 0.47788,
+          "cos_W": 0.89084
+        },
+        "gauss2_1.15h_nu004_N64_nsteps36": {
+          "eps": 0.1129,
+          "rel_PDE_L2": 0.661,
+          "E_leray_W": 0.69047,
+          "cos_W": 0.72754
+        },
+        "gauss2_fix0.16_nu004_N64_nsteps36": {
+          "eps": 0.16,
+          "rel_PDE_L2": 0.47466,
+          "E_leray_W": 0.45528,
+          "cos_W": 0.89932
+        },
+        "gauss2_fix0.16_nu004_N64_nsteps48": {
+          "eps": 0.16,
+          "rel_PDE_L2": 0.4747,
+          "E_leray_W": 0.45532,
+          "cos_W": 0.8993
+        }
+      },
+      "rows": [
+        {
+          "tag": "gauss2_1.15h_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.22580197197676635,
+          "eps48": 0.1505346479845109,
+          "rel32": 0.3228234248969405,
+          "ew32": 0.3144715239826886,
+          "rel48_same": 0.5513394775614758,
+          "ew48_same": 0.5722807748082573,
+          "cos48_same": 0.8200577742164552
+        },
+        {
+          "tag": "gauss2_0.55h_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.10799224746714915,
+          "eps48": 0.0719948316447661,
+          "rel32": 0.3666235403890656,
+          "ew32": 0.3695963578956966,
+          "rel48_same": 0.476986290851714,
+          "ew48_same": 0.47703216470455345,
+          "cos48_same": 0.8914337100733211
+        },
+        {
+          "tag": "gauss2_fix0.16_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.16,
+          "eps48": 0.16,
+          "rel32": 0.3451217601356866,
+          "ew32": 0.34592641664349333,
+          "rel48_same": 0.44157129038784837,
+          "ew48_same": 0.4349052330785647,
+          "cos48_same": 0.9106939197903263
+        },
+        {
+          "tag": "gauss2_fix0.12_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.12,
+          "eps48": 0.12,
+          "rel32": 0.3611892237419249,
+          "ew32": 0.3650068720481053,
+          "rel48_same": 0.4606274678037244,
+          "ew48_same": 0.45695161258556943,
+          "cos48_same": 0.9016656748402728
+        },
+        {
+          "tag": "bm4_1.15h_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.22580197197676635,
+          "eps48": 0.1505346479845109,
+          "rel32": 0.359546142786837,
+          "ew32": 0.3616808244679591,
+          "rel48_same": 0.4869188882753873,
+          "ew48_same": 0.4908393517349757,
+          "cos48_same": 0.8856764025534565
+        },
+        {
+          "tag": "bm4_fix0.16_nu004",
+          "nu_tilde": 0.004,
+          "eps32": 0.16,
+          "eps48": 0.16,
+          "rel32": 0.37153097295531945,
+          "ew32": 0.3750935267236062,
+          "rel48_same": null,
+          "ew48_same": null,
+          "cos48_same": null
+        },
+        {
+          "tag": "gauss2_1.15h_nu002",
+          "nu_tilde": 0.002,
+          "eps32": 0.22580197197676635,
+          "eps48": 0.1505346479845109,
+          "rel32": 0.3121460706468445,
+          "ew32": 0.2931089011985986,
+          "rel48_same": 0.5746974317100301,
+          "ew48_same": 0.5893981645348911,
+          "cos48_same": 0.8088712343755361
+        },
+        {
+          "tag": "gauss2_fix0.16_nu002",
+          "nu_tilde": 0.002,
+          "eps32": 0.16,
+          "eps48": 0.16,
+          "rel32": 0.3458123973941498,
+          "ew32": 0.3393016461585987,
+          "rel48_same": 0.4587636818302099,
+          "ew48_same": 0.4452153574660141,
+          "cos48_same": 0.9030126620409177
+        },
+        {
+          "tag": "bm4_fix0.16_nu002",
+          "nu_tilde": 0.002,
+          "eps32": 0.16,
+          "eps48": 0.16,
+          "rel32": 0.37076981167268935,
+          "ew32": 0.36562962338018534,
+          "rel48_same": 0.5697130779301041,
+          "ew48_same": 0.5425674174573757,
+          "cos48_same": 0.8411840497241474
+        }
+      ]
+    },
+    "task2_multiperiod": {
+      "baseline_floquet_48": 3.6516336514579852,
+      "baseline_6p_core_norm": [
+        0.8202533962646776,
+        0.48978027080154035,
+        0.21934297306091824,
+        0.07924589368045985,
+        0.028647805018341074,
+        0.011718308239649285
+      ],
+      "baseline_6p_full_L2": [
+        0.9270341316369095,
+        0.6430610709563241,
+        0.3626426131155979,
+        0.178373179659717,
+        0.08975217323020283,
+        0.05240633615945177
+      ],
+      "fix016_floquet_48": 1.3022386547826723,
+      "fix016_6p_core_norm": [
+        0.7746572434776867,
+        0.4579985834062094,
+        0.2168377116159273,
+        0.08238207537931859,
+        0.02853559411698681,
+        0.013544550732246412
+      ],
+      "S_star_sensitivity_48_fix016": [
+        {
+          "S_star": 0.75,
+          "rel_PDE_L2": 0.9100336530486746,
+          "E_leray_W": 0.8222611465738754,
+          "cos_W": 0.6158858885730583,
+          "p6_core_norm": 0.05807073303360905,
+          "p6_full_L2": 0.14973106355682864,
+          "p6_cos_W": 0.021352600360249833,
+          "core_norm_ratios": [
+            0.8513191506844461,
+            0.6400298371438957,
+            0.41061224915896855,
+            0.23983306248524044,
+            0.12683299332381917,
+            0.05807073303360905
+          ]
+        },
+        {
+          "S_star": 0.9,
+          "rel_PDE_L2": 0.6331451336601387,
+          "E_leray_W": 0.5714579054821244,
+          "cos_W": 0.8206604413805153,
+          "p6_core_norm": 0.02455861747080047,
+          "p6_full_L2": 0.0858444895695827,
+          "p6_cos_W": 0.050226898178831504,
+          "core_norm_ratios": [
+            0.8137540830869899,
+            0.5469180983401769,
+            0.29869357112666045,
+            0.14597248472617572,
+            0.0580801274138143,
+            0.02455861747080047
+          ]
+        },
+        {
+          "S_star": 1.05,
+          "rel_PDE_L2": 0.43924068910514424,
+          "E_leray_W": 0.4341408238488824,
+          "cos_W": 0.9114340737253173,
+          "p6_core_norm": 0.01322467596193349,
+          "p6_full_L2": 0.055596666297789615,
+          "p6_cos_W": 0.023077971298336865,
+          "core_norm_ratios": [
+            0.7729049227147325,
+            0.45425471538280116,
+            0.21368733058870354,
+            0.08022485589054937,
+            0.02778218598577713,
+            0.01322467596193349
+          ]
+        },
+        {
+          "S_star": 1.25,
+          "rel_PDE_L2": null,
+          "E_leray_W": null,
+          "cos_W": null,
+          "p6_core_norm": null,
+          "p6_full_L2": null,
+          "p6_cos_W": null,
+          "core_norm_ratios": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "S_star": 1.5,
+          "rel_PDE_L2": null,
+          "E_leray_W": null,
+          "cos_W": null,
+          "p6_core_norm": null,
+          "p6_full_L2": null,
+          "p6_cos_W": null,
+          "core_norm_ratios": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "multiperiod_summary": [
+        {
+          "tag": "base_P2",
+          "S_star": 1.0971,
+          "n_periods_opt": 2,
+          "floquet_32": null,
+          "proj_p_init": [
+            0.3376,
+            0.9015
+          ],
+          "proj_p_final": [
+            0.3898,
+            0.5478
+          ],
+          "p6_core_norm": 0.014,
+          "p6_full_L2": 0.058,
+          "p6_cos_W": 0.037,
+          "core_norm_ratios": [
+            0.889,
+            0.567,
+            0.262,
+            0.094,
+            0.034,
+            0.014
+          ],
+          "cos_W_ratios": [
+            0.699,
+            0.034,
+            0.048,
+            0.029,
+            -0.007,
+            0.037
+          ]
+        },
+        {
+          "tag": "base_P3",
+          "S_star": 1.1294,
+          "n_periods_opt": 3,
+          "floquet_32": null,
+          "proj_p_init": [
+            0.3376,
+            0.9015,
+            1.0067
+          ],
+          "proj_p_final": [
+            0.4481,
+            0.612,
+            0.8309
+          ],
+          "p6_core_norm": 0.013,
+          "p6_full_L2": 0.054,
+          "p6_cos_W": 0.003,
+          "core_norm_ratios": [
+            0.874,
+            0.552,
+            0.26,
+            0.086,
+            0.032,
+            0.013
+          ],
+          "cos_W_ratios": [
+            0.649,
+            -0.022,
+            0.023,
+            -0.111,
+            -0.059,
+            0.003
+          ]
+        }
+      ],
+      "verdict": "Negative/structural finding: multi-period exact-adjoint optimization (P=2,3) strongly reduces periods 2 and 3 residuals on 32^3 (e.g. P2: 0.9015 -> 0.5478; P3: 1.0067 -> 0.8309) and lifts periods 1-2 core norm on 48^3 (0.820 -> 0.889, 0.490 -> 0.567), yet CANNOT arrest period-6 decay (0.012 -> 0.014). Two mechanisms drive this: (1) strongly unstable Floquet multiplier |mu_1| ~ 3.65 on 48^3, and (2) outward core leakage (full L2 norm at p=6 is ~4x larger than core-weighted norm)."
+    },
+    "task3_preconditioning": {
+      "baseline_tag": "gauss2_1.15h_nu004",
+      "baseline_m48_rel_PDE_unpol": 0.5513394775614758,
+      "baseline_K_quad_48": 84.60187832108474,
+      "baseline_dims": [
+        {
+          "d": 16,
+          "k_gal": 1.5,
+          "svd_raw": {
+            "sigma_min_mp": 0.8471700939479362,
+            "sigma_max": 1.1579059259196234,
+            "cond_2": 1.366792730517193,
+            "M_fin_svd_mp": 1.1804004970712008
+          },
+          "raw_q14_p12": {
+            "n": 16,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.0011227577924728394,
+            "e_quant_int": 6,
+            "M_fin_bezout_schur": 1.4048867634827318,
+            "M_fin_chol": 1.1833383056708189,
+            "chol_mu": 4838
+          },
+          "raw_q18_p16": {
+            "n": 16,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 7.338827708736062e-05,
+            "e_quant_int": 6,
+            "M_fin_bezout_schur": 1.4025374003140232,
+            "M_fin_chol": 1.1805736692124917,
+            "chol_mu": 77361
+          },
+          "jacobi": {
+            "cond_2": 1.3692224281557568,
+            "M_fin_svd_precond": 1.1826467546934865,
+            "M_fin_chol_orig": 1.2329125905513585,
+            "M_fin_schur_orig": 1.4470568177685739,
+            "scale_back_factor": 1.0418840396516247
+          },
+          "sobolev_block": {
+            "cond_2": 1.369823791954933,
+            "M_fin_chol_orig": 1.5697961401847542,
+            "cond_W": 1.3228756555322954
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 1.2112882660816145e-08,
+            "M_total": 1.18333845,
+            "eta_lo": 0.00211028,
+            "gap_factor": 261.26366053863745
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 1.2084583264647348e-08,
+            "M_total": 1.18057381,
+            "eta_lo": 0.00212018,
+            "gap_factor": 260.0437121194784
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 1.208281066263242e-08,
+            "M_total": 1.18040064,
+            "eta_lo": 0.0021208,
+            "gap_factor": 259.96769028738015
+          }
+        },
+        {
+          "d": 60,
+          "k_gal": 2.05,
+          "svd_raw": {
+            "sigma_min_mp": 0.6304558762046271,
+            "sigma_max": 1.4941477229511124,
+            "cond_2": 2.369948126974244,
+            "M_fin_svd_mp": 1.586153825736458
+          },
+          "raw_q14_p12": {
+            "n": 60,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.004524484276771545,
+            "e_quant_int": 19,
+            "M_fin_bezout_schur": 2.6383511498289365,
+            "M_fin_chol": 1.5985232002593626,
+            "chol_mu": 6499
+          },
+          "raw_q18_p16": {
+            "n": 60,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 0.0002731835120357573,
+            "e_quant_int": 19,
+            "M_fin_bezout_schur": 2.6194047955255697,
+            "M_fin_chol": 1.5869186513842726,
+            "chol_mu": 103953
+          },
+          "jacobi": {
+            "cond_2": 2.3031450395379482,
+            "M_fin_svd_precond": 1.5867920037033723,
+            "M_fin_chol_orig": 1.7165425559108483,
+            "M_fin_schur_orig": 2.8233032364044224,
+            "scale_back_factor": 1.0797205375450643
+          },
+          "sobolev_block": {
+            "cond_2": 2.442240564367808,
+            "M_fin_chol_orig": 3.228054344859982,
+            "cond_W": 1.9874606914351791
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 1.6362796562229127e-08,
+            "M_total": 1.59852332,
+            "eta_lo": 0.00115643,
+            "gap_factor": 476.75992283274894
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 1.624401011704617e-08,
+            "M_total": 1.58691877,
+            "eta_lo": 0.00117341,
+            "gap_factor": 469.86089905614904
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 1.6236181167464388e-08,
+            "M_total": 1.58615394,
+            "eta_lo": 0.00117454,
+            "gap_factor": 469.4088558597203
+          }
+        },
+        {
+          "d": 128,
+          "k_gal": 2.5,
+          "svd_raw": {
+            "sigma_min_mp": 0.48274958431146625,
+            "sigma_max": 1.888776731021152,
+            "cond_2": 3.9125393214267303,
+            "M_fin_svd_mp": 2.07146734559342
+          },
+          "raw_q14_p12": {
+            "n": 128,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.009545192122459412,
+            "e_quant_int": 39,
+            "M_fin_bezout_schur": 5.245122830756776,
+            "M_fin_chol": 2.1063869968318185,
+            "chol_mu": 8487
+          },
+          "raw_q18_p16": {
+            "n": 128,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 0.0006001059082336724,
+            "e_quant_int": 38,
+            "M_fin_bezout_schur": 5.138638519410583,
+            "M_fin_chol": 2.073614737723914,
+            "chol_mu": 135758
+          },
+          "jacobi": {
+            "cond_2": 3.803093847319749,
+            "M_fin_svd_precond": 2.101636065389436,
+            "M_fin_chol_orig": 2.229406194758963,
+            "M_fin_schur_orig": 5.555984064694471,
+            "scale_back_factor": 1.0564399918031946
+          },
+          "sobolev_block": {
+            "cond_2": 4.5885079780786135,
+            "M_fin_chol_orig": 6.1320505598787545,
+            "cond_W": 2.711088342345192
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 2.1561389721916015e-08,
+            "M_total": 2.10638712,
+            "eta_lo": 0.00066601,
+            "gap_factor": 827.8246235964563
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 2.1225926453972695e-08,
+            "M_total": 2.07361486,
+            "eta_lo": 0.00068723,
+            "gap_factor": 802.2634017162752
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 2.1203945349619537e-08,
+            "M_total": 2.07146747,
+            "eta_lo": 0.00068865,
+            "gap_factor": 800.6091302715107
+          }
+        }
+      ],
+      "best_kernel_tag": "gauss2_fix0.16_nu004",
+      "best_kernel_m48_rel_PDE_unpol": 0.44157129038784837,
+      "best_kernel_K_quad_48": 69.27136487536445,
+      "best_kernel_dims": [
+        {
+          "d": 16,
+          "k_gal": 1.5,
+          "svd_raw": {
+            "sigma_min_mp": 0.8452816654845134,
+            "sigma_max": 1.1611006796633792,
+            "cond_2": 1.3736257712366537,
+            "M_fin_svd_mp": 1.183037608448306
+          },
+          "raw_q14_p12": {
+            "n": 16,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.0011898726224899292,
+            "e_quant_int": 6,
+            "M_fin_bezout_schur": 1.4153801725111324,
+            "M_fin_chol": 1.1858854367715055,
+            "chol_mu": 4848
+          },
+          "raw_q18_p16": {
+            "n": 16,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 7.331138476729393e-05,
+            "e_quant_int": 6,
+            "M_fin_bezout_schur": 1.4129829776983944,
+            "M_fin_chol": 1.1832139155437733,
+            "chol_mu": 77534
+          },
+          "jacobi": {
+            "cond_2": 1.376877883314112,
+            "M_fin_svd_precond": 1.1867342294629721,
+            "M_fin_chol_orig": 1.2357897392561368,
+            "M_fin_schur_orig": 1.4522590537918618,
+            "scale_back_factor": 1.0407055280792243
+          },
+          "sobolev_block": {
+            "cond_2": 1.3767961853993886,
+            "M_fin_chol_orig": 1.5731679830306158,
+            "cond_W": 1.3228756555322954
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 1.2107390960832602e-08,
+            "M_total": 1.18588558,
+            "eta_lo": 0.00256626,
+            "gap_factor": 172.0680252148451
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 1.2080115866851406e-08,
+            "M_total": 1.18321406,
+            "eta_lo": 0.00257786,
+            "gap_factor": 171.29374379828553
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 1.2078315816011499e-08,
+            "M_total": 1.18303775,
+            "eta_lo": 0.00257863,
+            "gap_factor": 171.2425940859481
+          }
+        },
+        {
+          "d": 60,
+          "k_gal": 2.05,
+          "svd_raw": {
+            "sigma_min_mp": 0.6080491784051302,
+            "sigma_max": 1.4913949464814034,
+            "cond_2": 2.4527538223029306,
+            "M_fin_svd_mp": 1.6446038174460311
+          },
+          "raw_q14_p12": {
+            "n": 60,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.004346340894699097,
+            "e_quant_int": 19,
+            "M_fin_bezout_schur": 2.692049065271135,
+            "M_fin_chol": 1.6573288333132021,
+            "chol_mu": 6739
+          },
+          "raw_q18_p16": {
+            "n": 60,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 0.0002754353336058557,
+            "e_quant_int": 19,
+            "M_fin_bezout_schur": 2.673338501946632,
+            "M_fin_chol": 1.6453943412602303,
+            "chol_mu": 107783
+          },
+          "jacobi": {
+            "cond_2": 2.38117884186435,
+            "M_fin_svd_precond": 1.644274975939508,
+            "M_fin_chol_orig": 1.7858990337308263,
+            "M_fin_schur_orig": 2.895564150974461,
+            "scale_back_factor": 1.0840669094119295
+          },
+          "sobolev_block": {
+            "cond_2": 2.521115636631864,
+            "M_fin_chol_orig": 3.337372472075511,
+            "cond_W": 1.9874606914351791
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 1.6920629507358482e-08,
+            "M_total": 1.65732895,
+            "eta_lo": 0.00131391,
+            "gap_factor": 336.074229123645
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 1.6798783391152106e-08,
+            "M_total": 1.64539446,
+            "eta_lo": 0.00133304,
+            "gap_factor": 331.2513430863653
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 1.6790712412815822e-08,
+            "M_total": 1.64460393,
+            "eta_lo": 0.00133433,
+            "gap_factor": 330.9310967960312
+          }
+        },
+        {
+          "d": 128,
+          "k_gal": 2.5,
+          "svd_raw": {
+            "sigma_min_mp": 0.4590396655356753,
+            "sigma_max": 1.85485498014144,
+            "cond_2": 4.040729199244208,
+            "M_fin_svd_mp": 2.1784609807804998
+          },
+          "raw_q14_p12": {
+            "n": 128,
+            "q_bits": 14,
+            "p_bits": 12,
+            "r_frob_over_scale": 0.00956013798713684,
+            "e_quant_int": 38,
+            "M_fin_bezout_schur": 5.334339269022361,
+            "M_fin_chol": 2.2156172781683408,
+            "chol_mu": 8926
+          },
+          "raw_q18_p16": {
+            "n": 128,
+            "q_bits": 18,
+            "p_bits": 16,
+            "r_frob_over_scale": 0.0005979278939776123,
+            "e_quant_int": 39,
+            "M_fin_bezout_schur": 5.225040588195065,
+            "M_fin_chol": 2.1807511345437223,
+            "chol_mu": 142770
+          },
+          "jacobi": {
+            "cond_2": 3.94461533472085,
+            "M_fin_svd_precond": 2.219979469228845,
+            "M_fin_chol_orig": 2.366697007249372,
+            "M_fin_schur_orig": 5.6561395965266055,
+            "scale_back_factor": 1.061689315222155
+          },
+          "sobolev_block": {
+            "cond_2": 4.72948591380566,
+            "M_fin_chol_orig": 6.395236246818499,
+            "cond_W": 2.711088342345192
+          },
+          "budget_raw_q14_p12": {
+            "gamma": 2.2620519333979873e-08,
+            "M_total": 2.21561741,
+            "eta_lo": 0.00073518,
+            "gap_factor": 600.6301727302815
+          },
+          "budget_raw_q18_p16_chol": {
+            "gamma": 2.2264550729866278e-08,
+            "M_total": 2.18075127,
+            "eta_lo": 0.00075888,
+            "gap_factor": 581.8723518709788
+          },
+          "budget_svd_theoretical_floor": {
+            "gamma": 2.2241169262955666e-08,
+            "M_total": 2.17846112,
+            "eta_lo": 0.00076047,
+            "gap_factor": 580.6557660234439
+          }
+        }
+      ]
+    }
+  },
+  "negative_findings_and_caveats": [
+    "Task 1: Grid-independent gauss2_fix0.16 strongly cuts 32^3->48^3 transfer error (nu=0.004: 0.5513->0.4416, nu=0.002: 0.5747->0.4588) and 32^3->64^3 (0.6610->0.4747 at nsteps=36), whereas 4th-order Beale-Majda (bm4_fix0.16) gives best static mismatch (0.01232) yet worse dynamics (0.4807 at nsteps=36, NaN at nsteps=18; 0.5697 at nu=0.002).",
+    "Task 1 CFL: Default nsteps=24 at 64^3 and nsteps=18 for bm4 at 48^3 overflowed IFRK4; resolved cleanly at nsteps=36/48.",
+    "Task 2: Structural decay persists across all 6 periods on 48^3 (core_norm p6 = 0.012-0.014, full_L2 p6 = 0.052-0.058, cos_W p6 = 0.003-0.108) even under multi-period exact-adjoint optimization (P=2, P=3), driven by unstable Floquet multiplier (|mu_1|=3.6516 baseline, 1.3022 with gauss2_fix0.16) and outward core leakage. Raising S*>=1.25 causes IFRK4 blowup (NaN) at nsteps=18.",
+    "Task 3: Both Jacobi diagonal preconditioning (Chol16 orig: 1.233 vs 1.181) and diagonal Sobolev weighting (1.570 vs 1.181) worsen certified original-norm bounds after scaling back because A=I-L11 is already well-conditioned (cond2=1.37-4.04). High-precision Cholesky (q=18, p=16) nearly hits the 133-bit SVD floor (<0.1% slack), delivering 1.66x tighter M_fin at d=60 and 2.53x at d=128 vs Schur14.",
+    "Task 3 Gap: Our maxfun=45 unpolished 48^3 transfer (rel_PDE=0.4416, gap=171.3x) does NOT beat v12.0.0's deeply polished 48^3 state (rel_PDE=0.3319, gap=128.6x); it cuts the gap by 1.52x relative to the matched-budget maxfun=45 baseline (260.0x->171.3x). Tail couplings in precond_audit.json used placeholder d12=d21=1e-4.",
+    "These runs used 132 raw subspace modes (128 gauge-fixed DOFs) from exact C/OpenMP tlm_c; no existing Lean/Stage AA files were modified."
+  ],
+  "honest_disclaimer": "These computations are diagnostic and preparatory support for Antigravity Track 4. They do NOT prove the Clay Millennium Navier-Stokes problem on R^3."
+}
