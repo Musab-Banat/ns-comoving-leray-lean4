@@ -1,22 +1,138 @@
 {
-  "stage": "AB-Helium-P1",
-  "base_branch": "origin/neon/forced-t3-stage-ab",
-  "base_commit": "5b942dfa5001c67f78e4edbf4aff794b7862dff0",
+  "stage": "AB-Helium-P2-v13",
+  "base_branch": "origin/main",
+  "base_commit": "3d42989",
+  "base_tag": "v13.0.0",
+  "merged_branches": {
+    "helium_stage_ab_verify": "0f49e9c",
+    "neon_forced_t3_stage_ab": "9eb9a22"
+  },
   "lean_version": "leanprover/lean4:v4.37.0-rc1",
+  "lean_banner": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
   "files_checked": [
     "ns_lean_proofs/StageAB_ForcedT3_RiccatiBarrier.lean",
     "ns_lean_proofs/StageAB_ForcedT3_DepletionBarrier.lean",
-    "ns_lean_proofs/StageAB3_ForcedT3_GevreyAgmon.lean"
+    "ns_lean_proofs/StageAB3_ForcedT3_GevreyAgmon.lean",
+    "ns_lean_proofs/StageAB4_ForcedT3_CFAlignmentBKM.lean",
+    "ns_lean_proofs/StageAB5_ForcedT3_ParsevalOneNinth.lean",
+    "ns_lean_proofs/StageAB6_ForcedT3_GevreyRadiusEnergy.lean",
+    "ns_lean_proofs/StageAB7_ForcedT3_LagrangeLambModeForcing.lean",
+    "ns_lean_proofs/StageAB8_ForcedT3_UnifiedEnvelope.lean"
+  ],
+  "file_audit": [
+    {
+      "file": "ns_lean_proofs/StageAB_ForcedT3_RiccatiBarrier.lean",
+      "bytes": 2208,
+      "sha256": "c78c653c848f6f5ed1b40ad196a4eb4c248bb03ffa78455a873fb9872984a460",
+      "exit_code": 0,
+      "elapsed_s": 0.437,
+      "declared_theorems": 2,
+      "print_axioms_count": 2,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB_ForcedT3_DepletionBarrier.lean",
+      "bytes": 4795,
+      "sha256": "18bbcb19ccc44521b305204e08c432bd2053445a730113e607404a9a03ae6f29",
+      "exit_code": 0,
+      "elapsed_s": 0.413,
+      "declared_theorems": 5,
+      "print_axioms_count": 3,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB3_ForcedT3_GevreyAgmon.lean",
+      "bytes": 3009,
+      "sha256": "c080508ddd59f68ef5ab92af5e8bea834d17c0ac9c397893311ae9cc633c2df9",
+      "exit_code": 0,
+      "elapsed_s": 0.3,
+      "declared_theorems": 4,
+      "print_axioms_count": 4,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB4_ForcedT3_CFAlignmentBKM.lean",
+      "bytes": 6949,
+      "sha256": "2395560c9e5ef79440e90d9286eceaf3e9399b87b3dd093ef4bb88ef6336fcd2",
+      "exit_code": 0,
+      "elapsed_s": 0.883,
+      "declared_theorems": 8,
+      "print_axioms_count": 6,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB5_ForcedT3_ParsevalOneNinth.lean",
+      "bytes": 6710,
+      "sha256": "e653965cdef902d9d1ae51a438ba5b723640fd26cb861942d9b25b53390eebe2",
+      "exit_code": 0,
+      "elapsed_s": 0.625,
+      "declared_theorems": 3,
+      "print_axioms_count": 3,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB6_ForcedT3_GevreyRadiusEnergy.lean",
+      "bytes": 4506,
+      "sha256": "6c9cef28eefd58c07d4b688d62c3c29b43e4445f181982a108b94cf8e121e9de",
+      "exit_code": 0,
+      "elapsed_s": 0.316,
+      "declared_theorems": 4,
+      "print_axioms_count": 4,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB7_ForcedT3_LagrangeLambModeForcing.lean",
+      "bytes": 6713,
+      "sha256": "71f11d045e0764665db7707e3c612e82ce76413b74a7a2e4952acf7d00aeaa16",
+      "exit_code": 0,
+      "elapsed_s": 0.852,
+      "declared_theorems": 4,
+      "print_axioms_count": 4,
+      "forbidden_keywords": []
+    },
+    {
+      "file": "ns_lean_proofs/StageAB8_ForcedT3_UnifiedEnvelope.lean",
+      "bytes": 6827,
+      "sha256": "4f0f21dd32ad3e919dc2122bb8b16bd5f952ae9c7b0afa850924fcf0349d6777",
+      "exit_code": 0,
+      "elapsed_s": 0.377,
+      "declared_theorems": 3,
+      "print_axioms_count": 3,
+      "forbidden_keywords": []
+    }
   ],
   "all_exit_codes_zero": true,
+  "forbidden_keywords_scanned": [
+    "sorry",
+    "admit",
+    "native_decide",
+    "bv_decide",
+    "axiom",
+    "unsafe",
+    "implemented_by",
+    "extern",
+    "partial"
+  ],
   "forbidden_keywords_found": [],
-  "total_theorems_verified": 9,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "total_declared_theorems": 33,
+  "total_print_axioms_verified": 29,
+  "all_standard_axioms_only": true,
   "theorems": [
     {
       "theorem": "NSForcedT3.StageAB.riccati_barrier_trapping",
       "axioms": [
         "propext"
       ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB.energy_absorbing_ball_step",
+      "axioms": [],
       "standard_only": true
     },
     {
@@ -33,6 +149,11 @@
       "axioms": [
         "propext"
       ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB2.discrete_riccati_trapping_induction",
+      "axioms": [],
       "standard_only": true
     },
     {
@@ -72,18 +193,175 @@
       "standard_only": true
     },
     {
-      "theorem": "NSForcedT3.StageAB.energy_absorbing_ball_step",
+      "theorem": "NSForcedT3.StageAB4.traceless_strain_deficit_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB4.traceless_strain_stretching_ceiling",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB4.traceless_strain_ceiling_eq_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB4.discrete_bkm_gronwall_bound",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB4.certified_helium_dmu_riccati_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB4.certified_helium_dx_riccati_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB5.velgrad_sym_antisym_decomp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB5.incomp_parseval_one_ninth_barrier",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB5.certified_one_ninth_dmu_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB6.absorbing_energy_ball_invariance",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB6.discrete_energy_dissipation_decay",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB6.gevrey_radius_threshold_tripled",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB6.absorbing_ball_concrete_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB7.lagrange_lamb_helicity_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB7.beltrami_lamb_vanishes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB7.lamb_depletion_from_helicity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB7.mode_restricted_forcing_bernstein",
       "axioms": [],
       "standard_only": true
     },
     {
-      "theorem": "NSForcedT3.StageAB2.discrete_riccati_trapping_induction",
-      "axioms": [],
+      "theorem": "NSForcedT3.StageAB8.unified_bandlimited_one_ninth_riccati_step",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB8.coupled_global_envelope_invariance",
+      "axioms": [
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NSForcedT3.StageAB8.certified_unified_envelope_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "standard_only": true
     }
   ],
   "errors_found": [],
-  "ci_workflow_added": ".github/workflows/ns-stage-ab-ci.yml",
-  "honesty_note": "لم أثبت المسألة — Lean 4 verification covers ONLY the 9 algebraic/discrete Stage AB lemmas on Forced T^3 in ns_lean_proofs/StageAB*.lean. It does NOT formalize the full 3D Navier-Stokes PDE on Sobolev spaces and does NOT solve the Clay Millennium Problem on free R^3 (f == 0).",
-  "sha256": "33a3225e05e86143edda08d3cf81dbdca50ce6237a8b0c2e0ae5a825205f410f"
+  "verification_log": {
+    "path": "ns_helium_lab/out/stage_ab_lean_verification.log",
+    "bytes": 4460,
+    "sha256": "7807798ef2a6ceb0e55873dea47f6c28aa92898590e0c849bf5dbfac8e60d4f2"
+  },
+  "ci_workflow": ".github/workflows/ns-stage-ab-ci.yml",
+  "honesty_note": "لم أثبت المسألة — Lean 4.37.0-rc1 live verification covers ONLY the 8 standalone algebraic/discrete Stage AB files (33 declared theorems, 29 #print axioms checks) on Forced T^3 in ns_lean_proofs/StageAB*.lean from v13.0.0 (3d42989). It does NOT formalize the full 3D Navier-Stokes PDE on Sobolev spaces and does NOT solve the Clay Millennium Problem on free R^3 (f == 0).",
+  "sha256": "4b8052dec30dd43f0f6414b8dd4371664b0a2232c6fb0f794c2c56bbef1e2d8e"
 }
