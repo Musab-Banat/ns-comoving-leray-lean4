@@ -1,0 +1,383 @@
+{
+  "script": "ns_relay_lab/track4_r3_multiperiod_study.py",
+  "v12_reference_6p_core_norm": [
+    0.819753,
+    0.529826,
+    0.291038,
+    0.141888,
+    0.060891,
+    0.025903
+  ],
+  "v12_reference_6p_cos_W": [
+    0.95657,
+    0.642064,
+    0.06376,
+    0.043087,
+    0.146986,
+    0.066187
+  ],
+  "baseline_48_unpol": {
+    "S_star": 1.0892995499956546,
+    "m48": {
+      "S_star": 1.0892995499956546,
+      "lambda_eff": 1.7240044871577453,
+      "rel_PDE_L2": 0.5513394775614758,
+      "cos_L2": 0.8346429680465723,
+      "E_leray_W": 0.5722807748082573,
+      "cos_W": 0.8200577742164552,
+      "A0_core_norm": 5.513401176748981,
+      "L2_norm_w0": 1.994016211836309,
+      "norm_ratio_end": 0.9270341316369095,
+      "norm_ratio_Rw": 0.8592214876796326,
+      "norm_ratio_Rw_raw": 0.9270341316369095,
+      "core_loc_frac": 0.42397605914575076,
+      "dyn_asym": 1.4786661039333888,
+      "stretch_over_visc": 22.982235237338898,
+      "implied_phys_vort_amp": 2.054442739127197,
+      "dE_dtau": 0.03501145421679162,
+      "dE_zoom_visc": -1.324084050607234,
+      "dE_stretch": 1.3590955048240256,
+      "err_radial_core_lt_1p5": 0.44352171384334005,
+      "err_radial_mid_1p5_2p3": 0.29142072079574244,
+      "err_radial_outer_gt_2p3": 0.14945792838828442
+    },
+    "floquet_dom_norm": 3.6516336514579852,
+    "floquet_rayleigh": 3.564271131989767,
+    "six_period_48": [
+      {
+        "period": 1,
+        "tau": 1.0892995499956546,
+        "spatial_zoom": 1.7240044871577453,
+        "core_norm_ratio": 0.8202533962646776,
+        "full_L2_ratio": 0.9270341316369095,
+        "orientation_restored_cos_W": 0.8200577742164552,
+        "core_loc_frac": 0.3863911310523404,
+        "k_centroid": 4.962520305003254,
+        "implied_phys_vort_amp": 2.054442739127197
+      },
+      {
+        "period": 2,
+        "tau": 2.178599099991309,
+        "spatial_zoom": 2.972191471740041,
+        "core_norm_ratio": 0.48978027080154035,
+        "full_L2_ratio": 0.6430610709563241,
+        "orientation_restored_cos_W": 0.22646789718072988,
+        "core_loc_frac": 0.3160472588769276,
+        "k_centroid": 5.090021070046596,
+        "implied_phys_vort_amp": 3.819774943394801
+      },
+      {
+        "period": 3,
+        "tau": 3.2678986499869636,
+        "spatial_zoom": 5.124071433971813,
+        "core_norm_ratio": 0.21934297306091824,
+        "full_L2_ratio": 0.3626426131155979,
+        "orientation_restored_cos_W": -0.12764416563810588,
+        "core_loc_frac": 0.24125007518969885,
+        "k_centroid": 4.640245522423756,
+        "implied_phys_vort_amp": 4.817736913885274
+      },
+      {
+        "period": 4,
+        "tau": 4.357198199982618,
+        "spatial_zoom": 8.83392214468423,
+        "core_norm_ratio": 0.07924589368045985,
+        "full_L2_ratio": 0.178373179659717,
+        "orientation_restored_cos_W": 0.2015181417842214,
+        "core_loc_frac": 0.1842969421773077,
+        "k_centroid": 4.2433805191518115,
+        "implied_phys_vort_amp": 8.601085264818174
+      },
+      {
+        "period": 5,
+        "tau": 5.446497749978273,
+        "spatial_zoom": 15.229721416637787,
+        "core_norm_ratio": 0.028647805018341074,
+        "full_L2_ratio": 0.08975217323020283,
+        "orientation_restored_cos_W": 0.01017119105871557,
+        "core_loc_frac": 0.16714318987349247,
+        "k_centroid": 4.105633080323993,
+        "implied_phys_vort_amp": 13.404364426026621
+      },
+      {
+        "period": 6,
+        "tau": 6.535797299973927,
+        "spatial_zoom": 26.25610806044595,
+        "core_norm_ratio": 0.011718308239649285,
+        "full_L2_ratio": 0.05240633615945177,
+        "orientation_restored_cos_W": 0.10792234692574747,
+        "core_loc_frac": 0.15672167595835473,
+        "k_centroid": 4.038194836904962,
+        "implied_phys_vort_amp": 22.81576126671525
+      }
+    ]
+  },
+  "fix016_48_unpol": {
+    "S_star": 1.043767384367749,
+    "m48": {
+      "S_star": 1.043767384367749,
+      "lambda_eff": 1.6851990580765135,
+      "rel_PDE_L2": 0.44157129038784837,
+      "cos_L2": 0.9002447292904703,
+      "E_leray_W": 0.4349052330785647,
+      "cos_W": 0.9106939197903263,
+      "A0_core_norm": 5.610657600257275,
+      "L2_norm_w0": 2.032746295626294,
+      "norm_ratio_end": 0.8951777857590824,
+      "norm_ratio_Rw": 0.8265848547992561,
+      "norm_ratio_Rw_raw": 0.8951777857590824,
+      "core_loc_frac": 0.4224941400614345,
+      "dyn_asym": 1.5031480411803926,
+      "stretch_over_visc": 22.724031892889634,
+      "implied_phys_vort_amp": 1.8401740908158661,
+      "dE_dtau": -0.1865833938109391,
+      "dE_zoom_visc": -1.380168210618066,
+      "dE_stretch": 1.1935848168071268,
+      "err_radial_core_lt_1p5": 0.33794862298039424,
+      "err_radial_mid_1p5_2p3": 0.24489250716237534,
+      "err_radial_outer_gt_2p3": 0.14423450577504252
+    },
+    "floquet_dom_norm": 1.3022386547826723,
+    "floquet_rayleigh": 0.6188778263739125,
+    "six_period_48": [
+      {
+        "period": 1,
+        "tau": 1.043767384367749,
+        "spatial_zoom": 1.6851990580765135,
+        "core_norm_ratio": 0.7746572434776867,
+        "full_L2_ratio": 0.8951777857590824,
+        "orientation_restored_cos_W": 0.9106939197903263,
+        "core_loc_frac": 0.3710778013863857,
+        "k_centroid": 4.642063652737397,
+        "implied_phys_vort_amp": 1.8401740908158661
+      },
+      {
+        "period": 2,
+        "tau": 2.087534768735498,
+        "spatial_zoom": 2.839895865341968,
+        "core_norm_ratio": 0.4579985834062094,
+        "full_L2_ratio": 0.6223796510240013,
+        "orientation_restored_cos_W": 0.49903922724032296,
+        "core_loc_frac": 0.29665877179443906,
+        "k_centroid": 4.762301507631433,
+        "implied_phys_vort_amp": 3.7051260411232936
+      },
+      {
+        "period": 3,
+        "tau": 3.131302153103247,
+        "spatial_zoom": 4.78578983730967,
+        "core_norm_ratio": 0.2168377116159273,
+        "full_L2_ratio": 0.3562327616653184,
+        "orientation_restored_cos_W": -0.11867700812290617,
+        "core_loc_frac": 0.24777473260303315,
+        "k_centroid": 4.375284654107612,
+        "implied_phys_vort_amp": 5.051959730102766
+      },
+      {
+        "period": 4,
+        "tau": 4.175069537470996,
+        "spatial_zoom": 8.065008525986405,
+        "core_norm_ratio": 0.08238207537931859,
+        "full_L2_ratio": 0.1854208218252025,
+        "orientation_restored_cos_W": 0.014317372288666511,
+        "core_loc_frac": 0.1763300509752203,
+        "k_centroid": 3.708157136672445,
+        "implied_phys_vort_amp": 7.19864999514092
+      },
+      {
+        "period": 5,
+        "tau": 5.218836921838745,
+        "spatial_zoom": 13.59114477137134,
+        "core_norm_ratio": 0.02853559411698681,
+        "full_L2_ratio": 0.0952386722111832,
+        "orientation_restored_cos_W": 0.08478576038443968,
+        "core_loc_frac": 0.15764476354845236,
+        "k_centroid": 3.943103502549872,
+        "implied_phys_vort_amp": 12.421948673042094
+      },
+      {
+        "period": 6,
+        "tau": 6.262604306206494,
+        "spatial_zoom": 22.903784366896513,
+        "core_norm_ratio": 0.013544550732246412,
+        "full_L2_ratio": 0.05647003853114095,
+        "orientation_restored_cos_W": 0.023673105360826806,
+        "core_loc_frac": 0.17540959183573926,
+        "k_centroid": 3.927311904872799,
+        "implied_phys_vort_amp": 18.31091457804648
+      }
+    ]
+  },
+  "multiperiod_optimizations": [
+    {
+      "tag": "base_P2",
+      "mode": "gauss2_h",
+      "param": 1.15,
+      "n_periods_opt": 2,
+      "S_star": 1.0971,
+      "elapsed_s": 153.6,
+      "proj_p_init": [
+        0.3376,
+        0.9015
+      ],
+      "proj_p_final": [
+        0.3898,
+        0.5478
+      ],
+      "six_period_48_core_norm": [
+        0.889,
+        0.567,
+        0.262,
+        0.094,
+        0.034,
+        0.014
+      ],
+      "six_period_48_full_L2": [
+        0.986,
+        0.726,
+        0.417,
+        0.206,
+        0.101,
+        0.058
+      ],
+      "six_period_48_cos_W": [
+        0.699,
+        0.034,
+        0.048,
+        0.029,
+        -0.007,
+        0.037
+      ]
+    },
+    {
+      "tag": "base_P3",
+      "mode": "gauss2_h",
+      "param": 1.15,
+      "n_periods_opt": 3,
+      "S_star": 1.1294,
+      "elapsed_s": 229.2,
+      "proj_p_init": [
+        0.3376,
+        0.9015,
+        1.0067
+      ],
+      "proj_p_final": [
+        0.4481,
+        0.612,
+        0.8309
+      ],
+      "six_period_48_core_norm": [
+        0.874,
+        0.552,
+        0.26,
+        0.086,
+        0.032,
+        0.013
+      ],
+      "six_period_48_full_L2": [
+        0.99,
+        0.71,
+        0.409,
+        0.197,
+        0.093,
+        0.054
+      ],
+      "six_period_48_cos_W": [
+        0.649,
+        -0.022,
+        0.023,
+        -0.111,
+        -0.059,
+        0.003
+      ]
+    }
+  ],
+  "S_star_sensitivity_48_fix016": [
+    {
+      "S_star": 0.75,
+      "rel_PDE_L2": 0.9100336530486746,
+      "E_leray_W": 0.8222611465738754,
+      "cos_W": 0.6158858885730583,
+      "p6_core_norm": 0.05807073303360905,
+      "p6_full_L2": 0.14973106355682864,
+      "p6_cos_W": 0.021352600360249833,
+      "core_norm_ratios": [
+        0.8513191506844461,
+        0.6400298371438957,
+        0.41061224915896855,
+        0.23983306248524044,
+        0.12683299332381917,
+        0.05807073303360905
+      ]
+    },
+    {
+      "S_star": 0.9,
+      "rel_PDE_L2": 0.6331451336601387,
+      "E_leray_W": 0.5714579054821244,
+      "cos_W": 0.8206604413805153,
+      "p6_core_norm": 0.02455861747080047,
+      "p6_full_L2": 0.0858444895695827,
+      "p6_cos_W": 0.050226898178831504,
+      "core_norm_ratios": [
+        0.8137540830869899,
+        0.5469180983401769,
+        0.29869357112666045,
+        0.14597248472617572,
+        0.0580801274138143,
+        0.02455861747080047
+      ]
+    },
+    {
+      "S_star": 1.05,
+      "rel_PDE_L2": 0.43924068910514424,
+      "E_leray_W": 0.4341408238488824,
+      "cos_W": 0.9114340737253173,
+      "p6_core_norm": 0.01322467596193349,
+      "p6_full_L2": 0.055596666297789615,
+      "p6_cos_W": 0.023077971298336865,
+      "core_norm_ratios": [
+        0.7729049227147325,
+        0.45425471538280116,
+        0.21368733058870354,
+        0.08022485589054937,
+        0.02778218598577713,
+        0.01322467596193349
+      ]
+    },
+    {
+      "S_star": 1.25,
+      "rel_PDE_L2": null,
+      "E_leray_W": null,
+      "cos_W": null,
+      "p6_core_norm": null,
+      "p6_full_L2": null,
+      "p6_cos_W": null,
+      "core_norm_ratios": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "S_star": 1.5,
+      "rel_PDE_L2": null,
+      "E_leray_W": null,
+      "cos_W": null,
+      "p6_core_norm": null,
+      "p6_full_L2": null,
+      "p6_cos_W": null,
+      "core_norm_ratios": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "verdict": "Negative/structural finding: multi-period exact-adjoint optimization (P=2,3) strongly reduces periods 2 and 3 residuals on 32^3 (e.g. P2: 0.9015 -> 0.5478; P3: 1.0067 -> 0.8309) and lifts periods 1-2 core norm on 48^3 (0.820 -> 0.889, 0.490 -> 0.567), yet CANNOT arrest period-6 decay (0.012 -> 0.014). Two mechanisms drive this: (1) strongly unstable Floquet multiplier |mu_1| ~ 3.65 on 48^3, and (2) outward core leakage (full L2 norm at p=6 is ~4x larger than core-weighted norm)."
+}
