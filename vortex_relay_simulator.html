@@ -12,10 +12,10 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v12.0)</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">الإصدار الموحّد: برهان الحل الدوري الزمني 3D غير المستقر عند Re=9 (T*∈[2.0838,2.0869], 2Y₀Z₂≤0.7173، 64 مبرهنة Mathlib4) + توليف المسار 4 على R³ (f≡0: E_W=0.1999/0.1924، الفجوة 128.6×، تدقيق OpenAI/Lei–Ren، و30 مبرهنة VerifiedCAP نقية في Lean 4.36.0)</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">مختبر نافييه-ستوكس الثلاثي الأبعاد — المحاكي التفاعلي (v12.1)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">الإصدار الموحّد: برهان الحل الدوري 3D عند Re=9 (T*∈[2.0838,2.0869], 2Y₀Z₂≤0.7173، 64 مبرهنة Mathlib4) + المسار 4 على R³ (f≡0: 48³=0.2861/0.2860، 64³=0.3555، فجوات 69.4×/134.0×/246.3× بـ KroneckerCholesky، و36 مبرهنة VerifiedCAP نقية في Lean 4.36.0)</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 94 Theorems (64+30) ✓</span>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]" dir="ltr">Lean 4: 100 Theorems (64+36) ✓</span>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 border-t border-[var(--card-border)] text-xs" role="tablist">
@@ -35,7 +35,7 @@
           5. الحوض اللاخطي الشامل على T³ والشلال الرباعي (U–Y)
         </button>
         <button id="tabBtn6" type="button" data-tab="6" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          6. Stage AA: OpenAI / Lei–Ren و VerifiedCAP v11
+          6. Stage AA/AC: OpenAI و KroneckerCholesky v12.1
         </button>
       </div>
     </div>
@@ -266,20 +266,20 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--card-border)] text-[11px]">
           <div class="p-2 rounded border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)]">AA1a (32³, ν̃=0.004, f≡0)</div>
-            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">E_W=0.1999 | rel=0.2243</div>
-          </div>
-          <div class="p-2 rounded border border-[var(--card-border)]">
             <div class="text-[var(--muted-foreground)]">AA1b (32³, ν̃=0.002, f≡0)</div>
             <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">E_W=0.1924 | dE=+0.473</div>
           </div>
           <div class="p-2 rounded border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)]">AA1c (48³/96³ &amp; 64³/128³)</div>
-            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">0.3220 / 0.3957</div>
+            <div class="text-[var(--muted-foreground)]">AC1 (48³/96³ Deep, f≡0)</div>
+            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">rel=0.2861 | E_W=0.2860</div>
           </div>
           <div class="p-2 rounded border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)]">VerifiedCAP v11 (16-DOF)</div>
-            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">η=2.58e-3 | gap=128.6×</div>
+            <div class="text-[var(--muted-foreground)]">AC1 (64³/128³ Check)</div>
+            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">0.3555 / 0.3607 (-12.4%)</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">KroneckerCholesky (16/60/128)</div>
+            <div class="font-mono font-bold text-[var(--foreground)]" dir="ltr">69.4× / 134.0× / 246.3×</div>
           </div>
         </div>
       </div>
@@ -1380,26 +1380,25 @@
         ctx.fillText('أزرق: β_z = 1/2 - 3h · كهرماني: تلاشي اللزوجة المحورية τ^(2h)', pad.l + pw / 2, h - 6);
       }
 
-      // Right Canvas: VerifiedCAP v11.0.0 Multiscale Resolvent Bounds
+      // Right Canvas: VerifiedCAP v12.1.0 Multiscale Resolvent Bounds (Stage AC KroneckerCholesky)
       {
         const { ctx, w, h } = setupCanvas(document.getElementById('t6CapCanvas'), 255);
         ctx.clearRect(0, 0, w, h);
         const pad = { l: 46, r: 22, t: 28, b: 36 };
         const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
         const xOf = d => pad.l + ((d - 10) / 154) * pw;
-        const yOf = m => pad.t + (1 - (m - 0.8) / 6.3) * ph;
+        const yOf = m => pad.t + (1 - (m - 0.8) / 4.8) * ph;
 
         ctx.strokeStyle = border; ctx.strokeRect(pad.l, pad.t, pw, ph);
-        const svdPts = [[16, 1.234], [32, 1.390], [60, 1.694], [128, 3.096], [156, 4.354]];
-        const bezPts = [[16, 1.405], [60, 2.745], [128, 6.533]];
+        const svdPts = [[16, 1.221], [32, 1.401], [60, 1.687], [128, 2.266], [156, 2.751]];
+        const bezPts = [[16, 1.394], [60, 2.616], [128, 5.009]];
+        const cholPts = [[16, 1.224], [60, 1.700], [128, 2.305]];
 
-        ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.4; ctx.beginPath();
+        ctx.strokeStyle = cPrimary; ctx.lineWidth = 2.0; ctx.beginPath();
         svdPts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(p[0]), yOf(p[1])) : ctx.lineTo(xOf(p[0]), yOf(p[1])));
         ctx.stroke();
         svdPts.forEach(p => {
-          ctx.fillStyle = cPrimary; ctx.beginPath(); ctx.arc(xOf(p[0]), yOf(p[1]), 4.2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = fg; ctx.font = '9px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(p[1].toFixed(2), xOf(p[0]), yOf(p[1]) + 13);
+          ctx.fillStyle = cPrimary; ctx.beginPath(); ctx.arc(xOf(p[0]), yOf(p[1]), 3.5, 0, Math.PI * 2); ctx.fill();
         });
 
         ctx.strokeStyle = cWarn; ctx.lineWidth = 2.0; ctx.setLineDash([5, 3]); ctx.beginPath();
@@ -1411,11 +1410,16 @@
           ctx.fillText(p[1].toFixed(2), xOf(p[0]), yOf(p[1]) - 7);
         });
 
-        // 16-DOF Cholesky star
-        ctx.fillStyle = cSuc;
-        ctx.beginPath(); ctx.arc(xOf(16), yOf(1.237), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = cSuc; ctx.lineWidth = 2.6; ctx.beginPath();
+        cholPts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(p[0]), yOf(p[1])) : ctx.lineTo(xOf(p[0]), yOf(p[1])));
+        ctx.stroke();
+        cholPts.forEach(p => {
+          ctx.fillStyle = cSuc; ctx.beginPath(); ctx.arc(xOf(p[0]), yOf(p[1]), 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = cSuc; ctx.font = '9px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(p[1].toFixed(2), xOf(p[0]), yOf(p[1]) + 14);
+        });
 
-        [1, 2, 4, 6].forEach(yv => {
+        [1, 2, 3, 4, 5].forEach(yv => {
           ctx.fillStyle = muted; ctx.font = '10px monospace'; ctx.textAlign = 'right';
           ctx.fillText(yv.toFixed(0), pad.l - 5, yOf(yv) + 3);
         });
@@ -1424,9 +1428,9 @@
           ctx.fillText(String(dv), xOf(dv), pad.t + ph + 14);
         });
         ctx.fillStyle = fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('حدود VerifiedCAP v11 متعدد المقاييس (16–156 DOF)', w / 2, 16);
+        ctx.fillText('حدود Stage AC KroneckerCholesky (16–156 DOF)', w / 2, 16);
         ctx.fillStyle = muted; ctx.font = '10px sans-serif';
-        ctx.fillText('أخضر: Cholesky 1.237 · كهرماني: Lean Bezout · فجوة 48³: 128.6×', pad.l + pw / 2, h - 6);
+        ctx.fillText('أخضر: Cholesky (1.22 / 1.70 / 2.30) · كهرماني: Schur · فجوات: 69.4× / 134× / 246×', pad.l + pw / 2, h - 6);
       }
     }
 

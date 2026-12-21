@@ -1,0 +1,190 @@
+{
+  "stage": "AC",
+  "version": "v12.1.0",
+  "sha256_certificate": "63c02b5e31a1dc5756ff0cebca4fa440d3465de33507da30f1ddbff7550881ae",
+  "ac1_48_and_64_eval": {
+    "metrics_48": {
+      "S_star": 0.8890440547852675,
+      "lambda_eff": 1.5597445024896874,
+      "rel_PDE_L2": 0.286149196019814,
+      "cos_L2": 0.9635091733639723,
+      "E_leray_W": 0.2860326681999106,
+      "cos_W": 0.9689404369020747,
+      "A0_core_norm": 5.648262749165819,
+      "L2_norm_w0": 2.002933886409705,
+      "norm_ratio_end": 0.9181318654756576,
+      "norm_ratio_Rw": 0.8623593362938562,
+      "norm_ratio_Rw_raw": 0.9181318654756575,
+      "core_loc_frac": 0.4410177493577789,
+      "dyn_asym": 1.654826556598619,
+      "stretch_over_visc": 19.77108103672902,
+      "implied_phys_vort_amp": 1.7649029139498253,
+      "dE_dtau": 0.012350388119222922,
+      "dE_zoom_visc": -1.4433790252370509,
+      "dE_stretch": 1.4557294133562737,
+      "err_radial_core_lt_1p5": 0.23027616699065936,
+      "err_radial_mid_1p5_2p3": 0.13717875033169663,
+      "err_radial_outer_gt_2p3": 0.10018103491335055,
+      "rel_PDE_proj": 0.2777572974490822
+    },
+    "metrics_64_128": {
+      "S_star": 0.8890440547852675,
+      "lambda_eff": 1.5597445024896874,
+      "rel_PDE_L2": 0.35549551434006693,
+      "cos_L2": 0.9387408237401944,
+      "E_leray_W": 0.360661657403771,
+      "cos_W": 0.9417130668903179,
+      "A0_core_norm": 5.643077416061167,
+      "L2_norm_w0": 2.002933886409705,
+      "norm_ratio_end": 0.9092304068855955,
+      "norm_ratio_Rw": 0.851497515272855,
+      "norm_ratio_Rw_raw": 0.9092304068855955,
+      "core_loc_frac": 0.4388472056444692,
+      "dyn_asym": 1.6544983717885775,
+      "stretch_over_visc": 21.060278003255387,
+      "implied_phys_vort_amp": 1.8068955866714054,
+      "dE_dtau": 0.049572975406101186,
+      "dE_zoom_visc": -1.4433790252370504,
+      "dE_stretch": 1.4929520006431516,
+      "err_radial_core_lt_1p5": 0.2917598522617605,
+      "err_radial_mid_1p5_2p3": 0.1714718635311043,
+      "err_radial_outer_gt_2p3": 0.10886068776778339
+    },
+    "six_period_48cubed_cascade": [
+      {
+        "period": 1,
+        "tau": 0.8890440547852675,
+        "spatial_zoom": 1.5597445024896874,
+        "core_norm_ratio": 0.8252036721494775,
+        "orientation_restored_cos_W": 0.9689404369020747,
+        "implied_phys_vort_amp": 1.7649029139498253
+      },
+      {
+        "period": 2,
+        "tau": 1.778088109570535,
+        "spatial_zoom": 2.4328029130468027,
+        "core_norm_ratio": 0.5468788860333272,
+        "orientation_restored_cos_W": 0.6979580437889864,
+        "implied_phys_vort_amp": 2.6904186142615267
+      },
+      {
+        "period": 3,
+        "tau": 2.6671321643558024,
+        "spatial_zoom": 3.7945509692656474,
+        "core_norm_ratio": 0.3030677610740907,
+        "orientation_restored_cos_W": 0.08365799161907757,
+        "implied_phys_vort_amp": 3.5774749649258206
+      },
+      {
+        "period": 4,
+        "tau": 3.55617621914107,
+        "spatial_zoom": 5.918530013729009,
+        "core_norm_ratio": 0.14711114000483758,
+        "orientation_restored_cos_W": 0.05547713463952545,
+        "implied_phys_vort_amp": 3.904366840691068
+      },
+      {
+        "period": 5,
+        "tau": 4.445220273926338,
+        "spatial_zoom": 9.231394651734036,
+        "core_norm_ratio": 0.06478438323582658,
+        "orientation_restored_cos_W": 0.12394629884054004,
+        "implied_phys_vort_amp": 5.3516041698637276
+      },
+      {
+        "period": 6,
+        "tau": 5.334264328711605,
+        "spatial_zoom": 14.398617058354864,
+        "core_norm_ratio": 0.02800832320347531,
+        "orientation_restored_cos_W": 0.06802311126748903,
+        "implied_phys_vort_amp": 8.571304796899506
+      }
+    ],
+    "S48": 0.8890440547852675
+  },
+  "ac2_tail_info": {
+    "rel_PDE_L2_48": 0.286149196019814,
+    "E_leray_W_48": 0.2860326681999106,
+    "S48": 0.8890440547852675,
+    "lam_strain_48": 4.015197738141897,
+    "K_quad_48": 40.502805212100085,
+    "K_cert": 43,
+    "rho_tail_gronwall": 0.03963894576897378,
+    "M_tail_gronwall": 1.0412750450409645,
+    "d12_at_K_cert": 5.038085852024898e-09,
+    "d21_at_K_cert": 0.006303124013619506,
+    "elapsed_s": 89.44034600257874
+  },
+  "ac3_multiscale_svd": [
+    {
+      "tag": "certAC16",
+      "d_gauge": 16,
+      "k_gal": 1.5,
+      "lean_kernel_certified": true,
+      "sigma_min_mp": 0.8190487983118254,
+      "M_fin_svd_mp": 1.2209284746661495
+    },
+    {
+      "tag": "empAC32",
+      "d_gauge": 32,
+      "k_gal": 1.5,
+      "lean_kernel_certified": false,
+      "sigma_min_mp": 0.7135623183620935,
+      "M_fin_svd_mp": 1.4014192934057863
+    },
+    {
+      "tag": "certAC60",
+      "d_gauge": 60,
+      "k_gal": 2.05,
+      "lean_kernel_certified": true,
+      "sigma_min_mp": 0.5926705492344774,
+      "M_fin_svd_mp": 1.6872780354813468
+    },
+    {
+      "tag": "certAC128",
+      "d_gauge": 128,
+      "k_gal": 2.5,
+      "lean_kernel_certified": true,
+      "sigma_min_mp": 0.441241658056871,
+      "M_fin_svd_mp": 2.2663317974186183
+    },
+    {
+      "tag": "empAC156",
+      "d_gauge": 156,
+      "k_gal": 2.5,
+      "lean_kernel_certified": false,
+      "sigma_min_mp": 0.36354064760660576,
+      "M_fin_svd_mp": 2.7507240430569926
+    }
+  ],
+  "ac3_cholesky_vs_schur": {
+    "16": {
+      "M_fin_schur": 1.3938600954242155,
+      "M_fin_chol": 1.2235399785415941,
+      "tightening_M": 1.1392027394851745,
+      "eta_lo_schur": 0.00317668,
+      "eta_lo_chol": 0.0041224,
+      "gap_schur": 90.07806767436884,
+      "gap_chol": 69.4132534494018
+    },
+    "60": {
+      "M_fin_schur": 2.616310655806124,
+      "M_fin_chol": 1.7002939199959788,
+      "tightening_M": 1.5387402289907097,
+      "eta_lo_schur": 0.00090168,
+      "eta_lo_chol": 0.00213489,
+      "gap_schur": 317.3511622968392,
+      "gap_chol": 134.03463223857622
+    },
+    "128": {
+      "M_fin_schur": 5.009392142040306,
+      "M_fin_chol": 2.304757954235958,
+      "tightening_M": 2.1735003160889192,
+      "eta_lo_schur": 0.00024596,
+      "eta_lo_chol": 0.00116193,
+      "gap_schur": 1163.3972841917955,
+      "gap_chol": 246.2705980737342
+    }
+  },
+  "honesty_note": "Track 4 (unforced R^3, f == 0) remains OPEN. KroneckerCholesky tightens pure Lean 4.36.0 certified bounds across 16/60/128 DOFs without closing the full PDE contraction gap."
+}

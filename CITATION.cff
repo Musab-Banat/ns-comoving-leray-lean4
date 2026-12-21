@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this codebase, Lean 4 proofs, or manuscript, please cite it as below."
-title: "Unified 3D Navier-Stokes CAP Suite: Unsteady Time-Periodic Travelling-Wave CAP (Re=9), Full-T^3 Attractor, Unforced R^3 Sobolev-JFNK, OpenAI/Lei-Ren Audit & 94 Lean 4 Theorems"
+title: "Unified 3D Navier-Stokes CAP Suite: Unsteady Time-Periodic Travelling-Wave CAP (Re=9), Full-T^3 Attractor, Unforced R^3 Sobolev-JFNK, KroneckerCholesky & 100 Lean 4 Theorems"
 type: software
-version: "12.0.0"
+version: "12.1.0"
 date-released: "2026-12-21"
 license: MIT
 authors:
@@ -17,6 +17,7 @@ keywords:
   - Travelling wave
   - VerifiedCAP
   - Dyadic Matrix-Bezout
+  - KroneckerCholesky
   - Kronecker packing
   - Lei-Ren anisotropic scaling
   - Interval arithmetic
@@ -27,17 +28,18 @@ keywords:
   - Lean 4 formal verification
 abstract: >-
   Companion computational, interval-arithmetic CAP, and formal-verification
-  repository (94 sorry-free Lean 4 headline theorems: 64 Mathlib4 theorems in
-  ns_lean_proofs/ plus 30 standalone pure Lean 4.36.0 VerifiedCAP theorems in
+  repository (100 sorry-free Lean 4 headline theorems: 64 Mathlib4 theorems in
+  ns_lean_proofs/ plus 36 standalone pure Lean 4.36.0 VerifiedCAP theorems in
   verified_cap_lean/). Combines v11.0.0 Stage AA (zero-gap unsteady 3D
   time-periodic travelling-wave CAP at Re=9 with 2*Y_0*Z_2 <= 0.71728 < 1,
-  T* in [2.083777, 2.086937], c* in [-3.015287, -3.010721]) and Stages U-Y
-  (zero-symmetry-gap full-T^3 orbital attractor) with v12.0.0 Track 4
-  synthesis: Sobolev-preconditioned unforced (f == 0) R^3 Q_bridge90 JFNK
-  (E_Leray(W)=0.1999 at nu=0.004, 0.1924 at nu=0.002; 48^3=0.3319/0.3220;
-  64^3/128^3=0.4057/0.3957), quantitative OpenAI/Lei-Ren anisotropic audit
-  (arXiv:2612.09131v1, beta_z=1/2-3h, 2.39x forced power-injection drop vs
-  0.00x unforced), and kernel-certified 16/60/128-DOF Kronecker Bezout +
-  sharp 16-DOF Cholesky (M_fin=1.2368, narrowing the honest Kantorovich gap
-  from 213.9x to 128.6x). Track 4 (unforced R^3) remains open. Developed by
-  the sole author with documented AI assistance (Google Antigravity).
+  T* in [2.083777, 2.086937], c* in [-3.015287, -3.010721]), Stages U-Y
+  (zero-symmetry-gap full-T^3 orbital attractor), and v12.0.0 Track 4 AA
+  (E_Leray(W)=0.1999/0.1924 at 32^3, OpenAI/Lei-Ren audit arXiv:2612.09131v1)
+  with v12.1.0 Stage AC: deep 48^3/96^3 unforced (f == 0) R^3 Q_bridge90
+  continuation (rel_PDE=0.2861, E_W=0.2860, cos_W=0.9689, dE/dtau=+0.0124;
+  independent 64^3/128^3 rel_PDE=0.3555, E_W=0.3607, cos_W=0.9417,
+  dE/dtau=+0.0496) and pure-kernel KroneckerCholesky scaling sharp L^2
+  spectral bounds to d=16, 60, and 128 DOFs (M_fin=1.2235, 1.7003, 2.3048;
+  honest Kantorovich gaps 69.4x, 134.0x, 246.3x). Track 4 (unforced R^3)
+  remains open. Developed by the sole author with documented AI assistance
+  (Google Antigravity).

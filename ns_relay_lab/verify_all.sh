@@ -28,7 +28,7 @@ for path in paths:
 print(f"PASS: Zero sorry/admit/axiom across {len(paths)} uncommented Lean 4 files (both Mathlib4 & VerifiedCAP).")
 PY
 
-echo "=== [2/5] Live build & kernel axiom audit of VerifiedCAP (Pure Lean 4.36.0 — 30 Headline Theorems) ==="
+echo "=== [2/5] Live build & kernel axiom audit of VerifiedCAP (Pure Lean 4.36.0 — 36 Headline Theorems) ==="
 (
   cd "$VERIFIED_CAP_DIR"
   lake build
@@ -39,7 +39,7 @@ echo "=== [2/5] Live build & kernel axiom audit of VerifiedCAP (Pure Lean 4.36.0
     exit 1
   fi
   VCAP_COUNT="$(echo "$VCAP_AXIOMS" | grep -c "depends on axioms")"
-  test "$VCAP_COUNT" -eq 30
+  test "$VCAP_COUNT" -eq 36
   echo "PASS: All $VCAP_COUNT VerifiedCAP pure Lean 4.36.0 headline theorems verified (standard axioms only)."
   lake exe verifiedcap
 )
@@ -226,7 +226,22 @@ aa_cert = json.load(open(os.path.join(out, "stage_aa_bezout_certificate.json")))
 sha_stored = aa_cert.pop("sha256_fingerprint")
 sha_calc = hashlib.sha256(json.dumps(aa_cert, sort_keys=True).encode()).hexdigest()
 assert sha_stored == sha_calc, f"SHA-256 mismatch: {sha_stored} != {sha_calc}"
-print(f"PASS: Stages A-Z + v11.0.0 TW-CAP (Re=9) + v12.0.0 Track 4 AA (SHA-256 {sha_stored[:12]}...) invariants verified.")
+
+# Track 4 Stage AC (v12.1.0 — Deep 48^3 continuation & KroneckerCholesky 16/60/128):
+ac_rep = json.load(open(os.path.join(out, "stage_ac_report.json")))
+assert ac_rep["stage"] == "AC" and ac_rep["version"] == "v12.1.0"
+assert ac_rep["ac1_48_and_64_eval"]["metrics_48"]["rel_PDE_L2"] < 0.29
+assert ac_rep["ac1_48_and_64_eval"]["metrics_48"]["E_leray_W"] < 0.29
+assert ac_rep["ac1_48_and_64_eval"]["metrics_64_128"]["rel_PDE_L2"] < 0.36
+assert ac_rep["ac3_cholesky_vs_schur"]["16"]["gap_chol"] < 72.0
+assert ac_rep["ac3_cholesky_vs_schur"]["60"]["gap_chol"] < 140.0
+assert ac_rep["ac3_cholesky_vs_schur"]["128"]["gap_chol"] < 260.0
+
+ac_cert = json.load(open(os.path.join(out, "stage_ac_bezout_certificate.json")))
+ac_sha_stored = ac_cert.pop("sha256_fingerprint")
+ac_sha_calc = hashlib.sha256(json.dumps(ac_cert, sort_keys=True).encode()).hexdigest()
+assert ac_sha_stored == ac_sha_calc, f"Stage AC SHA-256 mismatch: {ac_sha_stored} != {ac_sha_calc}"
+print(f"PASS: Stages A-Z + v11.0.0 TW-CAP (Re=9) + v12.0.0 AA ({sha_stored[:12]}...) + v12.1.0 AC ({ac_sha_stored[:12]}...) invariants verified.")
 PY
 
 echo "=== [4/5] Compiling C/OpenMP & IEEE-754 interval helpers with -Wall -Wextra -Werror ==="
@@ -243,14 +258,17 @@ for f in \
   "$OUT_DIR/Z_comoving_r3_jfnk_and_barrier.png" \
   "$OUT_DIR/AA_spacetime_hopf_orbit_cap.png" \
   "$OUT_DIR/AA_openai_anisotropic_jfnk_and_cap.png" \
+  "$OUT_DIR/AC_deep48_cholesky_cap.png" \
   "$REPO_DIR/vortex_relay_simulator.html" \
   "$SCRIPT_DIR/paper/navier_stokes_orthogonal_relay_preprint.pdf" \
   "$SCRIPT_DIR/paper/arxiv_source_v11.tar.gz" \
   "$REPO_DIR/CITATION.cff" \
   "$VERIFIED_CAP_DIR/VerifiedCAP/OpenAIAnisotropicEnergy.lean" \
-  "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageAACertificates.lean"; do
+  "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageAACertificates.lean" \
+  "$VERIFIED_CAP_DIR/VerifiedCAP/KroneckerCholesky.lean" \
+  "$VERIFIED_CAP_DIR/VerifiedCAP/NSStageACCertificates.lean"; do
   test -s "$f"
   echo "  OK: $f"
 done
 
-echo "=== ALL VERIFICATIONS PASSED (v12.0.0 — 94 Lean 4 Headline Theorems: 64 Mathlib4 + 30 VerifiedCAP) ==="
+echo "=== ALL VERIFICATIONS PASSED (v12.1.0 — 100 Lean 4 Headline Theorems: 64 Mathlib4 + 36 VerifiedCAP) ==="

@@ -1,9 +1,9 @@
 /-
   VerifiedCAP.lean
   ================
-  Root module for the Pure Lean 4.36.0 Co-Moving Navier–Stokes Dyadic Matrix-Bezout
-  & OpenAI/Lei–Ren Anisotropic Energy Audit Computer-Assisted Proof Suite
-  (30 headline theorems, zero Mathlib4 dependencies, zero custom axioms, zero sorry).
+  Root module for the Pure Lean 4.36.0 Co-Moving Navier–Stokes Dyadic Matrix-Bezout,
+  KroneckerCholesky & OpenAI/Lei–Ren Anisotropic Energy Audit Computer-Assisted Proof Suite
+  (36 headline theorems, zero Mathlib4 dependencies, zero custom axioms, zero sorry).
 -/
 
 import VerifiedCAP.DyadicMatrixBezout
@@ -11,6 +11,8 @@ import VerifiedCAP.SchurNeumannBridge
 import VerifiedCAP.NSStageUCertificates
 import VerifiedCAP.OpenAIAnisotropicEnergy
 import VerifiedCAP.NSStageAACertificates
+import VerifiedCAP.KroneckerCholesky
+import VerifiedCAP.NSStageACCertificates
 
 -- Axiom Audit: Theorems 1-8 (DyadicMatrixBezout)
 #print axioms VerifiedCAP.matVec_assoc
@@ -45,9 +47,17 @@ import VerifiedCAP.NSStageAACertificates
 #print axioms VerifiedCAP.discrete_pressure_flux_factor_bound
 #print axioms VerifiedCAP.forced_residual_power_injection_cauchy_schwarz
 
--- Axiom Audit: Theorems 26-30 (NSStageAACertificates — Stage AA v11.0.0 champion)
+-- Axiom Audit: Theorems 26-30 (NSStageAACertificates — Stage AA v12.0.0 Track 4 baseline)
 #print axioms VerifiedCAP.certAA16_kronecker_bezout_certified
 #print axioms VerifiedCAP.certAA16_cholesky_sharp_l2_certified
 #print axioms VerifiedCAP.certAA60_kronecker_bezout_certified
 #print axioms VerifiedCAP.certAA128_kronecker_bezout_certified
 #print axioms VerifiedCAP.stage_aa_multiscale_schur_and_honest_gap_master
+
+-- Axiom Audit: Theorems 31-36 (NSStageACCertificates — Stage AC v12.1.0 KroneckerCholesky at 16/60/128 DOFs)
+#print axioms VerifiedCAP.certAC16_kronecker_bezout_certified
+#print axioms VerifiedCAP.certAC16_kronecker_cholesky_sharp_certified
+#print axioms VerifiedCAP.certAC60_kronecker_bezout_certified
+#print axioms VerifiedCAP.certAC60_kronecker_cholesky_sharp_certified
+#print axioms VerifiedCAP.certAC128_kronecker_cholesky_sharp_certified
+#print axioms VerifiedCAP.stage_ac_multiscale_cholesky_gap_master
