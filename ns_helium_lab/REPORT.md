@@ -127,13 +127,66 @@
 
 ---
 
-## 6. Unified Evaluation Card (`R1 -> R2`)
+## 7. Stage AB Travelling-Wave Attractor, Orbital Basin & Ruelle–Takens Inertia CAP (`ns_helium_lab/tw_attractor_cap/`)
 
-| Criterion | R1 (Base: `5b942df`, uncompiled Lean files) | R2 (This batch: `helium/stage-ab-verify`) |
+> **بوابة الصدق (Honesty Gate):** **لم أثبت المسألة.** جميع شهادات `AB1`/`AB2`/`AB3` ومحاكاة `24^3` أدناه محصورة على **Forced $\mathbb{T}^3$ ($\nu=1$)** بقوة ثابتة `f = (4 Re sin(2z), -4 Re sin(2z), 0)`، وهي لا تثبت الانتظام العام للبيانات الملساء الكبيرة على $\mathbb{T}^3$ ولا تحل مسألة الألفية لكلاي على الفضاء الحر $\mathbb{R}^3$ ($f \equiv 0$).
+
+- **Kernel:** `tw_attractor_cap/stage_ab_d4_lyap_iv.c` (Zero-BLAS C/OpenMP, `-O3 -march=native -ffp-contract=off -Wall -Wextra -Werror`, Higham Thm 3.1 Frobenius bounds + Higham Thm 10.3 Cholesky; NO `.so` or `*.npz` intermediates committed).
+- **Dashboard:** `tw_attractor_cap/out/AB_full_t3_tw_attractor_and_ruelle_takens_cap.png`
+
+![Stage AB Travelling-Wave Attractor & Ruelle–Takens Inertia Crossing](tw_attractor_cap/out/AB_full_t3_tw_attractor_and_ruelle_takens_cap.png)
+
+### 7a. `AB1` — Infinite-Dimensional 3D Travelling-Wave Kantorovich CAPs (`Re = 9, 12, 14`)
+
+| Witness File | $\mathrm{Re}$ | $K_{\mathrm{cut}}$ | $N_{\mathrm{aug}}$ | Collar $N_r$ | $2 Y_0 Z_2$ | Margin | $r^*_{\mathrm{ub}}$ | $y_{1,\mathrm{ub}}$ | SHA-256 (prefix) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `stage_ab_tw_cap_Re9_K14p5.json` | 9 | 14.5 | 3,220 | 21,783 | 0.06448 | 15.51× | `1.666592e-04` | `5.312861e-05` | `3b194bac1a388199` |
+| `stage_ab_tw_cap_Re9_K15p5.json` | 9 | 15.5 | 3,892 | 26,339 | 0.02068 | 48.35× | `5.647298e-05` | `1.608170e-05` | `31f36d900e5ac5b5` |
+| `stage_ab_tw_cap_Re12_K14p5.json` | 12 | 14.5 | 3,220 | 21,783 | 0.43929 | 2.28× | `4.193202e-03` | `1.580560e-03` | `c2288e2aef73b1e8` |
+| `stage_ab_tw_cap_Re12_K15p5.json` | 12 | 15.5 | 3,892 | 26,339 | 0.11338 | 8.82× | `1.261964e-03` | `4.469905e-04` | `3edd13bf72a8627e` |
+| `stage_ab_tw_cap_Re14_K15p5.json` | 14 | 15.5 | 3,892 | 26,339 | 0.54789 | 1.83× | `5.756950e-03` | `1.964722e-03` | `63776dee30d4440c` |
+| `stage_ab_tw_cap_Re14_K17p5.json` | 14 | 17.5 | 5,637 | 38,579 | 0.08166 | 12.25× | `8.100041e-04` | `3.280809e-04` | `b887aa8ba7d1c56d` |
+
+### 7b. `AB2` — Zero-Symmetry-Gap Full-$\dot{H}^1_\sigma(\mathbb{T}^3)/\mathbb{T}^2$ Nonlinear Orbital Attractor (`Re = 9, K = 15.5`)
+
+- **Certificate:** `tw_attractor_cap/out/stage_ab2_full_t3_orbital_attractor_Re9_K15p5.json` (`sha256`: `1f56b3196241338cd39e2e5195e91e8ece2ea40e6ad9dea94ef94260f76f3e49`)
+- **Completeness:** `7,388 / 7,388` real DOFs across all 5 orthogonal $D_4$ sectors (`L0(+,+): 926`, `L0(-,+): 938`, `L0(+,-): 926`, `L0(-,-): 938`, `L1(Q=+1): 3,660`) + tail $|k|^2 \geq 91$ (`K_stab = 9.5`, `c_tail = 0.40`, `beta2 = 0.10`, zero-leakage Goldstone slice `l_j = g_bar_{j,1}/||g_bar_{j,1}||_{H^1}`).
+- **Certified global bounds:** `mu_lin_glob_lb = 6.489960e-04`, `mu_nl_glob_lb = 4.612509e-04`, `rho_max_H1_lb = 6.314925e-06`, `rho_init_H1_lb = 2.038131e-07`, `P in [0.098322, 94.389441]`.
+
+### 7c. `AB3` — Infinite-Dimensional Lyapunov–Ostrowski–Chetaev Inertia Crossing on Goldstone-Free $\Lambda_0^{(+,-)}$ (`Re ∈ [12, 14]`)
+
+- **Combined Certificate:** `tw_attractor_cap/out/stage_ab3_ruelle_takens_inertia_Re12_Re14.json` (`sha256`: `ad4da66968abb202c42617350305388dd197da6e6b22d4cb8dcb1825ce86fe71`)
+- **`Re = 12`** (`stage_ab3_inertia_Re12.json`, `sha256`: `1bd053b911fba9528d043c5ff1c5fac00406d1ae0a669a1bf9eab78d92a36910`): `Ks = 12.5`, `df = 2,038`, `dc = 20,967`, `chol_ok = True`, `tail_margin = +0.01652`, Higham Cholesky $P_s \geq 0.0919 I > 0$ ⇒ **`n_neg = 0`** (zero eigenvalues in $\{\operatorname{Re} \geq 0\}$ on all of $\Lambda_0^{(+,-)}$).
+- **`Re = 14`** (`stage_ab3_inertia_Re14.json`, `sha256`: `999257decad5ed23d377c7483a6cc07603decd9d37a5e592cf8632c54fb3fead`): using `Re14_K17p5` (`r* <= 8.100041e-04`, `eps_r = 4.0783e-03`), `Ks = 12.5`, `beta2 = 0.05`, `c_tail = 0.10`, `gs = 0.50`, `df = 2,038`, `dc = 26,176`, Matrix-Young margin `1.528×`, `chol_ok = True`, `tail_margin = +0.00544`, Weyl bound `5.884e-12` (`neg_eigs_ub = -15.4747`, `pos_eigs_lb = +0.05118`) ⇒ **`n_neg = 2`** (exact count in $\{\operatorname{Re} > 0\}$).
+- **Real-axis exclusion at `Re = 14`:** `H^1 -> H^{-1}` scaled `D^{-1}(L_* - s I)` Schur–Neumann interval cover (`stage_ab3_real_axis_excl.py`, `Ks = 10.5`, `df = 1,238`, `dc = 21,767`, `S_sym_ub = 45.4297`, `s_max = 47.0`, exact block-weighted `M_shift = ||A(s)^{-1} D^{-1}||_2`, Higham/Frobenius certified norms) covers `[0, 62.52] ⊇ [0, 47.0]` in **12 balls** (`max_kappa_ub = 0.720`, `max_contraction_ub = 0.980 < 1`, `Z1 <= 2.7e-10`), with `s >= 47.0` excluded by energy coercivity ⇒ the 2 unstable eigenvalues form a **strictly non-real complex conjugate pair**.
+
+### 7d. `AB-DNS` — Independent $24^3$ Dealiased IF-RK4 Cross-Validation
+
+- **Certificate:** `tw_attractor_cap/out/stage_ab_dns_24cubed.json` (`report_sha256`: `f67e779752535a91a4b238f343c08322c711dc9d7356d8bb776468edb736d350`)
+- **`Re = 9` full-$\mathbb{T}^3$ noise decay:** non-FCC $\dot{H}^1$ norm decays `1.053e-03 → 5.512e-12` (empirical rate **`0.3145`**).
+- **`Re = 14` modulated travelling wave (3D 2-torus $\mathbb{T}^2$, late-window `dt_samp = 0.012`, `1,000` pts):** `H1_late_span = 0.0479`, `f_mod_H1 = 18.8496`, `f_carrier_u101 = 4.1888`, `non_fcc_final = 4.283e-14`.
+
+### 7e. Dead Ends & Recycled Building Blocks (Multi-Path Search Audit)
+
+| Abandoned Path | Why Stopped | What Was Recycled |
+|---|---|---|
+| `AB3` Kantorovich eigenpair CAP (`Re=12, Ke=9.5`) | `kappa = 4.18` due to $Z_2$ / tail coupling | Exact FCC `eps_r = 2 Kq_FCC r*`, `L11/L12/L21` D4 basis builders |
+| `AB3` 32-pt Riesz contour integral | `phi` amplification (`M_tot = 1,145`) | `S_H1_tot_ub` and `certify_h1_tail_strain` box-grid bounds |
+| `AB3` `D^{-1/2}…D^{-1/2}` real-axis scaling | `M_tail = 4.175` (`kap = 1.255`) from `S_H1_tot = 119.39` | Switched to `H^1 → H^{-1}` `D^{-1}(L_bar - s I)` (`M_tail = 1.90` at `Ks=10.5`) + exact block-weighted `M_shift` (15× speedup, 12 balls!) |
+
+---
+
+## 8. Unified Evaluation Card (`R1 -> R2`)
+
+| Criterion | R1 (Base: `5b942df`, uncompiled Lean files) | R2 (This branch: `helium/stage-ab-verify`) |
 |---|---|---|
 | Lean 4 compilation | Uncompiled (missing compiler in prior VM) | **3/3 files compiled (`EXIT_CODE=0`), `v4.37.0-rc1`, 9/9 theorems verified** |
 | Axiom & keyword hygiene | Unaudited | **0 forbidden keywords; axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$ (2 theorems axiom-free)** |
 | Automated CI | None | **`.github/workflows/ns-stage-ab-ci.yml` added (pure Lean 4, no Mathlib download)** |
-| Rigorous constants ($\mathbb{T}^3$) | Symbolic $K, C_1$ only | **50-dps (~166-bit) `mpmath.iv`: $S_4(\mathbb{Z}^3)\le 16.5467$, $C_{\mathrm{Agm}}\le 4.0678$, $C_1\le 6.8018$, $C_4\le 2.0169$; linked to `K_lean(dx)<=0.1174` & `K_lean(dmu)<=7224.03` (`Nat` witness `(11, 7225, 1, 30)`)** |
-| Forced $\mathbb{T}^3$ DNS ($N\ge 64$) | Not yet run on Stage AB | **$N=64, 48$ ($k_{\max}=21, 15$), $\Delta t=0.01, 0.005$: Poincaré/palinstrophy/trapping verified, $\tau_{\mathrm{end}}=1.1055\pm 0.2348$ ($\Delta_{\mathrm{spatial}}=6.62\times 10^{-4}$, $\Delta_{\mathrm{temporal}}=2.28\times 10^{-4}$), dashboard PNG rendered** |
+| Rigorous constants ($\mathbb{T}^3$) | Symbolic $K, C_1$ only | **50-dps (~166-bit) `mpmath.iv`: $S_4(\mathbb{Z}^3)\le 16.5467$, $C_{\mathrm{Agm}}\le 4.0678$, $C_1\le 6.8018$, $C_4\le 2.0169$; `K_lean(dx)<=0.1174` & `K_lean(dmu)<=7224.03` (`Nat` witness `(11, 7225, 1, 30)`)** |
+| Forced $\mathbb{T}^3$ DNS ($N\ge 64$) | Not yet run on Stage AB | **$N=64, 48$ ($k_{\max}=21, 15$), $\Delta t=0.01, 0.005$: Poincaré/palinstrophy/trapping verified, $\tau_{\mathrm{end}}=1.1055\pm 0.2348$, dashboard PNG rendered** |
+| `AB1` TW Kantorovich CAPs | Prior `Stage AA` only | **6 certified CAPs at `Re=9` (`48.35×`), `Re=12` (`8.82×`), `Re=14` (`12.25×` at `K=17.5`, `r*<=8.100e-04`)** |
+| `AB2` Full-$\dot{H}^1_\sigma(\mathbb{T}^3)/\mathbb{T}^2$ Attractor | Not certified | **Zero-symmetry-gap `7,388/7,388` DOFs + tail $|k|^2 \geq 91$ certified at `Re=9`: `mu_lin>=6.49e-4`, `mu_nl>=4.61e-4`, `rho_init>=2.04e-7`** |
+| `AB3` Ruelle–Takens Inertia Crossing | Not certified | **Lyapunov–Ostrowski–Chetaev certified: `Re=12` (`n_neg=0`) → `Re=14` (`n_neg=2`, Weyl `5.88e-12`, real `[0,47]` excluded in 12 balls)** |
+| `AB-DNS` $24^3$ Cross-Validation | Not run | **`Re=9` non-FCC decay `0.3145`; `Re=14` $\mathbb{T}^2$ span `0.0479`, `f_mod=18.85`, `f_car=4.19`, smooth 6-panel PNG** |
 | Domain & Honesty Gate | Forced $\mathbb{T}^3$ | **Forced $\mathbb{T}^3$ strictly preserved — لم أثبت المسألة; does NOT solve Clay free $\mathbb{R}^3$ ($f\equiv 0$)** |

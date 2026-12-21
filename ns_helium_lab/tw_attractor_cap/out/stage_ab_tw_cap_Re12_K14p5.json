@@ -1,0 +1,87 @@
+{
+  "Re_exact": "12",
+  "K_cut": 14.5,
+  "dim_finite_nh": 3229,
+  "dim_finite_Nr": 3219,
+  "dim_augmented_N": 3220,
+  "dim_collar_nh": 21793,
+  "dim_collar_Nr": 21783,
+  "K_tail_sq": 212,
+  "epstein_fcc": {
+    "S4_FCC_ub": 6.3376248764577285,
+    "Kq_ub": 2.5174639771916754,
+    "L_lip_ub": 5.226269041506517
+  },
+  "residuals": {
+    "g1_ub": 2.3102548831009952e-11,
+    "g2_collar_ub": 0.0014795983169283184,
+    "Rg1_ub": 1.368302918607513e-10
+  },
+  "finite_inv": {
+    "M_R_ub": 5.9344550703688554,
+    "Z1_ub": 4.529528559592441e-07
+  },
+  "tail_coercivity": {
+    "S_inf_ub": 66.6573972918185,
+    "K_tail_sq": 212,
+    "M_tail_ub": 1.4586225652340432
+  },
+  "collar_grams": {
+    "d21_ub": 0.498907530979548,
+    "dA12_ub": 0.5038083484290647,
+    "eta12_ub": 0.47774450556937126
+  },
+  "kantorovich_cap": {
+    "certified": true,
+    "kappa_ub": 0.34766362521996114,
+    "phi_ub": 1.532951462866362,
+    "M_tot_ub": 11.462441552474647,
+    "y1_ub": 0.001580559754620579,
+    "y2_ub": 0.003308376932535388,
+    "Y0_ub": 0.0036665415674254297,
+    "Z2_ub": 59.90580342577615,
+    "kantorovich_2Y0Z2_ub": 0.43929423678124996,
+    "r_star_ub": 0.0041932016411756045,
+    "contraction_Z2_rstar_ub": 0.2511971132409077,
+    "margin_factor": 2.28
+  },
+  "qualitative_proofs": {
+    "c_interval": [
+      -3.9734109259417867,
+      -3.9650245226594345
+    ],
+    "c_strictly_negative": true,
+    "T_minimal_interval": [
+      1.581307703705559,
+      1.5846523196192763
+    ],
+    "spatiotemporal_half_period_sym": "u(x, t + T*/2) = T_{0,0,pi} u(x, t) = T_{pi,pi,0} u(x, t)",
+    "U_H1_interval": [
+      17.58500061553061,
+      17.593387018813033
+    ],
+    "S_inf_ub": 66.6573972918185,
+    "odd_kz_H1_lb": 7.142217428468173,
+    "m_nonzero_H1_lb": 7.703899424650409,
+    "uz_H1_lb": 8.249440992782455,
+    "dx_U_L2_lb": 6.69338848911831,
+    "dy_U_L2_lb": 6.69338848911831,
+    "dz_U_L2_lb": 14.816891041059863,
+    "du_dt_L2_lb": 19.046205452070495,
+    "vortex_stretching_L2_lb": 16.01812936103912,
+    "vortex_stretching_witness_k": [
+      1,
+      0,
+      1
+    ],
+    "vortex_stretching_bar_mode_lb": 16.165657016741367,
+    "vortex_stretching_pert_ub": 0.14752765570224521,
+    "strictly_unsteady_isolated_from_all_steady_states": true,
+    "counter_propagating_twin": "P_inv u_TW has speed -c* in [+3.96502452, +3.97341093] > 0",
+    "continuous_orbit_family": "1D SO(2)_diag periodic orbit + T^2 spatial-translation torus of smooth unsteady 3D NS solutions in H^1_sigma(T^3)",
+    "smoothness": "C^infty(T^3 x R) via standard 3D elliptic bootstrap (H^1 -> W^{2,3/2} -> H^2 -> H^s for all s)"
+  },
+  "elapsed_collar_sec": 281.4,
+  "honesty_note": "\u0644\u0645 \u0623\u062b\u0628\u062a \u0627\u0644\u0645\u0633\u0623\u0644\u0629 \u2014 Forced T^3 periodic travelling-wave CAP only; does NOT solve Clay free R^3 (f == 0).",
+  "certificate_sha256": "c2288e2aef73b1e83f6da9cd4d708395aee9d9bf67c571f382b4bbda7b6b39f1"
+}
