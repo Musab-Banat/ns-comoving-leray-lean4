@@ -107,7 +107,7 @@ theorem coupled_global_envelope_invariance
   have hg1 : K_gev_incomp * (3 * Y n) ≤ K_gev_incomp * (3 * Y_bar) :=
     Nat.mul_le_mul_left K_gev_incomp (Nat.mul_le_mul_left 3 hYn)
   have hg2 : K_gev_incomp * (3 * Y_bar) = 3 * K_gev_incomp * Y_bar := by
-    simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    simp only [Nat.mul_comm, Nat.mul_left_comm]
   rw [hg2] at hg1
   have hg3 : 3 * K_gev_incomp * Y_bar ≤ K_gev_naive * Y_bar :=
     Nat.mul_le_mul_right Y_bar h_gev_3
