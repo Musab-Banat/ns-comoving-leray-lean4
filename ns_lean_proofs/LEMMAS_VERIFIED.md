@@ -4,9 +4,9 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.37.0-rc1` (pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **13 files** | **63 public theorems** (`59` direct `#print axioms` checks + `4` transitively verified public helpers)
+- **Totals:** **14 files** | **69 public theorems** (`65` direct `#print axioms` checks + `4` transitively verified public helpers)
 
-## 1. Verified Reusable Lemmas (`StageAB1–StageAB13`)
+## 1. Verified Reusable Lemmas (`StageAB1–StageAB14`)
 
 | # | Theorem (Namespace.Name) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
@@ -73,6 +73,12 @@
 | 61 | `NSForcedT3.StageAB13.three_level_amplitude_absorption` | `nu_1+nu_2+nu_3 ≤ nu → nu*(S_floor+S_mid+S_core) ≤ Omega1^2*Y + nu^2*P` | `StageAB13_ForcedT3_WeightedCollarCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
 | 62 | `NSForcedT3.StageAB13.two_level_growth_rate_reduction` | `2*Omega1 ≤ Omega0 → 4*Omega1^2 ≤ Omega0^2` (4× linear growth cut) | `StageAB13_ForcedT3_WeightedCollarCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
 | 63 | `NSForcedT3.StageAB13.weighted_collar_witness_certified` | Certified witness (`f_dir=5/9`, `Ω₁=4≤5<Ω₀=8`, `ν=2+2+2=6`) | `StageAB13_ForcedT3_WeightedCollarCoherence.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
+| 64 | `NSForcedT3.StageAB14.direct_idir_viscous_absorption` | `q*S ≤ c_dir*I_dir + q*S_rem ∧ I_dir ≤ P → q*S ≤ c_dir*P + q*S_rem` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
+| 65 | `NSForcedT3.StageAB14.subcritical_idir_ratio_threshold` | `0 < q ∧ q*I_dir ≤ p*P ∧ c_dir*p ≤ nu_dir*q → c_dir*I_dir ≤ nu_dir*P` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 66 | `NSForcedT3.StageAB14.sub_unity_rsd_monotone_decay` | `S_tot + F_eff ≤ nu*P ∧ step → Y_next ≤ Y` (`R_SD ≤ 1` decay) | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 67 | `NSForcedT3.StageAB14.super_unity_rsd_excess_gronwall` | `S_tot ≤ nu*P + G_ex*Y ∧ step → Y_next ≤ (1 + dt*G_ex)*Y` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 68 | `NSForcedT3.StageAB14.super_unity_rsd_global_bound` | `(∀ n, Y(n+1) ≤ (1+dt*G_ex)*Y n) → ∀ n, Y n ≤ (1+dt*G_ex)^n * Y 0` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 69 | `NSForcedT3.StageAB14.idir_direct_witness_certified` | Empirical witness (`f_dir ≤ 53/100`, `R_SD = 206/100`, decay check) | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
 
 ## 2. Rejected Obstacles & Analytical/Numerical Dead Ends (Do Not Repeat)
 
@@ -88,3 +94,5 @@
 - **[DEAD-END-J] Scale-Balancing $\delta_* \sim (Y/P)^{1/4}$ Without Uniform $L_\xi$ Remains Superlinear ($P^{3/4}Y^{1/4}$):** Replacing the oscillatory Biot–Savart kernel on $|y| > \delta$ by the pointwise ceiling $C_{\text{far}}/\delta^3$ and optimizing $\delta$ against $(Y, P)$ gives $\delta_* \sim (Y/P)^{1/4}$ and a still-superlinear $P^{3/4}Y^{1/4}$ stretching bound. Moreover, $N=64$ DNS on Regime A confirms unweighted $|\nabla\xi|$ is `3.6×` rougher in RMS (`4.45` vs `1.22`) and `8.6×` higher in peak (`42.04` vs `4.91`) inside the $\delta$-collar than in the active core, requiring vorticity-weighted coherence $I_{\text{dir}}$ or a two-level threshold collar ($\Omega_1 \le |\omega| < \Omega_0$).
 - **[DEAD-END-K] Singular Floor-Sending Trade-off ($\Omega_1 \to 0$) on Unweighted $|\nabla\xi|$ Ceiling:** Driving $\Omega_1 \to 0$ sends the weak-floor linear Grönwall coefficient $\Omega_1^2/\nu \to 0$, but dividing `StageAB13.two_level_collar_grad_xi_bound` by $\Omega_1^2$ inflates the unweighted $|\nabla\xi|^2$ ceiling like $I_{\text{dir}}/\Omega_1^2 \to \infty$, re-exposing the collar to near-null vorticity points (`DEAD-END-J`). Keep a fixed ratio $\Omega_1 = c\,\Omega_0$ ($c \in (0,1)$) or absorb Biot–Savart directly against $I_{\text{dir}} \le P$.
 - **[DEAD-END-L] Purely Pointwise Sub-Unity Cap on Directional Bending Fraction ($f_{\text{dir}} = I_{\text{dir}}/P < 1$):** The exact Lagrange decomposition `StageAB13.vorticity_grad_orthog_decomp` is sharp at $f_{\text{dir}} = 1$ whenever $\omega \perp \partial_i\omega$ pointwise (constant-magnitude rotation, $P_{\text{mag}} = 0$). Any strict bound $f_{\text{dir}} \le p/q < 1$ requires PDE/nonlocal magnitude-gradient lower bounds on $\mathbb{T}^3$ (`(q-p)P ≤ q P_mag`).
+- **[DEAD-END-M] Uniform `R_SD ≤ 1` Assumption at Low Viscosity Is Empirically Falsified:** Assuming $R_{SD} = S_{\text{tot}}/(\nu P) \le 1$ uniformly at low viscosity fails on Forced $\mathbb{T}^3$ (Regime A, $t=3.0, N=64$): $R_{SD}$ grows as a clean power law $\sim \nu^{-0.65}$ (`1.300` at $\nu=0.02$ → `2.058` at $\nu=0.01$ → `3.235` at $\nu=0.005$, $\gamma_{12}=0.663, \gamma_{23}=0.653$). Any valid low-viscosity closure must allow transient $R_{SD} > 1$ phases (e.g., `StageAB14.super_unity_rsd_excess_gronwall`).
+- **[DEAD-END-N] Monotonic Drop in $f_{\text{dir}}$ Alone Does Not Cap $R_{SD}$ Without Controlling Residual Stretching $S_{\text{rem}}$:** Even though $f_{\text{dir}} = I_{\text{dir}}/P$ drops monotonically across $\nu \in \{0.02, 0.01, 0.005\}$ (`55.28% → 52.20% → 48.84%`), $R_{SD}$ still climbs `2.49×` (`1.300 → 3.235`) because $D_{\text{visc}} = \nu P$ bends down `-15.2%` at $\nu=0.005$ while `MidCollar` stretching share grows to `37.02%`. Bounding $R_{SD}$ requires controlling $S_{\text{rem}}$ or the excess growth rate $G_{\text{ex}}$ directly.
