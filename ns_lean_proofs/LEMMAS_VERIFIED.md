@@ -4,9 +4,9 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.37.0-rc1` (pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **14 files** | **69 public theorems** (`65` direct `#print axioms` checks + `4` transitively verified public helpers)
+- **Totals:** **15 files** | **75 public theorems** (`71` direct `#print axioms` checks + `4` transitively verified public helpers)
 
-## 1. Verified Reusable Lemmas (`StageAB1–StageAB14`)
+## 1. Verified Reusable Lemmas (`StageAB1–StageAB15`)
 
 | # | Theorem (Namespace.Name) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
@@ -79,6 +79,12 @@
 | 67 | `NSForcedT3.StageAB14.super_unity_rsd_excess_gronwall` | `S_tot ≤ nu*P + G_ex*Y ∧ step → Y_next ≤ (1 + dt*G_ex)*Y` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
 | 68 | `NSForcedT3.StageAB14.super_unity_rsd_global_bound` | `(∀ n, Y(n+1) ≤ (1+dt*G_ex)*Y n) → ∀ n, Y n ≤ (1+dt*G_ex)^n * Y 0` | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
 | 69 | `NSForcedT3.StageAB14.idir_direct_witness_certified` | Empirical witness (`f_dir ≤ 53/100`, `R_SD = 206/100`, decay check) | `StageAB14_ForcedT3_DirectIDirAbsorption.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
+| 70 | `NSForcedT3.StageAB15.transient_window_peak_ceiling` | `1 ≤ M ∧ (∀ k < N_peak, Y(k+1) ≤ M*Y k) → ∀ n ≤ N_peak, Y n ≤ M^n*Y 0 ≤ M^N_peak*Y 0` | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 71 | `NSForcedT3.StageAB15.post_peak_monotone_trapping` | `(∀ k ≥ N_peak, Y(k+1) ≤ Y k) → ∀ m, Y(N_peak+m) ≤ Y N_peak` | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 72 | `NSForcedT3.StageAB15.two_phase_global_enstrophy_cap` | Transient window + post-peak monotone decay → `∀ n, Y n ≤ M^N_peak * Y 0` | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #70, #71 `[propext, Classical.choice, Quot.sound]` |
+| 73 | `NSForcedT3.StageAB15.forced_attractor_ball_invariance` | `0 < q ∧ r ≤ q ∧ Y N_peak ≤ B ∧ Y_eq ≤ B ∧ contractive → ∀ m, Y(N_peak+m) ≤ B` | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[propext]` |
+| 74 | `NSForcedT3.StageAB15.two_phase_forced_global_cap` | Transient window + forced-attractor ball invariance → `∀ n, Y n ≤ B` | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | #70, #73 `[propext, Classical.choice, Quot.sound]` |
+| 75 | `NSForcedT3.StageAB15.peak_turnaround_witness_certified` | Concrete witness (`Y 0=10 → peak 80 at k=3 → attractor 20`, `< 2^10*10`) | `StageAB15_ForcedT3_PeakTurnaroundAttractor.lean` | Live `Lean v4.37.0-rc1` PASS (pending CI list) | Lean Core `[]` |
 
 ## 2. Rejected Obstacles & Analytical/Numerical Dead Ends (Do Not Repeat)
 
@@ -96,3 +102,5 @@
 - **[DEAD-END-L] Purely Pointwise Sub-Unity Cap on Directional Bending Fraction ($f_{\text{dir}} = I_{\text{dir}}/P < 1$):** The exact Lagrange decomposition `StageAB13.vorticity_grad_orthog_decomp` is sharp at $f_{\text{dir}} = 1$ whenever $\omega \perp \partial_i\omega$ pointwise (constant-magnitude rotation, $P_{\text{mag}} = 0$). Any strict bound $f_{\text{dir}} \le p/q < 1$ requires PDE/nonlocal magnitude-gradient lower bounds on $\mathbb{T}^3$ (`(q-p)P ≤ q P_mag`).
 - **[DEAD-END-M] Uniform `R_SD ≤ 1` Assumption at Low Viscosity Is Empirically Falsified:** Assuming $R_{SD} = S_{\text{tot}}/(\nu P) \le 1$ uniformly at low viscosity fails on Forced $\mathbb{T}^3$ (Regime A, $t=3.0, N=64$): $R_{SD}$ grows as a clean power law $\sim \nu^{-0.65}$ (`1.300` at $\nu=0.02$ → `2.058` at $\nu=0.01$ → `3.235` at $\nu=0.005$, $\gamma_{12}=0.663, \gamma_{23}=0.653$). Any valid low-viscosity closure must allow transient $R_{SD} > 1$ phases (e.g., `StageAB14.super_unity_rsd_excess_gronwall`).
 - **[DEAD-END-N] Monotonic Drop in $f_{\text{dir}}$ Alone Does Not Cap $R_{SD}$ Without Controlling Residual Stretching $S_{\text{rem}}$:** Even though $f_{\text{dir}} = I_{\text{dir}}/P$ drops monotonically across $\nu \in \{0.02, 0.01, 0.005\}$ (`55.28% → 52.20% → 48.84%`), $R_{SD}$ still climbs `2.49×` (`1.300 → 3.235`) because $D_{\text{visc}} = \nu P$ bends down `-15.2%` at $\nu=0.005$ while `MidCollar` stretching share grows to `37.02%`. Bounding $R_{SD}$ requires controlling $S_{\text{rem}}$ or the excess growth rate $G_{\text{ex}}$ directly.
+- **[DEAD-END-O] A Priori Finiteness of `N_peak` / `T_peak(ν)` Cannot Follow From Energy Conservation Alone:** The global energy balance controls only $\int_0^T \|\omega(s)\|^2\,ds$, not the turnaround time $T_{\text{peak}}(\nu)$ before $R_{SD}(t) \le 1$. Without a quantitative dissipation/cascade-rate lower bound, the peak factor $M^{N_{\text{peak}}}$ in `StageAB15.transient_window_peak_ceiling` cannot be made uniform in $\nu$.
+- **[DEAD-END-P] Single-Switch Permanent Turnaround (`∀ k ≥ N_peak, R_SD ≤ 1`) Fails Under Forced Intermittency & `‖ω‖_∞`-Anchored Thresholds:** Long-time DNS on Regime A (`N=48, ν=0.01, T=10.0`) directly falsifies permanent post-peak turnaround: $R_{SD}(t)$ peaks at `3.10` (`t=1.50`), dips below `1.0` only briefly during `t ∈ [6.03, 6.53]` (min `0.936`), and re-crosses back up to `1.49` at `t=10.0` while $Y$ reaches `15.08` (`‖ω‖_∞ = 23.27`). Moreover, strong intermittency (`‖ω‖_∞ / √Y = 6.0`) pushes `90.76%` of volume and `34.48%` of $S_{\text{tot}}$ into `WeakFloor` under `0.25 ‖ω‖_∞` thresholding; future bounds must use RMS-anchored thresholds ($\Omega_0 = c\sqrt{Y}$) and cumulative burst-count control rather than single-switch turnaround.
