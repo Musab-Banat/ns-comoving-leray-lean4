@@ -4,9 +4,9 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (unified with `main`/`helium`, pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **26 files** (`25` `StageAB` + `1` `NS_FreeR3`) | **144 public theorems** (`138` `StageAB` incl. 2 `StageAB25` `sumN` helpers + `6` `NS.NRS`, **all 144 with explicit `#print axioms`**; `StageAB1–AB8` = CI `#2/#4` PASS, `StageAB9–AB25` & `NS_FreeR3_NRS_Bernoulli.lean` = **`CI #5 PASS (v4.36.0)`** via root `.github/workflows/ns-stage-ab-ci.yml`, Run `#5` `56a20fe`)
+- **Totals:** **27 files** (`26` `StageAB` + `1` `NS_FreeR3`) | **150 public theorems** (`144` `StageAB` + `6` `NS.NRS`, **all 150 with explicit `#print axioms`**; `StageAB1–AB25` & `NS_FreeR3_NRS_Bernoulli.lean` = `CI #5/#6 PASS (v4.36.0)`, `StageAB26` = **`UNCOMPILED (pending CI)`** until GitHub Actions passes green)
 
-## 1. Verified Reusable Lemmas (`StageAB1–StageAB25`)
+## 1. Verified Reusable Lemmas (`StageAB1–StageAB26`)
 
 | # | Theorem (Namespace.Name) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
@@ -151,6 +151,13 @@
 | 135 | `NSForcedT3.StageAB25.markov_bad_steps_burst_calm_coupling` | `0 < q ∧ Y_mid ≤ M^b * Y_0 ∧ q^c * Y_end ≤ p^c * Y_mid ∧ p^c * M^b ≤ q^c → Y_end ≤ Y_0` | `StageAB25_ForcedT3_MultiDyadicCascade.lean` | CI `#5` PASS (`v4.36.0`) | Lean Core `[propext]` |
 | 136 | `NSForcedT3.StageAB25.dyadic_cascade_witness_certified` | `decide` witness (`r=4, K02=4, E_max=3, N=17, B_diss=17*16 → 64 < 100, budget=1292`; `3^3 * 2^2 = 108 ≤ 125 = 5^3`) | `StageAB25_ForcedT3_MultiDyadicCascade.lean` | CI `#5` PASS (`v4.36.0`) | Lean Core `[]` |
 
+| 143 | `NSForcedT3.StageAB26.tail_enstrophy_le_palinstrophy_div_kcut2` | `(∀ i < M, K_cut^2 ≤ ksq i) → K_cut^2 * Y_tail ≤ P_tail ∧ K_cut^4 * E_tail ≤ P_tail` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
+| 144 | `NSForcedT3.StageAB26.tail_viscous_dominance_over_stretching` | `S_tail ≤ C_t * Y_tail ∧ C_t ≤ nu_tail * K_cut^2 ∧ K_cut^2 * Y_tail ≤ P_tail → S_tail ≤ nu_tail * P_tail` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
+| 145 | `NSForcedT3.StageAB26.galerkin_plus_tail_total_enstrophy_cap` | `Y_res ≤ B_res ∧ K_cut^2 * Y_tail ≤ P_tail → K_cut^2 * (Y_res + Y_tail) ≤ K_cut^2 * B_res + P_tail` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
+| 146 | `NSForcedT3.StageAB26.window_avg_tail_enstrophy_vanishing` | `sumN P_tail N ≤ B_P ∧ (∀ k < N, K_cut^2 * Y_tail k ≤ P_tail k) → K_cut^2 * sumN Y_tail N ≤ B_P` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
+| 147 | `NSForcedT3.StageAB26.spectral_tail_defect_monotonicity` | `K1^2 ≤ K2^2 ∧ K2^2 * B_tail_2 ≤ P_tail → K1^2 * B_tail_2 ≤ K2^2 * B_tail_2 ≤ P_tail` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[]` |
+| 148 | `NSForcedT3.StageAB26.spectral_tail_closure_witness_certified` | `decide` witness (`K_cut=8, K_cut^2=64, K_cut^4=4096, M=2, N=2`) verifying all 5 tail inequalities | `StageAB26_ForcedT3_SpectralTailClosure.lean` | **UNCOMPILED (pending CI)** | Lean Core `[]` |
+
 ## 1b. Free-ℝ³ (`f ≡ 0`) Isolated Building Blocks (`NS_FreeR3_NRS_Bernoulli.lean`)
 
 > These exact algebraic identities belong to the **free `ℝ³` (`f ≡ 0`) Nečas–Růžička–Šverák (1996)** self-similar Bernoulli track, isolated inside `ns_lean_proofs/` (without touching `verified_cap_lean/**`). They do **NOT** rule out self-similar blow-up and do **NOT** solve the Clay Millennium Problem.
@@ -207,3 +214,4 @@
 - **[DEAD-END-AL] Counting `StageAB9–StageAB25` as `CI-VERIFIED` Without Root GitHub Actions CI Rejected (Red-Team Audit):** A workflow file nested inside `ns_lean_proofs/.github/workflows/` is ignored by GitHub Actions, resulting in zero CI runs on `neon/forced-t3-stage-ab`. All `StageAB9–StageAB25` (96+ theorems) and `NS_FreeR3_NRS_Bernoulli.lean` MUST remain tagged **`UNCOMPILED (pending CI)`** until the dynamic root `.github/workflows/ns-stage-ab-ci.yml` executes and passes green on GitHub Actions.
 - **[DEAD-END-AM] Incorrect NRS Bernoulli Formulations Rejected (SymPy-Verified Nonzero Residual):** In the unforced self-similar Leray equation $E = -\Delta U + (U + \tfrac12 y)\cdot\nabla U + \tfrac12 U + \nabla p$, using drift $(U + y)$, replacing the vorticity source $|\nabla\times U|^2$ with $|\nabla U|^2$, or omitting the $\tfrac12(y\cdot U)$ term in $\Pi = p + \tfrac12|U|^2 + \tfrac12(y\cdot U)$ all produce **nonzero algebraic residuals**. Only $\Pi = p + \tfrac12|U|^2 + \tfrac12(y\cdot U)$ with drift $W = U + \tfrac12 y$ yields `lhs - rhs = 0` identically (formalized in `NS_FreeR3_NRS_Bernoulli.lean`).
 - **[DEAD-END-AN] Conflating Forced `T³` Barriers (`StageAB`) with the Clay Millennium Problem on Free `ℝ³` (`f ≡ 0`) Rejected (Red-Team Audit):** Forced periodic torus spectral-gap/Riccati/dyadic-shell results (`StageAB1–StageAB25`) do not transfer to unforced `ℝ³` (`f ≡ 0`) without solving the lack of a Poincaré spectral gap and global decay at infinity. Keep `StageAB` (`3.0/5` strictly for CI-verified `AB1–AB8`) strictly separated from free `ℝ³` (`1.5/5`, `≤ 2/5`).
+- **[DEAD-END-AO] Spectral-Tail Poincaré (`K_cut^2 * Y_tail ≤ P_tail`) Alone Cannot Bound `P_tail` or Close `C_t(t)` Dynamically:** Controlling `Y_tail ≤ P_tail / K_cut^2` (`StageAB26`) requires an independent a priori $H^2$ or Gevrey bound on `P_tail` (as confirmed by our $N=48^3$ DNS at $\nu=0.01$, where $K_{\text{cut}}=10$ contains only `1.05%` of enstrophy yet still holds `26.74%` of palinstrophy `P_tail = 5.9624`), and the stretching multiplier `C_t(t)` scales with solution-dependent $\|\nabla u\|_\infty$ rather than a static constant. Furthermore, discrete lattice tail cutoffs on $\mathbb{Z}^3$ do not transfer directly to continuous free $\mathbb{R}^3$.
