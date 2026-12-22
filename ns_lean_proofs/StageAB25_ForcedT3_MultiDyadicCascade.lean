@@ -212,6 +212,8 @@ theorem dyadic_cascade_witness_certified :
     (p ^ c * M ^ b ≤ q ^ c) := by
   decide
 
+#print axioms sumN_mono
+#print axioms sumN_le_mul_sumN
 #print axioms dyadic_ratio_shell_cap
 #print axioms dyadic_ratio_four_shell_cap
 #print axioms multi_dyadic_cascade_enstrophy_cap
