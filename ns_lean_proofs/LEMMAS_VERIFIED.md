@@ -4,7 +4,7 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (unified with `main`/`helium`, pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **28 files** (`27` `StageAB` + `1` `NS_FreeR3`) | **156 public theorems** (`150` `StageAB` + `6` `NS.NRS`, **all 156 with explicit `#print axioms`**; `StageAB1–AB26` & `NS_FreeR3_NRS_Bernoulli.lean` = `CI #5–#7 PASS (v4.36.0)`, `StageAB27` = **`UNCOMPILED (pending CI)`** until GitHub Actions passes green)
+- **Totals:** **29 files** (`27` `StageAB` + `2` `NS_FreeR3`) | **162 public theorems** (`150` `StageAB` + `12` `NS.NRS`/`NS.Vorticity`, **all 162 with explicit `#print axioms`**; `StageAB1–AB27` & `NS_FreeR3_NRS_Bernoulli.lean` = `CI #5–#8 PASS (v4.36.0)`, `NS_FreeR3_VorticityStretching.lean` = **`UNCOMPILED (pending CI)`** until GitHub Actions passes green)
 
 ## 1. Verified Reusable Lemmas (`StageAB1–StageAB27`)
 
@@ -158,18 +158,18 @@
 | 147 | `NSForcedT3.StageAB26.spectral_tail_defect_monotonicity` | `K1^2 ≤ K2^2 ∧ K2^2 * B_tail_2 ≤ P_tail → K1^2 * B_tail_2 ≤ K2^2 * B_tail_2 ≤ P_tail` | `StageAB26_ForcedT3_SpectralTailClosure.lean` | CI `#7` PASS (`v4.36.0`) | Lean Core `[]` |
 | 148 | `NSForcedT3.StageAB26.spectral_tail_closure_witness_certified` | `decide` witness (`K_cut=8, K_cut^2=64, K_cut^4=4096, M=2, N=2`) verifying all 5 tail inequalities | `StageAB26_ForcedT3_SpectralTailClosure.lean` | CI `#7` PASS (`v4.36.0`) | Lean Core `[]` |
 
-| 149 | `NSForcedT3.StageAB27.quartic_le_21_mul_pow2` | `∀ k : Nat, k^4 ≤ 21 * 2^k` (sharp integer constant `21 > 20.25`) | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
-| 150 | `NSForcedT3.StageAB27.gevrey_tail_palinstrophy_cap` | `(∀ i < M, ksq i ≤ kmag i ^ 2) → P_tail ≤ 21 * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | #149 `[propext]` |
-| 151 | `NSForcedT3.StageAB27.gevrey_tail_exponential_energy_decay` | `(∀ i < M, K_cut ≤ kmag i) → 2^K_cut * E_tail ≤ G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
-| 152 | `NSForcedT3.StageAB27.gevrey_coupled_stage26_enstrophy_closure` | `K_cut^2 * Y_tail ≤ P_tail ∧ P_tail ≤ 21 * G_tail ∧ Y_res ≤ B_res → K_cut^2 * (Y_res + Y_tail) ≤ K_cut^2 * B_res + 21 * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
-| 153 | `NSForcedT3.StageAB27.gevrey_viscous_tail_dominance` | `S_tail ≤ C_t * Y_tail ∧ C_t ≤ nu_tail * K_cut^2 ∧ K_cut^2 * Y_tail ≤ P_tail ≤ 21 * G_tail → S_tail ≤ 21 * nu_tail * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext]` |
-| 154 | `NSForcedT3.StageAB27.gevrey_tail_closure_witness_certified` | `decide` witness verifying `k = 6, 8, 10` (`1296 ≤ 1344`, `4096 ≤ 5376`, `10000 ≤ 21504`) and all closure bounds | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | **UNCOMPILED (pending CI)** | Lean Core `[]` |
+| 149 | `NSForcedT3.StageAB27.quartic_le_21_mul_pow2` | `∀ k : Nat, k^4 ≤ 21 * 2^k` (sharp integer constant `21 > 20.25`) | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | Lean Core `[propext]` |
+| 150 | `NSForcedT3.StageAB27.gevrey_tail_palinstrophy_cap` | `(∀ i < M, ksq i ≤ kmag i ^ 2) → P_tail ≤ 21 * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | #149 `[propext]` |
+| 151 | `NSForcedT3.StageAB27.gevrey_tail_exponential_energy_decay` | `(∀ i < M, K_cut ≤ kmag i) → 2^K_cut * E_tail ≤ G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | Lean Core `[propext]` |
+| 152 | `NSForcedT3.StageAB27.gevrey_coupled_stage26_enstrophy_closure` | `K_cut^2 * Y_tail ≤ P_tail ∧ P_tail ≤ 21 * G_tail ∧ Y_res ≤ B_res → K_cut^2 * (Y_res + Y_tail) ≤ K_cut^2 * B_res + 21 * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | Lean Core `[propext]` |
+| 153 | `NSForcedT3.StageAB27.gevrey_viscous_tail_dominance` | `S_tail ≤ C_t * Y_tail ∧ C_t ≤ nu_tail * K_cut^2 ∧ K_cut^2 * Y_tail ≤ P_tail ≤ 21 * G_tail → S_tail ≤ 21 * nu_tail * G_tail` | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | Lean Core `[propext]` |
+| 154 | `NSForcedT3.StageAB27.gevrey_tail_closure_witness_certified` | `decide` witness verifying `k = 6, 8, 10` (`1296 ≤ 1344`, `4096 ≤ 5376`, `10000 ≤ 21504`) and all closure bounds | `StageAB27_ForcedT3_GevreyTailPalinstrophy.lean` | CI `#8` PASS (`v4.36.0`) | Lean Core `[]` |
 
-## 1b. Free-ℝ³ (`f ≡ 0`) Isolated Building Blocks (`NS_FreeR3_NRS_Bernoulli.lean`)
+## 1b. Free-ℝ³ (`f ≡ 0`) Isolated Building Blocks (`NS_FreeR3_NRS_Bernoulli.lean`, `NS_FreeR3_VorticityStretching.lean`)
 
 > These exact algebraic identities belong to the **free `ℝ³` (`f ≡ 0`) Nečas–Růžička–Šverák (1996)** self-similar Bernoulli track, isolated inside `ns_lean_proofs/` (without touching `verified_cap_lean/**`). They do **NOT** rule out self-similar blow-up and do **NOT** solve the Clay Millennium Problem.
 
-| # | Theorem (`NS.NRS.*`) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
+| # | Theorem (`NS.NRS.*` / `NS.Vorticity.*`) | Mathematical Signature (Compact) | File | CI / Verification Status | Dependencies |
 |---:|---|---|---|---|---|
 | 137 | `NS.NRS.frobSq_sub_trSq_eq_curl_normSq` | `\|∇U\|^2 - tr((∇U)^2) = \|∇×U\|^2` (rejects `\|∇U\|^2` source) | `NS_FreeR3_NRS_Bernoulli.lean` | CI `#5` PASS (`v4.36.0`) | Lean Core `[propext, Quot.sound]` |
 | 138 | `NS.NRS.int_sq_nonneg` | `0 ≤ a * a` (`a : Int`) | `NS_FreeR3_NRS_Bernoulli.lean` | CI `#5` PASS (`v4.36.0`) | Lean Core `[]` |
@@ -177,6 +177,12 @@
 | 140 | `NS.NRS.bernoulli_elliptic_residual_identity` | `2*ΔΠ - (2U+y)·∇Π = 2*\|∇×U\|^2 + 2*div E - (2U+y)·E` (`Π = p + ½\|U\|^2 + ½(y·U)`) | `NS_FreeR3_NRS_Bernoulli.lean` | CI `#5` PASS (`v4.36.0`) | #137 `[propext, Quot.sound]` |
 | 141 | `NS.NRS.unforced_bernoulli_subharmonic_drift` | `E = 0, div E = 0 → 0 ≤ 2*ΔΠ - (2U+y)·∇Π` | `NS_FreeR3_NRS_Bernoulli.lean` | CI `#5` PASS (`v4.36.0`) | #139, #140 `[propext, Quot.sound]` |
 | 142 | `NS.NRS.nrs_matrix_witness_certified` | Concrete `decide` witness checking matrix identity & `ℚ` `1/2` drift | `NS_FreeR3_NRS_Bernoulli.lean` | CI `#5` PASS (`v4.36.0`) | Lean Core `[propext, Quot.sound]` |
+| 155 | `NS.Vorticity.antisym_stretching_cancel` | `(G : Mat3Q) (w : Vec3Q) : quadForm3 G w = quadForm3 (symPart3 G) w` | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 156 | `NS.Vorticity.traceless_outer_inner_eq` | `htr : S.trace = 0 → frobInner3 S (tracelessOuter3 w) = 3 * quadForm3 S w` | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 157 | `NS.Vorticity.traceless_outer_frobSq` | `frobNormSq3 (tracelessOuter3 w) = 6 * (normSq3 w * normSq3 w)` (`N = 3ωωᵀ - |ω|² I₃`) | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 158 | `NS.Vorticity.cauchy_schwarz_frob3` | `(frobInner3 A B)^2 ≤ frobNormSq3 A * frobNormSq3 B` (elementary Lagrange SOS, no Mathlib) | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 159 | `NS.Vorticity.traceless_strain_stretching_sharp_sq` | `htr : S.trace = 0 → 3 * (quadForm3 S w)^2 ≤ 2 * frobNormSq3 S * (normSq3 w)^2` (sharp `2/3` ceiling, no spectral theorem) | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | #156, #157, #158 `[propext, Classical.choice, Quot.sound]` |
+| 160 | `NS.Vorticity.vorticity_stretching_witness_certified` | Concrete `ℚ` witness certifying antisymmetric cancellation & sharp `2/3` equality saturation (`S = diag(2,-1,-1), w = (1,0,0)`) | `NS_FreeR3_VorticityStretching.lean` | **UNCOMPILED (pending CI)** | #155, #159 `[propext, Classical.choice, Quot.sound]` |
 
 ## 2. Rejected Obstacles & Analytical/Numerical Dead Ends (Do Not Repeat)
 
@@ -223,3 +229,5 @@
 - **[DEAD-END-AN] Conflating Forced `T³` Barriers (`StageAB`) with the Clay Millennium Problem on Free `ℝ³` (`f ≡ 0`) Rejected (Red-Team Audit):** Forced periodic torus spectral-gap/Riccati/dyadic-shell results (`StageAB1–StageAB25`) do not transfer to unforced `ℝ³` (`f ≡ 0`) without solving the lack of a Poincaré spectral gap and global decay at infinity. Keep `StageAB` (`3.0/5` strictly for CI-verified `AB1–AB8`) strictly separated from free `ℝ³` (`1.5/5`, `≤ 2/5`).
 - **[DEAD-END-AO] Spectral-Tail Poincaré (`K_cut^2 * Y_tail ≤ P_tail`) Alone Cannot Bound `P_tail` or Close `C_t(t)` Dynamically:** Controlling `Y_tail ≤ P_tail / K_cut^2` (`StageAB26`) requires an independent a priori $H^2$ or Gevrey bound on `P_tail` (as confirmed by our $N=48^3$ DNS at $\nu=0.01$, where $K_{\text{cut}}=10$ contains only `1.05%` of enstrophy yet still holds `26.74%` of palinstrophy `P_tail = 5.9624`), and the stretching multiplier `C_t(t)` scales with solution-dependent $\|\nabla u\|_\infty$ rather than a static constant. Furthermore, discrete lattice tail cutoffs on $\mathbb{Z}^3$ do not transfer directly to continuous free $\mathbb{R}^3$.
 - **[DEAD-END-AP] Fixed Base-2 Gevrey Weight (`τ = ln(2)/2 ≈ 0.3466`) Diverges at `ν = 0.01` as `N → ∞` & Conditional Radius Propagation:** While `StageAB27` eliminates `P_tail` given a bounded Gevrey-1 weight `G_tail`, our $N = 64^3$ DNS at $\nu = 0.01$ (`P_max` UQ = `0.17% < 1%`) measures an effective exponential decay radius $\tau_{\text{eff}} = 0.2845 < \ln(2)/2 = 0.3466$, causing `G_tau` to grow from `15.50` ($48^3$) to `44.91` ($64^3$) despite tightly converged `E, Y, P`. Closing low-viscosity flows requires an adaptive rational base $(q/p)^k$ with $\frac{1}{2}\ln(q/p) < \tau_{\text{eff}}$ (e.g., $3/2$ or $5/4$), and proving $\tau(t) > 0$ globally in time without an a priori $H^1$ enstrophy bound remains open (and does not transfer to free $\mathbb{R}^3$).
+
+- **[DEAD-END-AQ] Red-Team Rejected Substitutes (Spectral Theorem / Python-C Certificates / Regularized `αβ-NS` Conflation):** Do **NOT** (a) accept Python or C numerical/symbolic certificates as substitutes for pure Lean 4.36.0 proofs, (b) invoke Mathlib's spectral theorem to prove the sharp `2/3` traceless vortex-stretching ceiling (proved elementarily via `M = ωωᵀ - (1/3)|ω|² I₃` and Lagrange SOS in `NS_FreeR3_VorticityStretching.lean`), or (c) conflate regularized models (`αβ-NS`) or `Forced T³` barriers (`StageAB`) with the Clay Millennium Problem on free `ℝ³` (`f ≡ 0`).
