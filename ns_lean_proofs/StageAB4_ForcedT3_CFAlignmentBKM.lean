@@ -155,6 +155,8 @@ theorem certified_helium_dx_riccati_witness :
     2 * 1 * (10 * 10 * 10) + 4 * (4 * 4) * 40 ≤ 2 * (4 * 4 * 4 * 4) * 10 := by
   omega
 
+#print axioms int_sq_nonneg
+#print axioms int_sq_eq_zero_iff
 #print axioms traceless_strain_deficit_identity
 #print axioms traceless_strain_stretching_ceiling
 #print axioms traceless_strain_ceiling_eq_iff

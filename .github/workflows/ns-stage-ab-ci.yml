@@ -1,4 +1,4 @@
-name: Stage AB Forced T3 Lean 4 CI
+name: Stage AB Lean 4.36.0 Verification CI
 
 on:
   push:
@@ -6,92 +6,106 @@ on:
       - main
       - neon/forced-t3-stage-ab
       - helium/stage-ab-verify
+    paths:
+      - 'ns_lean_proofs/**'
+      - '.github/workflows/ns-stage-ab-ci.yml'
   pull_request:
     branches:
-      - neon/forced-t3-stage-ab
       - main
+      - neon/forced-t3-stage-ab
+    paths:
+      - 'ns_lean_proofs/**'
+      - '.github/workflows/ns-stage-ab-ci.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  verify-stage-ab-lean:
+  verify-lean:
+    name: Verify All StageAB & FreeR3 Lean Files (v4.36.0)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Audit all 8 Stage AB Lean files for forbidden keywords
-        run: |
-          python3 - <<'PY'
-          import os, re, sys
-          base = "ns_lean_proofs"
-          files = [
-              "StageAB_ForcedT3_RiccatiBarrier.lean",
-              "StageAB_ForcedT3_DepletionBarrier.lean",
-              "StageAB3_ForcedT3_GevreyAgmon.lean",
-              "StageAB4_ForcedT3_CFAlignmentBKM.lean",
-              "StageAB5_ForcedT3_ParsevalOneNinth.lean",
-              "StageAB6_ForcedT3_GevreyRadiusEnergy.lean",
-              "StageAB7_ForcedT3_LagrangeLambModeForcing.lean",
-              "StageAB8_ForcedT3_UnifiedEnvelope.lean",
-          ]
-          forbidden = re.compile(r"\b(sorry|admit|native_decide|bv_decide|axiom|unsafe|implemented_by|extern|partial)\b")
-          for fn in files:
-              path = os.path.join(base, fn)
-              if not os.path.isfile(path):
-                  print(f"FAIL: missing {path}")
-                  sys.exit(1)
-              src = open(path, encoding="utf-8").read()
-              clean = re.sub(r"/-[!-]?.*?-/", "", src, flags=re.S)
-              clean = re.sub(r"--[^\n]*", "", clean)
-              hits = forbidden.findall(clean)
-              if hits:
-                  print(f"FAIL: forbidden keywords in {fn}: {hits}")
-                  sys.exit(1)
-              print(f"PASS keyword audit: {fn}")
-          PY
-
-      - name: Install elan and pinned Lean toolchain
-        run: |
-          TOOLCHAIN=$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)
-          echo "Using Lean toolchain: $TOOLCHAIN"
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Compile all 8 Stage AB Lean 4 files and verify standard axioms only
+      - name: Install Lean 4.36.0
         run: |
           set -euo pipefail
-          OUT_LOG=$(mktemp)
-          for fn in \
-            StageAB_ForcedT3_RiccatiBarrier.lean \
-            StageAB_ForcedT3_DepletionBarrier.lean \
-            StageAB3_ForcedT3_GevreyAgmon.lean \
-            StageAB4_ForcedT3_CFAlignmentBKM.lean \
-            StageAB5_ForcedT3_ParsevalOneNinth.lean \
-            StageAB6_ForcedT3_GevreyRadiusEnergy.lean \
-            StageAB7_ForcedT3_LagrangeLambModeForcing.lean \
-            StageAB8_ForcedT3_UnifiedEnvelope.lean; do
-            echo "=== lean ns_lean_proofs/$fn ===" | tee -a "$OUT_LOG"
-            lean "ns_lean_proofs/$fn" 2>&1 | tee -a "$OUT_LOG"
-          done
-          python3 - "$OUT_LOG" <<'PY'
-          import re, sys
-          txt = open(sys.argv[1], encoding="utf-8").read()
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          dep_matches = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", txt, flags=re.S)
-          empty_matches = re.findall(r"'([^']+)' does not depend on any axioms", txt)
-          for thm, ax_str in dep_matches:
-              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
-              bad = axs - allowed
-              if bad:
-                  print(f"FAIL: {thm} uses disallowed axioms: {sorted(bad)}")
-                  sys.exit(1)
-          total = len(dep_matches) + len(empty_matches)
-          if total < 9:
-              print(f"FAIL: expected at least 9 #print axioms lines, got {total}")
+          TOOLCHAIN="$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)"
+          echo "Required toolchain: ${TOOLCHAIN}"
+          if [ "${TOOLCHAIN}" != "leanprover/lean4:v4.36.0" ]; then
+            echo "ERROR: Expected leanprover/lean4:v4.36.0, got ${TOOLCHAIN}"
+            exit 1
+          fi
+          curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C "$HOME"
+          echo "$HOME/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+          "$HOME/lean-4.36.0-linux/bin/lean" --version
+
+      - name: Scan forbidden tokens & enforce explicit #print axioms
+        run: |
+          set -euo pipefail
+          python3 - << 'PYEOF'
+          import pathlib, re, sys
+
+          root = pathlib.Path("ns_lean_proofs")
+          files = sorted(set(root.glob("StageAB*.lean")) | set(root.glob("NS_FreeR3_*.lean")))
+          if not files:
+              print("ERROR: No StageAB*.lean or NS_FreeR3_*.lean files found.")
               sys.exit(1)
-          print(f"PASS: All {total} Stage AB #print axioms checks verified standard-only (subset of {sorted(allowed)}).")
-          PY
+
+          forbidden = re.compile(r"\b(sorry|admit|native_decide|bv_decide|axiom|unsafe|implemented_by|extern|partial)\b")
+          thm_pat = re.compile(r"^theorem\s+([A-Za-z_][A-Za-z0-9_']*)", re.MULTILINE)
+          print_pat = re.compile(r"^#print\s+axioms\s+([A-Za-z0-9_.']+)", re.MULTILINE)
+
+          errors = []
+          for f in files:
+              text = f.read_text(encoding="utf-8")
+              clean = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
+              clean = re.sub(r"--.*", "", clean)
+              for m in forbidden.finditer(clean):
+                  line = clean[:m.start()].count("\n") + 1
+                  errors.append(f"{f}:{line}: forbidden token '{m.group(1)}'")
+              thms = thm_pat.findall(clean)
+              prints = [p.split(".")[-1] for p in print_pat.findall(clean)]
+              missing = [t for t in thms if t not in prints]
+              if missing:
+                  errors.append(f"{f}: missing explicit #print axioms for public theorems: {missing}")
+              print(f"CHECKED {f}: {len(thms)} public theorems, {len(prints)} #print axioms")
+
+          if errors:
+              print("\nERRORS:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print(f"\nPASSED static policy check on {len(files)} files.")
+          PYEOF
+
+      - name: Compile all Lean files and verify standard axioms only
+        run: |
+          set -euo pipefail
+          LEAN="$HOME/lean-4.36.0-linux/bin/lean"
+          ALLOW='propext|Classical\.choice|Quot\.sound'
+          shopt -s nullglob
+          FILES=(ns_lean_proofs/StageAB*.lean ns_lean_proofs/NS_FreeR3_*.lean)
+          COUNT=0
+          for f in "${FILES[@]}"; do
+            echo "=== Compiling ${f} ==="
+            OUT="$("${LEAN}" "${f}" 2>&1)"
+            echo "${OUT}"
+            if echo "${OUT}" | grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'; then
+              echo "ERROR: Forbidden axiom detected in ${f}"
+              exit 1
+            fi
+            if echo "${OUT}" | grep -q 'depends on axioms:'; then
+              BAD="$(echo "${OUT}" | grep 'depends on axioms:' | sed -E 's/.*\[([^]]*)\].*/\1/' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Ev "^(${ALLOW}|)$" || true)"
+              if [ -n "${BAD}" ]; then
+                echo "ERROR: Non-standard axioms in ${f}: ${BAD}"
+                exit 1
+              fi
+            fi
+            COUNT=$((COUNT + 1))
+          done
+          echo "=== ALL ${COUNT} LEAN FILES COMPILED & AXIOM-VERIFIED ON v4.36.0 ==="

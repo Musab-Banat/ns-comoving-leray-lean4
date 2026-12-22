@@ -101,6 +101,8 @@ theorem discrete_riccati_trapping_induction
   | zero => exact h0
   | succ k ih => exact hstep k ih
 
+#print axioms int_sq_nonneg
+#print axioms int_sq_pos_of_ne_zero
 #print axioms poincare_spectral_gap_t3
 #print axioms depletion_expanded_riccati_barrier
 #print axioms discrete_riccati_trapping_induction
