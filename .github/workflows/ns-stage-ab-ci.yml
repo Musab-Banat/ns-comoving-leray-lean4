@@ -1,4 +1,4 @@
-name: Stage AB Lean 4.36.0 Verification CI
+name: Stage AB & Free-R3 Lean 4.36.0 Verification CI
 
 on:
   push:
@@ -17,6 +17,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   verify-lean:
@@ -46,29 +49,55 @@ jobs:
           python3 - << 'PYEOF'
           import pathlib, re, sys
 
+          def strip_comments(src: str):
+              out, i, n, depth = [], 0, len(src), 0
+              while i < n:
+                  if depth == 0 and src[i:i+2] == "--":
+                      while i < n and src[i] != "\n":
+                          i += 1
+                  elif src[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif src[i:i+2] == "-/":
+                      if depth == 0:
+                          return None, "unmatched -/"
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(src[i])
+                      i += 1
+              if depth != 0:
+                  return None, f"unclosed block comment depth={depth}"
+              return "".join(out), None
+
           root = pathlib.Path("ns_lean_proofs")
           files = sorted(set(root.glob("StageAB*.lean")) | set(root.glob("NS_FreeR3_*.lean")))
           if not files:
               print("ERROR: No StageAB*.lean or NS_FreeR3_*.lean files found.")
               sys.exit(1)
 
-          forbidden = re.compile(r"\b(sorry|admit|native_decide|bv_decide|axiom|unsafe|implemented_by|extern|partial)\b")
-          thm_pat = re.compile(r"^theorem\s+([A-Za-z_][A-Za-z0-9_']*)", re.MULTILINE)
-          print_pat = re.compile(r"^#print\s+axioms\s+([A-Za-z0-9_.']+)", re.MULTILINE)
+          forbidden = re.compile(r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|implemented_by|extern|partial)\b|_native\.")
+          thm_pat = re.compile(r"(?m)^(?!\s*private\s)\s*theorem\s+([A-Za-z_][A-Za-z0-9_']*)")
+          print_pat = re.compile(r"(?m)^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)")
 
           errors = []
+          total_thms = 0
           for f in files:
               text = f.read_text(encoding="utf-8")
-              clean = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
-              clean = re.sub(r"--.*", "", clean)
+              clean, cerr = strip_comments(text)
+              if cerr:
+                  errors.append(f"{f}: {cerr}")
+                  continue
               for m in forbidden.finditer(clean):
                   line = clean[:m.start()].count("\n") + 1
-                  errors.append(f"{f}:{line}: forbidden token '{m.group(1)}'")
+                  errors.append(f"{f}:{line}: forbidden token '{m.group(0)}'")
               thms = thm_pat.findall(clean)
               prints = [p.split(".")[-1] for p in print_pat.findall(clean)]
               missing = [t for t in thms if t not in prints]
               if missing:
                   errors.append(f"{f}: missing explicit #print axioms for public theorems: {missing}")
+              total_thms += len(thms)
               print(f"CHECKED {f}: {len(thms)} public theorems, {len(prints)} #print axioms")
 
           if errors:
@@ -76,32 +105,68 @@ jobs:
               for e in errors:
                   print(" -", e)
               sys.exit(1)
-          print(f"\nPASSED static policy check on {len(files)} files.")
+          print(f"\nPASSED static policy check on {len(files)} files ({total_thms} public theorems).")
           PYEOF
 
-      - name: Compile all Lean files and verify standard axioms only
+      - name: Compile all Lean files, verify standard axioms, and write GITHUB_STEP_SUMMARY
         run: |
           set -euo pipefail
           LEAN="$HOME/lean-4.36.0-linux/bin/lean"
           ALLOW='propext|Classical\.choice|Quot\.sound'
           shopt -s nullglob
-          FILES=(ns_lean_proofs/StageAB*.lean ns_lean_proofs/NS_FreeR3_*.lean)
+          STAGE_FILES=(ns_lean_proofs/StageAB*.lean)
+          FREE_FILES=(ns_lean_proofs/NS_FreeR3_*.lean)
+          FILES=("${STAGE_FILES[@]}" "${FREE_FILES[@]}")
           COUNT=0
+          TOTAL_AXIOM_LINES=0
+          ROWS=""
+          FAIL=0
+
           for f in "${FILES[@]}"; do
             echo "=== Compiling ${f} ==="
-            OUT="$("${LEAN}" "${f}" 2>&1)"
-            echo "${OUT}"
-            if echo "${OUT}" | grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'; then
-              echo "ERROR: Forbidden axiom detected in ${f}"
-              exit 1
-            fi
-            if echo "${OUT}" | grep -q 'depends on axioms:'; then
+            if OUT="$("${LEAN}" "${f}" 2>&1)"; then
+              echo "${OUT}"
+              if echo "${OUT}" | grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'; then
+                echo "ERROR: Forbidden axiom detected in ${f}"
+                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (forbidden axiom) | 0 |\n"
+                FAIL=1
+                continue
+              fi
               BAD="$(echo "${OUT}" | grep 'depends on axioms:' | sed -E 's/.*\[([^]]*)\].*/\1/' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Ev "^(${ALLOW}|)$" || true)"
               if [ -n "${BAD}" ]; then
                 echo "ERROR: Non-standard axioms in ${f}: ${BAD}"
-                exit 1
+                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (non-standard: ${BAD}) | 0 |\n"
+                FAIL=1
+                continue
               fi
+              ACOUNT="$(echo "${OUT}" | grep -c 'depends on axioms:' || true)"
+              TOTAL_AXIOM_LINES=$((TOTAL_AXIOM_LINES + ACOUNT))
+              ROWS="${ROWS}| \`$(basename "${f}")\` | PASS | ${ACOUNT} |\n"
+            else
+              echo "${OUT}"
+              ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (compile error) | 0 |\n"
+              FAIL=1
             fi
             COUNT=$((COUNT + 1))
           done
+
+          {
+            echo "## Stage AB & Free-R³ Lean 4.36.0 Verification Summary"
+            echo ""
+            echo "> **honesty_note:** **لم أثبت المسألة.** Forced \`T³\` results do **NOT** solve the Clay Millennium Problem on free \`ℝ³\` (\`f ≡ 0\`)."
+            echo ""
+            echo "- **Toolchain:** \`leanprover/lean4:v4.36.0\` (pure Lean 4 Core, Zero-Mathlib)"
+            echo "- **Checkout Action:** \`actions/checkout@v4\` (\`FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true\`)"
+            echo "- **Files Compiled:** \`${COUNT}\` (\`${#STAGE_FILES[@]}\` Forced \`T³\` \`StageAB\` + \`${#FREE_FILES[@]}\` Free \`ℝ³\` \`NS_FreeR3\`)"
+            echo "- **Verified \`#print axioms\` Checks:** \`${TOTAL_AXIOM_LINES}\` (whitelist: \`{propext, Classical.choice, Quot.sound}\`)"
+            echo "- **Forbidden Tokens:** \`0\`"
+            echo ""
+            echo "| File | Status | \`#print axioms\` |"
+            echo "| --- | --- | ---: |"
+            printf "%b" "${ROWS}"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+          if [ "${FAIL}" -ne 0 ]; then
+            exit 1
+          fi
           echo "=== ALL ${COUNT} LEAN FILES COMPILED & AXIOM-VERIFIED ON v4.36.0 ==="
