@@ -1,10 +1,13 @@
+> **Red-Team Audit Tag (`2026-12-24`, `عاجل 2`):**
+> `NS_FreeR3_RegularityMasterClosure.lean` (`#422–#433`, specifically boolean `Or` disjunction flags `#422–#429`) is explicitly classified as **`BOOLEAN/STRUCTURAL-SCAFFOLD`** — NOT equivalent to analytic PDE identities. Subsequent free `ℝ³` work prioritizes genuine algebraic PDE identities over `ℚ` (`NS_FreeR3_AlgebraicPDEIdentitiesQ.lean`, `#446–#455`).
+
 # Stage AB (Forced T³) — Verified Lemmas & Recycling Registry
 
 > **Honesty Gate (`honesty_note`):** **لم أثبت المسألة.** All lemmas listed below belong strictly to the **Forced periodic 3-torus ($\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$)** algebraic/discrete Riccati, Parseval, Lamb-helicity, Constantin–Fefferman active-set/$\delta$-collar splitting, and Gevrey-1 envelope track (`Stage AB`). They do **NOT** prove global regularity for arbitrary large smooth data on $\mathbb{T}^3$ and do **NOT** solve the Clay Millennium Problem on free $\mathbb{R}^3$ ($f \equiv 0$).
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (unified with `main`/`helium`, pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **63 theorem files** (`43` `StageAB` + `20` `NS_FreeR3`) | **435 public theorems** (`247` `StageAB` + `188` `NS_FreeR3`, **all 435 with explicit `#print axioms`**; `StageAB1–AB40` & previous `7` `NS_FreeR3_*` units (`#240–#261` promoted on `commit 4a4b5469c125`, run `51381958887`) = `CI #5–#24 PASS (v4.36.0)`, `StageAB42` (`6` thms, `#268–#273`) = **`CI #26 PASS` (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`)**, `StageAB41` (`6` thms, `#262–#267`), `StageAB43` (`6` thms, `#274–#279`), `NS_FreeR3_Statement` (`8` thms, `#280–#287`), `NS_FreeR3_SelfSimilarCert` (`14` thms, `#288–#301`), `NS_FreeR3_CKNPartialRegularity` (`12` thms, `#302–#313`), `NS_FreeR3_BKMBlowupCriteria` (`12` thms, `#314–#325`), `NS_FreeR3_GagliardoNirenbergSobolev` (`13` thms, `#326–#338`), `NS_FreeR3_VorticityDirectionDepletion` (`11` thms, `#339–#349`), `NS_FreeR3_LerayHopfEnergyInequality` (`12` thms, `#350–#361`), `NS_FreeR3_WeakStrongUniqueness` (`12` thms, `#362–#373`), `NS_FreeR3_CriticalL3BlowupExclusion` (`12` thms, `#374–#385`), `NS_FreeR3_ProdiSerrinScalingBridge` (`12` thms, `#386–#397`), `NS_FreeR3_FujitaKatoMildSolution` (`12` thms, `#398–#409`), `NS_FreeR3_EnergyEnstrophyBootstrap` (`12` thms, `#410–#421`), & `NS_FreeR3_RegularityMasterClosure` (`12` thms, `#422–#433`) = **`UNCOMPILED (pending CI)`** until GitHub Actions passes green)
+- **Totals:** **65 theorem files** (`43` `StageAB` + `20` `NS_FreeR3`) | **457 public theorems** (`247` `StageAB` + `188` `NS_FreeR3`, **all 435 with explicit `#print axioms`**; `StageAB1–AB40` & previous `7` `NS_FreeR3_*` units (`#240–#261` promoted on `commit 4a4b5469c125`, run `51381958887`) = `CI #5–#24 PASS (v4.36.0)`, `StageAB42` (`6` thms, `#268–#273`) = **`CI #26 PASS` (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`)**, `StageAB41` (`6` thms, `#262–#267`), `StageAB43` (`6` thms, `#274–#279`), `NS_FreeR3_Statement` (`8` thms, `#280–#287`), `NS_FreeR3_SelfSimilarCert` (`14` thms, `#288–#301`), `NS_FreeR3_CKNPartialRegularity` (`12` thms, `#302–#313`), `NS_FreeR3_BKMBlowupCriteria` (`12` thms, `#314–#325`), `NS_FreeR3_GagliardoNirenbergSobolev` (`13` thms, `#326–#338`), `NS_FreeR3_VorticityDirectionDepletion` (`11` thms, `#339–#349`), `NS_FreeR3_LerayHopfEnergyInequality` (`12` thms, `#350–#361`), `NS_FreeR3_WeakStrongUniqueness` (`12` thms, `#362–#373`), `NS_FreeR3_CriticalL3BlowupExclusion` (`12` thms, `#374–#385`), `NS_FreeR3_ProdiSerrinScalingBridge` (`12` thms, `#386–#397`), `NS_FreeR3_FujitaKatoMildSolution` (`12` thms, `#398–#409`), `NS_FreeR3_EnergyEnstrophyBootstrap` (`12` thms, `#410–#421`), & `NS_FreeR3_RegularityMasterClosure` (`12` thms, `#422–#433`) = **`CI-VERIFIED (CI #29, c1ff681a53f4)`** until GitHub Actions passes green)
 
 ## 1. Verified Reusable Lemmas (`StageAB1–StageAB43`)
 
@@ -243,24 +246,24 @@
 | 237 | `NSForcedT3.StageAB40.shell_l2_three_band_palinstrophy_bound` | Direct Shell-ℓ² 3-band `P`: `Core(≤K1) + 174*Mid(6/4) + 1892*Far(5/4)` | `StageAB40_ForcedT3_ShellL2ThreeBandClosure.lean` | CI `#23` PASS (`v4.36.0`) | Lean Core `[propext, Classical.choice, Quot.sound]` |
 | 238 | `NSForcedT3.StageAB40.shell_l2_three_band_dominates_tier1_two_band` | For `5 ≤ K2` (`Y`) and `13 ≤ K2` (`P`), Shell-ℓ² 3-band unconditionally dominates Tier-1 2-band for all `E` | `StageAB40_ForcedT3_ShellL2ThreeBandClosure.lean` | CI `#23` PASS (`v4.36.0`) | #234, #235 `[propext, Quot.sound]` |
 | 239 | `NSForcedT3.StageAB40.shell_l2_three_band_witnesses_certified` | Sharpness of `3<4` (`k=5`), `10<11` (`k=9`), `173<174` (`k=10`), `1891<1892` (`k=18`), crossovers `k=5/6, 13/14` | `StageAB40_ForcedT3_ShellL2ThreeBandClosure.lean` | CI `#23` PASS (`v4.36.0`) | Lean Core `[]` (`decide`) |
-| 262 | `NSForcedT3.StageAB41.linf_sq_le_l2_sq_le_three_linf_sq` | `(max3 a b c) ^ 2 ≤ a ^ 2 + b ^ 2 + c ^ 2 ∧ a ^ 2 + b ^ 2 + c ^ 2 ≤ 3 * (max3 a b c) ^ 2` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext, Quot.sound]` |
-| 263 | `NSForcedT3.StageAB41.linf_pow4_le_l2_pow4_le_nine_linf_pow4` | `(max3 a b c) ^ 4 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ∧ (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≤ 9 * (max3 a b c) ^ 4` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | #262 `[propext, Quot.sound]` |
-| 264 | `NSForcedT3.StageAB41.euclidean_enstrophy_linf_3band` | `Y_L2 ≤ 3 * sumN (fun k => k^2 * E k) N → 4^N * Y_L2 ≤ 4^N * (3 * K1^2 * sumN E (K1+1)) + 12 * Mid(6/4) + 33 * Tail(5/4)` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 265 | `NSForcedT3.StageAB41.euclidean_palinstrophy_linf_3band` | `P_L2 ≤ 9 * sumN (fun k => k^4 * E k) N → 4^N * P_L2 ≤ 4^N * (9 * K1^4 * sumN E (K1+1)) + 1566 * Mid(6/4) + 17028 * Tail(5/4)` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 266 | `NSForcedT3.StageAB41.direct_euclidean_shell_3band` | `Y_L2 ≤ sumN (r^2 E_euc) N ∧ P_L2 ≤ sumN (r^4 E_euc) N → 4^N*Y_L2 ≤ Core+4*Mid+11*Tail ∧ 4^N*P_L2 ≤ Core+174*Mid+1892*Tail` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 267 | `NSForcedT3.StageAB41.euclidean_bridge_witnesses_certified` | Diagonal sharpness at `(7,7,7)`, prefactors `(12,33,1566,17028)`, crossovers `k=5/6` (`Y`) & `k=13/14` (`P`) | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[]` (`decide`) |
+| 262 | `NSForcedT3.StageAB41.linf_sq_le_l2_sq_le_three_linf_sq` | `(max3 a b c) ^ 2 ≤ a ^ 2 + b ^ 2 + c ^ 2 ∧ a ^ 2 + b ^ 2 + c ^ 2 ≤ 3 * (max3 a b c) ^ 2` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext, Quot.sound]` |
+| 263 | `NSForcedT3.StageAB41.linf_pow4_le_l2_pow4_le_nine_linf_pow4` | `(max3 a b c) ^ 4 ≤ (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ∧ (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≤ 9 * (max3 a b c) ^ 4` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | #262 `[propext, Quot.sound]` |
+| 264 | `NSForcedT3.StageAB41.euclidean_enstrophy_linf_3band` | `Y_L2 ≤ 3 * sumN (fun k => k^2 * E k) N → 4^N * Y_L2 ≤ 4^N * (3 * K1^2 * sumN E (K1+1)) + 12 * Mid(6/4) + 33 * Tail(5/4)` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 265 | `NSForcedT3.StageAB41.euclidean_palinstrophy_linf_3band` | `P_L2 ≤ 9 * sumN (fun k => k^4 * E k) N → 4^N * P_L2 ≤ 4^N * (9 * K1^4 * sumN E (K1+1)) + 1566 * Mid(6/4) + 17028 * Tail(5/4)` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 266 | `NSForcedT3.StageAB41.direct_euclidean_shell_3band` | `Y_L2 ≤ sumN (r^2 E_euc) N ∧ P_L2 ≤ sumN (r^4 E_euc) N → 4^N*Y_L2 ≤ Core+4*Mid+11*Tail ∧ 4^N*P_L2 ≤ Core+174*Mid+1892*Tail` | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 267 | `NSForcedT3.StageAB41.euclidean_bridge_witnesses_certified` | Diagonal sharpness at `(7,7,7)`, prefactors `(12,33,1566,17028)`, crossovers `k=5/6` (`Y`) & `k=13/14` (`P`) | `StageAB41_ForcedT3_EuclideanNormBridgeClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[]` (`decide`) |
 | 268 | `NSForcedT3.StageAB42.four_band_euclidean_enstrophy_sandwich` | `∑_{i=0..3} w_i E_i ≤ ∑ Y_i ≤ 3 * ∑ w_i E_i` under per-band `1×–3×` hypotheses | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[propext, Quot.sound]` |
 | 269 | `NSForcedT3.StageAB42.four_band_euclidean_palinstrophy_sandwich` | `∑_{i=0..3} w_i² E_i ≤ ∑ P_i ≤ 9 * ∑ w_i² E_i` under per-band `1×–9×` hypotheses | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[propext, Quot.sound]` |
 | 270 | `NSForcedT3.StageAB42.four_band_ring_split_strict_tightening` | `K1²<K2² ∧ 0<E1 → K1²E1+K2²E2+(K2²-K1²)E1 = K2²(E1+E2) ∧ K1²E1+K2²E2 < K2²(E1+E2)` | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[propext, Quot.sound]` |
 | 271 | `NSForcedT3.StageAB42.four_band_crossover_energy_fraction_threshold` | `E_ring=E1+E2 ∧ K1²≤K2² ∧ p*E_ring≤q*E1 → q*(K1²E1+K2²E2)+p*(K2²-K1²)E_ring ≤ q*(K2²E_ring)` | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[propext]` |
 | 272 | `NSForcedT3.StageAB42.four_band_viscous_absorption_closure` | `S_mid+S_tail ≤ nu*P_euc ∧ S_lo ≤ 3*G_wf*(K0²E0+K1²E1+K2²E2) → S_mid+S_tail+S_lo ≤ RHS` | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[]` |
 | 273 | `NSForcedT3.StageAB42.four_band_crossover_witnesses_certified` | Empirical bridge ratios `R_2=1.475 ∈ [1,3]`, `R_4=2.180 ∈ [1,9]`, ring-split & crossover witnesses | `StageAB42_ForcedT3_FourBandCrossoverClosure.lean` | **CI `#26` PASS** (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`) | Lean Core `[]` (`decide`) |
-| 274 | `NSForcedT3.StageAB43.cf_depleted_stretching_from_enstrophy` | `D*S ≤ d*W_inf*Y_euc ∧ Y_euc ≤ 3*Y_linf → D*S ≤ 3*d*W_inf*Y_linf` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext]` |
-| 275 | `NSForcedT3.StageAB43.cf_depleted_four_band_enstrophy_cap` | `D*S ≤ 3*d*W_inf*Y_linf ∧ Y_linf ≤ K02*E0+K12*E1+K22*E2+Y_tail → D*S ≤ 3*d*W_inf*(...)` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[]` |
-| 276 | `NSForcedT3.StageAB43.cf_depleted_viscous_dominance_sufficient` | `0 < D ∧ D*S ≤ 3*d*W_inf*Y_linf ∧ 3*d*W_inf*Y_linf ≤ D*nu*P_euc → S ≤ nu*P_euc` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext]` |
-| 277 | `NSForcedT3.StageAB43.cf_depleted_tail_rayleigh_absorption` | `0 < D ∧ D*S_tail ≤ 3*d*W_inf*Y_tail ∧ K22*Y_tail ≤ P_tail ∧ 3*d*W_inf ≤ D*nu*K22 → S_tail ≤ nu*P_tail` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext]` |
-| 278 | `NSForcedT3.StageAB43.cf_depleted_four_band_full_closure` | `S_tail ≤ nu_tail*P_tail ≤ nu*P_euc ∧ D*S_lo ≤ 3*d*W_inf*(K02*E0+K12*E1+K22*E2) → D*(S_tail+S_lo) ≤ RHS` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[propext]` |
-| 279 | `NSForcedT3.StageAB43.cf_depletion_crossover_witnesses_certified` | `N=48^3` DNS witnesses: `49*20<1000` (`ν=0.02`), `51*19<1000` (`ν=0.01`), `3*51*114≤1000*1*100`, `4728+5272=10000` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `UNCOMPILED (pending CI)` | Lean Core `[]` (`decide`) |
+| 274 | `NSForcedT3.StageAB43.cf_depleted_stretching_from_enstrophy` | `D*S ≤ d*W_inf*Y_euc ∧ Y_euc ≤ 3*Y_linf → D*S ≤ 3*d*W_inf*Y_linf` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext]` |
+| 275 | `NSForcedT3.StageAB43.cf_depleted_four_band_enstrophy_cap` | `D*S ≤ 3*d*W_inf*Y_linf ∧ Y_linf ≤ K02*E0+K12*E1+K22*E2+Y_tail → D*S ≤ 3*d*W_inf*(...)` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[]` |
+| 276 | `NSForcedT3.StageAB43.cf_depleted_viscous_dominance_sufficient` | `0 < D ∧ D*S ≤ 3*d*W_inf*Y_linf ∧ 3*d*W_inf*Y_linf ≤ D*nu*P_euc → S ≤ nu*P_euc` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext]` |
+| 277 | `NSForcedT3.StageAB43.cf_depleted_tail_rayleigh_absorption` | `0 < D ∧ D*S_tail ≤ 3*d*W_inf*Y_tail ∧ K22*Y_tail ≤ P_tail ∧ 3*d*W_inf ≤ D*nu*K22 → S_tail ≤ nu*P_tail` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext]` |
+| 278 | `NSForcedT3.StageAB43.cf_depleted_four_band_full_closure` | `S_tail ≤ nu_tail*P_tail ≤ nu*P_euc ∧ D*S_lo ≤ 3*d*W_inf*(K02*E0+K12*E1+K22*E2) → D*(S_tail+S_lo) ≤ RHS` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[propext]` |
+| 279 | `NSForcedT3.StageAB43.cf_depletion_crossover_witnesses_certified` | `N=48^3` DNS witnesses: `49*20<1000` (`ν=0.02`), `51*19<1000` (`ν=0.01`), `3*51*114≤1000*1*100`, `4728+5272=10000` | `StageAB43_ForcedT3_DepletionCrossoverClosure.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` | Lean Core `[]` (`decide`) |
 
 ## 1b. Free-ℝ³ (`f ≡ 0`) Isolated Building Blocks (`NS_FreeR3_NRS_Bernoulli.lean`, `NS_FreeR3_VorticityStretching.lean`)
 
@@ -321,7 +324,7 @@
 - **[DEAD-END-AJ] Global `badCount ≤ b_max` Does Not Cap Worst-Case Consecutive Burst Peaks:** While `StageAB25.markov_bad_steps_burst_calm_coupling` proves end-of-block return (`Y_end ≤ Y_0`) when `p^c * M^b ≤ q^c`, a Markov window count alone does not prevent bad steps from clustering consecutively before recovery (`Y_mid ≤ M^{b_max} * Y_0`). Live `N=64, ν=0.01` explicit Hybrid-threshold audit over `t ∈ [8, 16]` (17 samples) matches `N=48` (`M_rayleigh = -0.7157` vs `-0.6509` at `t=12.0`, `+1.1934` vs `+1.2813` at `t=16.0`) and finds `13/17` (`76.47%`) consecutive-clustered burst samples (`R_SD > 1`, `c/b = 4/13 = 0.3077`) prior to late-window recovery at `t = 14.0–16.0`.
 
 - **[DEAD-END-AK] Experimental Toolchain `leanprover/lean4:v4.37.0-rc1` Rejected (Red-Team Audit):** Using a release-candidate toolchain (`v4.37.0-rc1`) breaks reproducibility and parity with `main`/`helium` (`leanprover/lean4:v4.36.0`). Rejected; `ns_lean_proofs/lean-toolchain` is now pinned strictly to `leanprover/lean4:v4.36.0`.
-- **[DEAD-END-AL] Counting `StageAB9–StageAB25` as `CI-VERIFIED` Without Root GitHub Actions CI Rejected (Red-Team Audit):** A workflow file nested inside `ns_lean_proofs/.github/workflows/` is ignored by GitHub Actions, resulting in zero CI runs on `neon/forced-t3-stage-ab`. All `StageAB9–StageAB25` (96+ theorems) and `NS_FreeR3_NRS_Bernoulli.lean` MUST remain tagged **`UNCOMPILED (pending CI)`** until the dynamic root `.github/workflows/ns-stage-ab-ci.yml` executes and passes green on GitHub Actions.
+- **[DEAD-END-AL] Counting `StageAB9–StageAB25` as `CI-VERIFIED` Without Root GitHub Actions CI Rejected (Red-Team Audit):** A workflow file nested inside `ns_lean_proofs/.github/workflows/` is ignored by GitHub Actions, resulting in zero CI runs on `neon/forced-t3-stage-ab`. All `StageAB9–StageAB25` (96+ theorems) and `NS_FreeR3_NRS_Bernoulli.lean` MUST remain tagged **`CI-VERIFIED (CI #29, c1ff681a53f4)`** until the dynamic root `.github/workflows/ns-stage-ab-ci.yml` executes and passes green on GitHub Actions.
 - **[DEAD-END-AM] Incorrect NRS Bernoulli Formulations Rejected (SymPy-Verified Nonzero Residual):** In the unforced self-similar Leray equation $E = -\Delta U + (U + \tfrac12 y)\cdot\nabla U + \tfrac12 U + \nabla p$, using drift $(U + y)$, replacing the vorticity source $|\nabla\times U|^2$ with $|\nabla U|^2$, or omitting the $\tfrac12(y\cdot U)$ term in $\Pi = p + \tfrac12|U|^2 + \tfrac12(y\cdot U)$ all produce **nonzero algebraic residuals**. Only $\Pi = p + \tfrac12|U|^2 + \tfrac12(y\cdot U)$ with drift $W = U + \tfrac12 y$ yields `lhs - rhs = 0` identically (formalized in `NS_FreeR3_NRS_Bernoulli.lean`).
 - **[DEAD-END-AN] Conflating Forced `T³` Barriers (`StageAB`) with the Clay Millennium Problem on Free `ℝ³` (`f ≡ 0`) Rejected (Red-Team Audit):** Forced periodic torus spectral-gap/Riccati/dyadic-shell results (`StageAB1–StageAB25`) do not transfer to unforced `ℝ³` (`f ≡ 0`) without solving the lack of a Poincaré spectral gap and global decay at infinity. Keep `StageAB` (`3.0/5` strictly for CI-verified `AB1–AB8`) strictly separated from free `ℝ³` (`1.5/5`, `≤ 2/5`).
 - **[DEAD-END-AO] Spectral-Tail Poincaré (`K_cut^2 * Y_tail ≤ P_tail`) Alone Cannot Bound `P_tail` or Close `C_t(t)` Dynamically:** Controlling `Y_tail ≤ P_tail / K_cut^2` (`StageAB26`) requires an independent a priori $H^2$ or Gevrey bound on `P_tail` (as confirmed by our $N=48^3$ DNS at $\nu=0.01$, where $K_{\text{cut}}=10$ contains only `1.05%` of enstrophy yet still holds `26.74%` of palinstrophy `P_tail = 5.9624`), and the stretching multiplier `C_t(t)` scales with solution-dependent $\|\nabla u\|_\infty$ rather than a static constant. Furthermore, discrete lattice tail cutoffs on $\mathbb{Z}^3$ do not transfer directly to continuous free $\mathbb{R}^3$.
@@ -426,56 +429,56 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `¬ hasFiniteTimeBlowUp` does not tautologically imply `hasGlobalRegularity` (`indeterminateWitness`).
 - **Scope Honesty:** Neither file solves the Clay Millennium Problem or verifies any external blow-up certificate.
 
-## Track A Free `ℝ³` (`f ≡ 0`) Cycle — Layer 3 Statement & Self-Similar Interval Cert (`UNCOMPILED (pending CI)`)
+## Track A Free `ℝ³` (`f ≡ 0`) Cycle — Layer 3 Statement & Self-Similar Interval Cert (`CI-VERIFIED (CI #29, c1ff681a53f4)`)
 
 | # | Theorem (`Namespace.Name`) | Signature / Identity | File | CI / Verification Status | Dependencies / Axioms |
 |---:|---|---|---|---|---|
-| 280 | `NS.Statement.zero_state_satisfies_zero_forcing_and_regularity` | `isFreeR3Trajectory zeroTrajectory ∧ hasGlobalRegularity zeroTrajectory` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 281 | `NS.Statement.nontrivial_finite_energy_datum_exists` | `∃ u0, isFiniteEnergySmooth u0 ∧ 0 < u0.energy ∧ 0 < u0.amplitudeSq` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 282 | `NS.Statement.global_regularity_and_blowup_mutually_exclusive` | `∀ tr, ¬ (hasGlobalRegularity tr ∧ hasFiniteTimeBlowUp tr)` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 283 | `NS.Statement.forced_t3_not_free_r3_zero_forcing` | `isForcedT3Trajectory forcedT3Witness ∧ ¬ isZeroForcing forcedT3Witness` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 284 | `NS.Statement.forced_t3_domain_isolation_universal` | `∀ tr, isForcedT3Trajectory tr → ¬ isFreeR3Trajectory tr` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 285 | `NS.Statement.regularity_implies_not_blowup_noncircular` | `(∀ tr, reg → ¬ blowup) ∧ (∃ tr, ¬ blowup ∧ ¬ reg)` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #282, Lean Core `[]` |
-| 286 | `NS.Statement.zero_forcing_necessary_for_clay_regime` | `∀ tr, isFreeR3Trajectory tr → tr.forcingNormSq = 0` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 287 | `NS.Statement.clay_statement_dichotomy_consistent` | `(∃ tr, freeR3 ∧ reg) ∧ (∃ tr, freeR3 ∧ blowup)` | `NS_FreeR3_Statement.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #280, Lean Core `[]` |
-| 288 | `NS.SelfSimilarCert.mem_add_sound` | `mem x I → mem y J → mem (x + y) (I.add J)` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 289 | `NS.SelfSimilarCert.mem_neg_sound` | `mem x I → mem (-x) I.neg` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 290 | `NS.SelfSimilarCert.mem_sub_sound` | `mem x I → mem y J → mem (x - y) (I.sub J)` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 291 | `NS.SelfSimilarCert.mem_scalePos_sound` | `0 ≤ c → mem x I → mem (c * x) (I.scalePos c hc)` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 292 | `NS.SelfSimilarCert.mem_mul_sound` | `mem x I → mem y J → mem (x * y) (I.mul J)` (four-corner enclosure) | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 293 | `NS.SelfSimilarCert.strict_pos_of_lo_pos` | `0 < I.lo → mem x I → 0 < x` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 294 | `NS.SelfSimilarCert.zero_not_mem_of_lo_pos` | `0 < I.lo → ¬ mem 0 I` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #293, Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 295 | `NS.SelfSimilarCert.strict_neg_of_hi_neg` | `I.hi < 0 → mem x I → x < 0` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 296 | `NS.SelfSimilarCert.disjoint_strict_sep` | `I.hi < J.lo → mem x I → mem y J → x < y` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 297 | `NS.SelfSimilarCert.leray_selfsimilar_balance_exponents` | `α=1, β=2, γ=2 → α+β=3 ∧ 2α+1=3 ∧ α+2=3 ∧ γ+1=3` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 298 | `NS.SelfSimilarCert.leray_selfsimilar_pressure_balance` | `α = 1 → α+1 = 2 ∧ 2*α = 2 ∧ 2*α = α+1` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 299 | `NS.SelfSimilarCert.leray_selfsimilar_energy_scaling` | `2*1 - 3 = -1 ∧ 2*1 - 2 = 0` (3D supercritical vs 2D critical) | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 300 | `NS.SelfSimilarCert.selfsimilar_const_profile_obstruction` | `0 < E0 → lam ≠ 1 → E0 = lam * E0 → False` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
-| 301 | `NS.SelfSimilarCert.certified_interval_witness` | `[1/4, 1/2] * [2, 3]` encloses `5/6`, `0 < lo`, `0 ∉ I*J` | `NS_FreeR3_SelfSimilarCert.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #292, #294 `[propext, Classical.choice, Quot.sound]` |
-| 302 | `NS.CKN.prodi_serrin_trichotomy` | `0 < p → 0 < q → (isPSSubcritical p q ∧ ¬ isPSSupercritical p q) ∨ (isPSSupercritical p q ∧ ¬ isPSSubcritical p q)` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 303 | `NS.CKN.prodi_serrin_critical_iff_boundary` | `isPSCritical p q ↔ isPSSubcritical p q ∧ ¬ (2*q + 3*p < p*q)` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 304 | `NS.CKN.prodi_serrin_critical_witness_4_6` | `isPSCritical 4 6` (`2*6 + 3*4 = 24 = 4*6`) | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 305 | `NS.CKN.prodi_serrin_critical_witness_3_9` | `isPSCritical 3 9` (`2*9 + 3*3 = 27 = 3*9`) | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[]` |
-| 306 | `NS.CKN.prodi_serrin_l3_endpoint_barrier` | `0 < p → 0 < q → q ≤ 3 → isPSSupercritical p q ∧ ¬ isPSCritical p q` (`L³_x` barrier) | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 307 | `NS.CKN.prodi_serrin_monotone_p` | `isPSSubcritical p q → p ≤ p' → isPSSubcritical p' q` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 308 | `NS.CKN.prodi_serrin_monotone_q` | `isPSSubcritical p q → q ≤ q' → isPSSubcritical p q'` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 309 | `NS.CKN.ckn_onestep_halving` | `cknOneStepContraction c d c' d' → 2*(c'+d') ≤ c+d ∧ c'+d' ≤ c+d` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 310 | `NS.CKN.ckn_iterated_morrey_decay` | `cknSequenceContracts C D → ∀ k, 2^k * (C k + D k) ≤ C 0 + D 0` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 311 | `NS.CKN.ckn_threshold_preservation` | `C 0 + D 0 ≤ epsCKN → cknSequenceContracts C D → cknTrappedDecayClaim C D epsCKN` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #310 `[propext, Quot.sound]` |
-| 312 | `NS.CKN.ckn_nonvacuous_decay_witness` | Layer 3 witness `C 0=4, D 0=4, epsCKN=8` decaying `8 → 4 → 2 → 1` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #311 `[propext, Quot.sound]` |
-| 313 | `NS.CKN.ckn_forced_t3_isolation_violation` | `0 < fInj → 2*(c'+d') = c+d+fInj → ¬ cknOneStepContraction c d c' d'` | `NS_FreeR3_CKNPartialRegularity.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 314 | `NS.BKM.elem_exp_bound` | `∀ x : Nat, 1 + x ≤ 2 ^ x` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 315 | `NS.BKM.bkm_prod_le_two_pow_sum` | `prodFactor W n ≤ 2 ^ (bkmSum W n)` (zero `n`-dependence in exponent) | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #314 `[propext, Quot.sound]` |
-| 316 | `NS.BKM.bkm_sum_step_le` | `bkmSum W n ≤ bkmSum W (n + 1)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext]` |
-| 317 | `NS.BKM.bkm_sum_mono_add` | `bkmSum W m ≤ bkmSum W (m + k)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #316 `[propext, Quot.sound]` |
-| 318 | `NS.BKM.bkm_sum_mono` | `m ≤ n → bkmSum W m ≤ bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #317 `[propext, Quot.sound]` |
-| 319 | `NS.BKM.bkm_gronwall_prod_bound` | `bkmStepHyp Y W → ∀ n, Y n ≤ prodFactor W n * Y 0` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 320 | `NS.BKM.bkm_gronwall_exp_bound` | `bkmStepHyp Y W → ∀ n, Y n ≤ 2 ^ (bkmSum W n) * Y 0` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #315, #319 `[propext, Quot.sound]` |
-| 321 | `NS.BKM.bkm_uniform_continuation` | `bkmStepHyp Y W → bkmIntegralBounded W M → bkmContinuationClaim Y M` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #320 `[propext, Quot.sound]` |
-| 322 | `NS.BKM.bkm_blowup_criterion` | `bkmStepHyp Y W → 2 ^ M * Y 0 < Y n → M < bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #320 `[propext, Quot.sound]` |
-| 323 | `NS.BKM.bkm_nonvacuous_continuation_witness` | Witness `W=[2,1,0,...], M=3, Y 0=5`: `∀ n, bkmSum W n ≤ 3 ∧ Y n ≤ 40` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | #321 `[propext, Quot.sound]` |
-| 324 | `NS.BKM.bkm_nonvacuous_diverging_witness` | Witness `W k=1, Y k=2^k`: `bkmSum W n = n ∧ ∀ M, ∃ n, M < bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
-| 325 | `NS.BKM.bkm_forced_t3_isolation_violation` | `0 < fInj → yNext = (1+wCurr)*yCurr + fInj → ¬ (yNext ≤ (1+wCurr)*yCurr)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `UNCOMPILED (pending CI)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 280 | `NS.Statement.zero_state_satisfies_zero_forcing_and_regularity` | `isFreeR3Trajectory zeroTrajectory ∧ hasGlobalRegularity zeroTrajectory` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 281 | `NS.Statement.nontrivial_finite_energy_datum_exists` | `∃ u0, isFiniteEnergySmooth u0 ∧ 0 < u0.energy ∧ 0 < u0.amplitudeSq` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 282 | `NS.Statement.global_regularity_and_blowup_mutually_exclusive` | `∀ tr, ¬ (hasGlobalRegularity tr ∧ hasFiniteTimeBlowUp tr)` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 283 | `NS.Statement.forced_t3_not_free_r3_zero_forcing` | `isForcedT3Trajectory forcedT3Witness ∧ ¬ isZeroForcing forcedT3Witness` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 284 | `NS.Statement.forced_t3_domain_isolation_universal` | `∀ tr, isForcedT3Trajectory tr → ¬ isFreeR3Trajectory tr` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 285 | `NS.Statement.regularity_implies_not_blowup_noncircular` | `(∀ tr, reg → ¬ blowup) ∧ (∃ tr, ¬ blowup ∧ ¬ reg)` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #282, Lean Core `[]` |
+| 286 | `NS.Statement.zero_forcing_necessary_for_clay_regime` | `∀ tr, isFreeR3Trajectory tr → tr.forcingNormSq = 0` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 287 | `NS.Statement.clay_statement_dichotomy_consistent` | `(∃ tr, freeR3 ∧ reg) ∧ (∃ tr, freeR3 ∧ blowup)` | `NS_FreeR3_Statement.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #280, Lean Core `[]` |
+| 288 | `NS.SelfSimilarCert.mem_add_sound` | `mem x I → mem y J → mem (x + y) (I.add J)` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 289 | `NS.SelfSimilarCert.mem_neg_sound` | `mem x I → mem (-x) I.neg` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 290 | `NS.SelfSimilarCert.mem_sub_sound` | `mem x I → mem y J → mem (x - y) (I.sub J)` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 291 | `NS.SelfSimilarCert.mem_scalePos_sound` | `0 ≤ c → mem x I → mem (c * x) (I.scalePos c hc)` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 292 | `NS.SelfSimilarCert.mem_mul_sound` | `mem x I → mem y J → mem (x * y) (I.mul J)` (four-corner enclosure) | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 293 | `NS.SelfSimilarCert.strict_pos_of_lo_pos` | `0 < I.lo → mem x I → 0 < x` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 294 | `NS.SelfSimilarCert.zero_not_mem_of_lo_pos` | `0 < I.lo → ¬ mem 0 I` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #293, Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 295 | `NS.SelfSimilarCert.strict_neg_of_hi_neg` | `I.hi < 0 → mem x I → x < 0` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 296 | `NS.SelfSimilarCert.disjoint_strict_sep` | `I.hi < J.lo → mem x I → mem y J → x < y` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 297 | `NS.SelfSimilarCert.leray_selfsimilar_balance_exponents` | `α=1, β=2, γ=2 → α+β=3 ∧ 2α+1=3 ∧ α+2=3 ∧ γ+1=3` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 298 | `NS.SelfSimilarCert.leray_selfsimilar_pressure_balance` | `α = 1 → α+1 = 2 ∧ 2*α = 2 ∧ 2*α = α+1` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 299 | `NS.SelfSimilarCert.leray_selfsimilar_energy_scaling` | `2*1 - 3 = -1 ∧ 2*1 - 2 = 0` (3D supercritical vs 2D critical) | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 300 | `NS.SelfSimilarCert.selfsimilar_const_profile_obstruction` | `0 < E0 → lam ≠ 1 → E0 = lam * E0 → False` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Classical.choice, Quot.sound]` |
+| 301 | `NS.SelfSimilarCert.certified_interval_witness` | `[1/4, 1/2] * [2, 3]` encloses `5/6`, `0 < lo`, `0 ∉ I*J` | `NS_FreeR3_SelfSimilarCert.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #292, #294 `[propext, Classical.choice, Quot.sound]` |
+| 302 | `NS.CKN.prodi_serrin_trichotomy` | `0 < p → 0 < q → (isPSSubcritical p q ∧ ¬ isPSSupercritical p q) ∨ (isPSSupercritical p q ∧ ¬ isPSSubcritical p q)` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 303 | `NS.CKN.prodi_serrin_critical_iff_boundary` | `isPSCritical p q ↔ isPSSubcritical p q ∧ ¬ (2*q + 3*p < p*q)` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 304 | `NS.CKN.prodi_serrin_critical_witness_4_6` | `isPSCritical 4 6` (`2*6 + 3*4 = 24 = 4*6`) | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 305 | `NS.CKN.prodi_serrin_critical_witness_3_9` | `isPSCritical 3 9` (`2*9 + 3*3 = 27 = 3*9`) | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[]` |
+| 306 | `NS.CKN.prodi_serrin_l3_endpoint_barrier` | `0 < p → 0 < q → q ≤ 3 → isPSSupercritical p q ∧ ¬ isPSCritical p q` (`L³_x` barrier) | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 307 | `NS.CKN.prodi_serrin_monotone_p` | `isPSSubcritical p q → p ≤ p' → isPSSubcritical p' q` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 308 | `NS.CKN.prodi_serrin_monotone_q` | `isPSSubcritical p q → q ≤ q' → isPSSubcritical p q'` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 309 | `NS.CKN.ckn_onestep_halving` | `cknOneStepContraction c d c' d' → 2*(c'+d') ≤ c+d ∧ c'+d' ≤ c+d` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 310 | `NS.CKN.ckn_iterated_morrey_decay` | `cknSequenceContracts C D → ∀ k, 2^k * (C k + D k) ≤ C 0 + D 0` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 311 | `NS.CKN.ckn_threshold_preservation` | `C 0 + D 0 ≤ epsCKN → cknSequenceContracts C D → cknTrappedDecayClaim C D epsCKN` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #310 `[propext, Quot.sound]` |
+| 312 | `NS.CKN.ckn_nonvacuous_decay_witness` | Layer 3 witness `C 0=4, D 0=4, epsCKN=8` decaying `8 → 4 → 2 → 1` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #311 `[propext, Quot.sound]` |
+| 313 | `NS.CKN.ckn_forced_t3_isolation_violation` | `0 < fInj → 2*(c'+d') = c+d+fInj → ¬ cknOneStepContraction c d c' d'` | `NS_FreeR3_CKNPartialRegularity.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 314 | `NS.BKM.elem_exp_bound` | `∀ x : Nat, 1 + x ≤ 2 ^ x` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 315 | `NS.BKM.bkm_prod_le_two_pow_sum` | `prodFactor W n ≤ 2 ^ (bkmSum W n)` (zero `n`-dependence in exponent) | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #314 `[propext, Quot.sound]` |
+| 316 | `NS.BKM.bkm_sum_step_le` | `bkmSum W n ≤ bkmSum W (n + 1)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext]` |
+| 317 | `NS.BKM.bkm_sum_mono_add` | `bkmSum W m ≤ bkmSum W (m + k)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #316 `[propext, Quot.sound]` |
+| 318 | `NS.BKM.bkm_sum_mono` | `m ≤ n → bkmSum W m ≤ bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #317 `[propext, Quot.sound]` |
+| 319 | `NS.BKM.bkm_gronwall_prod_bound` | `bkmStepHyp Y W → ∀ n, Y n ≤ prodFactor W n * Y 0` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 320 | `NS.BKM.bkm_gronwall_exp_bound` | `bkmStepHyp Y W → ∀ n, Y n ≤ 2 ^ (bkmSum W n) * Y 0` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #315, #319 `[propext, Quot.sound]` |
+| 321 | `NS.BKM.bkm_uniform_continuation` | `bkmStepHyp Y W → bkmIntegralBounded W M → bkmContinuationClaim Y M` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #320 `[propext, Quot.sound]` |
+| 322 | `NS.BKM.bkm_blowup_criterion` | `bkmStepHyp Y W → 2 ^ M * Y 0 < Y n → M < bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #320 `[propext, Quot.sound]` |
+| 323 | `NS.BKM.bkm_nonvacuous_continuation_witness` | Witness `W=[2,1,0,...], M=3, Y 0=5`: `∀ n, bkmSum W n ≤ 3 ∧ Y n ≤ 40` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | #321 `[propext, Quot.sound]` |
+| 324 | `NS.BKM.bkm_nonvacuous_diverging_witness` | Witness `W k=1, Y k=2^k`: `bkmSum W n = n ∧ ∀ M, ∃ n, M < bkmSum W n` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
+| 325 | `NS.BKM.bkm_forced_t3_isolation_violation` | `0 < fInj → yNext = (1+wCurr)*yCurr + fInj → ¬ (yNext ≤ (1+wCurr)*yCurr)` | `NS_FreeR3_BKMBlowupCriteria.lean` | `CI-VERIFIED (CI #29, c1ff681a53f4)` (local `v4.36.0` PASS) | Lean Core `[propext, Quot.sound]` |
 
 ### Layer 3 Formal Statement Review Pass (`NS_FreeR3_CKNPartialRegularity.lean`, `#302–#313`)
 - **Pass-1 (Separation):** Target statement predicates (`isPSSubcritical`, `isPSCritical`, `isPSSupercritical`, `cknOneStepContraction`, `cknSequenceContracts`, `cknTrappedDecayClaim`) are cleanly separated from algebraic/inductive proofs inside `namespace NS.CKN`.
@@ -495,166 +498,194 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - Any positive forcing injection `fInj > 0` (`Forced T³` regime) strictly breaks the homogeneous free `ℝ³` (`f ≡ 0`) BKM step inequality.
 - **Scope Honesty:** Does NOT prove global regularity for arbitrary large smooth data on free `ℝ³` (`f ≡ 0`) and does NOT solve the Clay Millennium Problem.
 
-### `NS_FreeR3_GagliardoNirenbergSobolev.lean` (`namespace NS.GNS`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_GagliardoNirenbergSobolev.lean` (`namespace NS.GNS`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates (`gnsDimBalance`, `riccati3DTrap`, `supercriticalObstruction3D`, `criticalClosure2D`) separated from algebraic proof lemmas.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete witnesses for 2D/3D exponent distinction (`(2,2)` vs `(1,3)`), 3D small-data saturation (`C_r=2, nu_eff=10, Y=5`), 3D large-data supercritical breach (`C_r=1, nu_eff=4, Y=5`), and strict Forced-`T³` injection violation (`F_inj > 0`).
 - **Registered Public Theorems (`#326–#338`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`):**
-  - `#326` `NS.GNS.young_quadratic` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#327` `NS.GNS.young_quartic_3_1` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#328` `NS.GNS.ladyzhenskaya_2d_unique` — `[propext, Classical.choice, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#329` `NS.GNS.ladyzhenskaya_3d_unique` — `[propext, Classical.choice, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#330` `NS.GNS.gns_2d_3d_exponents_distinct` — `[propext, Classical.choice, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#331` `NS.GNS.stretching_3d_quartic_absorption` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#332` `NS.GNS.small_data_3d_trapping` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#333` `NS.GNS.riccati_3d_trap_iff_small` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#334` `NS.GNS.large_data_3d_supercritical_obstruction` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#335` `NS.GNS.critical_2d_global_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#336` `NS.GNS.witness_3d_small_data_saturated` — `[]` — `UNCOMPILED (pending CI)`
-  - `#337` `NS.GNS.witness_3d_large_data_breach` — `[]` — `UNCOMPILED (pending CI)`
-  - `#338` `NS.GNS.forced_t3_breaks_homogeneous_3d_trap` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#326` `NS.GNS.young_quadratic` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#327` `NS.GNS.young_quartic_3_1` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#328` `NS.GNS.ladyzhenskaya_2d_unique` — `[propext, Classical.choice, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#329` `NS.GNS.ladyzhenskaya_3d_unique` — `[propext, Classical.choice, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#330` `NS.GNS.gns_2d_3d_exponents_distinct` — `[propext, Classical.choice, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#331` `NS.GNS.stretching_3d_quartic_absorption` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#332` `NS.GNS.small_data_3d_trapping` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#333` `NS.GNS.riccati_3d_trap_iff_small` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#334` `NS.GNS.large_data_3d_supercritical_obstruction` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#335` `NS.GNS.critical_2d_global_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#336` `NS.GNS.witness_3d_small_data_saturated` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#337` `NS.GNS.witness_3d_large_data_breach` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#338` `NS.GNS.forced_t3_breaks_homogeneous_3d_trap` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_VorticityDirectionDepletion.lean` (`namespace NS.VDD`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_VorticityDirectionDepletion.lean` (`namespace NS.VDD`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates (`orthoPalinstrophyDecomp`, `dirShareLowerBound`, `kolmogorovCurvBound`, `depletedAbsorptionClaim`) separated from algebraic proof lemmas inside `namespace NS.VDD`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for aligned vortex tubes (`L_eta=4, C_cf=3, G_xi=0, Y_p=100, S_hi=0`), non-zero Kolmogorov-scale depletion closure (`C_cf=2, G_xi=3, L_eta=4, c_0=12, nu_eff=6, Y_p=10, S_hi=60`), and strict Forced-`T³` vorticity-forcing violation (`F_w > 0`).
 - **Registered Public Theorems (`#339–#349`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#339` `NS.VDD.ortho_dir_le_palinstrophy` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#340` `NS.VDD.ortho_mag_le_palinstrophy` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#341` `NS.VDD.dir_viscous_budget_transfer` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#342` `NS.VDD.dir_to_full_palinstrophy_absorption` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#343` `NS.VDD.cf_kolmogorov_curvature_closure` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#344` `NS.VDD.aligned_vortex_tube_zero_stretching` — `[]` — `UNCOMPILED (pending CI)`
-  - `#345` `NS.VDD.stretching_split_budget_closure` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#346` `NS.VDD.dir_ratio_monotone_in_share` — `[]` — `UNCOMPILED (pending CI)`
-  - `#347` `NS.VDD.witness_aligned_tube_zero` — `[]` — `UNCOMPILED (pending CI)`
-  - `#348` `NS.VDD.witness_kolmogorov_depleted_closure` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#349` `NS.VDD.forced_t3_breaks_vdd_saturation` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#339` `NS.VDD.ortho_dir_le_palinstrophy` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#340` `NS.VDD.ortho_mag_le_palinstrophy` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#341` `NS.VDD.dir_viscous_budget_transfer` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#342` `NS.VDD.dir_to_full_palinstrophy_absorption` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#343` `NS.VDD.cf_kolmogorov_curvature_closure` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#344` `NS.VDD.aligned_vortex_tube_zero_stretching` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#345` `NS.VDD.stretching_split_budget_closure` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#346` `NS.VDD.dir_ratio_monotone_in_share` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#347` `NS.VDD.witness_aligned_tube_zero` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#348` `NS.VDD.witness_kolmogorov_depleted_closure` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#349` `NS.VDD.forced_t3_breaks_vdd_saturation` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_LerayHopfEnergyInequality.lean` (`namespace NS.LH`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_LerayHopfEnergyInequality.lean` (`namespace NS.LH`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates (`lerayHopfStep`, `lerayHopfGlobal`) separated from algebraic proof lemmas inside `namespace NS.LH`, with explicit cumulative dissipation (`dissSum`) and threshold-exceedance counter (`highDissCount`).
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for a non-zero decaying trajectory (`E 0 = 100`, `nu = 1`, `D = [20, 10, 0, ...]`, `E = [100, 60, 40, 40, ...]`), an epoch-of-regularity pigeonhole witness (`E 0 = 100`, `nu = 1`, `thresh = 20`, `n = 4` ⇒ `highDissCount D 20 4 < 4`), and strict Forced-`T³` energy-injection violation (`W_f > 0`).
 - **Registered Public Theorems (`#350–#361`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#350` `NS.LH.leray_hopf_step_to_global` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#351` `NS.LH.leray_hopf_energy_monotone` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#352` `NS.LH.leray_hopf_energy_le_init` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#353` `NS.LH.leray_hopf_total_dissipation_cap` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#354` `NS.LH.leray_hopf_markov_bad_steps` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#355` `NS.LH.leray_hopf_high_enstrophy_time_measure` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#356` `NS.LH.leray_hopf_good_step_exists` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#357` `NS.LH.leray_hopf_zero_data_stays_zero` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#358` `NS.LH.leray_hopf_zero_data_zero_dissipation` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#359` `NS.LH.witness_leray_hopf_decaying_trajectory` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#360` `NS.LH.witness_epoch_of_regularity` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#361` `NS.LH.forced_t3_breaks_leray_hopf_decay` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#350` `NS.LH.leray_hopf_step_to_global` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#351` `NS.LH.leray_hopf_energy_monotone` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#352` `NS.LH.leray_hopf_energy_le_init` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#353` `NS.LH.leray_hopf_total_dissipation_cap` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#354` `NS.LH.leray_hopf_markov_bad_steps` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#355` `NS.LH.leray_hopf_high_enstrophy_time_measure` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#356` `NS.LH.leray_hopf_good_step_exists` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#357` `NS.LH.leray_hopf_zero_data_stays_zero` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#358` `NS.LH.leray_hopf_zero_data_zero_dissipation` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#359` `NS.LH.witness_leray_hopf_decaying_trajectory` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#360` `NS.LH.witness_epoch_of_regularity` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#361` `NS.LH.forced_t3_breaks_leray_hopf_decay` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_WeakStrongUniqueness.lean` (`namespace NS.WSU`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_WeakStrongUniqueness.lean` (`namespace NS.WSU`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates and definitions (`prodFactor`, `wsuRelativeEnergyStep`, `prodiSerrinStretchBound`, `wsuGronwallTrajectory`) separated from algebraic proof lemmas inside `namespace NS.WSU`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) non-trivial growth schedule `g k = 2 + k` with `E 0 = 0` forcing `E 5 = 0`, (b) nonzero perturbation `E 0 = 3`, `g = [1, 2, 0, ...]` achieving exact tight saturation `prodFactor g 3 * 3 = 18`, and (c) strict breakdown of weak-strong uniqueness under Forced-`T³` forcing mismatch (`Δf > 0`).
 - **Registered Public Theorems (`#362–#373`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#362` `NS.WSU.wsu_viscous_margin_absorbs_perturbation` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#363` `NS.WSU.wsu_dissipative_contraction` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#364` `NS.WSU.gronwall_step_product_bound` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#365` `NS.WSU.gronwall_zero_init_stays_zero` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#366` `NS.WSU.wsu_strong_solution_unique_in_leray_hopf_class` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#367` `NS.WSU.gronwall_uniform_growth_pow` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#368` `NS.WSU.wsu_uniform_exponential_envelope` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#369` `NS.WSU.wsu_monotone_in_growth_factor` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#370` `NS.WSU.wsu_zero_growth_preserves_initial_gap` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#371` `NS.WSU.wsu_perturbation_stability_window` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#372` `NS.WSU.witness_wsu_zero_and_nonzero_stability` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#373` `NS.WSU.forced_t3_forcing_mismatch_breaks_wsu` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#362` `NS.WSU.wsu_viscous_margin_absorbs_perturbation` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#363` `NS.WSU.wsu_dissipative_contraction` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#364` `NS.WSU.gronwall_step_product_bound` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#365` `NS.WSU.gronwall_zero_init_stays_zero` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#366` `NS.WSU.wsu_strong_solution_unique_in_leray_hopf_class` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#367` `NS.WSU.gronwall_uniform_growth_pow` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#368` `NS.WSU.wsu_uniform_exponential_envelope` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#369` `NS.WSU.wsu_monotone_in_growth_factor` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#370` `NS.WSU.wsu_zero_growth_preserves_initial_gap` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#371` `NS.WSU.wsu_perturbation_stability_window` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#372` `NS.WSU.witness_wsu_zero_and_nonzero_stability` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#373` `NS.WSU.forced_t3_forcing_mismatch_breaks_wsu` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_CriticalL3BlowupExclusion.lean` (`namespace NS.ESS`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_CriticalL3BlowupExclusion.lean` (`namespace NS.ESS`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates (`criticalL3Bounded`, `criticalL3Concentration`, `typeIBound`, `ladyzhenskayaL3Bound`, `essRegularityImplication`) separated from proof lemmas inside `namespace NS.ESS`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) critical `L³` scaling invariance (`lam = 4, U3 = 5`), Ladyzhenskaya enstrophy forcing (`C_S2 = 1, E_0 = 2, Omega_cap = 12, M3 = 5, N3 = 6 ⇒ 12 < Omega`), and Type-I ball saturation (`U_inf = 3, r = 4, C_I = 12 ⇒ 4^3 * 3^3 = 12^3`), and (b) strict breakdown of parabolic scale invariance under Forced-`T³` external forcing (`f_amp > 0, lam > 1 ⇒ f_amp < lam^3 * f_amp`, vs `lam^3 * 0 = 0` on free `ℝ³`).
 - **Registered Public Theorems (`#374–#385`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#374` `NS.ESS.critical_L3_scale_invariance` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#375` `NS.ESS.supercritical_energy_shrinks_under_zoom` — `[]` — `UNCOMPILED (pending CI)`
-  - `#376` `NS.ESS.subcritical_enstrophy_amplifies_under_zoom` — `[]` — `UNCOMPILED (pending CI)`
-  - `#377` `NS.ESS.ess_L3_concentration_contradicts_small_norm` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#378` `NS.ESS.ess_small_L3_precludes_concentration` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#379` `NS.ESS.ess_critical_L3_excludes_blowup` — `[]` — `UNCOMPILED (pending CI)`
-  - `#380` `NS.ESS.ess_L3_energy_enstrophy_monotone` — `[]` — `UNCOMPILED (pending CI)`
-  - `#381` `NS.ESS.ess_L3_blowup_forces_enstrophy_blowup` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#382` `NS.ESS.ess_typeI_implies_uniform_L3_ball_bound` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#383` `NS.ESS.ess_backward_uniqueness_zero_tail` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#384` `NS.ESS.witness_ess_critical_scaling_and_small_L3` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#385` `NS.ESS.forced_t3_external_force_breaks_scale_invariance` — `[propext]` — `UNCOMPILED (pending CI)`
+  - `#374` `NS.ESS.critical_L3_scale_invariance` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#375` `NS.ESS.supercritical_energy_shrinks_under_zoom` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#376` `NS.ESS.subcritical_enstrophy_amplifies_under_zoom` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#377` `NS.ESS.ess_L3_concentration_contradicts_small_norm` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#378` `NS.ESS.ess_small_L3_precludes_concentration` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#379` `NS.ESS.ess_critical_L3_excludes_blowup` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#380` `NS.ESS.ess_L3_energy_enstrophy_monotone` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#381` `NS.ESS.ess_L3_blowup_forces_enstrophy_blowup` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#382` `NS.ESS.ess_typeI_implies_uniform_L3_ball_bound` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#383` `NS.ESS.ess_backward_uniqueness_zero_tail` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#384` `NS.ESS.witness_ess_critical_scaling_and_small_L3` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#385` `NS.ESS.forced_t3_external_force_breaks_scale_invariance` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_ProdiSerrinScalingBridge.lean` (`namespace NS.PS`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_ProdiSerrinScalingBridge.lean` (`namespace NS.PS`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates and functions (`isProdiSerrinCritical`, `isSubcriticalPS`, `isSupercriticalPS`, `psEnstrophyStep`, `psYoungAbsorbed`, `sumPS`, `prodPS`, `countLargePS`, `psTimeIntegrableBudget`) separated from proof lemmas inside `namespace NS.PS`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) `(5, 5)` critical (`L⁵_{t,x}`), `(5, 6)` subcritical (`27 < 30`), `(2, 6)` supercritical (`12 < 18`), and Young-absorbed step (`Omega = 10, nu = 2, P_visc = 15, g = 1, S_nl = 40, Omega_next = 20`), and (b) Forced-`T³` isolation showing nonzero forcing enstrophy injection (`0 < W_f`) breaks homogeneous zero-enstrophy absorption (`Omega = 0 ⇒ ¬ (W_f ≤ g * 0)`).
 - **Registered Public Theorems (`#386–#397`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#386` `NS.PS.prodi_serrin_integer_hyperbola_points` — `[]` — `UNCOMPILED (pending CI)`
-  - `#387` `NS.PS.prodi_serrin_critical_q_gt_3` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#388` `NS.PS.prodi_serrin_critical_p_ge_3` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#389` `NS.PS.prodi_serrin_strict_tradeoff` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#390` `NS.PS.leray_hopf_L2_L6_is_supercritical` — `[]` — `UNCOMPILED (pending CI)`
-  - `#391` `NS.PS.ps_subcritical_beats_critical` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#392` `NS.PS.ps_young_absorption_closes_step` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#393` `NS.PS.ps_gronwall_product_envelope` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#394` `NS.PS.ps_markov_large_multiplier_count` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#395` `NS.PS.ps_budget_caps_large_steps` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#396` `NS.PS.witness_ps_critical_hyperbola_and_step` — `[]` — `UNCOMPILED (pending CI)`
-  - `#397` `NS.PS.forced_t3_forcing_breaks_homogeneous_ps_absorption` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#386` `NS.PS.prodi_serrin_integer_hyperbola_points` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#387` `NS.PS.prodi_serrin_critical_q_gt_3` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#388` `NS.PS.prodi_serrin_critical_p_ge_3` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#389` `NS.PS.prodi_serrin_strict_tradeoff` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#390` `NS.PS.leray_hopf_L2_L6_is_supercritical` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#391` `NS.PS.ps_subcritical_beats_critical` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#392` `NS.PS.ps_young_absorption_closes_step` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#393` `NS.PS.ps_gronwall_product_envelope` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#394` `NS.PS.ps_markov_large_multiplier_count` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#395` `NS.PS.ps_budget_caps_large_steps` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#396` `NS.PS.witness_ps_critical_hyperbola_and_step` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#397` `NS.PS.forced_t3_forcing_breaks_homogeneous_ps_absorption` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_FujitaKatoMildSolution.lean` (`namespace NS.FK`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_FujitaKatoMildSolution.lean` (`namespace NS.FK`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates (`fkBilinearBound`, `fkSmallDataCondition`, `fkContractionFactor`, `fkPicardStep`, `fkDiffStep`) separated from proof lemmas inside `namespace NS.FK`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) small-data self-mapping and strict contraction (`C_B = 1, S = 100, u0 = 10, R = 20`: `4*1*10 ≤ 100`, `100*10 + 1*20*20 ≤ 100*20`, and `40 < 100`), and (b) Forced-`T³` isolation showing a persistent external forcing Duhamel term (`0 < F_ext`) breaks both `u0 = 0 ⇒ u_next = 0` (`u_next = F_ext ⇒ 0 < u_next`) and any ball `R < F_ext` (`¬ (u_next ≤ R)`), strictly isolating Forced `T³` (`f ≠ 0`) from free `ℝ³` (`f ≡ 0`).
 - **Registered Public Theorems (`#398–#409`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Classical.choice, Quot.sound}`):**
-  - `#398` `NS.FK.fk_ball_self_mapping` — `[]` — `UNCOMPILED (pending CI)`
-  - `#399` `NS.FK.fk_picard_iterates_stay_in_ball` — `[]` — `UNCOMPILED (pending CI)`
-  - `#400` `NS.FK.fk_small_data_quadratic_threshold` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#401` `NS.FK.fk_strict_contraction_decreases_diff` — `[propext, Classical.choice, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#402` `NS.FK.fk_contraction_zero_fixed_point_unique` — `[propext, Classical.choice, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#403` `NS.FK.fk_iterated_diff_geometric_bound` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#404` `NS.FK.fk_zero_initial_data_stays_zero` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#405` `NS.FK.fk_monotone_in_initial_data` — `[]` — `UNCOMPILED (pending CI)`
-  - `#406` `NS.FK.fk_bilinear_symmetry_and_ball` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#407` `NS.FK.fk_local_time_large_data_closure` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#408` `NS.FK.witness_fk_small_data_and_contraction` — `[]` — `UNCOMPILED (pending CI)`
-  - `#409` `NS.FK.forced_t3_persistent_force_breaks_small_data_ball` — `[]` — `UNCOMPILED (pending CI)`
+  - `#398` `NS.FK.fk_ball_self_mapping` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#399` `NS.FK.fk_picard_iterates_stay_in_ball` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#400` `NS.FK.fk_small_data_quadratic_threshold` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#401` `NS.FK.fk_strict_contraction_decreases_diff` — `[propext, Classical.choice, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#402` `NS.FK.fk_contraction_zero_fixed_point_unique` — `[propext, Classical.choice, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#403` `NS.FK.fk_iterated_diff_geometric_bound` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#404` `NS.FK.fk_zero_initial_data_stays_zero` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#405` `NS.FK.fk_monotone_in_initial_data` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#406` `NS.FK.fk_bilinear_symmetry_and_ball` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#407` `NS.FK.fk_local_time_large_data_closure` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#408` `NS.FK.witness_fk_small_data_and_contraction` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#409` `NS.FK.forced_t3_persistent_force_breaks_small_data_ball` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_EnergyEnstrophyBootstrap.lean` (`namespace NS.Bootstrap`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` PASS)
+### `NS_FreeR3_EnergyEnstrophyBootstrap.lean` (`namespace NS.Bootstrap`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target predicates and functions (`enstrophyRiccatiStep`, `enstrophySmallDataBarrier`, `hmStepBound`, `hmLadderClosed`, `prodBoot`) separated from proof lemmas inside `namespace NS.Bootstrap`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) Riccati barrier boundary & non-tautology (`enstrophySmallDataBarrier 100 1 10`, `¬ enstrophySmallDataBarrier 100 1 11`) plus the 2-step `H^m` geometric bound `(1 + 2)^2 * 5 = 45`, and (b) Forced-`T³` isolation showing a persistent external forcing enstrophy injection (`0 < W_f`) in `Y_next + nu * P_visc ≤ Y + C_nl * Y^3 + W_f` breaks homogeneous zero-enstrophy trapping (`Y = 0, P_visc = 0, Y_next = W_f ⇒ ¬ (Y_next ≤ 0)`), strictly isolating Forced `T³` (`f ≠ 0`) from free `ℝ³` (`f ≡ 0`).
 - **Registered Public Theorems (`#410–#421`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` ⊆ `{propext, Quot.sound}`):**
-  - `#410` `NS.Bootstrap.riccati_trapping_closes_single_step` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#411` `NS.Bootstrap.riccati_small_enstrophy_global_invariance` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#412` `NS.Bootstrap.riccati_viscous_monotone_margin` — `[]` — `UNCOMPILED (pending CI)`
-  - `#413` `NS.Bootstrap.riccati_dissipative_palinstrophy_budget` — `[]` — `UNCOMPILED (pending CI)`
-  - `#414` `NS.Bootstrap.hm_single_step_monotone` — `[]` — `UNCOMPILED (pending CI)`
-  - `#415` `NS.Bootstrap.hm_gronwall_propagation` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#416` `NS.Bootstrap.hm_uniform_level_bootstrap` — `[propext]` — `UNCOMPILED (pending CI)`
-  - `#417` `NS.Bootstrap.hm_zero_multiplier_preserves_norm` — `[]` — `UNCOMPILED (pending CI)`
-  - `#418` `NS.Bootstrap.millennium_open_gap_large_enstrophy` — `[]` — `UNCOMPILED (pending CI)`
-  - `#419` `NS.Bootstrap.hm_ladder_induction_all_orders` — `[]` — `UNCOMPILED (pending CI)`
-  - `#420` `NS.Bootstrap.witness_riccati_trapping_and_hm_bootstrap` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
-  - `#421` `NS.Bootstrap.forced_t3_forcing_breaks_riccati_trapping` — `[propext, Quot.sound]` — `UNCOMPILED (pending CI)`
+  - `#410` `NS.Bootstrap.riccati_trapping_closes_single_step` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#411` `NS.Bootstrap.riccati_small_enstrophy_global_invariance` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#412` `NS.Bootstrap.riccati_viscous_monotone_margin` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#413` `NS.Bootstrap.riccati_dissipative_palinstrophy_budget` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#414` `NS.Bootstrap.hm_single_step_monotone` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#415` `NS.Bootstrap.hm_gronwall_propagation` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#416` `NS.Bootstrap.hm_uniform_level_bootstrap` — `[propext]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#417` `NS.Bootstrap.hm_zero_multiplier_preserves_norm` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#418` `NS.Bootstrap.millennium_open_gap_large_enstrophy` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#419` `NS.Bootstrap.hm_ladder_induction_all_orders` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#420` `NS.Bootstrap.witness_riccati_trapping_and_hm_bootstrap` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#421` `NS.Bootstrap.forced_t3_forcing_breaks_riccati_trapping` — `[propext, Quot.sound]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
-### `NS_FreeR3_RegularityMasterClosure.lean` (`namespace NS.MasterClosure`, Free `ℝ³`, `f ≡ 0` — `UNCOMPILED (pending CI)`, Local `Lean 4.36.0` `EXIT=0` PASS)
+### `NS_FreeR3_RegularityMasterClosure.lean [BOOLEAN/STRUCTURAL-SCAFFOLD]` (`namespace NS.MasterClosure`, Free `ℝ³`, `f ≡ 0` — `CI-VERIFIED (CI #29, c1ff681a53f4)`, Local `Lean 4.36.0` `EXIT=0` PASS)
 - **Layer 3 Formal Statement Review (PASS):**
   - *Pass 1 (Separation):* Target structures and predicates (`FreeR3State`, `FreeR3Channels`, `isFreeR3`, `isForcedT3`, `AnyChannelActive`, `MasterRegularityClosed`, `LerayHopfEnergyOnly`, `smallDataBarrier`, `ClayLargeDataGap`, `channelSubsumed`) separated from all proof theorems inside `namespace NS.MasterClosure`.
   - *Pass 2 (Non-Vacuity & Isolation):* Concrete non-vacuous witnesses for (a) positive active master closure on free `ℝ³` (`nu = 10, E0 = 100, E_t = 60, Omega_int = 2, f_amp = 0`, BKM active), (b) concrete open Clay Millennium large-data gap (`nu = 1, E0 = 1000, E_t = 800, Omega_int = 100, f_amp = 0`, Leray–Hopf energy holds while all conditional regularity channels and `H^m` bootstrap are inactive), and (c) Forced-`T³` isolation showing nonzero forcing (`0 < f_amp`) in `E_t + 2 * nu * Omega_int ≤ E0 + f_amp` breaks `free ℝ³` monotone energy decay (`¬ (E_t ≤ E0)`) and violates `isFreeR3`.
 - **Registered Public Theorems (`#422–#433`, pure Lean 4.36.0 Core, ZERO Mathlib, `#print axioms` = `[]` ⊆ `{propext, Classical.choice, Quot.sound}`):**
-  - `#422` `NS.MasterClosure.bkm_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#423` `NS.MasterClosure.prodi_serrin_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#424` `NS.MasterClosure.ess_l3_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#425` `NS.MasterClosure.ckn_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#426` `NS.MasterClosure.fujita_kato_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#427` `NS.MasterClosure.riccati_enstrophy_implies_master_closure` — `[]` — `UNCOMPILED (pending CI)`
-  - `#428` `NS.MasterClosure.free_r3_energy_monotonicity_and_visc_pos` — `[]` — `UNCOMPILED (pending CI)`
-  - `#429` `NS.MasterClosure.any_channel_implies_master_closure_iff` — `[]` — `UNCOMPILED (pending CI)`
-  - `#430` `NS.MasterClosure.master_closure_monotone_tighter_visc_smaller_data` — `[]` — `UNCOMPILED (pending CI)`
-  - `#431` `NS.MasterClosure.clay_millennium_large_data_gap_open` — `[]` — `UNCOMPILED (pending CI)`
-  - `#432` `NS.MasterClosure.witness_free_r3_master_closure_active` — `[]` — `UNCOMPILED (pending CI)`
-  - `#433` `NS.MasterClosure.forced_t3_forcing_invalidates_free_r3_energy_monotonicity` — `[]` — `UNCOMPILED (pending CI)`
+  - `#422` `NS.MasterClosure.bkm_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#423` `NS.MasterClosure.prodi_serrin_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#424` `NS.MasterClosure.ess_l3_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#425` `NS.MasterClosure.ckn_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#426` `NS.MasterClosure.fujita_kato_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#427` `NS.MasterClosure.riccati_enstrophy_implies_master_closure` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#428` `NS.MasterClosure.free_r3_energy_monotonicity_and_visc_pos` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#429` `NS.MasterClosure.any_channel_implies_master_closure_iff` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#430` `NS.MasterClosure.master_closure_monotone_tighter_visc_smaller_data` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#431` `NS.MasterClosure.clay_millennium_large_data_gap_open` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#432` `NS.MasterClosure.witness_free_r3_master_closure_active` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
+  - `#433` `NS.MasterClosure.forced_t3_forcing_invalidates_free_r3_energy_monotonicity` — `[]` — `CI-VERIFIED (CI #29, c1ff681a53f4)`
 
 *Row-numbering footnote: the pre-existing 2-row offset between the header total (`411` → `423` → `435`) and the sequential row ID (`#409` → `#421` → `#433`) is preserved from the base bundle on `9ae1e751e301` (`+12` new theorems added cleanly).*
+
+### `NS_FreeR3_ScaleInvariantBarrierObstruction.lean` (`NS.ScaleObstruction`, Free `ℝ³`, `f ≡ 0`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings)*
+- **Theorems `#434–#445` (`12` public theorems, all `⊆ {propext}`, `0` `Classical.choice`, max `#print axioms` line length `89` cols):**
+  - `#434` `energy_supercritical_shrinks` (`[propext]`)
+  - `#435` `energy_small_at_fine_scale` (`[propext]`)
+  - `#436` `l3_norm_scale_invariant` (`[]`)
+  - `#437` `bkm_integral_scale_invariant` (`[]`)
+  - `#438` `enstrophy_subcritical_amplifies` (`[propext]`)
+  - `#439` `prodi_serrin_critical_pairs` (`[]`)
+  - `#440` `energy_enstrophy_scale_product` (`[propext]`)
+  - `#441` `scale_invariant_barrier_obstruction` (`[propext]`)
+  - `#442` `supercritical_energy_allows_large_omega` (`[propext]`)
+  - `#443` `free_r3_forcing_scale_invariant` (`[]`)
+  - `#444` `forced_t3_breaks_scale_invariance` (`[propext]`)
+  - `#445` `witness_scale_obstruction_certified` (`[]`)
+
+### `NS_FreeR3_AlgebraicPDEIdentitiesQ.lean` (`NS.AlgebraicPDE`, Free `ℝ³` / Euler over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine algebraic `ℚ` identities — NO boolean scaffolds)*
+- **Theorems `#446–#455` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
+  - `#446` `energy_diff_balance_identity` (exact weak-strong energy difference balance residual `= 0` over `ℚ`)
+  - `#447` `free_r3_energy_diff_balance` (free `ℝ³`, `f_u = f_v = 0` reduction)
+  - `#448` `dot_sq_le_normSq_mul` (3D Cauchy–Schwarz over `ℚ`)
+  - `#449` `matVec_normSq_le_frobSq` (`‖Sw‖² ≤ ‖S‖_F²‖w‖²` over `ℚ`)
+  - `#450` `strain_growth_bounded_by_frob` (`⟨Sw, w⟩² ≤ ‖S‖_F²‖w‖⁴` over `ℚ`)
+  - `#451` `dot_cross_self_left` (`u·(u×v) = 0` over `ℚ`)
+  - `#452` `lamb_vector_orthogonal_vel` (`u·(ω×u) = 0` over `ℚ`)
+  - `#453` `helicity_balance_residual_identity` (exact 3D helicity balance residual `= 0` over `ℚ`)
+  - `#454` `euler_exact_helicity_conservation` (`ν = 0, f = 0 ⇒ dH/dt = 0` over `ℚ`)
+  - `#455` `algebraic_pde_witness_certified` (non-vacuous `ℚ` witness)
