@@ -269,7 +269,7 @@ theorem leray_selfsimilar_energy_scaling :
 
 /-- Algebraic scaling obstruction: a strictly positive finite energy `E0 > 0`
     cannot be invariant under non-trivial scaling `λ ≠ 1`. -/
-theorem selfsimilar_constant_profile_energy_obstruction (E0 lam : Rat)
+theorem selfsimilar_const_profile_obstruction (E0 lam : Rat)
     (hE : 0 < E0) (hlam : lam ≠ 1) (hinv : E0 = lam * E0) :
     False := by
   grind
@@ -307,7 +307,7 @@ theorem certified_interval_witness :
 #print axioms NS.SelfSimilarCert.leray_selfsimilar_balance_exponents
 #print axioms NS.SelfSimilarCert.leray_selfsimilar_pressure_balance
 #print axioms NS.SelfSimilarCert.leray_selfsimilar_energy_scaling
-#print axioms NS.SelfSimilarCert.selfsimilar_constant_profile_energy_obstruction
+#print axioms NS.SelfSimilarCert.selfsimilar_const_profile_obstruction
 #print axioms NS.SelfSimilarCert.certified_interval_witness
 
 end NS.SelfSimilarCert

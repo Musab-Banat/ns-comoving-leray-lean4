@@ -557,7 +557,7 @@ theorem linf_pow4_le_l2_pow4_le_nine_linf_pow4 (a b c : Nat) :
 
 /-- Theorem 3: Bridged Euclidean L² enstrophy bound from ℓ^∞ shell energies under common
     denominator 4^N (factor 3× lifts 4 → 12 and 11 → 33). -/
-theorem euclidean_enstrophy_from_linf_three_band (E : Nat → Nat) (Y_L2 K1 K2 N : Nat)
+theorem euclidean_enstrophy_linf_3band (E : Nat → Nat) (Y_L2 K1 K2 N : Nat)
     (h12 : K1 ≤ K2)
     (hY : Y_L2 ≤ 3 * sumN (fun k => k ^ 2 * E k) N) :
     4 ^ N * Y_L2 ≤
@@ -589,7 +589,7 @@ theorem euclidean_enstrophy_from_linf_three_band (E : Nat → Nat) (Y_L2 K1 K2 N
 
 /-- Theorem 4: Bridged Euclidean L² palinstrophy bound from ℓ^∞ shell energies under common
     denominator 4^N (factor 9× lifts 174 → 1566 and 1892 → 17028). -/
-theorem euclidean_palinstrophy_from_linf_three_band (E : Nat → Nat) (P_L2 K1 K2 N : Nat)
+theorem euclidean_palinstrophy_linf_3band (E : Nat → Nat) (P_L2 K1 K2 N : Nat)
     (h12 : K1 ≤ K2)
     (hP : P_L2 ≤ 9 * sumN (fun k => k ^ 4 * E k) N) :
     4 ^ N * P_L2 ≤
@@ -621,7 +621,7 @@ theorem euclidean_palinstrophy_from_linf_three_band (E : Nat → Nat) (P_L2 K1 K
 
 /-- Theorem 5: Direct spherical-shell Euclidean three-band closure for both enstrophy Y_L2
     and palinstrophy P_L2 without the 3×/9× ℓ^∞ anisotropy inflation factor. -/
-theorem direct_euclidean_shell_three_band_closure (E_euc : Nat → Nat)
+theorem direct_euclidean_shell_3band (E_euc : Nat → Nat)
     (Y_L2 P_L2 K1 K2 N : Nat)
     (h12 : K1 ≤ K2)
     (hY : Y_L2 ≤ sumN (fun r => r ^ 2 * E_euc r) N)
@@ -650,7 +650,7 @@ end NSForcedT3.StageAB41
 
 #print axioms NSForcedT3.StageAB41.linf_sq_le_l2_sq_le_three_linf_sq
 #print axioms NSForcedT3.StageAB41.linf_pow4_le_l2_pow4_le_nine_linf_pow4
-#print axioms NSForcedT3.StageAB41.euclidean_enstrophy_from_linf_three_band
-#print axioms NSForcedT3.StageAB41.euclidean_palinstrophy_from_linf_three_band
-#print axioms NSForcedT3.StageAB41.direct_euclidean_shell_three_band_closure
+#print axioms NSForcedT3.StageAB41.euclidean_enstrophy_linf_3band
+#print axioms NSForcedT3.StageAB41.euclidean_palinstrophy_linf_3band
+#print axioms NSForcedT3.StageAB41.direct_euclidean_shell_3band
 #print axioms NSForcedT3.StageAB41.euclidean_bridge_witnesses_certified
