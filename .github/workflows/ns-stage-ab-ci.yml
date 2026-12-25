@@ -72,9 +72,13 @@ jobs:
               return "".join(out), None
 
           root = pathlib.Path("ns_lean_proofs")
-          files = sorted(set(root.glob("StageAB*.lean")) | set(root.glob("NS_FreeR3_*.lean")))
+          files = sorted(
+              set(root.glob("StageAB*.lean"))
+              | set(root.glob("NS_FreeR3_*.lean"))
+              | set(root.glob("NS_ForcedT3_*.lean"))
+          )
           if not files:
-              print("ERROR: No StageAB*.lean or NS_FreeR3_*.lean files found.")
+              print("ERROR: No StageAB*.lean, NS_FreeR3_*.lean, or NS_ForcedT3_*.lean files found.")
               sys.exit(1)
 
           forbidden = re.compile(r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|implemented_by|extern|partial)\b|_native\.")
@@ -116,7 +120,8 @@ jobs:
           shopt -s nullglob
           STAGE_FILES=(ns_lean_proofs/StageAB*.lean)
           FREE_FILES=(ns_lean_proofs/NS_FreeR3_*.lean)
-          FILES=("${STAGE_FILES[@]}" "${FREE_FILES[@]}")
+          FORCED_FILES=(ns_lean_proofs/NS_ForcedT3_*.lean)
+          FILES=("${STAGE_FILES[@]}" "${FREE_FILES[@]}" "${FORCED_FILES[@]}")
           COUNT=0
           TOTAL_AXIOM_LINES=0
           ROWS=""
