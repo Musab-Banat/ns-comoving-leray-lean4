@@ -137,14 +137,53 @@ jobs:
                 FAIL=1
                 continue
               fi
-              BAD="$(echo "${OUT}" | grep 'depends on axioms:' | sed -E 's/.*\[([^]]*)\].*/\1/' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Ev "^(${ALLOW}|)$" || true)"
-              if [ -n "${BAD}" ]; then
-                echo "ERROR: Non-standard axioms in ${f}: ${BAD}"
-                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (non-standard: ${BAD}) | 0 |\n"
+              CHECK_RES="$(python3 - "${OUT}" << 'PYEOF'
+import re, sys
+out = sys.argv[1]
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+norm = []
+buf = ""
+in_br = False
+for raw in out.splitlines():
+    s = raw.strip()
+    if not in_br:
+        if "depends on axioms:" in s and "[" in s and "]" not in s:
+            buf = s
+            in_br = True
+        else:
+            norm.append(s)
+    else:
+        buf += " " + s
+        if "]" in s:
+            norm.append(buf)
+            buf = ""
+            in_br = False
+if buf:
+    norm.append(buf)
+acount = 0
+bad = []
+for line in norm:
+    m = re.search(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", line)
+    if m:
+        acount += 1
+        axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+        extra = sorted(axs - allowed)
+        if extra:
+            bad.append(f"{m.group(1)}: {extra}")
+    elif "does not depend on any axioms" in line:
+        acount += 1
+if bad:
+    print("BAD:" + "; ".join(bad))
+    sys.exit(1)
+print(acount)
+PYEOF
+)" || {
+                echo "ERROR: Non-standard axioms in ${f}: ${CHECK_RES}"
+                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (non-standard: ${CHECK_RES}) | 0 |\n"
                 FAIL=1
                 continue
-              fi
-              ACOUNT="$(echo "${OUT}" | grep -c 'depends on axioms:' || true)"
+              }
+              ACOUNT="${CHECK_RES}"
               TOTAL_AXIOM_LINES=$((TOTAL_AXIOM_LINES + ACOUNT))
               ROWS="${ROWS}| \`$(basename "${f}")\` | PASS | ${ACOUNT} |\n"
             else
@@ -162,7 +201,7 @@ jobs:
             echo ""
             echo "- **Toolchain:** \`leanprover/lean4:v4.36.0\` (pure Lean 4 Core, Zero-Mathlib)"
             echo "- **Checkout Action:** \`actions/checkout@v4\` (\`FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true\`)"
-            echo "- **Files Compiled:** \`${COUNT}\` (\`${#STAGE_FILES[@]}\` Forced \`T³\` \`StageAB\` + \`${#FREE_FILES[@]}\` Free \`ℝ³\` \`NS_FreeR3\`)"
+            echo "- **Files Compiled:** \`${COUNT}\` (\`${#STAGE_FILES[@]}\` \`StageAB\` + \`${#FREE_FILES[@]}\` \`NS_FreeR3\` + \`${#FORCED_FILES[@]}\` \`NS_ForcedT3\`)"
             echo "- **Verified \`#print axioms\` Checks:** \`${TOTAL_AXIOM_LINES}\` (whitelist: \`{propext, Classical.choice, Quot.sound}\`)"
             echo "- **Forbidden Tokens:** \`0\`"
             echo ""
