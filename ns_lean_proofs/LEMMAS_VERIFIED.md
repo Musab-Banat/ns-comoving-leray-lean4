@@ -7,7 +7,7 @@
 
 - **Branch:** `neon/forced-t3-stage-ab` (`ns_lean_proofs/` only)
 - **Toolchain:** `leanprover/lean4:v4.36.0` (unified with `main`/`helium`, pure Lean 4 Core, zero Mathlib, `0 sorry`, `0 admit`, `0 native_decide`, `0 bv_decide`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
-- **Totals:** **70 theorem files** (`43` `StageAB` + `20` `NS_FreeR3`) | **507 public theorems** (`247` `StageAB` + `188` `NS_FreeR3`, **all 435 with explicit `#print axioms`**; `StageAB1–AB40` & previous `7` `NS_FreeR3_*` units (`#240–#261` promoted on `commit 4a4b5469c125`, run `51381958887`) = `CI #5–#24 PASS (v4.36.0)`, `StageAB42` (`6` thms, `#268–#273`) = **`CI #26 PASS` (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`)**, `StageAB41` (`6` thms, `#262–#267`), `StageAB43` (`6` thms, `#274–#279`), `NS_FreeR3_Statement` (`8` thms, `#280–#287`), `NS_FreeR3_SelfSimilarCert` (`14` thms, `#288–#301`), `NS_FreeR3_CKNPartialRegularity` (`12` thms, `#302–#313`), `NS_FreeR3_BKMBlowupCriteria` (`12` thms, `#314–#325`), `NS_FreeR3_GagliardoNirenbergSobolev` (`13` thms, `#326–#338`), `NS_FreeR3_VorticityDirectionDepletion` (`11` thms, `#339–#349`), `NS_FreeR3_LerayHopfEnergyInequality` (`12` thms, `#350–#361`), `NS_FreeR3_WeakStrongUniqueness` (`12` thms, `#362–#373`), `NS_FreeR3_CriticalL3BlowupExclusion` (`12` thms, `#374–#385`), `NS_FreeR3_ProdiSerrinScalingBridge` (`12` thms, `#386–#397`), `NS_FreeR3_FujitaKatoMildSolution` (`12` thms, `#398–#409`), `NS_FreeR3_EnergyEnstrophyBootstrap` (`12` thms, `#410–#421`), & `NS_FreeR3_RegularityMasterClosure` (`12` thms, `#422–#433`) = **`CI-VERIFIED (CI #29, c1ff681a53f4)`** until GitHub Actions passes green)
+- **Totals:** **71 theorem files** (`43` `StageAB` + `20` `NS_FreeR3`) | **516 public theorems** (`247` `StageAB` + `188` `NS_FreeR3`, **all 435 with explicit `#print axioms`**; `StageAB1–AB40` & previous `7` `NS_FreeR3_*` units (`#240–#261` promoted on `commit 4a4b5469c125`, run `51381958887`) = `CI #5–#24 PASS (v4.36.0)`, `StageAB42` (`6` thms, `#268–#273`) = **`CI #26 PASS` (`v4.36.0`, `f5770a332b64` / `9ae1e751e301`, runs `51438699033` & `51438952133`)**, `StageAB41` (`6` thms, `#262–#267`), `StageAB43` (`6` thms, `#274–#279`), `NS_FreeR3_Statement` (`8` thms, `#280–#287`), `NS_FreeR3_SelfSimilarCert` (`14` thms, `#288–#301`), `NS_FreeR3_CKNPartialRegularity` (`12` thms, `#302–#313`), `NS_FreeR3_BKMBlowupCriteria` (`12` thms, `#314–#325`), `NS_FreeR3_GagliardoNirenbergSobolev` (`13` thms, `#326–#338`), `NS_FreeR3_VorticityDirectionDepletion` (`11` thms, `#339–#349`), `NS_FreeR3_LerayHopfEnergyInequality` (`12` thms, `#350–#361`), `NS_FreeR3_WeakStrongUniqueness` (`12` thms, `#362–#373`), `NS_FreeR3_CriticalL3BlowupExclusion` (`12` thms, `#374–#385`), `NS_FreeR3_ProdiSerrinScalingBridge` (`12` thms, `#386–#397`), `NS_FreeR3_FujitaKatoMildSolution` (`12` thms, `#398–#409`), `NS_FreeR3_EnergyEnstrophyBootstrap` (`12` thms, `#410–#421`), & `NS_FreeR3_RegularityMasterClosure` (`12` thms, `#422–#433`) = **`CI-VERIFIED (CI #29, c1ff681a53f4)`** until GitHub Actions passes green)
 
 ## 1. Verified Reusable Lemmas (`StageAB1–StageAB43`)
 
@@ -690,7 +690,7 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#454` `euler_exact_helicity_conservation` (`ν = 0, f = 0 ⇒ dH/dt = 0` over `ℚ`)
   - `#455` `algebraic_pde_witness_certified` (non-vacuous `ℚ` witness)
 
-### `NS_FreeR3_GronwallDiscreteQ.lean` (`NS.GronwallQ`, Free `ℝ³` Weak–Strong Induction over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction over `Nat` on `Rat`)*
+### `NS_FreeR3_GronwallDiscreteQ.lean` (`NS.GronwallQ`, Free `ℝ³` Weak–Strong Induction over `ℚ`) — `CI-VERIFIED (CI #31, 49857058d915)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction over `Nat` on `Rat`)*
 - **Theorems `#456–#465` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
   - `#456` `ratPow_nonneg` (structural induction: `0 ≤ r ⇒ 0 ≤ r^n`)
   - `#457` `ratPow_mono` (structural induction: `0 ≤ r ≤ s ⇒ r^n ≤ s^n`)
@@ -703,7 +703,7 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#464` `discrete_gronwall_inhomog` (inhomogeneous discrete Grönwall with source term `F`)
   - `#465` `gronwall_witness_certified` (non-vacuous `ℚ` witness)
 
-### `NS_FreeR3_EnstrophyRiccatiQ.lean` (`NS.RiccatiQ`, Free `ℝ³` Enstrophy Riccati & Leray Budget over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine algebraic/structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
+### `NS_FreeR3_EnstrophyRiccatiQ.lean` (`NS.RiccatiQ`, Free `ℝ³` Enstrophy Riccati & Leray Budget over `ℚ`) — `CI-VERIFIED (CI #31, 49857058d915)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine algebraic/structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
 - **Theorems `#466–#475` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
   - `#466` `enstrophy_balance_id` (exact 3D enstrophy balance residual identity over `ℚ`)
   - `#467` `free_r3_enstrophy_balance` (free `ℝ³`, `force = 0` specialization over `ℚ`)
@@ -716,7 +716,7 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#474` `leray_cum_enstrophy_budget` (discrete Leray cumulative enstrophy budget by structural induction over `ℚ`)
   - `#475` `riccati_witness_certified` (non-vacuous `ℚ` witness certifying Riccati horizon and cumulative budget)
 
-### `NS_FreeR3_LadyzhenskayaStepQ.lean` (`NS.LadyzQ`, Free `ℝ³` Ladyzhenskaya Absorption & Small-Data Global Decay over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine algebraic/structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
+### `NS_FreeR3_LadyzhenskayaStepQ.lean` (`NS.LadyzQ`, Free `ℝ³` Ladyzhenskaya Absorption & Small-Data Global Decay over `ℚ`) — `CI-VERIFIED (CI #31, 49857058d915)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine algebraic/structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
 - **Theorems `#476–#485` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
   - `#476` `sq_le_implies_le_nonneg` (non-negative square comparison `x² ≤ y² ⇒ x ≤ y` over `ℚ`)
   - `#477` `amgm_sq_absorption_q` (exact Young/AM-GM absorption `S² ≤ A·P ⇒ S ≤ (ν/2)P + A/(2ν)` over `ℚ`)
@@ -729,7 +729,7 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#484` `small_data_strict_contraction` (strict-margin contraction `C²Ω² ≤ ν²λ/2 ⇒ Ω_{k+1} ≤ (1 - dt·νλ/4)Ω_k`)
   - `#485` `ladyz_witness_certified` (non-vacuous `ℚ` witness certifying subcritical Ladyzhenskaya absorption & decay)
 
-### `NS_FreeR3_GronwallLadyzBridgeQ.lean` (`NS.GLBridgeQ`, Free `ℝ³` Coupled Ladyzhenskaya–Grönwall Geometric Decay & Uniform `L¹` Enstrophy Integral over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
+### `NS_FreeR3_GronwallLadyzBridgeQ.lean` (`NS.GLBridgeQ`, Free `ℝ³` Coupled Ladyzhenskaya–Grönwall Geometric Decay & Uniform `L¹` Enstrophy Integral over `ℚ`) — `CI-VERIFIED (CI #31, 49857058d915)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
 - **Theorems `#486–#495` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
   - `#486` `contraction_pow_nonneg` (`0 ≤ d ⇒ 0 ≤ d^n` over `ℚ`)
   - `#487` `contraction_pow_le_one` (`0 ≤ d ≤ 1 ⇒ d^n ≤ 1` over `ℚ`)
@@ -742,7 +742,7 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#494` `bernoulli_lower_bound_q` (exact Bernoulli inequality `1 + n·r ≤ (1 + r)^n` over `ℚ`)
   - `#495` `gl_bridge_witness_certified` (non-vacuous `ℚ` witness certifying geometric sum and uniform `L¹` bound)
 
-### `NS_FreeR3_BKMDiscreteCriterionQ.lean` (`NS.BKMDisQ`, Free `ℝ³` Discrete BKM Enstrophy Growth & Contrapositive Blow-Up Criterion over `ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
+### `NS_FreeR3_BKMDiscreteCriterionQ.lean` (`NS.BKMDisQ`, Free `ℝ³` Discrete BKM Enstrophy Growth & Contrapositive Blow-Up Criterion over `ℚ`) — `CI-VERIFIED (CI #31, 49857058d915)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, genuine structural induction on `Nat`/`Rat` — NO boolean scaffolds)*
 - **Theorems `#496–#505` (`10` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
   - `#496` `bkm_prod_ge_one` (`1 ≤ ∏_{k=0}^{n-1} (1 + f k)` for `f k ≥ 0`)
   - `#497` `bkm_prod_mono` (monotonicity of discrete BKM product under `0 ≤ f k ≤ g k`)
@@ -754,3 +754,15 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
   - `#503` `bkm_sum_ge_term` (`k < n ⇒ f k ≤ ∑_{j=0}^{n-1} f j` for `f j ≥ 0`)
   - `#504` `bkm_contrapositive_blowup_q` (contrapositive discrete BKM criterion: `Ω n > (1 + B)^n Ω 0 ⇒ ¬∀ k, f k ≤ B`)
   - `#505` `bkm_witness_certified` (non-vacuous `ℚ` witness certifying BKM product, sum, and Bernoulli bound)
+
+### `NS_ForcedT3_SteadyABCCertC.lean` (`NS.SteadyABCCertC`, Class C Steady Forced `T³` ABC Beltrami Fourier & Radii-Polynomial Certificate over `ℚ[i]`/`ℚ`) — `UNCOMPILED (pending CI)` *(local Lean 4.36.0 `EXIT=0`, `0` warnings, ZERO boolean scaffolds, strictly `Steady Forced T³`, ZERO transfer to free `ℝ³`)*
+- **Theorems `#506–#514` (`9` public theorems, all `⊆ {propext, Classical.choice, Quot.sound}`):**
+  - `#506` `abc_all_modes_div_free` (exact `k · û_ABC(k) = 0` on all 6 modes over `ℚ[i]`)
+  - `#507` `abc_all_modes_beltrami` (exact `i k × û_ABC(k) = û_ABC(k)` on all 6 modes over `ℚ[i]`)
+  - `#508` `abc_steady_residual_zero` (exact zero steady linear+forcing residual and self-mode Lamb cancellation)
+  - `#509` `abc_all_36_pairs_lamb_cancel` (complete 36-pair Fourier Lamb-vector convolution cancellation over `ℚ[i]`)
+  - `#510` `abc_exact_energy_enstrophy` (exact Parseval `E_ABC = Ω_ABC = (3/2) A²` over `ℚ`)
+  - `#511` `radii_poly_self_map_q` (radii-polynomial self-map `Y₀ + Z₁ e + Z₂ e² ≤ r`)
+  - `#512` `radii_poly_contraction_q` (Banach contraction Lipschitz bound `Z₁ + Z₂(e₁ + e₂) < 1`)
+  - `#513` `radii_poly_discriminant_cert_q` (explicit rational radius `r* = (1 - Z₁)/(4 Z₂)` certifying both self-map and contraction when `16 Y₀ Z₂ ≤ 3(1 - Z₁)²`)
+  - `#514` `steady_abc_class_c_witness` (both `C_B = 1` and conservative `C_B = 2`) (concrete Class C witness `ν = 1/10, A_f = 1/100, Y₀ = 1/10000, r* = 1/5000`)
