@@ -109,14 +109,14 @@ theorem abc_serrin_exact_sos_identity (cx sx cy sy cz sz w1 w2 w3 : Rat)
       (w2 * u3 - w3 * u2) * (w2 * u3 - w3 * u2) +
       (w3 * u1 - w1 * u3) * (w3 * u1 - w1 * u3) := by
   dsimp only
-  set W  := vecNormSq w1 w2 w3
-  set Q  := abcStrainQuad cx sx cy sy cz sz w1 w2 w3
-  set u1 := rotU1 cx sx w2 w3
-  set u2 := rotU2 cy sy w3 w1
-  set u3 := rotU3 cz sz w1 w2
-  set v1 := rotV1 cx sx w2 w3
-  set v2 := rotV2 cy sy w3 w1
-  set v3 := rotV3 cz sz w1 w2
+  let W  := vecNormSq w1 w2 w3
+  let Q  := abcStrainQuad cx sx cy sy cz sz w1 w2 w3
+  let u1 := rotU1 cx sx w2 w3
+  let u2 := rotU2 cy sy w3 w1
+  let u3 := rotU3 cz sz w1 w2
+  let v1 := rotV1 cx sx w2 w3
+  let v2 := rotV2 cy sy w3 w1
+  let v3 := rotV3 cz sz w1 w2
   have hgroup : Q = w1 * u1 + w2 * u2 + w3 * u3 :=
     abc_strain_quad_grouping cx sx cy sy cz sz w1 w2 w3
   have hlag : W * (u1 * u1 + u2 * u2 + u3 * u3) =
@@ -186,9 +186,9 @@ theorem abc_serrin_pointwise_dissipation_nonneg (nu cx sx cy sy cz sz w1 w2 w3 :
     (hz : cz * cz + sz * sz = 1) :
     0 ≤ nu * vecNormSq w1 w2 w3 + abcStrainQuad cx sx cy sy cz sz w1 w2 w3 ∧
     0 ≤ nu * vecNormSq w1 w2 w3 - abcStrainQuad cx sx cy sy cz sz w1 w2 w3 := by
-  set W := vecNormSq w1 w2 w3
-  set Q := abcStrainQuad cx sx cy sy cz sz w1 w2 w3
-  set A := nu * W
+  let W := vecNormSq w1 w2 w3
+  let Q := abcStrainQuad cx sx cy sy cz sz w1 w2 w3
+  let A := nu * W
   have hW : 0 ≤ W := by
     change 0 ≤ vecNormSq w1 w2 w3
     simp only [vecNormSq]
@@ -333,10 +333,10 @@ theorem abc_k1_gram_sos_bound (a0 a1 a2 a3 a4 a5 b0 b1 b2 b3 b4 b5 : Rat) :
     k1Gram64Quad 1 1 1 1 1 1 0 0 0 0 0 0 =
       24 * k1NormSq 1 1 1 1 1 1 0 0 0 0 0 0 := by
   constructor
-  · set px := a0 + a1; set py := a2 + a3; set pz := a4 + a5
-    set dx := a0 - a1; set dy := a2 - a3; set dz := a4 - a5
-    set qx := b0 + b1; set qy := b2 + b3; set qz := b4 + b5
-    set ex := b0 - b1; set ey := b2 - b3; set ez := b4 - b5
+  · let px := a0 + a1; let py := a2 + a3; let pz := a4 + a5
+    let dx := a0 - a1; let dy := a2 - a3; let dz := a4 - a5
+    let qx := b0 + b1; let qy := b2 + b3; let qz := b4 + b5
+    let ex := b0 - b1; let ey := b2 - b3; let ez := b4 - b5
     have hid : 9 * (24 * k1NormSq a0 a1 a2 a3 a4 a5 b0 b1 b2 b3 b4 b5 -
                     k1Gram64Quad a0 a1 a2 a3 a4 a5 b0 b1 b2 b3 b4 b5) =
         54 * (dx * dx + dy * dy + dz * dz) +
@@ -482,7 +482,7 @@ theorem abc_m3_schur_energy_bound_Re_148 (lam3 a_perp b x y : Rat)
       have hsq : (613 / 1000 : Rat) * (613 / 1000 : Rat) < lam3 * lam3 := by
         have h1 := Rat.mul_lt_mul_of_pos_left hgt (show (0 : Rat) < 613 / 1000 by grind)
         have h2 := Rat.mul_lt_mul_of_pos_right hgt (show (0 : Rat) < lam3 by grind)
-        exact Rat.lt_trans h1 h2
+        grind
       grind
   have ha_ub : a_perp ≤ (354 / 1000 : Rat) := by
     by_cases h : a_perp ≤ (354 / 1000 : Rat)
@@ -491,7 +491,7 @@ theorem abc_m3_schur_energy_bound_Re_148 (lam3 a_perp b x y : Rat)
       have hsq : (354 / 1000 : Rat) * (354 / 1000 : Rat) < a_perp * a_perp := by
         have h1 := Rat.mul_lt_mul_of_pos_left hgt (show (0 : Rat) < 354 / 1000 by grind)
         have h2 := Rat.mul_lt_mul_of_pos_right hgt (show (0 : Rat) < a_perp by grind)
-        exact Rat.lt_trans h1 h2
+        grind
       grind
   have hdx : (0 : Rat) < (25 / 37 : Rat) - (613 / 1000 : Rat) := by grind
   have hdy : (0 : Rat) < (25 / 37 : Rat) - (354 / 1000 : Rat) := by grind
