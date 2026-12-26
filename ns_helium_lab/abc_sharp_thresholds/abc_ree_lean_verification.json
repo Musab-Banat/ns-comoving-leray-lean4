@@ -1,0 +1,182 @@
+{
+  "certified": true,
+  "lean_file": "ns_helium_lab/abc_sharp_thresholds/NS_Helium_ABC_SharpEnergyReE.lean",
+  "lean_file_sha256": "ee035246d59c1475e9072c7a28534a5a648328c375102314ba7d0e81359755c6",
+  "lean_toolchain": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "exit_code": 0,
+  "elapsed_sec": 21.816,
+  "warning_count": 0,
+  "forbidden_keyword_hits": [],
+  "theorem_count": 20,
+  "axiom_free_count": 4,
+  "max_print_axioms_line_len": 99,
+  "ci_line_wrap_safe": true,
+  "theorems": [
+    {
+      "theorem": "NS.HeliumABC.off_pair_nn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.diag_dom_quad_nn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.ldlt_quad_nn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.checkIntSOS_sound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_div_free",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_beltrami",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_bipartite_parity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_group_O24_sym",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.sos_a1_k5_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.sos_e_k5_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.sos_t1_k5_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.sos_t2_k5_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.sos_a2_k10_pos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_all5_irreps_Re_161618",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_all5_irreps_quad_nn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_exp_decay_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.s2_ub_sq_ge_two",
+      "axioms": [],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.tail_coercive_k5_k10",
+      "axioms": [],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_primal_from_mat",
+      "axioms": [],
+      "standard_only": true
+    },
+    {
+      "theorem": "NS.HeliumABC.abc_ree_bracket_1e5",
+      "axioms": [],
+      "standard_only": true
+    }
+  ],
+  "honesty_note": "لم أثبت المسألة — Steady Forced T^3 (f = nu * u_ABC != 0) energy stability Re_E(ABC) Lean 4 cert only; Fourier-to-reduced-matrix projection verified independently in exact Python Fraction arithmetic. ZERO transfer to Clay Millennium free R^3 (f == 0).",
+  "certificate_sha256": "911a3c1ebbafbc4e5050a5026416f2568404efb2233e95dae8af056c21f898b8"
+}

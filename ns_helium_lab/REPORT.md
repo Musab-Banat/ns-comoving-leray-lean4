@@ -189,4 +189,36 @@
 | `AB2` Full-$\dot{H}^1_\sigma(\mathbb{T}^3)/\mathbb{T}^2$ Attractor | Not certified | **Zero-symmetry-gap `7,388/7,388` DOFs + tail $|k|^2 \geq 91$ certified at `Re=9`: `mu_lin>=6.49e-4`, `mu_nl>=4.61e-4`, `rho_init>=2.04e-7`** |
 | `AB3` Ruelle–Takens Inertia Crossing | Not certified | **Lyapunov–Ostrowski–Chetaev certified: `Re=12` (`n_neg=0`) → `Re=14` (`n_neg=2`, Weyl `5.88e-12`, real `[0,47]` excluded in 12 balls)** |
 | `AB-DNS` $24^3$ Cross-Validation | Not run | **`Re=9` non-FCC decay `0.3145`; `Re=14` $\mathbb{T}^2$ span `0.0479`, `f_mod=18.85`, `f_car=4.19`, smooth 6-panel PNG** |
+| **ABC Sharp $Re_E$ (Pure Lean 4)** | Neon `SerrinSOSCertC` (`5025f31`): `Re = 1.50` (`92.8%`) | **`Re_E ∈ [80809/50000 = 1.61618, 161619/100000 = 1.61619]` (`99.99949%`, gap cut `14,015.9×`); 20/20 thms (4 axiom-free, 0 warn, `max_len=99`)** |
+| **ABC Full $K^2\le 16$ $Re_E$ (Higham)** | — | **`Re_E ∈ [1.6161882898, 1.6161882908]` (`width=1.10e-09`, `pad=3.32e-12`)** |
+| **ABC Zero-Gap $\infty$-dim $Re_{\mathrm{lin}}$ & Gap** | Uncertified | **`Re_lin(ABC) ∈ [12.5, 13.5]` (`2,269` boxes + `64`-arc Rouché–Homotopy, Hopf pair `3×2=6` in `T1`), subcritical gap `≥ 7.7342×`** |
+| **ABC $24^3$ IF-RK4 DNS Cross-Check** | Not run | **`Re_E` sign flip (`1.60: -0.0088`, `1.63: +0.0068`, probe `1.61618829`); Hopf crossing (`12.5: -0.0154`, `13.5: +0.0098`, `ω≈0.2685`)** |
 | Domain & Honesty Gate | Forced $\mathbb{T}^3$ | **Forced $\mathbb{T}^3$ strictly preserved — لم أثبت المسألة; does NOT solve Clay free $\mathbb{R}^3$ ($f\equiv 0$)** |
+
+---
+
+## 9. Steady 3D ABC Flow Sharp Thresholds (`ns_helium_lab/abc_sharp_thresholds/`)
+
+> **بوابة الصدق (Honesty Gate):** **لم أثبت المسألة.** جميع البراهين والشهادات في هذا القسم محصورة على **Forced $\mathbb{T}^3 = [0, 2\pi)^3$** بتدفق ABC الثابت `u_ABC = (sin z + cos y, sin x + cos z, sin y + cos x)` وقوة ثابتة غير صفرية `f = nu * u_ABC != 0`، وهي **لا** تحل مسألة الألفية لكلاي على الفضاء الحر $\mathbb{R}^3$ ($f \equiv 0$). كما أن برهان Lean 4 يتحقق من (أ) هويات `u_ABC` الست على `ℤ[i]` وانقلاب التكافؤ ثنائي التجزئة وتناظر الزمرة `O_ABC` ذات الـ 24 عنصرًا، (ب) الشاهد الأوّلي الصحيح `Re_E < 161619/100000` من `A2(K^2≤10)`، (ج) إيجابية مصفوفات شور المختزلة للتمثيلات الخمسة عبر `LDL^T` + بواقي مهيمنة قطريًا عند `Re = 80809/50000 = 1.61618`، و(د) مبرهنات السلامة العامة (`diag_dom_quad_nn`, `ldlt_quad_nn`, `checkIntSOS_sound`)؛ أما إسقاط فورييه إلى المصفوفات المختزلة فقد تم التحقق منه مستقلًا بحساب `Fraction` الدقيق في Python ([`build_abc_lean_and_iv_cert.py`](abc_sharp_thresholds/build_abc_lean_and_iv_cert.py)).
+
+![ABC Sharp Re_E and Re_lin Dashboard](abc_sharp_thresholds/abc_sharp_ree_and_relin_dashboard.png)
+
+### 9a. Pure Core Lean 4 Enclosure of `Re_E(ABC)`
+- **File:** `abc_sharp_thresholds/NS_Helium_ABC_SharpEnergyReE.lean` (`690` lines, pure Core Lean 4, zero Mathlib, zero `sorry`, zero `native_decide`/`bv_decide`).
+- **Verification:** `abc_ree_lean_verification.json` (`sha256`: `911a3c1ebbafbc4e...`, `EXIT_CODE=0`, **`0` warnings**, **`0` forbidden keywords**, **`20/20` public theorems** — **`4` axiom-free**, `16` `⊆ {propext, Classical.choice, Quot.sound}`, `max_print_axioms_line_len = 99 < 117`).
+- **Result:** `Re_E(ABC) ∈ [80809/50000 = 1.61618, 161619/100000 = 1.61619]` (`99.99949%` of exact `Re_E`, gap reduced **`14,015.9×`** vs. Neon's `NS_ForcedT3_SerrinSOSCertC.lean` record `Re = 3/2 = 1.50`).
+- **Full `K^2 ≤ 16` (`n = 512`, `tail = sqrt(2)/17`, Higham Cholesky `pad = 3.32e-12`):** `abc_ree_sharp_cert.json` (`sha256`: `07d8eb5a5f1b2f9c...`) certifies **`Re_E(ABC) ∈ [1.6161882898, 1.6161882908]`** (`width = 1.10e-09`).
+
+### 9b. Zero-Symmetry-Gap $\infty$-dim `Re_lin(ABC)` & Subcritical Gap
+- **Script & Certificate:** `abc_sharp_thresholds/abc_relin_homotopy_cap.py` → `abc_relin_inertia_cert.json` (`sha256`: `fac62ffde83d1f8f...`).
+- **Completeness at `K^2 ≤ 64`:** `2,108` modes (`4,216 / 4,216` real DOFs across `A1(168), A2(178), E(354), T1(532), T2(522)`, `max_orth = 2.12e-15`, `max_div = 1.35e-14`), exact SVD isometric band compression (`nb = 1,392..1,416 → m_red = 58..176`, `q_err ≤ 5.1e-15`), infinite tail `|k|^2 ≥ 65`.
+- **Lower bound `Re_lin(ABC) ≥ 12.5`:** Gap-free 2D adaptive interval cover over `[ν_below, ν_E] × [0, ω_max = 10.2988]` (`2,269` certified boxes across all 5 irreps: `A1: 82`, `A2: 221`, `E: 1,099`, `T1: 669` in exact 3-strip partition `a1/a2/b`, `T2: 198`; global `min_shift_lb = +2.6926e-03 > 0`, anchored to Lean 4's `Re_E ≥ 1.61618`).
+- **Upper bound `Re_lin(ABC) ≤ 13.5` (Hopf pair):** Sign-aware Schur–Homotopy (`τ ∈ [0, 1]`) Riesz projection continuity on `64` overlapping arcs around `λ₀ = +0.010531 + 0.281487j` strictly inside `Q₁` (`disk_radius = 0.007898`, `min_shift_lb = +2.0103e-02 > 0`) proves **`2` unstable eigenvalues in `T1` (`3 × 2 = 6` total multiplicity)** ⇒ **`Re_lin(ABC) ∈ [12.5, 13.5]`** and certified subcritical gap **`Re_lin / Re_E ≥ 7.7342×`**.
+- **Galerkin `T1` convergence:** `K^2 = 16: 11.804`, `25: 14.733`, `36: 13.205`, `49: 13.102`, `64: 13.012` (`ω_Hopf = 0.2781`).
+
+### 9c. Independent $24^3$ IF-RK4 DNS Cross-Check & Multi-Path Audit
+- **Certificate:** `abc_sharp_thresholds/abc_dns_24cubed.json` (`sha256`: `e0290abd14bcf19e...`):
+  - `A2` extremal mode initial slope: `Re = 1.50` (`-0.065029`), `Re = 1.60` (`-0.008765`, inside Lean 4 stability zone!), `Re = 1.63` (`+0.006771`); power-iterated probe **`Re_E = 1.61618829`**.
+  - Hopf crossing (stripped of neutral `|k|=1` positive-helicity Beltrami modes): `Re = 12.5` (`-0.015372`, `||w||: 1.00e-05 → 4.13e-07`), `Re = 13.5` (`+0.009779`, `||w||: 1.00e-05 → 1.26e-05`, `ω ≈ 0.2685`).
+- **Lemma bank & dead-end log:** `abc_sharp_thresholds/lemma_bank.jsonl` (`ABC-L01..L09`) and `abc_sharp_thresholds/DEAD_ENDS.md` (`11` recorded dead ends and recycled fixes).
+
