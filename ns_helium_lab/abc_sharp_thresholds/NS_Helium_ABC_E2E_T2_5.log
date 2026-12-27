@@ -1,0 +1,2 @@
+'NS.HeliumABC.E2E.e2e_t2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.E2E.abc_e2e_quad_nn_t2_5' depends on axioms: [propext, Classical.choice, Quot.sound]

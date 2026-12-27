@@ -1,0 +1,6 @@
+NS_Helium_ABC_E2E_A1_5.lean rc=0 t=58.19s
+NS_Helium_ABC_E2E_Core.lean rc=0 t=56.35s
+NS_Helium_ABC_E2E_E_5.lean rc=0 t=81.16s
+NS_Helium_ABC_E2E_A2_10.lean rc=0 t=198.57s
+NS_Helium_ABC_E2E_T2_5.lean rc=0 t=55.17s
+NS_Helium_ABC_E2E_T1_5.lean rc=0 t=57.85s

@@ -193,6 +193,9 @@
 | **ABC Full $K^2\le 16$ $Re_E$ (Higham)** | — | **`Re_E ∈ [1.6161882898, 1.6161882908]` (`width=1.10e-09`, `pad=3.32e-12`)** |
 | **ABC Zero-Gap $\infty$-dim $Re_{\mathrm{lin}}$ & Gap** | Uncertified | **`Re_lin(ABC) ∈ [12.5, 13.5]` (`2,269` boxes + `64`-arc Rouché–Homotopy, Hopf pair `3×2=6` in `T1`), subcritical gap `≥ 7.7342×`** |
 | **ABC $24^3$ IF-RK4 DNS Cross-Check** | Not run | **`Re_E` sign flip (`1.60: -0.0088`, `1.63: +0.0068`, probe `1.61618829`); Hopf crossing (`12.5: -0.0154`, `13.5: +0.0098`, `ω≈0.2685`)** |
+| **Breakthrough A: Zero-Gap E2E Lean 4 `Re_E`** | Fourier projection checked in Python only | **6 standalone pure Core Lean 4.37.0-rc1 files (`decide +kernel`, 0 Mathlib, 0 `sorry`/`native_decide`/`bv_decide`), `31/31` public theorems (`4` axiom-free), 0 errors, 0 warnings, `507.29 s` CPU** |
+| **Breakthrough B: $\infty$-dim 4-Solution Non-Uniqueness CAP** | Uncertified | **`{u_ABC, u_2^(x), u_2^(y), u_2^(z)}` certified at `Re ∈ {8, 9, 10, 11}` (`K_cut=12.5`): `2Y0Z2 = 0.162, 0.118, 0.242, 0.664 < 1` (`1.51×–8.51×` margin), `‖w‖/r* = 5,802×–38,371×`, `d_orb/2r* = 4,488×–31,391×`** |
+| **ABC $D_4$ Bistability & Saddle Node (numerical)** | Not run | **Not certified: `16^3` `Re_SN ∈ [7.875, 7.88125]`; unconstrained `24^3` IF-RK4 at `Re=9` shows both `u_ABC` (`8.286e-03`) and `u_2` (`3.209e-03`) attract perturbations** |
 | Domain & Honesty Gate | Forced $\mathbb{T}^3$ | **Forced $\mathbb{T}^3$ strictly preserved — لم أثبت المسألة; does NOT solve Clay free $\mathbb{R}^3$ ($f\equiv 0$)** |
 
 ---
@@ -221,4 +224,48 @@
   - `A2` extremal mode initial slope: `Re = 1.50` (`-0.065029`), `Re = 1.60` (`-0.008765`, inside Lean 4 stability zone!), `Re = 1.63` (`+0.006771`); power-iterated probe **`Re_E = 1.61618829`**.
   - Hopf crossing (stripped of neutral `|k|=1` positive-helicity Beltrami modes): `Re = 12.5` (`-0.015372`, `||w||: 1.00e-05 → 4.13e-07`), `Re = 13.5` (`+0.009779`, `||w||: 1.00e-05 → 1.26e-05`, `ω ≈ 0.2685`).
 - **Lemma bank & dead-end log:** `abc_sharp_thresholds/lemma_bank.jsonl` (`ABC-L01..L09`) and `abc_sharp_thresholds/DEAD_ENDS.md` (`11` recorded dead ends and recycled fixes).
+
+## 10. Breakthroughs A & B — Zero-Gap E2E Lean 4 `Re_E` & 4-Solution Non-Uniqueness CAP (`ns_helium_lab/abc_sharp_thresholds/`)
+
+> **بوابة الصدق (Honesty Gate):** **لم أثبت المسألة.** جميع النتائج في هذا القسم محصورة على **Forced $\mathbb{T}^3 = [0, 2\pi)^3$** بالقوة الثابتة غير الصفرية `f = nu * u_ABC != 0`، ولا تثبت أو تنقض انتظام معادلات نافييه–ستوكس ثلاثية الأبعاد على الفضاء الحر $\mathbb{R}^3$ ($f \equiv 0$). كما أن استمرار الفرع `16^3` ومحاكاة `24^3 IF-RK4` للثنائي المستقر في القسم `10c` هي **شواهد عددية غير مُصدَّقة** (numerical only، وليست CAP).
+
+![Breakthroughs A and B Dashboard](abc_sharp_thresholds/abc_nonuniqueness_and_e2e_lean_dashboard.png)
+
+### 10a. Breakthrough A — Pure Core Lean 4 End-to-End `Re_E(ABC)` Proof (Zero Fourier Trust Gap)
+- **Builder & Splitter:** [`build_abc_endtoend_lean.py`](abc_sharp_thresholds/build_abc_endtoend_lean.py) + [`split_abc_e2e_lean.py`](abc_sharp_thresholds/split_abc_e2e_lean.py) → 6 standalone pure Core Lean `4.37.0-rc1` files (zero Mathlib, zero `sorry`/`admit`/`native_decide`/`bv_decide`/`unsafe`/`partial`/`axiom`).
+- **Tactic note:** Uses `decide +kernel` (kernel-only reduction inside Lean's trusted kernel; adds zero axioms and runs NO compiled native code — strictly distinct from `native_decide`). Each irrep file duplicates the small shared helper definitions so it compiles standalone with zero imports.
+- **Verification certificate:** [`abc_e2e_lean_verification.json`](abc_sharp_thresholds/abc_e2e_lean_verification.json) (`sha256`: `28424f0aecbd01eb81412e58f26542b52b265ae27dd006dcb9b0fde6964520e8`, **`all_ok = true`**, **`31/31` audited public theorems** — **`4` axiom-free**, `27` strictly `⊆ {propext, Classical.choice, Quot.sound}`, `0` errors, `0` warnings, `max_print_axioms_line_len = 106 < 117`, total CPU `507.29 s`).
+
+| File | SHA-256 (prefix) | Lines | Time (s) | Public Thms | Max Axiom Line | Axioms |
+|---|---|---:|---:|---:|---:|---|
+| `NS_Helium_ABC_E2E_Core.lean` | `3c5de18e394601bd` | 1,139 | 56.35 | 20 | 106 | `3` axiom-free (`abc_k5_mode_completeness`, `abc_s2_tail_coercive`, `abc_e2e_bracket`), `17` std |
+| `NS_Helium_ABC_E2E_A1_5.lean` | `35b3331b48690ec2` | 743 | 58.19 | 2 | 98 | `e2e_a1_5`, `abc_e2e_quad_nn_a1_5` ⊆ std 3 |
+| `NS_Helium_ABC_E2E_E_5.lean` | `57a6aa395e6b3220` | 834 | 81.16 | 2 | 97 | `e2e_e_5`, `abc_e2e_quad_nn_e_5` ⊆ std 3 |
+| `NS_Helium_ABC_E2E_T1_5.lean` | `07824bf65da0f66e` | 933 | 57.85 | 2 | 98 | `e2e_t1_5`, `abc_e2e_quad_nn_t1_5` ⊆ std 3 |
+| `NS_Helium_ABC_E2E_T2_5.lean` | `f528a5df7b0802c8` | 903 | 55.17 | 2 | 98 | `e2e_t2_5`, `abc_e2e_quad_nn_t2_5` ⊆ std 3 |
+| `NS_Helium_ABC_E2E_A2_10.lean` | `cc482ba0114a5a06` | 990 | 198.57 | 3 | 99 | `abc_primal_hi` axiom-free; `e2e_a2_10`, `abc_e2e_quad_nn_a2_10` ⊆ std 3 |
+
+- **What changed vs. Section 9a:** Lean 4 now checks the exact `ℤ[i]` assembly of `4(-S_ABC)` on all 60 irrep basis vectors, generator-character equivalence (`abc_irrep_gen_equiv`), completeness across all 112 modes at `K^2 ≤ 5` (`abc_k5_mode_completeness`), Leray shell projections `pws` (`s_t ∈ {6, 8, 10}`), Schur complements `M_int` (`alcmQ * c_st == A_lcm`), integer `LDL^T` + diagonally-dominant SOS, primal witness `abc_primal_hi`, and tail coercivity `abc_s2_tail_coercive` — closing the Fourier projection trust gap end-to-end.
+
+### 10b. Breakthrough B — Certified $\infty$-dim 4-Solution Non-Uniqueness CAP (`Re ∈ {8, 9, 10, 11}`)
+- **Script & Seed:** [`abc_d4_nonuniqueness_cap.py`](abc_sharp_thresholds/abc_d4_nonuniqueness_cap.py) with vendored seed `abc_u2_seed_N16.npz`.
+- **Theorem certified (Forced $\mathbb{T}^3$):** At every `Re ∈ {8, 9, 10, 11}` — strictly inside `u_ABC`'s certified linearly stable range `Re ≤ 12.5` (Section 9b) — the steady 3D Navier–Stokes equations with forcing `f = ν·u_ABC` possess at least **4 pairwise distinct exact $C^\infty$ steady solutions** `{u_ABC, u_2^(x), u_2^(y), u_2^(z)}` (the `D_4`-symmetric triplet of orbit size 3). Certified via Newton–Kantorovich (`2 Y0 Z2 < 1`, `K_cut = 12.5`, `dim_X1 = 2,046`, tail `K_tail^2 = 157`), Higham (3.13) normwise collar bounds, and `S_inf_method = "min(exact_l1, 64^3_Lipschitz_padded) + Lean_sqrt2"`.
+
+| Re | SHA-256 (prefix) | `2Y0Z2` | Margin | `r*` | `‖w‖_H1` | `‖w‖/r*` | `d_orb` | `d_orb/2r*` | `κ` | `S_inf` | `S_w` | `τ` (fit) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | `92b4554aa0d93440` | 0.161523 | 6.19× | `1.453e-05` | 0.557375 | 38,371× | 0.91197 | 31,391× | 0.446 | 17.461 | 0.768 | 1.181 |
+| 9 | `86d70314d40a8833` | 0.117504 | 8.51× | `2.670e-05` | 0.679061 | 25,434× | 1.07920 | 20,211× | 0.513 | 21.070 | 0.927 | 1.157 |
+| 10 | `388593421d8cf909` | 0.241884 | 4.13× | `5.430e-05` | 0.733503 | 13,509× | 1.14766 | 10,568× | 0.602 | 24.131 | 0.999 | 1.116 |
+| 11 | `5154df104bdf6199` | 0.664064 | 1.51× | `1.326e-04` | 0.769067 | 5,802× | 1.18993 | 4,488× | 0.703 | 27.072 | 1.047 | 1.077 |
+
+### 10c. Numerical Saddle-Node Continuation & Unconstrained `24^3` IF-RK4 Bistability (`numerical only`)
+- **Script & Output:** [`abc_d4_bistability_dns24.py`](abc_sharp_thresholds/abc_d4_bistability_dns24.py) → [`abc_d4_bistability_dns24.json`](abc_sharp_thresholds/abc_d4_bistability_dns24.json) (`sha256`: `e954a7f74928a9f3`, `241.8 s`).
+- **Caveat:** Numerical evidence only (NOT interval-certified).
+- **Saddle-node & branch (`16^3`):** `Re_SN ∈ [7.875, 7.88125]`; `18` continuation points from `Re = 7.88125` (`‖w‖_H1 = 0.503`) to `Re = 15.0` (`‖w‖_H1 = 0.847`, residual `1.84e-14`).
+- **Reference `u_2` (`24^3`, `Re = 9`):** `‖w‖_H1 = 0.679062`, `‖w‖_L2 = 0.661967`, residual `2.64e-13`.
+- **Unconstrained `24^3` IF-RK4 (`kmax = 7`, `Δt = 0.04`, `t ∈ [0, 50]`, zero symmetry projection):**
+  - Trajectory A (`u_ABC + pert`): `d_ABC`: `0.3680 → 8.286e-03`, `d_u2`: `0.7743 → 0.6852`.
+  - Trajectory B (`u_2 + pert`): `d_u2`: `0.3723 → 3.209e-03`, `d_ABC`: `0.7723 → 0.6770`.
+- **Updated lemma bank & dead-end log:** [`lemma_bank.jsonl`](abc_sharp_thresholds/lemma_bank.jsonl) (`ABC-L01..L14`), [`DEAD_ENDS.md`](abc_sharp_thresholds/DEAD_ENDS.md) (`20` recorded rows).
+
 
