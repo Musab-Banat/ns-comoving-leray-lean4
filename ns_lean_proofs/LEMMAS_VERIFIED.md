@@ -773,3 +773,506 @@ To prevent cross-domain conflation and unverified-claim carryover, we strictly d
 - **Recycled Exact Algebraic Lemma (SymPy `diff = 0`, ready for Lean 4 Core):** For $G_{\le 3}$ (bipartite $V_1 \oplus V_3 \leftrightarrow V_2$), $\|G_{\le 3}\|_2^2 = \lambda_{\max}(H_2)$ where $H_2 = B_{1\to 2}^* B_{1\to 2} + B_{2\to 3} B_{2\to 3}^*$ on 24D $V_2$. Under the octahedral symmetry group $O$ (order 24), $V_2 \cong 2A_2 \oplus 2E \oplus 4T_1 \oplus 2T_2$, giving exact spectrum $\lambda_{\max}(H_2) = 3/8$ (unique $A_2$ eigenvector with $A_3 v_{\max} = 0$ identically; next eigenvalue $0.192145$ in $T_2$). Exact $\mathbb{Q}(i)$ $LDL^*$ SOS certificates (`diff = 0`) computed for $M_{24} \in \mathbb{Z}[i]^{24\times 24}$ (23 positive pivots + 1 zero pivot) and for the 4 tiny isotypic blocks ($A_2$ `2×2`, $E$ `4×4`, $T_2$ `6×6`, $T_1$ `12×12`) to discharge `lam3 ≤ 6124/10000`.
 - **Dead End Logged (Do Not Repeat):** Naive triangle inequality $\lambda_{\max}(B_{1\to 2}^* B_{1\to 2}) + \lambda_{\max}(B_{2\to 3} B_{2\to 3}^*) = 3/8 + (5/96 + 5\sqrt{3}/288) \approx 0.45715 > 3/8$ fails; $O$-irrep orthogonality ($A_3 v_{\max} = 0$) is essential.
 - **Class D Numerical UQ (`Forced T^3`, `f = nu u_ABC`, `nu = 0.01`, `Re = 100`):** `32^3` `[40,160]` gives $\langle\varepsilon\rangle/(3\nu) = 0.2360$ (95% MBB CI `[0.1994, 0.2741]`, `-33.4%` vs `nu = 0.02`); `48^3` `[120,145]` achieves `100%` $k_{\mathrm{cut}}\eta_K \ge 1.4509$ (`<0.28%` bulk diff vs `32^3`), while the initial transient peak (`t ≈ 14.7`, `max ||ω||_∞ = 18.08`) requires `64^3`. **لم أثبت المسألة.** (Forced $T^3$ only; zero transfer to Clay free $\mathbb{R}^3$, $f \equiv 0$.)
+## 2026-12-26 — Cycle `stage-ab-hourly-2026-12-26T2252+03` (H2 C=1 Pure-Int O-Irrep SOS + Reusable Schur Helpers + 64^3 Transient Collapse)
+
+- **Upgraded `NS_ForcedT3_SerrinSOSCertC.lean` (18 -> 25 public theorems, pending CI #41):**
+  - Added Theorems 19–22 (`abc_h2_A2_nonneg`, `abc_h2_E_nonneg`, `abc_h2_T2_nonneg`, `abc_h2_T1_nonneg`): direct **`C = 1` pure-`Int`** pairwise-square SOS certificates (zero denominators, max coeff `96`, all SymPy `diff = 0`) for the 4 reduced $O$-irrep blocks ($2\times 2$ $A_2$, $2\times 2$ $E$, $2\times 2$ $T_2$, $4\times 4$ $T_1$) of $216 I - 576 H_2$ on $V_2$.
+  - Added Theorem 23 (`abc_lam3_le_6124_of_sq_le_3_8`): pure `Rat` bridge `8 * (lam3 * lam3) ≤ 3 → lam3 ≤ 6124/10000` (`37500000 < 37503376`).
+  - Added Theorems 24–25 (`abc_schur2_nonneg`, `abc_schur3_tridiag_nonneg`): reusable general $2\times 2$ and $3\times 3$ tridiagonal Schur-complement helpers over `Rat`.
+  - Self-caught minor doc fix on Theorem 18: distinguished un-cleared Schur complement `+6187/2220000` from cleared product `+68057/675000000`.
+- **Class D `64^3` Transient Collapse at `nu = 0.01` (`t ∈ [0, 22]`):** `64^3` (`k_cut = 21`) maintains `100%` $k_{\mathrm{cut}}\eta_K \ge 1.1056$ (`max ||∇·u||_∞ = 8.40e-15`, `max CFL = 0.2556`), showing `32^3` suppressed peak `||ω||_∞` by `46.6%` (`17.03 → 24.97`, `48^3` vs `64^3` converged to `+0.31%` at `t = 21.3`) and `P_max` by `25.3%` (`204.48 → 256.20` at `t = 22.0`). **لم أثبت المسألة.** (Forced $T^3$ only.)
+
+## Cycle stage-ab-hourly-2026-12-27T0043+03 (2026-12-27)
+
+### 1. Exact 24D Pure-`Int` Congruence Certificate for $H_2^{(36)}$ (Class B, SymPy `diff == 0`)
+- **Goal**: Bridge the 4 reduced $C=1$ pure-`Int` $O$-irrep blocks ($A_2, E, T_2, T_1$, formalized in Theorems 19–22 of `NS_ForcedT3_SerrinSOSCertC.lean`) directly to the full 24D transverse shell matrix $M_{24} = W^H (216 I_{36} - 576 H_2^{(36)}) W$ without formalizing $O$-group theory or matrix inversion in Lean 4.
+- **Exact Identity (SymPy verified `diff == 0`)**:
+  - Transverse basis $W \in \{-1,0,1\}^{36	imes 24}$ satisfies $W D_W^{-1} W^H = P_{V_2}$ with $D_W = \operatorname{diag}(2,1,2,1,\dots)$.
+  - Purely real integer $O$-isotypic matrix $U \in \mathbb{Z}^{24	imes 24}$ (`184/576` nonzeros = `31.9%`, `max|re| = 2`, `max|im| = 0`, $\det(U) = -38{,}654{,}705{,}664 
+e 0$) and exact integer inverse $U_{\mathrm{inv}} \in \mathbb{Z}^{24	imes 24}$ (`184/576` nonzeros = `31.9%`, `max|re| = 6`, `max|im| = 0`) satisfy $U \cdot U_{\mathrm{inv}} = 24 I_{24}$ and:
+    $$U_{\mathrm{inv}}^T \cdot \operatorname{block\_diag}(54 M_{A_2},\; 6 M_E,\; 18 M_E,\; M_{T_2},\; M_{T_2},\; M_{T_2},\; M_{T_1},\; M_{T_1},\; M_{T_1}) \cdot U_{\mathrm{inv}} = 18 M_{24}.$$
+  - Since each reduced block $M_{A_2}, M_E, M_{T_2}, M_{T_1} \succeq 0$ is already SOS-certified in pure `Int` (Theorems 19–22), this single identity certifies $M_{24} \succeq 0$ on all of $\mathbb{R}^{24}$ in pure `Int` with zero determinants and zero inversion.
+
+### 2. Forced $T^3$ ($
+u = 0.01$, $\mathrm{Re} = 100$) Global Turnover Peak on $64^3$ vs $48^3$ (Class D Numerical)
+- **Setup**: Float64 pseudospectral IF-RK4 solver (`2/3` spherical dealiasing, $f = 
+u u_{\mathrm{ABC}}$, $A=B=C=1$, `dt = 0.005`), extending `48³` (`k_cut = 15`) to $t \in [0, 32]$ and `64³` (`k_cut = 21`, zero-padded from `48³` at $t = 16.0$ where $k_{\mathrm{cut}}\eta_K = 1.3505$ on `64³`) over $t \in [16, 28]$.
+- **Converged Global Peak & Turnover (`64³`)**:
+  - `min(k_cut η_K) = 1.0750` at $t = 23.3$ (`100.0%` of samples $\ge 1.0$; stays $< 1.25$ across $[20.0, 28.0]$).
+  - Global $\Omega_{\max} = 7.2800$, $arepsilon_{\max} = 0.14560$ at $t = 23.3$; global $P_{\max} = 384.9093$, $\max\|\omega\|_\infty = 27.2568$ at $t = 23.7$ (superseding the earlier local peak `24.9696` at $t = 21.3$).
+  - Clear post-peak decay: at $t = 28.0$ (`64³`), $P = 205.69$, $\Omega = 3.9856$, $\|\omega\|_\infty = 14.023$; at $t = 32.0$ (`48³`), $P = 50.60$, $\Omega = 1.4496$, $\|\omega\|_\infty = 9.357$.
+  - `48³` vs `64³` discrepancy: $\Omega_{\max}$ and $arepsilon_{\max}$ converged (`+0.43%`), while $P_{\max}$ (`-7.97%`) and $\max\|\omega\|_\infty$ (`-6.91%`) remain under-resolved on `48³` (`min k_cut η_K = 0.7671` at $t = 23.5$, spectral tail $1.8104	imes 10^{-3}$ vs $2.4086	imes 10^{-4}$ on `64³`).
+  - Solver health (`64³`): $\max\|
+abla\cdot u\|_\infty = 9.73	imes 10^{-15}$, $\max \mathrm{CFL} = 0.3001$ ($L_1$) / $0.1776$ ($L_2$).
+  - Remaining numerical gap: `96³` check ($k_{\mathrm{cut}}\eta_K pprox 1.59$) and sub-$\Delta t = 0.1$ sampling around $t \in [23.2, 23.9]$ not yet run.
+
+## Cycle stage-ab-hourly-2026-12-27T0215+03 (2026-12-27)
+
+### 1. Lean 4.36.0 Core Formalization of Full 24D Transverse $H_2^{(36)}$ Nonnegativity (Theorems 26–28, Class B, Pending CI #41)
+- **File**: `NS_ForcedT3_SerrinSOSCertC.lean` upgraded from `25` to **`28` public theorems** (`87,433+` bytes, pure Lean 4.36.0 Core, ZERO Mathlib, Layer-1 static audit `28/28` PASS).
+- **New Public Theorems**:
+  - **Theorem 26** (`abc_h2_24d_congruence_matrix_eq`): proves entrywise `Int` equality `congTripleN 24 uInvEntry bDiagReEntry j k = 18 * m24ReEntry j k ∧ congTripleN 24 uInvEntry bDiagImEntry j k = 18 * m24ImEntry j k` for all `j, k < 24` via `11,424` sparse kernel ops split into `24+24` shallow row-by-row `rfl` lemmas (SymPy `diff == 0`).
+  - **Theorem 27** (`abc_h2_24d_quadForm_eq`): lifts entrywise congruence to the exact Hermitian quadratic-form identity `18 * hermQuadN 24 m24ReEntry m24ImEntry x y = bDiagQuad (matVecN 24 uInvEntry x) (matVecN 24 uInvEntry y)` over $\mathbb{Z}[i]^{24}$ using pure Core recursive `sumN` (zero `Finset`).
+  - **Theorem 28** (`abc_h2_24d_transverse_nonneg`): proves `0 ≤ hermQuadN 24 m24ReEntry m24ImEntry x y` for all `x, y : Nat → Int` directly by invoking Theorems 19–22 (`abc_h2_A2_nonneg`, `abc_h2_E_nonneg`, `abc_h2_T2_nonneg`, `abc_h2_T1_nonneg`), certifying $\lambda_{\max}(H_2^{(36)}|_{	ext{transverse}}) \le 3/8$ on the full 24D transverse shell with zero group theory or matrix inversion in Lean 4.
+- **Status**: `PENDING_CI41` (local `lean` binary absent; awaiting GitHub Actions Lean 4.36.0 Core verification).
+
+### 2. Forced $T^3$ Vortex-Stretching Depletion (`ν = 0.02` vs `ν = 0.01`) & Fine-Sampled `64³` Peak Audit (Class D Numerical)
+- **Higher-Viscosity DNS-Resolved Baseline (`ν = 0.02`, `Re = 50`, `48³`, `k_cut = 15`, `dt = 0.005`, `t ∈ [0, 32]`)**:
+  - `min(k_cut η_K) = 1.2397` at `t = 24.9` (`100.0% ≥ 1.0`, `66.67% ≥ 1.5`); `max ||∇·u||_∞ = 6.23e-15`, `max CFL = 0.1706`.
+  - Peaks: `P_max = 93.3713` (`t = 25.6`, tail `7.98e-05`), `Ω_max = 4.2867` & `ε_max = 0.17147` (`t = 24.9`), `max ||ω||_∞ = 16.5012` (`t = 24.5`), `I_BKM[0, 32] = 238.9610` (`[0, 28] = 203.9435`).
+  - Vortex-stretching depletion: `Π_ω(t_Ω) = 3.4605`, `R_prod = 0.9921`, `α_dep(t_Ω) = 0.02461`, `α_dep(t_P) = 0.02643`; max exact spectral enstrophy budget relative residual `5.70e-16`.
+- **Fine-Sampled `64³` Peak Window (`ν = 0.01`, `Re = 100`, `k_cut = 21`, `dt = 0.005`, `Δt_sample = 0.01` on `t ∈ [22.8, 24.2]`)**:
+  - Sub-`Δt = 0.1` shift is negligible: `P_max = 384.9734` (`t = 23.74`, `+0.0166%`), `Ω_max = 7.2810` (`t = 23.34`, `+0.0131%`), `max ||ω||_∞ = 27.4005` (`t = 23.68`, `+0.5272%`), `min(k_cut η_K) = 1.07502` (`t = 23.34`).
+  - Depletion at peak: `Π_ω(t_Ω) = 7.4198`, `R_prod(t_Ω) = 0.9981`, `α_dep(t_Ω) = 0.01917` (`-22.1%` vs `Re = 50`); `α_dep(t_P) = 0.01939` (`-26.6%` vs `Re = 50`), staying `~50×` below the theoretical ceiling `1`; max exact spectral enstrophy budget relative residual `5.70e-16`.
+  - Two-point `Re = 50 → 100` scaling: `P_max ∝ Re^+2.044` (`4.123×`), `Ω_max ∝ Re^+0.764` (`1.699×`), `max ||ω||_∞ ∝ Re^+0.732` (`1.661×`), `α_dep(t_Ω) ∝ Re^-0.360`.
+  - Remaining gaps: secondary `||ω||_∞` peak near `t ≈ 25.5`, `96³` check, and `dt < 0.005` refinement not yet run.
+
+## Cycle stage-ab-hourly-2026-12-27T0244+03 (2026-12-27)
+
+### 1. Local Lean 4.36.0 Core Verification of All 29 Theorems + Theorem 29 (`Re = 938/625 = 1.5008`) & Decoupled Schur Obstruction (Class B)
+- **Full Local Lean 4.36.0 Compile**: `NS_ForcedT3_SerrinSOSCertC.lean` (`29` public theorems, `83` private lemmas) compiled cleanly with **Lean 4.36.0 Core (`exit 0`, 0 errors, 0 warnings)** after self-catching and fixing 4 syntax/rewrite issues in Theorems 26–28 (`sumN_add`, `bilinearN_congruence`, `bilinearN_scale_left`, duplicate `n + 24` match arm). All `29/29` `#print axioms` outputs verified strictly within `{propext, Classical.choice, Quot.sound}` (`LOCAL_LEAN436_VERIFIED_PENDING_CI41`).
+- **Theorem 29 (`abc_3block_schur_energy_bound_Re_15008`)**: Reuses Theorem 18's exact shell-norm hypotheses and Theorem 25 (`abc_schur3_tridiag_nonneg`) to tighten `Re` from `3/2 = 1.50` to **`938/625 = 1.5008`** ($\lambda = 625/938$, cleared determinant `+587776681/206323418000000 > 0`, algebraic root `Re_max(Thm 18) = 1.5008233081`).
+- **Logged Algebraic Obstruction (Do Not Repeat)**: Exact decoupled 3-block shell-norm Schur hits a hard ceiling at **`Re_max = 1.5012452168`** (`92.888%` of Helium's coupled `1.616185`, gap `+0.114935`), and naive 4-block splitting $(V_{\le 3}, V_5, V_4, V_{\ge 6})$ drops the ceiling to `1.43420` by losing $V_2 \perp V_3$ orthogonality. Closing the remaining `0.1149` gap requires **coupled $O$-irrep Galerkin** bounds rather than decoupled shell-norm Schur complements.
+
+### 2. Three-Point Forced $T^3$ DNS Scaling (`Re = 50, 66.67, 100`) via Intermediate `ν = 0.015` (Class D Numerical)
+- **New `ν = 0.015` (`Re = 66.67`, `48³`, `k_cut = 15`, `dt = 0.005`, `t ∈ [0, 32]`)**:
+  - `P_max = 192.9981` (`t = 25.4`, tail `5.50e-4`), `Ω_max = 5.8288` & `ε_max = 0.17486` (`t = 24.8`), `max ||ω||_∞ = 22.8977` (`t = 25.5`), `I_BKM[0, 32] = 292.2376` (`[0, 28] = 259.2192`).
+  - Resolution: `min(k_cut η_K) = 0.9942` at `t = 24.8` (**marginally `< 1.0`**, `96.88% ≥ 1.0`, `0% ≥ 1.5`); `max ||∇·u||_∞ = 8.66e-15`, `max CFL = 0.1910`, max spectral enstrophy budget rel residual `6.02e-16`.
+  - Depletion: `α_dep(t_Ω) = 0.02634` (`R_prod = 0.9885`), `α_dep(t_P) = 0.02062` (`R_prod = 0.8979`).
+- **3-Point Power-Law Fits (`Re = 50, 66.67, 100`)**:
+  - `P_max ≈ 0.03624 · Re^+2.021` (`R² = 0.9874`), `Ω_max ≈ 0.2357 · Re^+0.750` (`R² = 0.9643`), `max ||ω||_∞ ≈ 1.063 · Re^+0.713` (`R² = 0.9315`), `I_BKM[0, 28] ≈ 8.266 · Re^+0.820` (`R² = 0.99994`, max residual `0.25%`).
+  - `α_dep(t_P)` decays **monotonically** (`0.02643 → 0.02062 → 0.01939`, `Re^-0.428`, `R² = 0.8247`), whereas `α_dep(t_Ω)` shows a `+7.0%` non-monotonic bump at `Re = 66.67` (`0.02461 → 0.02634 → 0.01917`), warranting a `64³` + `Δt = 0.01` check at `ν = 0.015`.
+
+## Cycle stage-ab-hourly-2026-12-27T0427+03 (2026-12-27)
+
+### 1. Coupled $M = 6$ Galerkin + Legendre-Skip Schur Certificate (`Re = 313/200 = 1.565`, Theorems 30–32, Class B)
+- **Full Local Lean 4.36.0 Core Compile**: `NS_ForcedT3_SerrinSOSCertC.lean` upgraded from `29` to **`32` public theorems** (`exit 0`, 0 warnings, `32/32` `#print axioms` strictly `{propext, Classical.choice, Quot.sound}`, `LOCAL_LEAN436_VERIFIED_PENDING_CI41`).
+- **Why $M = 6$ beats $M = 5$ (Logged Obstruction + Structural Breakthrough)**:
+  - At $M = 5$ (`112` modes), `(5, 6)` has `48` couplings giving $\|B_{\le 5 	o \ge 6}\|_2^2 = 0.028020 \implies \mathrm{Re}_{	ext{Schur}}^{(M=5)} = 1.4674 < 1.501245$ (logged so $M=5$ 2-block Schur is not repeated).
+  - At **$M = 6$** (`160` modes), `(5, 6)` is absorbed inside $V_{\le 6}$ **and** shell $|k|^2 = 7$ is **empty** by Legendre's three-square theorem, so $V_{\ge 7} = V_{\ge 8}$ ($a_8 = \sqrt{2}/8 = 0.176777 \le 1768/10000$) and $\|B_{\le 6 	o \ge 8}\|_2^2 = 0.0089782 \le 9/1000$ (**3.12× drop**), lifting the certified Schur ceiling to **`1.566976`** (`96.96%` of Helium's `1.616188`).
+  - Under the 24-element chiral octahedral group $O$, the dominant irrep carrying $\lambda_{\max}(H_{\le 6}) = 0.61871305$ is **`A2`**, which is only **`7×7`** on $V_{\le 6}$ (all other irreps have $\lambda_{\max} \le 0.448117$).
+- **New Public Theorems**: Theorem 30 (`abc_a8_le_1768_of_sq_le_1_32`), Theorem 31 (`abc_m6_coupled_schur_energy_bound_Re_156`, `Re = 39/25 = 1.56`), Theorem 32 (`abc_m6_coupled_schur_energy_bound_Re_1565`, `Re = 313/200 = 1.565`, `96.83%` of `1.616188`). Next cycle: pure-`Int` SOS for the `7×7` `A2` block (and remaining irreps) + $\|B_{\le 6 	o \ge 8}\|_2^2 \le 9/1000$.
+
+### 2. Forced $T^3$ `ν = 0.015` (`Re = 66.67`) `64³` Fine-Sampled (`Δt = 0.01`) Verification (Class D Numerical)
+- **Resolution & Convergence (`64³`, `k_cut = 21`, `t ∈ [20.0, 27.0]`, fine `Δt = 0.01` on `[24.2, 26.0]`)**:
+  - `min(k_cut η_K) = 1.3920` at `t = 24.75` (`100% ≥ 1.0`, `100% ≥ 1.25`), tail dropped `11×` (`5.505e-4 → 4.975e-5`), exact spectral enstrophy budget max rel residual `6.01e-16`, `max ||∇·u||_∞ = 7.74e-15`.
+  - `48³` vs `64³` fine: `Ω_max = 5.8276` (`+0.02%`), `ε_max = 0.17483` (`+0.02%`), `P_max = 200.4796` (`-3.73%`), `max ||ω||_∞ = 25.6230` (`-10.64%`).
+- **Physical Verdict on `α_dep`**: `α_dep(t_Ω) = 0.026489` (`+7.63%` vs `Re = 50`) **persists** on `64³` fine sampling (`-0.54%` shift from `48³`), confirming it is a genuine physical transient feature; `α_dep(t_P) = 0.019257` plateaus near `Re = 100` (`0.01939`).
+- **Updated 3-Point Power-Law Fits (`Re = 50, 66.67, 100`)**: `P_max ∝ Re^+2.015` (`R² = 0.9796`), `Ω_max ∝ Re^+0.750` (`R² = 0.9645`), `Π_ω(t_Ω) ∝ Re^+1.074` (`R² = 0.9399`), `max ||ω||_∞ ∝ Re^+0.695` (`R² = 0.7707`).
+
+## Cycle stage-ab-hourly-2026-12-27T0503+03 (2026-12-27)
+
+### 1. Exact Pure-`Int` `7×7` `A2` Irrep SOS Certificate for $H_{\le 6}$ (Theorems 33–34, Class B, Axioms `[propext]` ONLY)
+- **Full Local Lean 4.36.0 Core Compile**: `NS_ForcedT3_SerrinSOSCertC.lean` upgraded from `32` to **`34` public theorems** (`exit 0`, 0 warnings, `34/34` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`, with Theorems 33–34 using **only `[propext]`**; `LOCAL_LEAN436_VERIFIED_PENDING_CI41`).
+- **Exact Zero-Square-Root Generalized Eigenvalue Formulation**:
+  - Purely real diagonal $D_{A_2} = \mathrm{diag}(2, 8, 4, 100, 20, 72, 48)$ and purely real symmetric integer $S_{A_2}$ on the 7D `A2` subspace of $V_{\le 6}$ (`det(S_A2 - λ D_A2) = -640 λ (691200 λ⁶ - 277632 λ⁴ + 5014 λ² - 9)`, exact top eigenvalue `0.6187130466858628 < 6188/10000`).
+  - All 7 leading principal minors of $M_{A_2} = (6188 D_{A_2} - 10000 S_{A_2})/8$ are strictly positive; exact cleared pure-`Int` LDLᵀ SOS identity verified by `rfl` in Lean 4 Core.
+  - **Theorems 33–34**: `abc_m6_A2_7x7_sos_nonneg` and `abc_m6_A2_7x7_rayleigh_bound` (`10000 * x^T S_A2 x ≤ 6188 * x^T D_A2 x`), discharging the dominant `A2` block of `lam6 ≤ 6188/10000` for `Re = 1.565`.
+- **Cut-Coupling Parity Breakdown** ($\|B_{\le 6 	o \ge 8}\|_2^2 = 0.0089782156$): parity decouples odd `5 → {8, 10}` (`0.007210`, with `(5→8) = 1/160` exact) from even `{4, 6} → {9, 11}` (`0.008978`, with `(4→9) = 0` identically and `(6→9) = 0.008044` dominant).
+
+### 2. Forced $T^3$ `ν = 0.01` (`Re = 100`) `64³` Secondary Peak & `dt`-Refinement UQ Closure (Class D Numerical)
+- **Secondary Vorticity Peak (`t ∈ [24.8, 26.0]`, fine `Δt = 0.01`)**: `max ||ω||_∞ = 27.350183` at `t = 25.54` (`+1.04%` above coarse `27.0687`, `α_dep = 0.01825`, `min k_cut η_K = 1.0972`), which is **`-0.1836%` below** the primary peak **`27.400493` at `t = 23.68`** — definitively confirming `t = 23.68` as the global `max ||ω||_∞`.
+- **Time-Step Refinement UQ (`dt = 0.0025` vs `dt = 0.005`, `t ∈ [23.0, 24.0]`)**: all peak timestamps match identically (`Δt = 0.00`); relative temporal errors are `P_max: -4.07e-6%`, `Ω_max: -5.81e-7%`, `max ||ω||_∞: -2.07e-6%`, `α_dep(t_Ω): -6.52e-8%`, `α_dep(t_P): -2.23e-7%`, and full 3D velocity `L²` relative diff at `t = 24.0` is `7.91e-8` (`7.91e-6%`), confirming `dt = 0.005` is converged to ~7 significant digits.
+
+### Cycle `stage-ab-hourly-2026-12-27T0548+03` (Local Lean 4.36.0 Verified — Pending CI #41)
+- **Track 1 — `NS_ForcedT3_SerrinSOSCertC.lean` (`34 -> 38` public theorems, `exit 0`, `0` warnings, `0` stderr, `38/38` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`):**
+  - `M6A1BCut.abc_m6_A1_5x5_rayleigh_bound_sharp` (Thm 35, axioms `[propext, Quot.sound]`): $10 (z^H S_{A_1} z) \le z^H D_{A_1} z$ on $\mathbb{Z}[i]^5$ ($\lambda_{\max}(H_{\le 6}|_{A_1}) pprox 0.0988565 < 0.1$, 5-term exact `LDLᴴ` SOS).
+  - `M6A1BCut.abc_m6_A1_5x5_rayleigh_bound` (Thm 36, axioms `[propext, Quot.sound]`): $10000 (z^H S_{A_1} z) \le 6188 (z^H D_{A_1} z)$ matching the $M = 6$ target bound.
+  - `M6A1BCut.abc_m6_G6_6x6_block_bound` (Thm 37, axioms `[propext, Quot.sound]`): $1000 (z^H G_{6,\mathrm{num}} z) \le 8468064 (z^H D_{6,\mathrm{block}} z)$ on the representative $6	imes 6$ octant block of $G_6 = B_{6	o\{9,11\}} B_{6	o\{9,11\}}^H$ (8 identical blocks, $\lambda_{\max} = 0.00897822 < 9/1000$, 41-term compact SOS).
+  - `M6A1BCut.abc_m6_G5_4x4_block_bound` (Thm 38, axioms `[propext, Quot.sound]`): $1000 (z^H G_{5,\mathrm{num}} z) \le 288000 (z^H D_{5,\mathrm{block}} z)$ on the representative $4	imes 4$ block of $G_5 = B_{5	o\{8,10\}} B_{5	o\{8,10\}}^H$ (12 identical blocks, $\lambda_{\max} = 0.00720966 < 9/1000$, 13-term compact SOS).
+  - **Self-caught merge errors fixed locally (`2`):** accidentally stripped `Int.mul_neg` in `hermRowEval_rank1` and `Int.mul_add` in `hermRowEval_add` while trimming 6 `unusedSimpArgs` warnings; caught immediately by local Lean 4.36.0 and resolved to `exit 0` / `0` warnings.
+  - **Remaining $M = 6$ gaps:** $O$-symmetry equivalence lifting the other 7 octant blocks of $G_6$ / 11 blocks of $G_5$ to the certified blocks, plus remaining $M = 6$ irreps ($E, T_1, T_2$).
+- **Track 2 — Class D Forced $T^3$ DNS Envelope Breakdown (`ν = 0.008`, `Re = 125.0`, `48³ -> 64³`, `dt = 0.005`, `t ∈ [16, 25]`):**
+  - **`64³` hits the resolution breakdown boundary:** `min(k_cut η_K) = 0.904697 < 1.0` at `t = 23.4` (`49.45% ≥ 1.0`, `0% ≥ 1.25`; Stage 1 `48³` dropped to `0.7968` at `t = 16.0`; `96³` needed for `≥ 1.25`).
+  - Peaks: `P_max = 690.8537` (`t = 24.2`), `Ω_max = 9.2900` (`t = 23.4`), `max ||ω||_∞ = 33.6481` (`t = 23.0`), `α_dep(t_Ω) = 0.020205`, `α_dep(t_P) = 0.022687`, spectral budget rel residual `6.22e-16`, `max ||∇·u||_∞ = 1.20e-14`.
+  - 4-point fits (`Re = 50, 66.67, 100, 125`): `P_max ~ 0.02755 Re^2.0914` (`R² = 0.9896`), `Ω_max ~ 0.1951 Re^0.7962` (`R² = 0.9815`), `max ||ω||_∞ ~ 1.2465 Re^0.6835` (`R² = 0.8708`).
+
+### Cycle `stage-ab-hourly-2026-12-27T0729+03` (Local Lean 4.36.0 Verified — Pending CI #42)
+- **Live Cross-Agent Observation (`helium/stage-ab-verify`, read-only):** `3c55274376ee` passed **CI #41 GREEN** (`https://github.com/Musab-Banat/ns-comoving-leray-lean4/actions/runs/52055344843`, 6 new E2E Lean files `NS_Helium_ABC_E2E_{Core,A1_5,A2_10,E_5,T1_5,T2_5}.lean`).
+- **Track 1 — `NS_ForcedT3_SerrinSOSCertC.lean` (`38 -> 41` public theorems, `exit 0`, `0` warnings, `0` stderr, `41/41` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`):**
+  - Recycled the `M6A1BCut` Hermitian SOS engine with zero boilerplate duplication (`+2` private helpers `hermEval_add_of_all`, `mat_nonneg_of_sos`).
+  - `M6A1BCut.D_E_nonneg` (Thm 39, `[propext, Quot.sound]`): $0 \le z^H D_E z$ via 14-term exact `LDLᴴ` SOS.
+  - `M6A1BCut.abc_m6_E_14x14_rayleigh_bound_sharp` (Thm 40, `[propext, Quot.sound]`): $5\,(z^H S_{4,E} z) \le 9\,(z^H D_E z)$, i.e., $\lambda_{\max}(H_{\le 6}|_E) \le 9/20 = 0.45$ (exact `0.422718370455`, 135-term pure-`CInt` SOS).
+  - `M6A1BCut.abc_m6_E_14x14_rayleigh_bound` (Thm 41, `[propext, Quot.sound]`): $2500\,(z^H S_{4,E} z) \le 6188\,(z^H D_E z)$, matching the `M = 6` target bound `10000 S_E ≤ 6188 D_E`.
+  - **Exact 160D $V_{\le 6}$ $O$-irrep table verified:** `A1 (5, λ=0.098807)` [DONE], `A2 (7, λ=0.618713)` [DONE], `E (2×14=28, λ=0.422718)` [DONE], `T1 (3×21=63, λ=0.365987)` [OPEN], `T2 (3×19=57, λ=0.448116)` [OPEN].
+- **Track 2 — Class D Forced $T^3$ `96³` Resolution Closure (`ν = 0.008`, `Re = 125.0`, `t ∈ [22.0, 24.6]`, `Δt_s = 0.05`):**
+  - Restores full DNS resolution: `min(k_cut η_K) = 1.336635` (`100% ≥ 1.25`), spectral tail drops `17.6×` to `4.68e-5` (`t_Ω`) / `5.52e-5` (`t_P`).
+  - Exact `64³ -> 96³` UQ: `P_max = 733.3460` (`+6.15%`), `Ω_max = 9.2586` (`-0.34%`), `max ||ω||_∞ = 32.8931` (`-2.24%`), `Π_ω(t_Ω) = 11.4437` (`+6.30%`), `R_prod(t_Ω) = 0.999702`.
+  - **Confirms `α_dep` rebound at `Re = 125` is physical:** `α_dep(t_Ω) = 0.019866` (`-1.68%` vs `64³`, `+3.62%` above `Re = 100`), `α_dep(t_P) = 0.022391` (`-1.31%` vs `64³`, `+15.48%` above `Re = 100`).
+  - Recomputed 4-point fits (`Re = 50, 66.67, 100, 125`): `P_max ~ 0.02222 Re^2.1439` (`R² = 0.9879`), `Ω_max ~ 0.1975 Re^0.7932` (`R² = 0.9817`), `max ||ω||_∞ ~ 1.3527 Re^0.6636` (`R² = 0.8627`).
+
+### Cycle `stage-ab-hourly-2026-12-27T0806+03` (Local Lean 4.36.0 Verified — Pending CI #42)
+- **Track 1 — `NS_ForcedT3_SerrinSOSCertC.lean` (`41 -> 44` public theorems, `exit 0`, `0` warnings, `0` stderr, `44/44` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`):**
+  - Recycled `M6A1BCut` Hermitian SOS engine with zero boilerplate duplication.
+  - `M6A1BCut.D_T2_nonneg` (Thm 42, `[propext, Quot.sound]`): $0 \le z^H D_{T_2} z$ (scale 5, 19-term exact `LDL^T` SOS).
+  - `M6A1BCut.abc_m6_T2_19x19_rayleigh_bound_sharp` (Thm 43, `[propext, Quot.sound]`): $25\,(z^H S_{4,T_2} z) \le 48\,(z^H D_{T_2} z)$, i.e., $\lambda_{\max}(H_{\le 6}|_{T_2}) \le 12/25 = 0.48$ (exact `0.448116025425`, 203-term chunked pure-`CInt` SOS).
+  - `M6A1BCut.abc_m6_T2_19x19_rayleigh_bound` (Thm 44, `[propext, Quot.sound]`): $2500\,(z^H S_{4,T_2} z) \le 6188\,(z^H D_{T_2} z)$, matching `Re = 1.565`.
+  - **4 of 5 $M = 6$ $O$-irreps certified (`A1, A2, E, T2` = `97/160` dims);** only `T1` (`21×21`, `λ_max = 0.365987`) + 160D ambient symmetry bridge remain.
+- **Track 2 — Class D Forced $T^3$ `96³` Post-Peak & Temporal UQ Closure (`ν = 0.008`, `Re = 125.0`):**
+  - Post-peak `[24.6, 26.0]` (`dt = 0.005`): `E, Ω, P` decay monotonically (`P: 722.87 -> 548.53`, `Ω: 8.70 -> 6.64`), `max ||ω||_∞ = 25.1531` at `t = 25.0` (`< 32.8931`), `min(k_cut η_K) = 1.3575` (`100% ≥ 1.25`), `max budget_rel_spec = 5.65e-16` — confirming `[22.0, 24.6]` peaks remain the global maxima across `[22.0, 26.0]`.
+  - Temporal UQ (`dt = 0.0025` vs `0.005` on `[24.6, 25.4]`): max rel error `2.07e-8%` (`E`), `8.02e-7%` (`Ω`), `8.44e-6%` (`P`), `4.56e-6%` (`||ω||_∞`), `6.01e-6%` (`α_dep`), and rel `L²` velocity diff `6.68e-8` at `t = 25.4`.
+
+### Cycle `stage-ab-hourly-2026-12-27T0902+03` (Local Lean 4.36.0 Verified — Pending CI #42)
+- **Track 1 — `NS_ForcedT3_SerrinSOSCertC.lean` (`44 -> 47` public theorems, `exit 0`, `0` warnings, `0` stderr, `47/47` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`):**
+  - Recycled `M6A1BCut` Hermitian SOS engine with zero boilerplate duplication.
+  - `M6A1BCut.D_T1_nonneg` (Thm 45, `[propext, Quot.sound]`): $0 \le z^H D_{T_1} z$ (scale 5, 21-term exact `LDL^T` SOS).
+  - `M6A1BCut.abc_m6_T1_21x21_rayleigh_bound_sharp` (Thm 46, `[propext, Quot.sound]`): $5\,(z^H S_{4,T_1} z) \le 9\,(z^H D_{T_1} z)$, i.e., $\lambda_{\max}(H_{\le 6}|_{T_1}) \le 9/20 = 0.45$ (exact `0.36598684`, 240-term chunked pure-`CInt` SOS at `s = 64`).
+  - `M6A1BCut.abc_m6_T1_21x21_rayleigh_bound` (Thm 47, `[propext, Quot.sound]`): $2500\,(z^H S_{4,T_1} z) \le 6188\,(z^H D_{T_1} z)$, matching `Re = 1.565`.
+  - **MILESTONE: ALL `5/5` $M = 6$ $O$-irreps (`A1` 5D, `A2` 7D, `E` 2×14D, `T2` 3×19D, `T1` 3×21D = `160/160` dims) are now formally certified in Lean 4.36.0 Core!** Remaining gap: ambient 160D change-of-basis / $O$-symmetry bridge linking all 5 certified blocks & $G_5/G_6$ blocks to full $H_{\le 6}$ + Schur tail.
+- **Track 2 — Class D Forced $T^3$ 5th Resolved Scaling Point (`ν = 0.012`, `Re = 83.33`, `48³ -> 64³`, `t ∈ [18, 26]`):**
+  - `min(k_cut η_K) = 1.2018` (`100% ≥ 1.0`, `58.0% ≥ 1.25`), `P_max = 320.0713` (`t = 25.4`), `Ω_max = 6.7126` (`t = 24.6`), `max ||ω||_∞ = 29.7406` (`t = 25.3`), `Π_ω(t_Ω) = 7.0039`, `max budget_rel_spec = 5.46e-16`.
+  - `α_dep(t_Ω) = 0.021390` smoothly bridges `Re = 66.67` (`0.02649`) to `Re = 100` (`0.01917`); `α_dep(t_P) = 0.018219` establishes a clean U-shaped global minimum across `Re = 50..125`.
+  - 5-point fits (`Re = 50, 66.67, 83.33, 100, 125`): `P_max ~ 0.02211 Re^2.1493` (`R² = 0.9851`), `Ω_max ~ 0.1973 Re^0.7942` (`R² = 0.9810`), `Π_ω(t_Ω) ~ 0.03226 Re^1.2073` (`R² = 0.9634`).
+
+### Cycle `stage-ab-hourly-2026-12-27T0945+03` (Local Lean 4.36.0 Verified — Pending CI #42)
+- **Track 1 — `NS_ForcedT3_SerrinSOSCertC.lean` (`47 -> 57` public theorems, `exit 0`, `0` warnings, `0` stderr, `57/57` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`):**
+  - `abc_m6_A2_7x7_complex_rayleigh_bound` (`[propext]`): complexification of the real `Sym7` `A2` bound to $\mathbb{Z}[i]^7$.
+  - `abc_m6_V6_160D_irrep_copies`, `abc_m6_V6_160D_dim` (no axioms), and `abc_m6_V6_160D_irrep_direct_sum_bound` (`[propext, Quot.sound]`): combines all 10 irrep copies (`1×A1 + 1×A2 + 2×E + 3×T2 + 3×T1 = 160D`) into $2500\,S_{4,V_6} \le 6188\,D_{V_6}$.
+  - `abc_m6_G6_sum_bound`, `abc_m6_G6_full_48D_bound`, `abc_m6_G5_sum_bound`, `abc_m6_G5_full_48D_bound` (`[propext, Quot.sound]`): full 48D 8-octant shell-6 (`G6`) and 48D 12-block shell-5 (`G5`) direct-sum bounds (`< 9/1000`).
+  - `shell4_to_shell9_collinear` (no axioms) and `abc_m6_shell4_to_shell9_coupling_zero` (`[propext]`): exact algebraic proof that transverse Serrin coupling $B_{4	o 9}$ vanishes identically on shell $|k|^2 = 4 	o 9$.
+  - **Remaining $M = 6$ gap:** formal unitary change-of-basis / $O$-symmetry intertwiner theorem connecting the physical 160D Fourier basis and 48D shell-5/6 bases to the certified direct-sum blocks, plus final Schur-complement composition.
+- **Track 2 — Class D Forced $T^3$ Fine-Window Peak Closure (`ν = 0.012`, `Re = 83.33`, `64³`, `Δt_s = 0.01` on `[24.2, 25.8]`):**
+  - Bit-for-bit match at `t = 24.6, 25.3, 25.4`; fine peaks: `Ω_max = 6.7128` (`t = 24.62`, `+0.002%`), `P_max = 320.1389` (`t = 25.42`, `+0.021%`), `max ||ω||_∞ = 29.8720` (`t = 25.25`, `+0.442%`), `α_dep(t_Ω) = 0.021142` (`-1.16%`), `α_dep(t_P) = 0.018181` (`-0.21%`), `min(k_cut η_K) = 1.2018` (`100% ≥ 1.0`), `max budget_rel_spec = 5.50e-16`.
+  - Updated 5-point exponents shift by `≤ 0.0007`: `P_max ~ 0.02211 Re^2.1493` (`R² = 0.9851`), `Ω_max ~ 0.1973 Re^0.7942` (`R² = 0.9810`), `max ||ω||_∞ ~ 1.3409 Re^0.6728` (`R² = 0.8039`).
+
+## Cycle `stage-ab-hourly-2026-12-27T1056+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XIV — Order-24 Cubic Group $O \subset SO(3,\mathbb{Z})$ Transitivity & End-to-End $M=6$ Coupled Schur Master Theorem (`Re = 313/200 = 1.565`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`65/65` public theorems + `179` private helpers, `5392` lines, `412,356` B, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `65/65` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- New Public Theorems (Thms 58–65, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_O24_card_and_SO3`: `|O24| = 24`, `det = +1`, `R^T R = I_3`, closure under matrix multiplication (`576` pairs) and transpose.
+  2. `abc_m6_O24_preserves_abc_force`: preserves `abcForceVecs` (`±e_i`), preserves `normSq3 (R v) = normSq3 v` for all `v : Vec3`, and exact shell wavevector counts `6+12+8+6+24+24 = 80` (`160` helical modes).
+  3. `abc_m6_O24_shell6_octant_transitive`: `O24` acts transitively on the `8` octants (`8 × 3 = 24` wavevectors = `48` helical modes) of shell `|k|^2 = 6`.
+  4. `abc_m6_O24_shell5_block_transitive`: `O24` acts transitively on the `12` axis-sign pairs (`12 × 2 = 24` wavevectors = `48` helical modes) of shell `|k|^2 = 5`.
+  5. `abc_m6_V6_160D_rayleigh_ratio_le_6188`: rational Rayleigh ratio `S4_V6_total / (4 D_V6_total) ≤ 6188/10000` for `D_V6_total > 0`.
+  6. `abc_m6_G6_full_48D_ratio_le_9_1000`: full-48D `G6` rational ratio `≤ 9/1000`.
+  7. `abc_m6_G5_full_48D_ratio_le_9_1000`: full-48D `G5` rational ratio `≤ 9/1000`.
+  8. `abc_m6_master_energy_stability_Re_1565`: end-to-end coupled Schur master theorem composing Thms 51, 53, 55, and 32 directly at `Re = 313/200 = 1.565` (`96.83%` of Helium `1.616188`).
+- Remaining open gaps for full infinite-dimensional Forced $T^3$ ABC closure: (a) helical-basis equivariance bridge linking the explicit Fourier matrices to the hardcoded irrep/block matrices, (b) infinite-dimensional tail diagonal bound `ha8 : a8 ≤ 1768/10000`, (c) operator-norm Cauchy–Schwarz cross-term link `hb_cert`.
+
+### Track 2: Class D Forced $T^3$ DNS Spatial & Temporal UQ at `Re = 83.33` (`ν = 0.012`) — 5/5 Scaling UQ Complete
+- Spatial UQ (`48^3` vs `64^3`, `dt = 0.005`, `t ∈ [18.0, 25.8]`): `Ω_max` `-0.3505%` (`6.6892` vs `6.7128`), `P_max` `-7.3419%` (`296.63` vs `320.14`), `max ||ω||_∞` `-7.9352%` (`27.5016` at `t=24.85` vs `29.8720` at `t=25.25`), confirming the non-monotonic `Re = 83.33` vorticity spike is physical (already `27.5016 > Re=100`'s `27.4005` on `48^3`). Conservation: `max ||∇·u||_∞ = 8.411e-15`, `max budget_rel_spec = 4.635e-16`.
+- Temporal UQ (`64^3`, `dt = 0.0025` vs `0.005`, `t ∈ [24.2, 25.8]`, `21` matched samples): max `|rel err|` `E: 3.042e-08%`, `Ω: 5.415e-07%`, `P: 3.280e-06%`, `||ω||_∞: 1.608e-06%`, `Π_ω: 8.549e-07%`, `α_dep: 2.470e-06%`; `max budget_rel_spec = 7.493e-16`, `max ||∇·u||_∞ = 1.018e-14`.
+
+## Cycle `stage-ab-hourly-2026-12-27T1140+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XV — Legendre Shell-7 Empty Gap, Tail Diagonal Bound `a8 ≤ 1768/10000`, Zero-Dissipation Closure & Master Theorem v2 (`Re = 313/200 = 1.565`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`72/72` public theorems, `5696` lines, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `72/72` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- New Public Theorems (Part XV, `NS.SerrinSOSCertC.M6Part15TailAndEquiv`, Thms 66–72, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_legendre_shell7_empty`: `∀ a b c : Int, a*a + b*b + c*c ≠ 7` (exact mod-8 quadratic residue proof).
+  2. `abc_m6_tail_ge7_implies_ge8`: `7 ≤ |k|^2 → 8 ≤ |k|^2`.
+  3. `abc_m6_tail_strain_trace_and_bound`: `trace(S_ABC) = 0` and `(abcStrainQuad)^2 ≤ 2 * (vecNormSq)^2` on the unit circle.
+  4. `abc_m6_tail_diagonal_bound_from_poincare`: `a8 * a8 ≤ 2 / (8 * 8) → a8 ≤ 1768/10000`.
+  5. `abc_m6_tail_mode_ratio_le_1768`: combines `7 ≤ |k|^2`, unit circle, and Poincaré dissipation to prove `abcStrainQuad / D ≤ 1768/10000`.
+  6. `abc_m6_zero_dissipation_degenerate_Re_1565`: closes the degenerate `D_V6_total state = 0`, `x = 0` case.
+  7. `abc_m6_master_energy_stability_Re_1565_v2`: covers all `0 ≤ D_V6_total state` and replaces raw `ha8` with the Poincaré + strain bound `a8 * a8 ≤ 2 / (8 * 8)`.
+- Remaining open gaps: continuous $L^2/H^1$ Parseval/Plancherel lift (requires Mathlib `Real`/measure theory), helical-basis equivariance bridge, and Cauchy–Schwarz cross-term link `hb_cert`.
+
+### Track 2: Class D Forced $T^3$ Independent-IC Ensemble Sensitivity (`seed=101` vs `seed=42`, `Re = 83.33` & `Re = 100`)
+- `seed=101, Re=83.33` (`64^3`, `dt=0.005`): `Ω_max = 7.1741` (`t=19.95`), `P_max = 329.52` (`t=20.65`), `max ||ω||_∞ = 24.9328` (`t=21.05`), `Π_ω(t_Ω) = 7.3702`, `α_dep(t_Ω) = 0.02494`, `min k_cut η_K = 1.1820`, `max ||∇·u||_∞ = 8.88e-15`, `max budget_rel_spec = 5.23e-16`.
+- `seed=101, Re=100.0` (`64^3`, `dt=0.005`): `Ω_max = 8.3916` (`t=19.70`), `P_max = 478.02` (`t=20.85`), `max ||ω||_∞ = 33.9932` (`t=19.40`), `Π_ω(t_Ω) = 9.2199`, `α_dep(t_Ω) = 0.01755`, `min k_cut η_K = 1.0375`, `max ||∇·u||_∞ = 1.17e-14`, `max budget_rel_spec = 5.42e-16`.
+- **Finding**: On `seed=101`, `max ||ω||_∞` increases strongly from `24.9328` to `33.9932` (`+36.34%`), refuting the hypothesis that the `seed=42` `Re = 83.33` vorticity inversion (`29.8720 > 27.4005`) is a universal non-monotonic feature; the 2-seed ensemble mean is strictly monotonic across all peak observables.
+
+## Cycle `stage-ab-hourly-2026-12-27T1307+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XVI — Exact Fourier Selection Rule $V_{\le 6} \to V_{\ge 7}$, Disjoint Boundary Support & Master Theorem v3 (`Re = 313/200 = 1.565`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`81/81` public theorems, `6030` lines, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `81/81` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- New Public Theorems (Part XVI, `NS.SerrinSOSCertC.M6Part16BoundaryCS`, Thms 73–81, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_shells123_no_tail_coupling`: shells `|k|^2 ∈ {1, 2, 3}` have zero adjacency to $V_{\ge 7}$.
+  2. `abc_m6_shell4_tail_is_collinear_shell9` & `abc_m6_shell4_tail_coupling_zero`: shell-4 tail transitions land exclusively on shell 9 with `cross3 k q = 0`, yielding `serrinCoupling = 0` via Thm 57.
+  3. `abc_m6_shell5_tail_exact_targets` (`{8, 10}`), `abc_m6_shell6_tail_exact_targets` (`{9, 11}`), and `abc_m6_boundary_targets_disjoint` (`{8, 10} ∩ {9, 11} = ∅`).
+  4. `abc_m6_combined_G6_G5_gram_bound`: `Q_G6 + Q_G5 ≤ (9/1000) * D_V6` (handling `D6 = 0` or `D5 = 0` cleanly).
+  5. `abc_m6_cauchy_schwarz_b_sq_le_9_1000`: derives `b^2 ≤ 9/1000` directly from `b^2 * D_V6 ≤ Q_G6 + Q_G5`.
+  6. `abc_m6_master_energy_stability_Re_1565_v3`: replaces artificial `G6/G5` disjunction and `D6, D5 > 0` strictness with the combined Gram Cauchy–Schwarz bound at `Re = 313/200 = 1.565`.
+- Self-caught audit note: `1000x` normalization slack between `1000 * G6_num ≤ 8468064 * D6` and `Q_G6_rat := G6_num / 940896000` preserved from Part XIV; exact reconciliation with continuous operator normalization flagged for next cycle.
+
+### Track 2: Class D Forced $T^3$ 3-Seed IC Ensemble Completion (`seed=202` + `n = 3` Statistics at `Re = 83.33` & `Re = 100`)
+- `seed=202, Re=83.33` (`64^3`, `dt=0.005`): `Ω_max = 7.3861` (`t=18.35`), `P_max = 350.38` (`t=19.25`), `max ||ω||_∞ = 26.4347` (`t=18.15`), `Π_ω(t_Ω) = 7.8356`, `α_dep(t_Ω) = 0.02155`, `α_dep(t_P) = 0.02758`, `min k_cut η_K = 1.1734`, `max ||∇·u||_∞ = 9.52e-15`, `max budget_rel_spec = 5.31e-16`.
+- `seed=202, Re=100.0` (`64^3`, `dt=0.005`): `Ω_max = 9.1849` (`t=18.00`), `P_max = 548.09` (`t=18.90`), `max ||ω||_∞ = 27.9618` (global at `t=14.10`; `26.2844` in turnover window `t ≥ 16.0`), `Π_ω(t_Ω) = 10.2472`, `α_dep(t_Ω) = 0.02219`, `α_dep(t_P) = 0.02240`, `min k_cut η_K = 1.0144`, `max ||∇·u||_∞ = 1.22e-14`, `max budget_rel_spec = 7.50e-16`.
+- **3-Seed Ensemble (`n = 3`, `ddof = 1`)**: `Ω_max: 7.0910 ± 0.3443 → 8.2858 ± 0.9564` (`+16.85%`), `P_max: 333.35 ± 15.48 → 470.36 ± 81.83` (`+41.10%`), `max ||ω||_∞: 27.08 ± 2.53 → 29.79 ± 3.66` (`+9.99%`), `Π_ω(t_Ω): 7.4090 ± 0.4086 → 8.9623 ± 1.4312` (`+20.97%`), `α_dep(t_Ω): 0.0225 ± 0.0021 → 0.0196 ± 0.0024` (`-12.87%`).
+
+## Cycle `stage-ab-hourly-2026-12-27T1343+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XVII — Exact-Scale `G6/G5` Gram Reconciliation (`Master v4`) & First-Principles Affine-$O_{24}$ `160D` Irrep Multiplicities
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`89/89` public theorems, `6479` lines, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `89/89` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- New Public Theorems (Part XVII, `NS.SerrinSOSCertC.M6Part17O24CharAndGramAudit`, Thms 82–89, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_gram_exact_scale_identities`, `abc_m6_combined_G6_G5_gram_bound_exact_scale`, `abc_m6_cauchy_schwarz_b_sq_le_9_1000_exact_scale`, `abc_m6_master_energy_stability_Re_1565_v4`: eliminates the `1000x` slack from Part XVI using exact true physical denominators `940896` (`G6`, max eig `0.00897822 ≤ 9/1000`) and `32000` (`G5`, max eig `0.00720966 ≤ 9/1000`) and drops redundant `hD6_nn`/`hD5_nn` hypotheses.
+  2. `abc_m6_O24_conjugacy_classes_exact` (5 classes `1, 8, 3, 6, 6` + conjugacy invariance), `abc_m6_O24_character_orthogonality` (all 25 inner products = `24 δ_{ij}`), `abc_m6_V6_affine_character_values` (`I:160, 8C3:-2, 3C2:0, 6C4:0, 6C2':-4` incorporating affine ABC shift phase `cos((π/2)(k·a_R))`), and `abc_m6_V6_160D_irrep_multiplicities_exact` (`5·A1 ⊕ 7·A2 ⊕ 14·E ⊕ 19·T2 ⊕ 21·T1 = 160D`).
+- Self-caught key discovery: pure linear `O24` gives `(4, 6, 12, 20, 22)`, whereas the true affine `O24` symmetry of `u_ABC(x)` (`R u_ABC(x) = u_ABC(R x + a_R)`) shifts `3C2` from `-8` to `0`, yielding the exact `(5, 7, 14, 19, 21)` block sizes!
+
+### Track 2: Class D Forced $T^3$ `96^3` High-Resolution Audit of `seed=202, Re=100` Early `t=14.10` Vorticity Spike
+- Window `t ∈ [13.25, 14.80]` (`dt = 0.005`, `310` steps, identical `t = 13.25` zero-padded state): `96^3` confirms genuine physical filamentation (`max ||ω||_∞ = 29.2824` at `t = 14.30`, `+4.51%` vs `64^3`'s `27.9618` at `t = 14.10`), not a `48^3 → 64^3` transition artifact.
+- `64^3` vs `96^3` convergence: `E` within `0.002%`, `Ω` within `0.036%`, `Π_ω` within `1.10%`, `P` within `1.51%`; `min k_cut η_K = 1.180` (`64^3`) vs `1.799` (`96^3`); `max ||∇·u||_∞ ≤ 5.30e-15`; `max budget_rel_spec ≤ 7.80e-16`; `64^3` pointwise `L∞` filament peak carries a ~`4.5–8.6%` low-side bias.
+
+## Cycle `stage-ab-hourly-2026-12-27T1530+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XVIII Affine-$O_{24}$ Invariance & Shift Uniqueness (`SUBAGENT_VERIFIED_PENDING_MERGE`)
+- Bundle `NS_ForcedT3_SerrinSOSCertC.lean` stays at verified **`89/89`** public theorems (`6,480` lines, `467,926` B, `SHA-256: 2130b116d40d`).
+- Part XVIII (`abc_m6_affine_O24_group_closure`, `abc_m6_affine_O24_invariance_uABC`, `abc_m6_affine_O24_shift_uniqueness`, `abc_m6_affine_O24_serrin_strain_invariant`) compiled cleanly in subagent `/tmp/test_merged_89plus.lean` (`6,942` lines, `2m04.188s`, `0` warnings/errors, `{propext, Classical.choice, Quot.sound}`), **not yet merged** because subagent `/tmp/` was not shared with coordinator VM.
+- **Process rule learned:** Always instruct subagents to write `.lean` snippets into `/working_dir/<subagent_id>/` (never `/tmp/` only) so artifacts persist across VM isolation.
+
+### Track 2: Class D Forced $T^3$ `seed=101` Low-Re Point (`Re = 50.0`)
+- Completed `seed=101, Re = 50.0 (ν = 0.020, 64^3, dt = 0.005, dt_s = 0.05)`: `Ω_max = 4.1565` (`t=20.70`), `P_max = 90.2768` (`t=21.55`), `max ||ω||_∞ = 18.2983` (`t=20.50`), `Π_ω(t_Ω) = 3.4018`, `α_dep(t_Ω) = 0.02280`, `α_dep(t_P) = 0.02406`, `min k_cut η_K = 1.7490`, `max ||∇·u||_∞ = 6.67e-15`, `max budget_rel_spec = 6.02e-16` (`318.48s`).
+- `seed=101, Re = 66.67 (ν = 0.015)` timed out in chained command at `9m59.999s`; queued standalone (~7 min) for next cycle to complete the 4-point OLS comparison vs `seed=42`.
+
+## Cycle `stage-ab-hourly-2026-12-27T1619+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XVIII Merged — Algebraic Affine-$O_{24}$ Invariance, Shift Uniqueness & Serrin Strain Covariance (`93/93`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`93/93` public theorems, `6,784` lines, `480,890` B, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `93/93` `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- Merged Part XVIII (`NS.SerrinSOSCertC.M6Part18AffineO24Invariance`, Thms 90–93, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_affine_O24_group_closure`: order 24, identity `(idMat3, (0,0,0))`, closure under `affineComp` and `affineInv`, two-sided inverse laws.
+  2. `abc_m6_affine_O24_invariance_uABC`: `matMulRVec3 p.1 (uABC t) = uABC (trigAction p t)` for all 24 pairs and all `t : RVec6`.
+  3. `abc_m6_affine_O24_shift_uniqueness`: uniqueness over all `24 × 64 = 1,536` pairs in `O24 × {0,1,2,3}^3` via basis evaluation + `decide`.
+  4. `abc_m6_affine_O24_serrin_strain_invariant`: exact congruence `abcStrainQuad(x', R w) = abcStrainQuad(x, w)` for all 24 pairs, `t : RVec6`, and `w : RVec3`.
+
+### Track 2: Class D Forced $T^3$ `seed=101` 4-Point Scaling Closure (`Re = 50, 66.67, 83.33, 100`)
+- Standalone `seed=101, Re = 66.67 (ν = 0.015, 64^3, dt = 0.005, 287.69s)`: `Ω_max = 5.7687` (`t=20.0`), `P_max = 191.55` (`t=20.6`), `max ||ω||_∞ = 26.9375` (`t=19.75`), `Π_ω(t_Ω) = 5.3845`, `α_dep(t_Ω) = 0.01772`, `α_dep(t_P) = 0.02154`, `min k_cut η_K = 1.3955`, `max ||∇·u||_∞ = 8.70e-15`, `max budget_rel_spec = 5.47e-16`.
+- 4-point OLS (`seed=101` vs `seed=42` vs 2-seed mean): `Ω_max: α = 1.0165 (R²=0.9962) / 0.7664 (0.9650) / 0.8946 (0.9871)`, `P_max: β = 2.4196 (0.9975) / 2.0845 (0.9726) / 2.2588 (0.9898)`, `max ||ω||_∞: γ = 0.7766 (0.8232) / 0.7717 (0.7611) / 0.7812 (0.8869)` (`|Δγ| = 0.0049`!), `Π_ω(t_Ω): η = 1.4437 (0.9968) / 1.1229 (0.9335) / 1.2904 (0.9799)`, `α_dep(t_Ω): -δ = -0.1862 (0.0977) / -0.4001 (0.6708) / -0.2977 (0.5992)`.
+
+## Cycle `stage-ab-hourly-2026-12-27T1710+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XIX Merged — Threshold Tightening to `Re = 7833/5000 = 1.5666` & Exact Scalar Schur Obstruction (`98/98`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`98/98` public theorems, `217` private theorems, `6,920` lines, `488,818` B, `SHA-256: 7f7f2cee7ce8`, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `#print axioms` strictly within `{propext, Classical.choice, Quot.sound}`).
+- Merged Part XIX (`NS.SerrinSOSCertC.M6Part19ThresholdTightening`, Thms 94–98, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_coupled_schur_energy_bound_Re_15666`: coupled 2-block Schur-complement stability at `λ = 5000/7833` (`Re = 7833/5000 = 1.5666`) using existing proved bounds (`lam6 ≤ 6188/10000`, `a8 ≤ 1768/10000`, `b² ≤ 9/1000`).
+  2. `abc_m6_master_energy_stability_Re_15666_v5`: Master Theorem v5 uniting 160D `V_{≤6}` `O24`-irrep Rayleigh bound, exact zero-slack `G6`/`G5` Gram ratios, and `V_{≥7}=V_{≥8}` Poincaré tail closure at `Re = 7833/5000 = 1.5666` (`96.931793%` of Helium `1.616188`, `+1/625` over Master v4).
+  3. `abc_m6_threshold_improvement_and_helium_gap`: exact rational inequalities `313/200 < 7833/5000 < 1616188/1000000 < 100000/61871` and exact gaps (`+1/625`, `49588/1000000`).
+  4. `abc_m6_spectral_lower_witnesses_A2_G6_a8`: exact integer Rayleigh-quotient lower witnesses certifying `λ_max(S_A2/D_A2) ≥ 61871/100000`, `λ_max(G6_num/(940896*D6_block)) ≥ 8978/1000000`, and `32*(17677/100000)² ≤ 1`.
+  5. `abc_m6_two_block_schur_ceiling_obstruction`: **Refuted/Blocked Path Logged** — proves exact negative-definiteness witnesses showing the scalar 2-block Schur relaxation fails at `Re = 15667/10000` under current bounds and even fails at `Re = 1567/1000 = 1.567` under exact spectral limits (`1.566976`). Do **not** spend future cycles tuning `A2`/`G6`/`G5`/`a8` inside the scalar 2-block Schur model; breaking past `1.567` toward `1.616188` requires **irrep-resolved boundary coupling** (decoupling `A2` from the top `G6` boundary mode) or **Galerkin cutoff `M ≥ 8`**.
+
+### Track 2: Class D Forced $T^3$ 3-Seed Low-Viscosity Ensemble UQ (`seed=202`, `ν ∈ {0.02, 0.01}`)
+- Completed `seed=202` on Forced $T^3$ (`N = 64³` adaptive, `dt = 0.005`, ABC forcing `f = ν u_ABC`):
+  - `ν = 0.02 (Re = 50.0, 322.95s)`: `Ω_max = 4.3154` (`t=19.9`), `P_max = 96.0832` (`t=20.3`), `w_max = 19.6788` (`t=20.95`), `Π_ω(t_Ω) = 3.7437`, `α_dep(t_Ω) = 0.02513`, `min k_cut η_K = 1.7327`, `max_div = 6.52e-15`, `budget_rel = 6.25e-16`.
+  - `ν = 0.01 (Re = 100.0, 289.81s)`: `Ω_max = 9.1849` (`t=18.0`), `P_max = 548.0862` (`t=18.9`), `w_max = 27.9618` (`t=14.1`), `Π_ω(t_Ω) = 10.2472`, `α_dep(t_Ω) = 0.02219`, `min k_cut η_K = 1.0144`, `max_div = 1.22e-14`, `budget_rel = 4.56e-16`.
+- 3-seed (`42, 101, 202`) 2-point doubling-Re (`50 → 100`) exponents (`mean ± std`, 95% Student-t CI): `Ω_max: 0.9559 ± 0.1703 [0.5329, 1.3788]` (`CV=17.81%`), `P_max: 2.3201 ± 0.2453 [1.7107, 2.9296]` (`CV=10.57%`), `w_max: 0.7107 ± 0.1942 [0.2282, 1.1931]` (`CV=27.33%`), `Π_ω(t_Ω): 1.3305 ± 0.1994 [0.8352, 1.8259]` (`CV=14.99%`), `α_dep(t_Ω): -0.3057 ± 0.1096 [-0.5780, -0.0334]` (`CV=35.86%`).
+- **Falsification logged:** The tight 2-seed `w_max` exponent agreement (`γ ≈ 0.77–0.78`) did **not** persist on `seed=202` (`γ = 0.5068`), whereas integral `P_max` (`CV=10.57%`) and monotonic depletion decay (`-δ < 0` across all 3 seeds) remain robust (Class D Forced $T^3$ only).
+
+## Cycle `stage-ab-hourly-2026-12-27T1801+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XX Merged — 5-Irrep Boundary Coupling Decomposition & `A2`-Only Bottleneck Proof (`104/104`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`104/104` public theorems, `217` private theorems, `7,155` lines, `498,498` B, `SHA-256: 79339705971e`, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `104/104` `#print axioms` parsed strictly within `{propext, Classical.choice, Quot.sound}`).
+- Merged Part XX (`NS.SerrinSOSCertC.M6Part20IrrepBoundaryCoupling`, Thms 99–104, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_m6_irrep_resolved_schur_bound`: exact rational 5-irrep orthogonal Schur-complement stability theorem (`A1, A2, E, T2, T1`).
+  2. `abc_m6_G6_A2_Q1_reduction_and_tight_bound`: exact algebraic reduction of `G6_num`/`D6_block` on `Q=1` (`A2`/`A1`) + pure-`Int` SOS bound `≤ 8979/1000000`.
+  3. `abc_m6_G5_A2_S2_reduction_and_bound`: exact algebraic reduction of `G5_num`/`D5_block` on `S2 = ±1` + pure-`Int` bounds `721/100000` (`A2`) and `97/100000` (`A1`).
+  4. `abc_m6_non_A2_irreps_clear_helium_threshold`: proves all four non-`A2` irreps (`A1, E, T2, T1`) already clear Helium (`1.616188`) at **`Re = 197/100 = 1.97`**.
+  5. `abc_m6_A2_boundary_mode_obstruction_Re_1567`: **Refuted/Blocked Path Logged** — proves `A2` itself carries the global max eigenvalue of both `G6` (`0.0089782156`) and `G5` (`0.0072096600`), so even 5-irrep-resolved Schur coupling hits the `< 1567/1000 = 1.567` wall exclusively on `A2`. Next-stage reduction: advancing past `1.567` toward `1.616188` requires extending **ONLY the `A2` irrep** to `M ≥ 8` or joint `S_A2 + B_{6->{9,11}}` operator coupling!
+  6. `abc_m6_coupled_schur_energy_bound_Re_15667`: tightened coupled Schur bound at `Re = 15667/10000 = 1.5667` (`96.938%` of Helium `1.616188`).
+
+### Track 2: Class D Forced $T^3$ Full-Window `96³` vs `64³` Resolution Audit (`seed=202`, `Re = 100`)
+- Exact Fourier zero-padding `48³ → 96³` (`k_cut = 32`) at `t = 12.50`, integrated across `t ∈ [12.50, 20.50]` (`dt = 0.004`, `1264.95s` total across 4 spectral checkpoints):
+  - `Ω_max`: `9.1849 → 9.1841` (`-0.0095%`, converged); `P_max`: `548.09 → 574.78` (`+4.87%`); `w_max`: `27.9618 → 29.1912` (`+4.40%`, `t_w: 14.10 → 14.30`); `Π_ω(t_Ω)`: `10.2472 → 10.6765` (`+4.19%`); `α_dep(t_Ω)`: `0.02219 → 0.02310` (`+4.10%`); `min k_cut η_K`: `1.0144 → 1.5457` (`+52.38%`); `tail_at_tP`: `5.48e-4 → 1.69e-5` (`-96.91%`); `max_div = 1.00e-14`, `max_cfl = 0.3416`, `budget_rel = 8.53e-16`.
+  - Confirms the `seed=202` early vorticity spike (`t_w = 14.30`) is genuine physical filamentation (not a `64³` artifact), updating `seed=202` 2-point `γ` from `0.5068` to `0.5689` (`+0.0621`, Class D Forced $T^3$ only).
+
+## Cycle `stage-ab-hourly-2026-12-27T1910+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XXI Merged — `A2`-Only `M* = 9` Breakthrough to `Re = 16049/10000 = 1.6049` (`99.30%` of Helium, `109/109`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`109/109` public theorems, `7,770` lines, `530,099` B, `SHA-256: e303080a6cf9`, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `109/109` `#print axioms` parsed strictly within `{propext, Classical.choice, Quot.sound}`).
+- Exact `A2` cutoff sweep (`M ∈ {6, 8, 9, 10, 11, 12}`): `M* = 9` (`dim = 12`) drops `b_{A2}²` by **4.45×** (`0.0089782 → 0.0020163`), beating `M = 8, 10, 11, 12` and pushing exact `Re_{A2}(9) = 1.604950` (`99.305%` of Helium `1.616188`).
+- Merged Part XXI (`NS.SerrinSOSCertC.M6Part21A2HigherCutoff`, Thms 105–109, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_a2_m9_subblock_matches_m6`: exact entry-for-entry match of `D9_diag[0..6]` and `S9_entry[0..6,0..6]` with Part V `(D_A2, S_A2)` (0 axioms).
+  2. `abc_a2_m9_strain_bound_99_160`: `λ_{A2}(9) ≤ 99/160 = 0.61875` via pure-`Int` 12×12 complex `LDLᴴ` identity.
+  3. `abc_a2_m9_boundary_gram_bound_2017_1e6`: `b_{A2}(9)² ≤ 2017/1000000` via 4 decoupled exact block Sylvester certificates.
+  4. `abc_a2_m9_coupled_schur_stability_Re_16049`: coupled `M* = 9` `A2` Schur stability at **`Re = 16049/10000 = 1.6049`** (`a_{10} ≤ 1582/10000`).
+  5. `abc_m9_a2_unified_five_irrep_stability_Re_16049`: unified 5-irrep `O24` coupled stability theorem at **`Re = 16049/10000 = 1.6049`** (`99.3016%` of Helium `1.616188`, **`+0.0379`** strictly above the `1.567` wall; remaining gap `0.011288`).
+
+### Track 2: Class D Forced $T^3$ `seed=202` Intermediate Point (`Re = 66.67`) & 3-Seed Scaling Comparison
+- Standalone `seed=202, ν = 0.015 (Re = 66.67, 64³, dt = 0.005, 235.47s)`: `Ω_max = 5.6875` (`t=18.65`), `P_max = 175.9602` (`t=19.40`), `w_max = 20.5804` (`t=19.30`, normal late peak `t_w > t_Ω`), `Π_ω(t_Ω) = 4.9893`, `α_dep(t_Ω) = 0.02379`, `min k_cut η_K = 1.4005`, `tail_at_tP = 4.02e-5`, `max_div = 8.79e-15`, `budget_rel = 5.32e-16`.
+- 3-seed ensemble at `Re = 66.67`: `Ω_max = 5.761 ± 0.070`, `P_max = 189.33 ± 12.41`, `w_max = 24.38 ± 3.36`, `Π_ω(t_Ω) = 5.324 ± 0.309`, `α_dep(t_Ω) = 0.0227 ± 0.0045`. Confirms early `t_w < t_Ω` vorticity filamentation on `seed=202` emerges between `Re = 66.67` and `Re = 100` (Class D Forced $T^3$ only).
+
+## Cycle `stage-ab-hourly-2026-12-27T2027+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XXII Merged — Exact 12×12 Matrix Schur Complement to `Re = 1616185/1000000 = 1.616185` (`99.999814%` of Helium, `113/113`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`113/113` public theorems, `8,565` lines, `SHA-256: 63519d3f8bbb`, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `113/113` `#print axioms` parsed strictly within `{propext, Classical.choice, Quot.sound}`).
+- Merged Part XXII (`NS.SerrinSOSCertC.M6Part22MatrixSchurBreakthrough`, Thms 110–113, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_matrix_schur_completion_lemma`: reusable exact Hermitian matrix Schur-complement completion lemma (no scalar `b²` relaxation loss).
+  2. `abc_a2_m9_matrix_schur_psd_Re_1616185`: pure-`Int` 12×12 integer Cholesky `R22` + strictly diagonally dominant residual `E22` (`min_row_margin = +3.950e13`, verified by `decide`) certifying `(μ - 1582/10000)(μ D9 - S9) - G9 ⪰ 0` at `Re = 1616185/1000000 = 1.616185`.
+  3. `abc_a2_m9_matrix_schur_stability_Re_1616185`: coupled `M* = 9` `A2` energy stability at `Re = 1616185/1000000`.
+  4. `abc_m9_matrix_schur_unified_five_irrep_Re_1616185`: unified 5-irrep `O24` coupled stability theorem at **`Re = 1616185/1000000 = 1.616185`** (**`99.999814%`** of Helium `1.616188`, **`+0.011285`** over Part XXI `1.6049`, remaining gap **`3 ppm = 0.000003`**).
+
+### Track 2: Class D Forced $T^3$ Complete 3-Seed × 4-Point Ensemble Closure (`seed=202`, `Re = 83.33`)
+- Standalone `seed=202, ν = 0.012 (Re = 83.33, 64³, dt = 0.005, 285.86s)`: `Ω_max = 7.3861` (`t=18.35`), `P_max = 350.378` (`t=19.25`), `w_max = 26.435` (`t=18.15`, `t_w - t_Ω = -0.20`, secondary early precursor `21.090` at `t=14.60`), `Π_ω(t_Ω) = 7.8356`, `α_dep(t_Ω) = 0.02155`, `min k_cut η_K = 1.1734`, `tail_at_tP = 2.50e-4`, `max_div = 9.42e-15`, `budget_rel = 4.07e-16`.
+- Complete 3-seed × 4-point (`Re ∈ {50, 66.67, 83.33, 100}`) OLS ensemble (`96³-end`, `mean ± std`, 95% Student-t CI): `α = +0.9582 ± 0.1703 [+0.5352, +1.3812]`, `β = +2.3720 ± 0.2668 [+1.7091, +3.0348]`, `γ = +0.7191 ± 0.0954 [+0.4822, +0.9560]`, `η = +1.3694 ± 0.2190 [+0.8254, +1.9134]`, `-δ = -0.2496 ± 0.1309 [-0.5748, +0.0757]` (spans zero at `n = 3`, Class D Forced $T^3$ only).
+
+## Cycle `stage-ab-hourly-2026-12-27T2050+03` (2026-12-27, Local Lean 4.36.0 — Pending CI #42)
+
+### Track 1: Part XXIII Merged — Fourier-Galerkin Energy Balance, Coercivity, Uniqueness & Discrete Gronwall Decay (`118/118`)
+- File: `NS_ForcedT3_SerrinSOSCertC.lean` (`118/118` public theorems, `9,002` lines, `SHA-256: 810c11a290cf`, Lean 4.36.0 `exit 0`, `0` warnings, `0` stderr, `118/118` `#print axioms` parsed strictly within `{propext, Classical.choice, Quot.sound}`).
+- Merged Part XXIII (`NS.SerrinSOSCertC.M6Part23FourierEnergyBridge`, Thms 114–118, `LOCAL_LEAN436_VERIFIED_PENDING_CI42`):
+  1. `abc_trilinear_advection_skew_symmetry`: exact swap-cancellation proving `b(v, w, w) = 0` and `b(v, v, v) = 0` for real-valued divergence-free finite Fourier fields.
+  2. `abc_poincare_parseval_energy_dissipation`: exact Parseval–Poincaré inequalities `E(v) ≤ D(v)` (for `|k|² ≥ 1`) and `10 * E(v) ≤ D(v)` (for `|k|² ≥ 10`).
+  3. `abc_serrin_coercivity_margin_Re_lt_1616185`: strict positive coercivity margin `(ν - mu22) * E(v) ≤ (ν - mu22) * D(v) ≤ ν * D(v) - S` for all `Re < 1616185/1000000`.
+  4. `abc_steady_perturbation_global_uniqueness_Re_lt_1616185`: global nonlinear steady uniqueness (`D(v) = 0 ∧ E(v) = 0`) for `Re < 1616185/1000000` within the certified Fourier class.
+  5. `abc_discrete_gronwall_energy_decay_Re_lt_1616185`: exact rational implicit-Euler exponential decay `(1 + c * dt)^n * E(n) ≤ E(0)` with `c = 2 * (ν - mu22) > 0`.
+
+### Track 2: Class D Forced $T^3$ 4th-Seed (`seed=303`) Uncertainty Reduction & `-δ` Falsification
+- Completed `seed=303` at `Re = 50.0` (`282.34s`, `Ω_max = 2.896`, `P_max = 48.31`, `w_max = 14.04`, `α_dep(t_Ω) = 0.02284`, `min k_cut η_K = 1.914`) and `Re = 100.0` (`292.59s`, `Ω_max = 8.867`, `P_max = 539.79`, `w_max = 32.75`, `t_w - t_Ω = -1.75`, `α_dep(t_Ω) = 0.02642`, `min k_cut η_K = 1.023`, `max_div ≤ 1.12e-14`, `budget_rel ≤ 6.15e-16`).
+- **Falsification logged:** `seed=303` gave `-δ = +0.2100`, overturning the 3-seed strictly negative 95% CI for `α_dep(t_Ω)` (`4-seed df=3 95% CI: [-0.6110, +0.2575]`, **spans zero**). Meanwhile, `α, β, γ, η` remain strictly positive across all 4 seeds (`Class D` Forced $T^3$ only).
+
+
+## Cycle `stage-ab-hourly-2026-12-27T2156+03` — Part XXIV (`M6Part24O24EndToEndClosure`, Thms 119–123) & 5-Seed Class D UQ (`seed=404`)
+- **Status**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`123/123` public theorems, `9,313` lines, `SHA-256: 9cac9205ada5`, `0` errors/warnings, axioms strictly `{propext, Classical.choice, Quot.sound}`).
+- **New Public Theorems (5, reusing Part XXII `abc_m9_matrix_schur_unified_five_irrep_Re_1616185` + Part XXIII `M6Part23FourierEnergyBridge`)**:
+  1. `M6Part24O24EndToEndClosure.abc_o24_five_irrep_serrin_discharge_Re_1616185` — discharges `o24STotal ≤ mu22 * o24DTotal` directly from the certified 5-irrep `O24` decomposition.
+  2. `M6Part24O24EndToEndClosure.abc_o24_end_to_end_coercivity_Re_lt_1616185` — end-to-end coercivity `(ν - mu22)*E(v) ≤ (ν - mu22)*D(v) ≤ ν*D(v) - d.Stotal` for `ν > mu22`.
+  3. `M6Part24O24EndToEndClosure.abc_o24_end_to_end_steady_uniqueness_Re_lt_1616185` — combines `b(v,v,v)=0` + `O24` Serrin discharge to force `D(v)=0 ∧ E(v)=0`.
+  4. `M6Part24O24EndToEndClosure.abc_o24_end_to_end_discrete_gronwall_decay_Re_lt_1616185` — end-to-end implicit-Euler discrete Gronwall decay `(1 + 2*(ν - mu22)*dt)^n * E(v n) ≤ E(v 0)`.
+  5. `M6Part24O24EndToEndClosure.abc_o24_tail_boosted_discrete_gronwall_Re_lt_1616185` — `10×` faster decay `(1 + 20*(ν - mu22)*dt)^n * E(v n) ≤ E(v 0)` on pure tail modes `|k|² ≥ 10`.
+- **Open Boundary**: Infinite-dimensional `L²/H¹` completeness on `T³`, Aubin–Lions Galerkin limit, continuous-time differential Gronwall over `ℝ`, and explicit Fourier-mode-to-`Vec12` `O24` basis projection remain open.
+- **Class D Forced `T³` 5-Seed UQ (`seed=404`, `64³` adaptive, `Re = 50, 100`, `df = 4`)**:
+  - `seed=404`: `Re=50` (`Ω_max=2.9711`, `P_max=51.1925`, `w_max=13.9365`, `Π_ω=1.9212`, `α_dep=0.025855`, `min k_cut η_K=1.9022`); `Re=100` (`Ω_max=7.6037`, `P_max=417.8124`, `w_max=30.0534`, `Π_ω=8.1660`, `α_dep=0.021451`, `min k_cut η_K=1.0634`).
+  - 5-seed 95% t-CIs: `α ∈ [+0.7617, +1.5733]`, `β ∈ [+1.9938, +3.3947]`, `γ ∈ [+0.5360, +1.2490]`, `η ∈ [+1.0201, +2.4009]` (all strictly positive); **`-δ (α_dep) ∈ [-0.4932, +0.1027]` (CONFIRMS 4-seed falsification: spans zero)**.
+
+
+## Cycle `stage-ab-hourly-2026-12-27T2335+03` — Part XXV (`M6Part25O24ParsevalProjection`, Thms 124–128)
+- **Status**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`128/128` public theorems, `9,723` lines, `620,841` B, `SHA-256: 997548d2865f`, `0` errors/warnings, axioms strictly `{propext, Classical.choice, Quot.sound}`).
+- **New Public Theorems (5, reusing Parts XVII, XXI–XXIV)**:
+  1. `M6Part25O24ParsevalProjection.abc_o24_irrep_character_projector_algebra` — `O24` dimension sum-of-squares `1²+1²+2²+3²+3²=24`, 25-pair character orthogonality, central idempotent algebra `P_ρ P_σ = δ_{ρ,σ} P_ρ`, and partition of unity.
+  2. `M6Part25O24ParsevalProjection.abc_o24_parseval_dissipation_orthogonality` — exact Parseval–Pythagorean dissipation decomposition across `(vA1, vA2, vE, vT2, vT1, vTail)`.
+  3. `M6Part25O24ParsevalProjection.abc_o24_isotypic_serrin_block_diagonality` — Schur-lemma vanishing of all 10 core–core cross-terms and certified bound `B_S(v,v) ≤ d.Stotal`.
+  4. `M6Part25O24ParsevalProjection.abc_o24_projected_end_to_end_steady_uniqueness_Re_lt_1616185` — master projected coercivity and steady uniqueness (`b(v,v,v)=0 ∧ D(v)=0 ∧ E(v)=0`) for `ν > mu22`.
+  5. `M6Part25O24ParsevalProjection.abc_o24_projected_discrete_gronwall_decay_Re_lt_1616185` — master projected discrete Gronwall exponential energy decay `(1 + 2*(ν - mu22)*dt)^n * E(v n) ≤ E(v 0)` for `Re < 1.616185`.
+- **Open Boundary**: Explicit per-wavenumber `k ∈ ℤ³` action of `O24` constructing concrete `Vec12` basis vectors from `v : KVec → C3`, infinite-dimensional `L²/H¹` completeness, Aubin–Lions compactness, and continuous-time differential Gronwall over `ℝ` remain open.
+
+- **Class D Forced `T³` 5-Seed 3-Point (`Re = 50, 66.67, 100`) Curvature Audit (`seed=303, 404` at `ν = 0.015`, `64³` adaptive)**:
+  - `seed=303` (`Re=66.67`): `Ω_max=4.9202`, `P_max=154.4408`, `w_max=20.5528`, `Π_ω=4.2289`, `α_dep=0.020978`, `min k_cut η_K=1.4522`, `max_div=8.10e-15`.
+  - `seed=404` (`Re=66.67`): `Ω_max=5.0612`, `P_max=163.3105`, `w_max=20.8020`, `Π_ω=4.6378`, `α_dep=0.024612`, `min k_cut η_K=1.4419`, `max_div=7.25e-15`.
+  - 5-seed 3-point OLS 95% t-CIs (`df=4`): `Ω_max ∈ [+0.7547, +1.5612]`, `P_max ∈ [+1.9848, +3.3669]`, `w_max ∈ [+0.5284, +1.2327]`, `Π_ω ∈ [+1.0147, +2.3750]` (5/5 monotonic increasing; 4/5 mild flattening `Δs < 0`, `Δs` CI spans 0); **`α_dep(t_Ω) ∈ [-0.5047, +0.1198]`** (spans 0; 2/5 non-monotonic; `R²` as low as `0.486`).
+
+
+## Cycle `stage-ab-hourly-2026-12-28T0042+03` — Red-Team Zero-Mathlib `ℚ` Subproblem Suite (`11/11`) & `seed=303` 4-Point Audit
+- **`ns_lean_proofs/NS_StageAB_RedTeamSubproblemsQ.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`341` lines, `12,725` B, `SHA-256: 232af16e6ab4`, `11/11` public theorems, `0` errors/warnings, `0` banned constructs, `0` `by omega`, axioms strictly `{propext, Classical.choice, Quot.sound}`).
+  - `NS.CFDirectionQ` (5): `cf_geometric_factor_vanishes_collinear`, `lagrange_identity_3d`, `cf_unit_cross_le_direction_diff_sq`, `cauchy_schwarz_3d`, `cf_geometric_factor_sq_le_direction_diff_sq`.
+  - `NS.CKNScalingQ` (3): `ckn_local_quantities_scale_invariant`, `ckn_force_subcritical_iff_gt_five_halves`, `ckn_one_dimensional_parabolic_gap`.
+  - `NS.OnsagerExponentQ` (3): `onsager_flux_vanishes_iff_gt_one_third`, `dyadic_shell_telescoping_balance`, `dyadic_inviscid_flux_conservation`.
+- **Red-Team `CI-BLIND-SPOT` Remediation**: `.github/workflows/ns-stage-ab-ci.yml` (`40b496681c46`) expanded to audit & compile ALL `.lean` files across the entire repo (including `ns_helium_lab/abc_sharp_thresholds/`); all 7 Helium files remain classified `UNCOMPILED (CI-BLIND-SPOT)` (`NS_Helium_ABC_E2E_A2_10.lean` fails in Lean 4.36.0 with 200k heartbeat timeout + `sorryAx`).
+- **Class D Forced `T³` `seed=303` at `ν = 0.012` (`Re = 83.33`, `64³` adaptive)**: `Ω_max=6.9375`, `P_max=339.9779`, `w_max=24.1330`, `Π_ω=7.1738`, `α_dep=0.022571`, `min k_cut η_K=1.1919`, `max_div=9.90e-15`; confirms `smooth_convex_monotonic_rebound` of `α_dep` (`0.02098 → 0.02257 → 0.02642`) rather than an isolated spike.
+
+
+## Cycle `stage-ab-hourly-2026-12-28T0149+03` — Part XXVI (`M6Part26O24ConcreteLatticeAction`, Thms 129–133) & Complete 5×4 Class D Matrix
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`133/133` public theorems, `10,124` lines, `641,928` B, `SHA-256: 81a25aec2c87`, `0` errors/warnings, axioms strictly `{propext, Classical.choice, Quot.sound}`).
+  1. `abc_o24_concrete_det_one_and_orthogonality` — `det=1`, `Rᵀ R = I₃`, `kNormSq (actK g k) = kNormSq k` for all 24 concrete `o24Mat` matrices.
+  2. `abc_o24_concrete_inverse_and_shell_closure` — exact two-sided inverse `inv24` and closure of every Fourier ball `|k|² ≤ K²`.
+  3. `abc_o24_shell1_orbit_and_solenoidality` — shell-1 transitive orbit (`6 × 4 = 24`) and exact divergence-free preservation `k·w = 0 → (g·k)·(g·w) = 0`.
+  4. `abc_o24_fourier_dissipation_isometry` — mode-by-mode amplitude and Fourier dissipation isometry.
+  5. `abc_o24_concrete_action_projected_uniqueness_Re_lt_1616185` — bridges concrete lattice action with Part XXV steady uniqueness & discrete Gronwall decay (`Re < 1.616185`).
+- **Class D Forced `T³` Complete 5×4 Matrix (`seed=404` at `ν = 0.012 / Re = 83.33`)**: `Ω_max=6.2685`, `P_max=258.6319`, `w_max=26.0025`, `Π_ω=6.1345`, `α_dep=0.024818`, `min k_cut η_K=1.2225`, `max_div=9.64e-15`; 5-seed 4-pt OLS confirms `Ω, P, w, Π_ω > 0` while `α_dep ∈ [-0.4377, +0.1055]` spans zero.
+## Cycle `stage-ab-hourly-2026-12-28T0250+03` — Part XXVII (`M6Part27O24ConcreteProjectorAverage`, Thms 134–138) & `96³` vs `64³` Grid Convergence (`seed=303`, `Re = 66.67`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`138/138` public theorems, `10,879` lines, `693,374` B, `SHA-256: d7d4df9be96f`, `0` errors/stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now `149/149` public theorems with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_mul24_homomorphism_and_class_counts` — exact `O24` group multiplication `mul24` homomorphism for `o24Mat` and `actField` + conjugacy class counts `(1, 8, 3, 6, 6)`.
+  2. `abc_o24_projField_preserves_solenoidality` — concrete `O24` isotypic projector `projField ρ` preserves divergence-free fields `k·v(k) = 0`.
+  3. `abc_o24_projField_partition_of_unity` — exact pointwise partition of unity `∑_{ρ=0}^4 projField ρ v k = v k`.
+  4. `abc_o24_projField_idempotence_and_orthogonality` — exact operator idempotence & pairwise orthogonality `projField ρ (projField σ v) k = δ_{ρ,σ} projField ρ v k` via `5×5×24 = 600` character convolution.
+  5. `abc_o24_concrete_projector_end_to_end_bridge` — end-to-end bridge from `projField` operator algebra to Part XXVI steady uniqueness & discrete Gronwall decay (`Re < 1.616185`).
+- **Class D Forced `T³` Spatial Grid-Refinement (`seed=303`, `ν = 0.015 / Re = 66.67`, `96³` vs `64³`)**: `Ω_max: 4.9202 → 4.9206 (+0.0085%)`, `P_max: 154.44 → 155.66 (+0.783%)`, `w_max: 20.55 → 20.87 (+1.530%)`, `Π_ω: 4.229 → 4.249 (+0.483%)`, `α_dep: 0.02098 → 0.02079 (-0.912%)`, `t_Ω = 22.45 (0%)`, `t_P = 23.25 (0%)`, `min k_cut η_K: 1.452 → 2.144 (+32.3%)`, `tail_at_tP: 5.35e-5 → 7.96e-7 (~67× lower)`, `max_div = 7.49e-15`, `budget_rel = 7.56e-16`.
+## Cycle `stage-ab-hourly-2026-12-28T0347+03` — Part XXVIII (`M6Part28O24ConcreteParsevalAndA2`, Thms 139–143) & `96³` vs `64³` High-Re Grid Audit (`seed=303`, `Re = 100.0`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`143/143` public theorems, `11,563` lines, `728,463` B, `SHA-256: ebfb18d0751f`, `0` errors, `0` stderr, `0` warnings after cleaning all 19 Part XXVII `if_pos`/`if_neg`/unused-`simp` warnings, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`154/154` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_c3RealInner_self` — exact identity `c3RealInner a a = c3NormSq a`.
+  2. `abc_o24_actC3_and_modeInner_isometry` — exact `O24` isometry of `c3RealInner`, `modeInner`, and `modeDissInner` on any `O24`-invariant finite mode list.
+  3. `abc_o24_projField_self_adjoint_and_orthogonal` — self-adjointness and pairwise orthogonality of `projField ρ` for both `modeInner` and `modeDissInner`.
+  4. `abc_o24_concrete_parseval_energy_and_dissipation` — exact concrete Parseval energy and dissipation decomposition across all 5 `O24` irreps (`A1, A2, E, T1, T2`).
+  5. `abc_o24_concrete_parseval_uniqueness_Re_lt_1616185` — end-to-end bridge to Part XXVII steady uniqueness & discrete Gronwall decay (`Re < 1.616185`).
+- **Class D Forced `T³` High-Re Grid Audit (`seed=303`, `ν = 0.010 / Re = 100.0`, `96³` vs `64³`)**: `Ω_max: 8.8673 → 8.8711 (+0.043%)`, `P_max: 539.79 → 561.91 (+3.935%)`, `w_max: 32.75 → 36.75 (+10.886%)`, `Π_ω: 10.195 → 10.614 (+3.939%)`, **`α_dep(t_Ω): 0.02642 → 0.02210 (-19.541%)`**, `min k_cut η_K: 1.023 → 1.510 (+32.25%)`, `tail_at_tP: 6.32e-4 → 2.50e-5 (~25× lower)`, `max_div = 1.22e-14`, `budget_rel = 9.22e-16`, `max_cfl = 0.409`. **Self-caught caveat**: the apparent `64³` `α_dep(t_Ω)` rebound at `Re = 100` was largely a marginal-resolution artifact (`k_cut η_K ≈ 1.02`) and drops `-19.5%` at `96³`.
+## Cycle `stage-ab-hourly-2026-12-28T0501+03` — Part XXIX (`M6Part29O24ConcreteShells123`, Thms 144–147) & Cross-Seed `96³` Audit (`seed=404`, `Re = 100.0`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`147/147` public theorems, `11,905` lines, `746,047` B, `SHA-256: adcfe0056f6e`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`158/158` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_shell123_exact_counts_and_nodup` — concrete Fourier shells `shell1Modes` (`6`), `shell2Modes` (`12`), `shell3Modes` (`8`), `shell123Modes` (`26`, `Nodup`, `1 ≤ |k|² ≤ 3`).
+  2. `abc_o24_shell123_o24_invariant` — concrete `O24` permutation invariance for all 4 lists across all `g : Fin 24`, discharging Part XXVIII's abstract `hInv` hypothesis.
+  3. `abc_o24_shell123_concrete_parseval_and_poincare` — unconditional concrete Parseval energy/dissipation decomposition, per-shell dissipation identities (`D = 1E, 2E, 3E`), and Poincaré bounds (`E ≤ D ≤ 3E`) on `shell123Modes`.
+  4. `abc_o24_shell123_end_to_end_parseval_uniqueness_Re_lt_1616185` — end-to-end instantiation of Part XXVIII's Parseval uniqueness bridge directly on `shell123Modes` (`Re < 1.616185`).
+- **Class D Forced `T³` Cross-Seed `96³` Audit (`seed=404`, `ν = 0.010 / Re = 100.0`)**: `Ω_max: 7.6037 → 7.6241 (+0.27%)`, `P_max: 417.81 → 436.70 (+4.32%)`, `w_max: 30.05 → 30.37 (+1.03% global; late peak near t_Ω: 27.13 → 30.37, +10.65%, flipping t_w 15.70 → 17.24)`, `Π_ω: 8.166 → 8.437 (+3.21%)`, **`α_dep(t_Ω): 0.02145 → 0.01862 (-15.21%)`**, `min k_cut η_K: 1.063 → 1.569`, `tail_at_tP: 2.04e-4 → 7.82e-6 (~26× lower)`, `max_div = 1.12e-14`, `budget_rel = 8.88e-16`, `max_cfl = 0.325`. Confirms systematic cross-seed `64³` resolution bias at `Re = 100` across both `seed = 303` and `seed = 404`.
+## Cycle `stage-ab-hourly-2026-12-28T0605+03` — Part XXX (`M6Part30O24ConcreteA2BasisExtraction`, Thms 148–151) & 3-Seed `96³` High-Re Bias Ensemble (`Re = 100.0`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`151/151` public theorems, `12,726` lines, `782,025` B, `SHA-256: 2d2fc680f73a`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`162/162` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_shell1_a2_solenoidal_vanishes` — proves `projField 1 u k = c3Zero` on all 6 modes of `shell1Modes` (`|k|² = 1`).
+  2. `abc_o24_shell123_a2_enhanced_poincare` — proves `A2` solenoidal projection vanishes on BOTH `shell1Modes` and `shell3Modes`, yielding the exact identity `modeDiss shell123Modes (projField 1 u) = 2 * modeEnergy shell123Modes (projField 1 u)` and enhanced Poincaré bound `2·E_{A2} ≤ D_{A2}`.
+  3. `abc_o24_shell23_a2_explicit_basis_and_coordinates` — constructs explicit real solenoidal `A2` basis field `a2Basis` on `shell2Modes` (`E = 12, D = 24`), proving `A2` equivariance, `projField 1 a2Basis = a2Basis`, and exact coordinate extraction `modeInner shell123Modes (projField 1 u) a2Basis = modeInner shell123Modes u a2Basis`.
+  4. `abc_o24_shell123_a2_end_to_end_enhanced_bridge_Re_lt_1616185` — bridges `#1`–`#3` with Part XXIX uniqueness for `Re < 1.616185`.
+- **Class D Forced `T³` 3-Seed `96³` vs `64³` Resolution-Bias Ensemble (`seeds 101, 303, 404`, `ν = 0.010 / Re = 100.0`)**:
+  - `seed=101`: `Ω_max +0.40%`, `P_max +3.28%`, `w_max +13.18%`, `Π_ω +4.20%`, `α_dep -11.76%`, `min k_cut η_K: 1.038 → 1.530`, `tail_at_tP: 4.94e-4 → 1.84e-5 (~27× lower)`, `max_div = 1.31e-14`, `max_cfl = 0.325`.
+  - **3-seed Mean ± SD `(M_96 - M_64)/M_96`**: `Ω_max +0.24% ± 0.18%`, `P_max +3.85% ± 0.53%`, `w_max +8.36% ± 6.46%`, `Π_ω +3.78% ± 0.51%`, **`α_dep(t_Ω) -15.50% ± 3.90%`** (3/3 seeds drop), `min k_cut η_K = 1.536 ± 0.030`.
+## Cycle `stage-ab-hourly-2026-12-28T0721+03` — Part XXXI (`M6Part31O24ConcreteA2Shell2Completeness`, Thms 152–155) & 4-Seed `96³` High-Re Bias Ensemble (`Re = 100.0`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`155/155` public theorems, `13,935` lines, `837,080` B, `SHA-256: cb40524aa9ac`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`166/166` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_a2Basis_odd_and_orthogonality` — constructs 2nd independent real solenoidal `A2` basis field `a2BasisOdd` on `shell2Modes` (`(1,1,0) ↦ (i,-i,0)`, `E = 24, D = 48`) and proves exact orthogonality to `a2Basis` (`modeInner = 0`, `modeDissInner = 0`).
+  2. `abc_o24_shell123_a2_real_solenoidal_2d_completeness` — proves exact 2D spanning of ALL real solenoidal `A2` projections on `shell123Modes` (`projField 1 u = a2Coord1 u · a2Basis + a2Coord2 u · a2BasisOdd`) via kernel-decided rank-2 matrix identity on all `144` shell-2 pairs.
+  3. `abc_o24_shell123_a2_exact_2d_parseval` — proves exact 2-coordinate Parseval `E = 12·c1² + 24·c2²` and `D = 24·c1² + 48·c2²`.
+  4. `abc_o24_shell123_a2_2d_completeness_end_to_end_Re_lt_1616185` — bridges `#1`–`#3` with Part XXX uniqueness for `Re < 1.616185`.
+- **Class D Forced `T³` 4-Seed `96³` vs `64³` Resolution-Bias Ensemble (`seeds 101, 202, 303, 404`, `ν = 0.010 / Re = 100.0`, `df = 3`)**:
+  - `seed=202`: `Ω_max +0.85%`, `P_max +5.05%`, `w_max +4.40%`, `Π_ω +6.86%`, `α_dep +7.79%`, `min k_cut η_K: 1.014 → 1.494`, `tail_at_tP: 5.48e-4 → 2.53e-5 (~22× lower)`, `max_div = 1.29e-14`, `max_cfl = 0.341`.
+  - **4-seed Mean ± SD & 95% t-CIs `(M_96 - M_64)/M_96`**: `Ω_max +0.39% [-0.15%, +0.93%]`, **`P_max +4.15% [+2.97%, +5.33%]`** (sig.), **`Π_ω +4.55% [+2.02%, +7.09%]`** (sig.), `w_max +7.37% [-1.59%, +16.33%]`, **`α_dep(t_Ω) -9.68% [-28.89%, +9.53%]`** (spans zero; seed-202 sign reversal overturns uniform-drop hypothesis).
+## Cycle `stage-ab-hourly-2026-12-28T0825+03` — Part XXXII (`M6Part32O24ConcreteA1BasisAndCompleteness`, Thms 156–159) & Complete 5-Seed `96³` High-Re Bias Ensemble (`Re = 100.0`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`159/159` public theorems, `14,577` lines, `865,555` B, `SHA-256: 05ae6a498a0f`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`170/170` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_a1_shell123_exact_basis_and_orthogonality` — proves `partialMatA1` is purely longitudinal (rank-1 gradient: `4·outerK` on `shell1Modes` `36` pairs, `outerK` on `shell2Modes` `144` pairs and `shell3Modes` `64` pairs), establishing `dim(A1_sol) = 0` on `shell123Modes`.
+  2. `abc_o24_shell123_a1_real_solenoidal_completeness` — proves every real solenoidal `A1` projection vanishes identically (`projField 0 u k = c3Zero`) across all 26 modes of `shell123Modes`.
+  3. `abc_o24_shell123_a1_exact_parseval` — proves exact `A1` Parseval `E = 0`, `D = 0`, and `∀ C, C * E ≤ D` on `shell123Modes`.
+  4. `abc_o24_shell123_a1_a2_combined_end_to_end_Re_lt_1616185` — combines `A1` (`0D`) and `A2` (`2D`) completeness on `shell123Modes` with Part XXXI uniqueness for `Re < 1.616185`.
+- **Class D Forced `T³` Complete 5-Seed `96³` vs `64³` Resolution-Bias Ensemble (`seeds 42, 101, 202, 303, 404`, `ν = 0.010 / Re = 100.0`, `df = 4`, `t_{0.975,4} = 2.776445`)**:
+  - `seed=42` (matched from `u48_t16.npy` at `t=16.0`, upgraded to `96³` at `t=19.50` through `25.82`, `dt=0.004`): `Ω_max +0.009%`, `P_max +3.998%`, `w_max +6.848%`, `Π_ω +3.673%`, `α_dep -3.975%`, `min k_cut η_K: 1.075 → 1.587`, `tail_at_tP: 2.38e-4 → 1.02e-5 (~23.4× lower)`, `max_div = 1.05e-14`, `budget_rel = 7.72e-16`, `max_cfl = 0.365`.
+  - **5-seed Mean ± SD & 95% t-CIs `(M_96 - M_64)/M_96`**: `Ω_max +0.313% [-0.108%, +0.734%]` (converged), **`P_max +4.118% [+3.318%, +4.919%]`** (sig., 5/5), **`w_max +7.268% [+1.205%, +13.331%]`** (now sig., 5/5), **`Π_ω +4.377% [+2.597%, +6.156%]`** (sig., 5/5), `α_dep(t_Ω) -8.540% [-21.904%, +4.824%]` (spans zero).
+## Cycle `stage-ab-hourly-2026-12-28T0915+03` — Part XXXIII (`M6Part33O24ConcreteEIrrepShell123`, Thms 160–163) & 3-Re (`66.67, 83.33, 100.0`) `96³` Scaling Shift (`seed=303`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`163/163` public theorems, `16,625` lines, `967,494` B, `SHA-256: b13e7e7e3c12`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`174/174` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_e_shell123_exact_basis_and_orthogonality` — constructs 8 explicit integer-coordinate pairwise orthogonal real solenoidal `E` (`ρ = 2`) basis fields (`0D` on `shell1Modes`, `4D` on `shell2Modes`, `4D` on `shell3Modes`) with exact energies (`24, 8, 48, 16, 48, 16, 48, 16`) and dissipations (`48, 16, 96, 32, 144, 48, 144, 48`).
+  2. `abc_o24_shell123_e_real_solenoidal_completeness` — proves exact `8D` spanning of ALL real solenoidal `E` projections on `shell123Modes` via kernel-decided matrix identities on all `36 + 144 + 64` shell pairs (including `0D` solenoidal vanishing on `shell1Modes`).
+  3. `abc_o24_shell123_e_exact_parseval` — proves exact 8-coordinate Parseval for `modeEnergy` and `modeDiss` plus per-shell Poincaré bounds (`2E ≤ D ≤ 3E` on `E` since shell 1 vanishes).
+  4. `abc_o24_shell123_a1_a2_e_combined_end_to_end_Re_lt_1616185` — bridges `A1 (0D) ⊕ A2 (2D) ⊕ E (8D)` completeness on `shell123Modes` with Part XXXII uniqueness for `Re < 1.616185`.
+- **Class D Forced `T³` `96³` vs `64³` Intermediate-`Re` Audit (`seed=303`, `ν = 0.012 / Re = 83.33`) & 3-`Re` Scaling Curve (`66.67, 83.33, 100.0`)**:
+  - `Re = 83.33`: `Ω_max +0.014%`, `P_max +2.317%`, `w_max +3.782%` (competing-peak switch `t_w: 18.70 → 22.12`), `Π_ω +2.087%`, `α_dep -3.301%`, `min k_cut η_K: 1.192 → 1.759`, `tail_at_tP: 3.32e-4 → 1.07e-5 (~31× lower)`, `max_div = 1.04e-14`, `budget_rel = 1.03e-15`, `max_cfl = 0.327`.
+  - **3-Re exponent shift (`64³ → 96³`)**: `β_Ω: 1.456 → 1.457 (+0.0008)`, `β_P: 3.103 → 3.182 (+0.079)`, **`β_w: 1.133 → 1.374 (+0.241)`**, `β_Π: 2.178 → 2.264 (+0.087)`.
+## Cycle `stage-ab-hourly-2026-12-28T1018+03` — Part XXXIV (`M6Part34O24ConcreteT1IrrepShell123`, Thms 164–167) & Cross-Seed `Re = 83.33` `96³` Audit (`seed=404`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`167/167` public theorems, `18,800` lines, `1,081,522` B, `SHA-256: e51dfdb6bbe3`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`178/178` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_t1_shell123_exact_basis_and_orthogonality` — constructs 8 `Fin 3`-indexed integer-coordinate pairwise orthogonal real solenoidal `T1` (`ρ = 3`) basis families (`6D` on `shell1Modes`, `12D` on `shell2Modes`, `6D` on `shell3Modes` → **`24D` total**).
+  2. `abc_o24_shell123_t1_real_solenoidal_completeness` — proves exact `24D` spanning of ALL real solenoidal `T1` projections on `shell123Modes`.
+  3. `abc_o24_shell123_t1_exact_parseval` — proves exact 24-coordinate Parseval for `modeEnergy` and `modeDiss`.
+  4. `abc_o24_shell123_a1_a2_e_t1_combined_end_to_end_Re_lt_1616185` — closes **`34D / 52D`** (`A1=0D, A2=2D, E=8D, T1=24D`) on `shell123Modes` (leaving only `T2=18D`), bridged to `Re < 1.616185` uniqueness.
+- **Class D Forced `T³` Cross-Seed `Re = 83.33` `96³` vs `64³` Audit (`seed=404` vs `seed=303`)**:
+  - `seed=404` `Re = 83.33`: `Ω_max -0.087%`, `P_max +1.790%`, `w_max -0.797%`, `Π_ω +1.613%`, `α_dep -5.244%`, `min k_cut η_K: 1.223 → 1.805`, `tail_at_tP: 7.66e-5 → 2.21e-6 (~34.6× lower)`, `max_div = 1.05e-14`, `budget_rel = 8.48e-16`, `max_cfl = 0.305`.
+  - **Local `Re = 83.33 → 100.0` `Δβ (96³ - 64³)` (`s404 / s303`)**: `β_Ω +0.019 / +0.002`, `β_P +0.143 / +0.092`, `β_w +0.100 / +0.421`, `β_Π +0.090 / +0.105` (all 4 exponents steepen on both seeds).
+## Cycle `stage-ab-hourly-2026-12-28T1219+03` — Part XXXV (`M6Part35O24ConcreteT2IrrepShell123`, Thms 168–171, **52D/52D COMPLETE**) & 3-Seed `Re = 83.33` `96³` Ensemble (`101, 303, 404`)
+- **`ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean`**: `LOCAL_LEAN436_VERIFIED_PENDING_CI42` (`171/171` public theorems, `20,760` lines, `1,182,260` B, `SHA-256: ecc4f8f0f66e`, `0` errors, `0` warnings, `0` stderr, axioms strictly `{propext, Classical.choice, Quot.sound}`; unified local bundle now **`182/182` public theorems** with `NS_StageAB_RedTeamSubproblemsQ.lean`).
+  1. `abc_o24_t2_shell123_exact_basis_and_orthogonality` — constructs 6 `Fin 3`-indexed integer-coordinate pairwise orthogonal real solenoidal `T2` (`ρ = 4`) basis families (`6D + 6D + 6D = 18D` total across shells 1–3).
+  2. `abc_o24_shell123_t2_real_solenoidal_completeness` — proves exact `18D` spanning of ALL real solenoidal `T2` projections on `shell123Modes` via kernel-decided `partialMatT2` identities on all `244` shell pairs.
+  3. `abc_o24_shell123_t2_exact_parseval` — proves exact 18-coordinate Parseval for `modeEnergy` and `modeDiss`.
+  4. `abc_o24_shell123_full_52d_irrep_completeness_and_parseval_Re_lt_1616185` — **100% (`52D / 52D`) MILESTONE**: closes `A1(0D) ⊕ A2(2D) ⊕ E(8D) ⊕ T1(24D) ⊕ T2(18D) = 52D` pointwise basis reconstruction & exact 52-coordinate Parseval energy/dissipation decomposition for EVERY real solenoidal field on `shell123Modes`, bridged to `Re < 1.616185` uniqueness.
+- **Class D Forced `T³` 3-Seed (`101, 303, 404`) `Re = 83.33` `96³` vs `64³` Bias & `Re = 83.33 → 100.0` `Δβ` Ensemble (`df = 2`, `t = 4.303`)**:
+  - `seed=101` `Re = 83.33`: `Ω_max -0.043%`, `P_max +1.898%`, `w_max +11.729%`, `Π_ω +1.733%`, `α_dep -8.692%`, `min k_cut η_K: 1.182 → 1.745`, `tail_at_tP: 1.71e-4 → 4.32e-6 (~39.6× lower)`, `max_div = 1.05e-14`, `budget_rel = 8.82e-16`, `max_cfl = 0.322`.
+  - **3-seed `Re = 83.33` bias 95% t-CIs**: `Ω_max -0.039% [-0.165%, +0.087%]`, **`P_max +2.001% [+1.311%, +2.692%]`** (sig.), **`Π_ω +1.811% [+1.199%, +2.423%]`** (sig.), `w_max +4.905% [-10.84%, +20.65%]`, `α_dep -5.745% [-12.53%, +1.04%]`.
+  - **3-seed `Re = 83.33 → 100.0` `Δβ (96³ - 64³)` 95% t-CIs**: `Δβ_Ω +0.015 [-0.015, +0.045]`, **`Δβ_P +0.104 [+0.019, +0.190]`** (sig.), **`Δβ_Π +0.111 [+0.048, +0.175]`** (sig.), `Δβ_w +0.204 [-0.263, +0.670]`.
+### Cycle `stage-ab-hourly-2026-12-28T1327+03` — Part XXXVI (Concrete Affine `O24` ABC Strain & Block-Diagonality + 4-Seed `Re = 83.33` `96³` Ensemble)
+- **Lean 4.36.0 Local Verification (`NS_ForcedT3_SerrinSOSCertC.lean`, `22,582` lines, `175/175` public theorems, `1,038` private, `0` errors, `0` warnings, `0` stderr, `379.76s`, strictly `{propext, Classical.choice, Quot.sound}`):**
+  - `M6Part36O24ConcreteABCProductionShell123.abc_o24_strain_symmetric_and_invariant_shell123`: exact symmetry, bilinearity, shell-parity selection (`shell1 ↔ shell2` and `shell2 ↔ shell3` only), and exact **affine** `O24`-invariance of `abcStrainBilin shell123Modes` using `o24ShiftList` (Part XVIII).
+  - `M6Part36O24ConcreteABCProductionShell123.abc_o24_strain_block_diagonal_across_irreps_shell123`: exact block-diagonality `abcStrainBilin shell123Modes (affineProjField ρ u) (affineProjField σ v) = 0` for `ρ ≠ σ` and exact additive splitting across `A1(1D) ⊕ A2(3D) ⊕ E(12D) ⊕ T1(21D) ⊕ T2(15D) = 52D`.
+  - `M6Part36O24ConcreteABCProductionShell123.abc_o24_shell123_a2_zero_production_and_e_exact_strain`: exact zero strain production on linear `A2(2D)` (Part XXXI) and all `64/64` (`8×8`) entries of Part XXXIII linear `E(8D)` basis, plus `ν · modeDiss - abcStrainQuad ≥ 0` for `ν ≥ 0`.
+  - `M6Part36O24ConcreteABCProductionShell123.abc_o24_shell123_concrete_52d_block_diagonal_serrin_end_to_end_Re_lt_1616185`: bridges the concrete 52D block-diagonal Serrin functional with Part XXXV (`52D/52D`) and `Re < 1.616185` steady uniqueness (`max |λ| = √(3/8) ≈ 0.612372`, `1/max|λ| ≈ 1.632993 > 1.616185`).
+- **Class D Forced `T³` `96³` vs `64³` 4-Seed Ensemble at `Re = 83.33` (`ν = 0.012`, `seeds = (101, 202, 303, 404)`, `df = 3`, `t = 3.182446`):**
+  - `seed=202` (`t_upgrade=14.50`, `t_end=23.02`, `dt=0.004`, `max_cfl=0.320`, `max_div=1.13e-14`, `budget_rel=7.93e-16`, `wall_s_96=1993.23s`): `Ω_max -0.0124%`, `P_max +2.2010%`, `w_max +1.4071%`, `Π_ω +1.9501%`, `α_dep -2.7530%`, `min k_cut η_K: 1.1734 → 1.7322`, `tail_at_tP: 2.50e-4 → 6.43e-6 (~38.9× lower)`.
+  - **4-seed `Re = 83.33` bias 95% t-CIs**: `Ω_max -0.0321% [-0.1012%, +0.0371%]`, **`P_max +2.0514% [+1.6567%, +2.4460%]`** (sig., 4/4), `w_max +4.0304% [-4.6617%, +12.7225%]`, **`Π_ω +1.8457% [+1.5070%, +2.1843%]`** (sig., 4/4), **`α_dep -4.9974% [-9.2694%, -0.7254%]`** (now sig. negative, 4/4).
+  - **4-seed `Re = 83.33 → 100.0` `Δβ (96³ - 64³)` 95% t-CIs**: `Δβ_Ω +0.0232 [-0.0068, +0.0532]`, **`Δβ_P +0.1188 [+0.0545, +0.1831]`** (sig.), `Δβ_w +0.1952 [-0.0504, +0.4408]`, **`Δβ_Π +0.1540 [+0.0146, +0.2933]`** (sig.).
+### Cycle `stage-ab-hourly-2026-12-28T1653+03` — FULL 5-Seed (`df = 4`) `Re = 83.33` & `Re = 83.33 → 100.0` `96³` vs `64³` Matrix + Part XXXVII Audit
+- **Class D Forced `T³` `96³` vs `64³` Complete 5-Seed Ensemble (`seeds = {42, 101, 202, 303, 404}`, `df = 4`, `t_{0.975,4} = 2.776445`, `SHA-256: 06209a09bab0`):**
+  - `seed=42` at `ν = 0.012` (`Re = 83.3333`, `t_upgrade_96 = 20.0`, `t_end = 27.48`, `dt_96 = 0.004`, `max_cfl = 0.334`, `max_div = 1.03e-14`, `budget_rel = 9.71e-16`, `wall_s_96 = 1565.92s`): `Ω_max -0.0222%`, `P_max +1.7053%`, `w_max +0.6169%`, `Π_ω +1.5576%`, `α_dep +1.8138%`, `min k_cut η_K: 1.2059 → 1.7803`, `tail_at_tP: 1.46e-4 → 3.63e-6 (~40.3× lower)`.
+  - **5-seed `Re = 83.33` bias 95% t-CIs (`df = 4`)**: `Ω_max -0.0301% [-0.0771%, +0.0170%]` (converged), **`P_max +1.9821% [+1.6534%, +2.3108%]`** (sig., 5/5), `w_max +3.3477% [-2.8245%, +9.5198%]`, **`Π_ω +1.7881% [+1.5088%, +2.0673%]`** (sig., 5/5), `α_dep -3.6351% [-8.3932%, +1.1229%]` (non-sig. once `seed=42` `+1.814%` is included).
+  - **5-seed `Re = 83.33 → 100.0` `Δβ = β_96 - β_64` 95% t-CIs (`df = 4`)**: `Δβ_Ω +0.0189 [-0.0046, +0.0424]` (converged), **`Δβ_P +0.1209 [+0.0771, +0.1648]`** (`2.173 → 2.294`, sig., 5/5), **`Δβ_w +0.2272 [+0.0389, +0.4154]`** (`0.975 → 1.202`, **newly sig.**, 5/5), **`Δβ_Π +0.1470 [+0.0509, +0.2431]`** (`1.402 → 1.549`, sig., 5/5).
+- **Lean 4.36.0 Part XXXVII Red-Team Rejection Log (prevent repeat):** First draft of Part XXXVII (`08d1018a1bba`) rejected because it used Mathlib-only tactics (`linarith`, `nlinarith`, `norm_num`, `field_simp`, `push_cast`, `exact_mod_cast`, `by_contra`, `simpa`) and a monolithic `52×52` `lSparse52` literal hitting `200k` heartbeats in `whnf`. Pre-compiled `Base.olean` (`56.7 MB`, `175/175` axioms verified) created for fast pure-core rewrite currently underway.
+### Cycle `stage-ab-hourly-2026-12-28T1824+03` — Part XXXVII (Concrete `52D` Serrin Coercivity at `ν₀ = 613/1000` + `128³` 3-Tier Convergence Audit at `Re = 100.0`)
+- **Lean 4.36.0 Pure-Core Verification (`NS_ForcedT3_SerrinSOSCertC.lean`, `26,087` lines, `179/179` public theorems, `1,162` private, `0` errors, `0` warnings, `0` stderr, strictly `{propext, Classical.choice, Quot.sound}`; combined `190/190` with `NS_StageAB_RedTeamSubproblemsQ.lean`):**
+  - `M6Part37O24AffineBlockStrainCoercivityShell123.abc_o24_shell123_affine_a1_zero_production`: explicit affine `A1(1D)` basis, completeness, and `abcStrainQuad shell123Modes (affineProjField ⟨0, _⟩ u) = 0`.
+  - `M6Part37O24AffineBlockStrainCoercivityShell123.abc_o24_shell123_affine_a2_sharp_serrin_bound`: explicit affine `A2(3D)` orthogonal basis, exact `D`/`S` formulas, and exact sharp bound `8 * (abcStrainQuad)² ≤ 3 * (modeDiss)²` via 2-term SOS identity `3D² - 8S² = 144(3(c₀²-4c₁²-2c₂²)² + 16(c₀(c₁-c₂))²) ≥ 0`.
+  - `M6Part37O24AffineBlockStrainCoercivityShell123.abc_o24_shell123_concrete_52d_serrin_positivity_nu_613_1000`: exact concrete `52D` Serrin coercivity `ν·modeDiss - abcStrainQuad ≥ (ν - 613/1000)·modeDiss ≥ 0` for all `ν ≥ 613/1000` (`Re ≤ 1000/613 ≈ 1.6313`) on `shell123Modes` via integer Cholesky + strict diagonal dominance (`+1,578,557` margin).
+  - `M6Part37O24AffineBlockStrainCoercivityShell123.abc_o24_shell123_concrete_52d_serrin_coercivity_end_to_end_Re_lt_1616185`: bridges concrete `52D` coercivity with Part XXXV (`52D/52D` Parseval), Part XXXVI (affine 5-irrep block-diagonality), and `Re < 1.616185` steady uniqueness & discrete Gronwall decay.
+- **Class D Forced `T³` 3-Tier Spatial Convergence Audit (`64³ → 96³ → 128³`, `seed=42`, `ν = 0.010`, `Re = 100.0`, `SHA-256: 0e2968724d6a`):**
+  - `128³` diagnostics (`t_upgrade=21.50`, `t_end=24.50`, `dt=0.004`): `max_cfl = 0.409`, `max_div = 1.01e-14`, `budget_rel = 1.30e-15`, `min k_cut η_K = 2.1501`, `tail_at_tP = 4.45e-07` (`22.9×` lower than `96³`, `535.6×` lower than `64³`).
+  - `96³ → 128³` shifts confirm tight `96³` convergence on all integral metrics: `Ω_max -0.0261%` (exact `t_Ω = 23.34`), `P_max +0.4311%` (down `~10×` from `+3.9977%`, `p ≈ 5.17`), `Π_ω +0.3657%` (down `10×` from `+3.6727%`, `p ≈ 5.39`), `α_dep -0.0931%` (down `>40×` from `-3.9754%`, `p ≈ 9.14`), `w_max -1.4346%` (down from `+6.8484%`).
+
+## Cycle stage-ab-hourly-2026-12-28T2004+03
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-43)` | Combined public theorems: `196/196` (`NS_ForcedT3_SerrinSOSCertC.lean`: `185/185` across Parts I–XXXIX, `29,095` lines; `NS_StageAB_RedTeamSubproblemsQ.lean`: `11/11`, `341` lines); `0` errors, `0` warnings, `0` banned tokens, `100%` `#print axioms` strictly in `{propext, Classical.choice, Quot.sound}`.
+- **Part XXXVIII (`M6Part38ConcreteShell123PlusTailCoercivity`, Thms 180–182, `21.59s` vs `TestP37.olean`):**
+  - `abc_strain_cross_shell123_tail_selection`: exact boundary-shell selection `(1↔4), (2↔5), (3↔6)` plus exact divergence-free `(1↔4)` vanishing.
+  - `abc_strain_tail_mode_pointwise_bound`: `|abcStrainQuad tailModes u| ≤ (17/32) * modeDiss tailModes u` for arbitrary finite `Nodup` `tailModes` (`|k|² ≥ 4`).
+  - `abc_strain_shell123_tail_split_coercivity`: concrete all-cutoff coercivity on `shell123Modes ++ tailModes` for all `ν ≥ 69/100` (`Re ≤ 100/69 ≈ 1.449275`).
+- **Part XXXIX (`M6Part39ConcreteAllCutoffRe3Over2`, Thms 183–185, `12.40s` vs `TestP38.olean`):**
+  - `abc_strain_weighted_tail_pointwise_bound`: pure rational vertex-weighted Young inequality (`tailWeight`: `4↦9/2, 5↦11/4, 6↦4, n≥8↦n`; cross-edge `53/1000` & `12/5`) proving `abcStrainQuad tailModes u + (12/5) * ∑_{|q|²∈{5,6}} ‖u(q)‖² ≤ (333/500) * modeDiss tailModes u` for arbitrary finite `Nodup` `tailModes` (`|k|² ≥ 4`).
+  - `abc_strain_shell123_tail_coercivity_nu333_over_500`: tightens concrete all-cutoff `shell123Modes ++ tailModes` coercivity strictly past `Re = 3/2` to **`ν ≥ 333/500`** (`Re ≤ 500/333 ≈ 1.501502`).
+  - `abc_strain_shell123_tail_coercivity_re_3_over_2`: headline corollary at exact **`ν = 2/3`** (`Re = 3/2 = 1.500000`) with strict positivity margin `(1/1500) * modeDiss` for arbitrary finite `Nodup` `tailModes` (`|k|² ≥ 4`).
+- **Class D Forced `T³` 2nd-Seed `128³` Audit (`seed = 101`, `ν = 0.010`, `Re = 100.0`, `grid_convergence_s101_nu0010_n128.json`, `sha256=df536d3af2ff`):**
+  - `128³` diagnostics: `max_cfl = 0.433`, `max_div = 1.13e-14`, `budget_rel = 1.15e-15`, `min k_cut η_K = 2.073`, `tail_at_tP = 7.41e-07`.
+  - 2-seed (`42` & `101`) `96³ → 128³` max `|Δ|`: `Ω_max ≤ 0.031%`, `P_max ≤ 0.731%`, `Π_ω(t_Ω) ≤ 0.394%`, `w_max ≤ 1.435%`, `α_dep(t_Ω) ≤ 1.691%` — confirming tight `96³` convergence across two independent ICs.
+- **Reusable Proof Template Added:** Rational vertex-weighted Young inequality `w(k, k') = (17/48) * (φ(k)/φ(k'))` with finite-shell symmetry reduction (`intAbs` + coordinate swap) + analytic `|q|² ≥ 12 ⇒ |q'|² ≥ 8` cutoff via `no_kVec_normSq_7`.
+- **Honesty:** Forced `T³` (`f ≠ 0`) only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).

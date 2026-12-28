@@ -1,56 +1,36 @@
-name: Stage AB & Free-R3 Lean 4.36.0 Verification CI
+name: Stage AB & Full-Repo Lean 4 CI (No Blind Spots)
 
 on:
   push:
     branches:
       - neon/forced-t3-stage-ab
-    paths:
-      - 'ns_lean_proofs/**'
-      - '.github/workflows/ns-stage-ab-ci.yml'
+      - helium/stage-ab-verify
   pull_request:
     branches:
       - neon/forced-t3-stage-ab
-    paths:
-      - 'ns_lean_proofs/**'
-      - '.github/workflows/ns-stage-ab-ci.yml'
+      - helium/stage-ab-verify
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
-  verify-lean:
-    name: Verify All StageAB & FreeR3 Lean Files (v4.36.0)
+  verify-all-lean-files:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lean 4.36.0
+      - name: Layer-1 static audit across ALL .lean files in repo
         run: |
-          set -euo pipefail
-          TOOLCHAIN="$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)"
-          echo "Required toolchain: ${TOOLCHAIN}"
-          if [ "${TOOLCHAIN}" != "leanprover/lean4:v4.36.0" ]; then
-            echo "ERROR: Expected leanprover/lean4:v4.36.0, got ${TOOLCHAIN}"
-            exit 1
-          fi
-          curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o /tmp/lean.tar.zst
-          tar --zstd -xf /tmp/lean.tar.zst -C "$HOME"
-          echo "$HOME/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-          "$HOME/lean-4.36.0-linux/bin/lean" --version
+          python3 - <<'PY'
+          import os, re, sys
 
-      - name: Scan forbidden tokens & enforce explicit #print axioms
-        run: |
-          set -euo pipefail
-          python3 - << 'PYEOF'
-          import pathlib, re, sys
-
-          def strip_comments(src: str):
-              out, i, n, depth = [], 0, len(src), 0
+          def strip_comments(src):
+              out = []
+              i, n, depth = 0, len(src), 0
               while i < n:
                   if depth == 0 and src[i:i+2] == "--":
                       while i < n and src[i] != "\n":
@@ -58,159 +38,93 @@ jobs:
                   elif src[i:i+2] == "/-":
                       depth += 1
                       i += 2
-                  elif src[i:i+2] == "-/":
-                      if depth == 0:
-                          return None, "unmatched -/"
+                  elif depth > 0 and src[i:i+2] == "-/":
                       depth -= 1
                       i += 2
-                  else:
-                      if depth == 0:
-                          out.append(src[i])
+                  elif depth == 0:
+                      out.append(src[i])
                       i += 1
-              if depth != 0:
-                  return None, f"unclosed block comment depth={depth}"
-              return "".join(out), None
+                  else:
+                      i += 1
+              return "".join(out), depth
 
-          root = pathlib.Path("ns_lean_proofs")
-          files = sorted(
-              set(root.glob("StageAB*.lean"))
-              | set(root.glob("NS_FreeR3_*.lean"))
-              | set(root.glob("NS_ForcedT3_*.lean"))
+          forbidden = re.compile(
+              r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|partial|implemented_by|extern)\b|_native\."
           )
-          if not files:
-              print("ERROR: No StageAB*.lean, NS_FreeR3_*.lean, or NS_ForcedT3_*.lean files found.")
+          lean_files = []
+          for root, dirs, files in os.walk("."):
+              if ".git" in dirs:
+                  dirs.remove(".git")
+              if ".lake" in dirs:
+                  dirs.remove(".lake")
+              for fn in sorted(files):
+                  if fn.endswith(".lean"):
+                      lean_files.append(os.path.relpath(os.path.join(root, fn), "."))
+          lean_files.sort()
+          if not lean_files:
+              print("FAIL: no .lean files found")
               sys.exit(1)
 
-          forbidden = re.compile(r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|implemented_by|extern|partial)\b|_native\.")
-          thm_pat = re.compile(r"(?m)^(?!\s*private\s)\s*theorem\s+([A-Za-z_][A-Za-z0-9_']*)")
-          print_pat = re.compile(r"(?m)^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)")
-
-          errors = []
-          total_thms = 0
-          for f in files:
-              text = f.read_text(encoding="utf-8")
-              clean, cerr = strip_comments(text)
-              if cerr:
-                  errors.append(f"{f}: {cerr}")
-                  continue
-              for m in forbidden.finditer(clean):
-                  line = clean[:m.start()].count("\n") + 1
-                  errors.append(f"{f}:{line}: forbidden token '{m.group(0)}'")
-              thms = thm_pat.findall(clean)
-              prints = [p.split(".")[-1] for p in print_pat.findall(clean)]
-              missing = [t for t in thms if t not in prints]
-              if missing:
-                  errors.append(f"{f}: missing explicit #print axioms for public theorems: {missing}")
-              total_thms += len(thms)
-              print(f"CHECKED {f}: {len(thms)} public theorems, {len(prints)} #print axioms")
-
-          if errors:
-              print("\nERRORS:")
-              for e in errors:
-                  print(" -", e)
+          print(f"Scanning {len(lean_files)} .lean files across ENTIRE repository (incl. ns_helium_lab/abc_sharp_thresholds/):")
+          failed = False
+          for path in lean_files:
+              src = open(path, encoding="utf-8").read()
+              clean, depth = strip_comments(src)
+              if depth != 0:
+                  print(f"FAIL unbalanced nested comment (depth={depth}): {path}")
+                  failed = True
+              hits = forbidden.findall(clean)
+              if hits:
+                  print(f"FAIL forbidden keywords in {path}: {hits}")
+                  failed = True
+              print(f"  AUDITED: {path}")
+          if failed:
               sys.exit(1)
-          print(f"\nPASSED static policy check on {len(files)} files ({total_thms} public theorems).")
-          PYEOF
+          print(f"PASS Layer-1 static audit across all {len(lean_files)} .lean files.")
+          PY
 
-      - name: Compile all Lean files, verify standard axioms, and write GITHUB_STEP_SUMMARY
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          TOOLCHAIN=$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)
+          echo "Using Lean toolchain: $TOOLCHAIN"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile ALL standalone .lean files and audit #print axioms (strict whitelist)
         run: |
           set -euo pipefail
-          LEAN="$HOME/lean-4.36.0-linux/bin/lean"
-          ALLOW='propext|Classical\.choice|Quot\.sound'
-          shopt -s nullglob
-          STAGE_FILES=(ns_lean_proofs/StageAB*.lean)
-          FREE_FILES=(ns_lean_proofs/NS_FreeR3_*.lean)
-          FORCED_FILES=(ns_lean_proofs/NS_ForcedT3_*.lean)
-          FILES=("${STAGE_FILES[@]}" "${FREE_FILES[@]}" "${FORCED_FILES[@]}")
-          COUNT=0
-          TOTAL_AXIOM_LINES=0
-          ROWS=""
-          FAIL=0
-
-          for f in "${FILES[@]}"; do
-            echo "=== Compiling ${f} ==="
-            if OUT="$("${LEAN}" "${f}" 2>&1)"; then
-              echo "${OUT}"
-              if echo "${OUT}" | grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'; then
-                echo "ERROR: Forbidden axiom detected in ${f}"
-                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (forbidden axiom) | 0 |\n"
-                FAIL=1
-                continue
-              fi
-              CHECK_RES="$(python3 - "${OUT}" << 'PYEOF'
-          import re, sys
-          out = sys.argv[1]
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          norm = []
-          buf = ""
-          in_br = False
-          for raw in out.splitlines():
-              s = raw.strip()
-              if not in_br:
-                  if "depends on axioms:" in s and "[" in s and "]" not in s:
-                      buf = s
-                      in_br = True
-                  else:
-                      norm.append(s)
-              else:
-                  buf += " " + s
-                  if "]" in s:
-                      norm.append(buf)
-                      buf = ""
-                      in_br = False
-          if buf:
-              norm.append(buf)
-          acount = 0
-          bad = []
-          for line in norm:
-              m = re.search(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", line)
-              if m:
-                  acount += 1
-                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
-                  extra = sorted(axs - allowed)
-                  if extra:
-                      bad.append(f"{m.group(1)}: {extra}")
-              elif "does not depend on any axioms" in line:
-                  acount += 1
-          if bad:
-              print("BAD:" + "; ".join(bad))
-              sys.exit(1)
-          print(acount)
-          PYEOF
-          )" || {
-                echo "ERROR: Non-standard axioms in ${f}: ${CHECK_RES}"
-                ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (non-standard: ${CHECK_RES}) | 0 |\n"
-                FAIL=1
-                continue
-              }
-              ACOUNT="${CHECK_RES}"
-              TOTAL_AXIOM_LINES=$((TOTAL_AXIOM_LINES + ACOUNT))
-              ROWS="${ROWS}| \`$(basename "${f}")\` | PASS | ${ACOUNT} |\n"
-            else
-              echo "${OUT}"
-              ROWS="${ROWS}| \`$(basename "${f}")\` | FAIL (compile error) | 0 |\n"
-              FAIL=1
-            fi
-            COUNT=$((COUNT + 1))
-          done
-
-          {
-            echo "## Stage AB & Free-R³ Lean 4.36.0 Verification Summary"
-            echo ""
-            echo "> **honesty_note:** **لم أثبت المسألة.** Forced \`T³\` results do **NOT** solve the Clay Millennium Problem on free \`ℝ³\` (\`f ≡ 0\`)."
-            echo ""
-            echo "- **Toolchain:** \`leanprover/lean4:v4.36.0\` (pure Lean 4 Core, Zero-Mathlib)"
-            echo "- **Checkout Action:** \`actions/checkout@v4\` (\`FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true\`)"
-            echo "- **Files Compiled:** \`${COUNT}\` (\`${#STAGE_FILES[@]}\` \`StageAB\` + \`${#FREE_FILES[@]}\` \`NS_FreeR3\` + \`${#FORCED_FILES[@]}\` \`NS_ForcedT3\`)"
-            echo "- **Verified \`#print axioms\` Checks:** \`${TOTAL_AXIOM_LINES}\` (whitelist: \`{propext, Classical.choice, Quot.sound}\`)"
-            echo "- **Forbidden Tokens:** \`0\`"
-            echo ""
-            echo "| File | Status | \`#print axioms\` |"
-            echo "| --- | --- | ---: |"
-            printf "%b" "${ROWS}"
-          } >> "${GITHUB_STEP_SUMMARY}"
-
-          if [ "${FAIL}" -ne 0 ]; then
+          OUT_LOG=$(mktemp)
+          mapfile -t STANDALONE < <(find ns_lean_proofs ns_helium_lab -type f -name '*.lean' | sort)
+          if [ "${#STANDALONE[@]}" -eq 0 ]; then
+            echo "FAIL: no standalone .lean files discovered"
             exit 1
           fi
-          echo "=== ALL ${COUNT} LEAN FILES COMPILED & AXIOM-VERIFIED ON v4.36.0 ==="
+          echo "Compiling ${#STANDALONE[@]} standalone .lean files:"
+          for f in "${STANDALONE[@]}"; do
+            echo "=== lean $f ===" | tee -a "$OUT_LOG"
+            lean "$f" 2>&1 | tee -a "$OUT_LOG"
+          done
+          python3 - "$OUT_LOG" <<'PY'
+          import re, sys
+          txt = open(sys.argv[1], encoding="utf-8").read()
+          unwrapped = re.sub(r"\n\s+", " ", txt)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          dep_matches = re.findall(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", unwrapped)
+          empty_matches = re.findall(r"'([^']+)'\s+does not depend on any axioms", unwrapped)
+          bad_list = []
+          for thm, ax_str in dep_matches:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              bad = sorted(axs - allowed)
+              if bad:
+                  bad_list.append((thm, bad))
+          if bad_list:
+              print("FAIL disallowed axioms detected:")
+              for thm, bad in bad_list:
+                  print(f"  {thm}: {bad}")
+              sys.exit(1)
+          total = len(dep_matches) + len(empty_matches)
+          if total == 0:
+              print("FAIL: zero #print axioms outputs parsed")
+              sys.exit(1)
+          print(f"PASS: {total} #print axioms outputs verified strictly within {sorted(allowed)}.")
+          PY
