@@ -1,0 +1,890 @@
+{
+  "title": "Zero-Symmetry-Gap Infinite-Dimensional Bistability (4 Attractors) & Exact Morse-Index-1 Saddles (3 Edge States) for Forced 3D ABC Flow at Re=9.0",
+  "domain": "Forced T^3 = [0, 2*pi)^3, normalized measure dmu = dx / (2*pi)^3",
+  "forcing": "f = (1/9) * u_ABC != 0",
+  "uABC_stability_anchor": {
+    "cert_file": "abc_relin_inertia_cert.json",
+    "cert_sha256": "fac62ffde83d1f8f254200efb69bcd81ffcaa4147d02084d040aca18f8c92c0a",
+    "certified_Re_lin_lb": 12.5,
+    "note": "u_ABC linearly exponentially stable on all of H^1_sigma(T^3) for all Re in [0, 12.5]"
+  },
+  "k12p5_vs_k14p5_u2m_diff": {
+    "gap_w14_minus_w12lo_l1_ub": 5.420398705701318e-05,
+    "diff_lo_l1_ub": 4.330051152572866e-06,
+    "w12_hi_l1_ub": 3.8639208582595424e-05,
+    "w14_hi_l1_ub": 4.987393590444031e-05,
+    "l1_diff_full_ub": 2.362083071485817e-05,
+    "h1_diff_full": 9.48392005475562e-06,
+    "N12": 54,
+    "N14": 60
+  },
+  "sharp_21_pair_separation": {
+    "u2p_cap": "K12p5",
+    "u2m_cap": "K14p5",
+    "u2p_r_star_ub": 2.66984657987387e-05,
+    "u2m_r_star_ub": 3.2920720703542875e-06,
+    "n_solutions_certified": 7,
+    "n_pairs_disjoint": 21,
+    "min_cross_branch_d_H1_lb": 0.40952752119484165,
+    "min_cross_branch_pair": "u2+^0 vs u2-^0",
+    "min_cross_sep_ratio": 13655.224290488095,
+    "min_all_21_pairs_sep_ratio": 13655.224290488095,
+    "min_all_21_pair": "u2+^0 vs u2-^0",
+    "u2p_H1_check": 0.6790609903940792,
+    "u2m_H1_check": 0.28940503045999333
+  },
+  "u2_plus": {
+    "state": "u_2^+",
+    "Re": 9.0,
+    "K_cut": 10.5,
+    "K_tail_sq": 111,
+    "cap_json": "abc_d4_nonuniqueness_Re9_K12p5.json",
+    "cap_sha256": "86d70314d40a8833ac3b8d6ca95749bc27e1e22cb26e7d6d63ffa54ccc99aea4",
+    "cap_K_cut": 12.5,
+    "cap_r_star_ub": 2.66984657987387e-05,
+    "cap_2Y0Z2_ub": 0.11750404988957427,
+    "cap_margin_factor": 8.510344970575575,
+    "bounds_u": {
+      "u_inf_ub": 5.879837182039733,
+      "omega_inf_ub": 7.061173077386053,
+      "S_inf_ub": 21.06815862677963,
+      "S_inf_method": "min(exact_l1, 64^3_Lipschitz_padded) + Lean_sqrt2"
+    },
+    "completeness_dofs": 9888,
+    "expected_dofs": 9888,
+    "total_morse_index": 0,
+    "max_kappa_all_irreps": 0.9849999999999476,
+    "max_dball_Mt_all_irreps": 0.9849999999987511,
+    "total_intervals": 350,
+    "irreps": [
+      {
+        "irrep": "A1",
+        "deg": 1,
+        "dim_X1": 1229,
+        "dim_Xc": 9874,
+        "d_12_ub": 0.8260510163391708,
+        "d_21_ub": 0.7989247947492785,
+        "c_tail_lb": 0.8101967691281114,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.002612753880556764,
+        "omega_max_strict_ub": 30.541640485346132,
+        "covered_interval": [
+          0.0,
+          91.94770922956403
+        ],
+        "n_chunks": 3,
+        "total_intervals": 139,
+        "max_kappa_ub": 0.8671677043247787,
+        "max_dball_Mt_inv_ub": 0.9792251005456941,
+        "p_min_lb": 0.30028652050116933,
+        "q_min_lb": 0.9998270845262782,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.30028652050116933,
+          "q_min_lb": 0.9998270845262782
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.024032651012532158,
+            0.1550668889217582
+          ],
+          [
+            -0.024032651012532158,
+            -0.1550668889217582
+          ],
+          [
+            -0.11627049837014565,
+            0.0
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2p_stab_A1_lo_Re9.json",
+            "sha256": "f3b2ec890c619526de29d16adca2742c5d12befbef5fc2ad549dcc87eff0b343",
+            "interval": [
+              0.0,
+              0.16
+            ],
+            "n_intervals": 41,
+            "max_kappa_ub": 0.8653861737847504,
+            "max_dball_Mt_inv_ub": 0.9545083528692494,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_A1_mid_Re9.json",
+            "sha256": "1628b1b235cbbf52aa83a589224a5be5bcf1e93559bb31edf98c27c82fdd831d",
+            "interval": [
+              0.155,
+              0.98
+            ],
+            "n_intervals": 44,
+            "max_kappa_ub": 0.8530934132859964,
+            "max_dball_Mt_inv_ub": 0.9792251005456941,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_A1_hi_Re9.json",
+            "sha256": "ed7faa6db91dc20ede9fc86a61ef89f2c36b958652f26a40bf959cee233339f3",
+            "interval": [
+              0.95,
+              91.94770922956403
+            ],
+            "n_intervals": 54,
+            "max_kappa_ub": 0.8671677043247787,
+            "max_dball_Mt_inv_ub": 0.0878394984005122,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "A2",
+        "deg": 1,
+        "dim_X1": 1243,
+        "dim_Xc": 9890,
+        "d_12_ub": 0.8260528593555325,
+        "d_21_ub": 0.799114660099881,
+        "c_tail_lb": 0.8101967691281114,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.002612753880556764,
+        "omega_max_strict_ub": 30.541640485346132,
+        "covered_interval": [
+          0.0,
+          31.84601446590673
+        ],
+        "n_chunks": 2,
+        "total_intervals": 59,
+        "max_kappa_ub": 0.9345973693902181,
+        "max_dball_Mt_inv_ub": 0.37579738378567873,
+        "p_min_lb": 0.30080835269395306,
+        "q_min_lb": 0.9999898452290523,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.30080835269395306,
+          "q_min_lb": 0.9999898452290523
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.07667522922057154,
+            0.0
+          ],
+          [
+            -0.258465244605999,
+            -0.39036234421202964
+          ],
+          [
+            -0.258465244605999,
+            0.39036234421202964
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2p_stab_A2_lo_Re9.json",
+            "sha256": "95d01ce67a36cbc351b0d296352b2897b42c955c230ebb8c1a31e802b4eecdef",
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "n_intervals": 22,
+            "max_kappa_ub": 0.9345973693902181,
+            "max_dball_Mt_inv_ub": 0.37579738378567873,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_A2_hi_Re9.json",
+            "sha256": "43c28ccd66de2cae2a98564fa18601b0d0ca63795ccdec100fe45dc0d371362d",
+            "interval": [
+              0.95,
+              31.84601446590673
+            ],
+            "n_intervals": 37,
+            "max_kappa_ub": 0.9260870850007246,
+            "max_dball_Mt_inv_ub": 0.18795008223292234,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "B1",
+        "deg": 1,
+        "dim_X1": 1243,
+        "dim_Xc": 9890,
+        "d_12_ub": 0.8260526245402207,
+        "d_21_ub": 0.7989652660613483,
+        "c_tail_lb": 0.8101967691281114,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.002612753880556764,
+        "omega_max_strict_ub": 30.541640485346132,
+        "covered_interval": [
+          0.0,
+          31.84601446590673
+        ],
+        "n_chunks": 2,
+        "total_intervals": 68,
+        "max_kappa_ub": 0.943402846249225,
+        "max_dball_Mt_inv_ub": 0.43234932304790996,
+        "p_min_lb": 0.29529565678864883,
+        "q_min_lb": 0.9999865127179683,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.29529565678864883,
+          "q_min_lb": 0.9999865127179683
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.1049924879008348,
+            0.0
+          ],
+          [
+            -0.12699998576843144,
+            0.0
+          ],
+          [
+            -0.164807961929268,
+            0.9121961663936632
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2p_stab_B1_lo_Re9.json",
+            "sha256": "b352eb19ce3e8435973b7caf7ba17d836f86e3f784a97d9efece93d576c4ba8c",
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "n_intervals": 24,
+            "max_kappa_ub": 0.943402846249225,
+            "max_dball_Mt_inv_ub": 0.43234932304790996,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_B1_hi_Re9.json",
+            "sha256": "50adb4b1450161ca2a2629ed5fdf8f5dab6c11cb6d7e26216f4aabaf36fefdd3",
+            "interval": [
+              0.95,
+              31.84601446590673
+            ],
+            "n_intervals": 44,
+            "max_kappa_ub": 0.932680082037636,
+            "max_dball_Mt_inv_ub": 0.2959201703375028,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "B2",
+        "deg": 1,
+        "dim_X1": 1229,
+        "dim_Xc": 9874,
+        "d_12_ub": 0.8260510265355481,
+        "d_21_ub": 0.7991197066769034,
+        "c_tail_lb": 0.8101967691281114,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.002612753880556764,
+        "omega_max_strict_ub": 30.541640485346132,
+        "covered_interval": [
+          0.0,
+          31.84601446590673
+        ],
+        "n_chunks": 2,
+        "total_intervals": 56,
+        "max_kappa_ub": 0.977484234993863,
+        "max_dball_Mt_inv_ub": 0.9118485002284887,
+        "p_min_lb": 0.3049333550216349,
+        "q_min_lb": 0.9999917084806417,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.3049333550216349,
+          "q_min_lb": 0.9999917084806417
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.10399205202063896,
+            -0.4893644116808974
+          ],
+          [
+            -0.10399205202063896,
+            0.4893644116808974
+          ],
+          [
+            -0.4314910015503571,
+            -1.1002081949446225
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2p_stab_B2_lo_Re9.json",
+            "sha256": "293e01d1a31cb17b59311346932dd6c20ba46222f3152abd3c09bb063e5ef56f",
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "n_intervals": 22,
+            "max_kappa_ub": 0.977484234993863,
+            "max_dball_Mt_inv_ub": 0.9118485002284887,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_B2_hi_Re9.json",
+            "sha256": "1277dce444974e3cb625e547060132546a219101110fa4f03008020281d6f249",
+            "interval": [
+              0.95,
+              31.84601446590673
+            ],
+            "n_intervals": 34,
+            "max_kappa_ub": 0.9238016255839383,
+            "max_dball_Mt_inv_ub": 0.17175107011270302,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "E+",
+        "deg": 2,
+        "dim_X1": 2472,
+        "dim_Xc": 19764,
+        "d_12_ub": 0.8261987041273552,
+        "d_21_ub": 0.7992603895471947,
+        "c_tail_lb": 0.8101967691281114,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.002612753880556764,
+        "omega_max_strict_ub": 30.541640485346132,
+        "covered_interval": [
+          0.0,
+          31.84601446590673
+        ],
+        "n_chunks": 4,
+        "total_intervals": 28,
+        "max_kappa_ub": 0.9849999999999476,
+        "max_dball_Mt_inv_ub": 0.9849999999987511,
+        "p_min_lb": 0.29725072027554866,
+        "q_min_lb": 0.9999223217766599,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.29725072027554866,
+          "q_min_lb": 0.9999223217766599
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.11145057204046871,
+            -0.09588005905557809
+          ],
+          [
+            -0.11145057204046871,
+            0.09588005905557809
+          ],
+          [
+            -0.20994278406539046,
+            -0.4515657403098281
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2p_stab_E+_c1_Re9.json",
+            "sha256": "3d50daf0222a7c9ec4e4080d61a60d8329a933d352604140f39c848f2f6a8973",
+            "interval": [
+              0.0,
+              0.06966277120029124
+            ],
+            "n_intervals": 5,
+            "max_kappa_ub": 0.9238031074691809,
+            "max_dball_Mt_inv_ub": 0.753277055428289,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_E+_c2_Re9.json",
+            "sha256": "2e731dfb526848d54595b828304007d9051f593cd04b8cedf8ef4ac45ea97d7a",
+            "interval": [
+              0.068,
+              1.0316815042494458
+            ],
+            "n_intervals": 8,
+            "max_kappa_ub": 0.8957383307264744,
+            "max_dball_Mt_inv_ub": 0.9849999999933096,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_E+_c3_Re9.json",
+            "sha256": "8492d1c9de718b0512a95d0e1e35bbe4f1269174bc20cfd591d85f0b9aab6ca3",
+            "interval": [
+              1.02,
+              5.130250296378252
+            ],
+            "n_intervals": 8,
+            "max_kappa_ub": 0.9735754996794082,
+            "max_dball_Mt_inv_ub": 0.9849999999614388,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2p_stab_E+_c4_Re9.json",
+            "sha256": "c3e98071e944f551f05609f5226f82729185aeef0281e68c3771f546764728c9",
+            "interval": [
+              5.1,
+              31.84601446590673
+            ],
+            "n_intervals": 7,
+            "max_kappa_ub": 0.9849999999999476,
+            "max_dball_Mt_inv_ub": 0.9849999999987511,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      }
+    ],
+    "all_certified": true
+  },
+  "u2_minus": {
+    "state": "u_2^-",
+    "Re": 9.0,
+    "K_cut": 10.5,
+    "K_tail_sq": 111,
+    "cap_json": "abc_d4_lower_nonuniqueness_Re9_K14p5.json",
+    "cap_sha256": "68d5a79c9d054d0401ed7cf907a6a3630da7c311dff3e36e427f76682db31d49",
+    "cap_K_cut": 14.5,
+    "cap_r_star_ub": 3.2920720703542875e-06,
+    "cap_2Y0Z2_ub": 0.037956103747327614,
+    "cap_margin_factor": 26.346223697167737,
+    "bounds_u": {
+      "u_inf_ub": 4.544686624018556,
+      "omega_inf_ub": 5.156683081583099,
+      "S_inf_ub": 16.51054405888221,
+      "S_inf_method": "min(exact_l1, 64^3_Lipschitz_padded) + Lean_sqrt2"
+    },
+    "completeness_dofs": 9888,
+    "expected_dofs": 9888,
+    "total_morse_index": 1,
+    "max_kappa_all_irreps": 0.9849999999999772,
+    "max_dball_Mt_all_irreps": 0.9876104608990232,
+    "total_intervals": 468,
+    "irreps": [
+      {
+        "irrep": "A1",
+        "deg": 1,
+        "dim_X1": 1229,
+        "dim_Xc": 9874,
+        "d_12_ub": 0.910800919036435,
+        "d_21_ub": 0.8677213576593954,
+        "c_tail_lb": 0.8512561585217269,
+        "extra_l1_ub": 1.6e-05,
+        "delta_ball_ub": 0.0012245505626300903,
+        "omega_max_strict_ub": 21.051400984597162,
+        "covered_interval": [
+          0.0,
+          21.955662782420852
+        ],
+        "n_chunks": 3,
+        "total_intervals": 143,
+        "max_kappa_ub": 0.9679555902520425,
+        "max_dball_Mt_inv_ub": 0.8161606723346201,
+        "p_min_lb": 0.19378759002905618,
+        "q_min_lb": 0.9999948307245141,
+        "lyapunov_t0": {
+          "certified": true,
+          "n_pos": 1,
+          "a_lb": 0.050856815267100036,
+          "a_ub": 0.050857123198156814,
+          "b_ub": 0.8282830835601173,
+          "c_ub": 1.539655283872825e-07,
+          "b_res_ub": 33.554649871032225,
+          "schur_prod": 8.414064548765992e-05,
+          "p_min_lb": 0.19378759002905618,
+          "q_min_lb": 0.9999948307245141,
+          "e_orth": 1.6810006287047232e-10,
+          "e_T": 1.539655283872825e-07
+        },
+        "certified_morse_index": 1,
+        "top3_num_evals": [
+          [
+            0.05085696923268175,
+            0.0
+          ],
+          [
+            -0.10723251520224886,
+            0.0
+          ],
+          [
+            -0.1302280680960578,
+            0.0
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2m_morse1_A1_lo_Re9.json",
+            "sha256": "fce9c11dd163baf857f66ec02189c8ec56567a5f9a9146dc8390334dfc3cdb15",
+            "interval": [
+              0.0,
+              0.12
+            ],
+            "n_intervals": 53,
+            "max_kappa_ub": 0.9190514774397062,
+            "max_dball_Mt_inv_ub": 0.8161606723346201,
+            "extra_l1_ub": 1.6e-05
+          },
+          {
+            "file": "abc_u2m_morse1_A1_mid_Re9.json",
+            "sha256": "b43b613b77f79205c2633bfd5266631645cccfa10e31d000f422a61cb4aea6ea",
+            "interval": [
+              0.115,
+              1.93
+            ],
+            "n_intervals": 43,
+            "max_kappa_ub": 0.9679555902520425,
+            "max_dball_Mt_inv_ub": 0.3906272978113758,
+            "extra_l1_ub": 1.6e-05
+          },
+          {
+            "file": "abc_u2m_morse1_A1_hi_Re9.json",
+            "sha256": "4337399776bb51a0da5f8c703b51e46407be1378e6e8d0bc7866e4ddc1ff43a8",
+            "interval": [
+              1.9,
+              21.955662782420852
+            ],
+            "n_intervals": 47,
+            "max_kappa_ub": 0.8951270216866648,
+            "max_dball_Mt_inv_ub": 0.04045410508899505,
+            "extra_l1_ub": 1.6e-05
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "A2",
+        "deg": 1,
+        "dim_X1": 1243,
+        "dim_Xc": 9890,
+        "d_12_ub": 0.9108016443083577,
+        "d_21_ub": 0.8677220925474878,
+        "c_tail_lb": 0.8512561585217269,
+        "extra_l1_ub": 1.6e-05,
+        "delta_ball_ub": 0.0012245505626300903,
+        "omega_max_strict_ub": 21.051400984597162,
+        "covered_interval": [
+          0.0,
+          21.955662782420852
+        ],
+        "n_chunks": 2,
+        "total_intervals": 117,
+        "max_kappa_ub": 0.9591009008996682,
+        "max_dball_Mt_inv_ub": 0.9876104608990232,
+        "p_min_lb": 0.2865593437528973,
+        "q_min_lb": 0.9998508257005857,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.2865593437528973,
+          "q_min_lb": 0.9998508257005857
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.035619280346277774,
+            0.0
+          ],
+          [
+            -0.08263533141768492,
+            0.0
+          ],
+          [
+            -0.26809588288406844,
+            0.0
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2m_morse0_A2_lo_Re9.json",
+            "sha256": "3110647205ed4f0ba4554b682a981e3b49f670dfe5f4aedce70792230d86ce2f",
+            "interval": [
+              0.0,
+              0.48
+            ],
+            "n_intervals": 60,
+            "max_kappa_ub": 0.9383537631866017,
+            "max_dball_Mt_inv_ub": 0.9876104608990232,
+            "extra_l1_ub": 1.6e-05
+          },
+          {
+            "file": "abc_u2m_morse0_A2_hi_Re9.json",
+            "sha256": "b3af0c18b805013b8fa6ca674e432a43439047ab745d54eb159cd48b9ca524db",
+            "interval": [
+              0.45,
+              21.955662782420852
+            ],
+            "n_intervals": 57,
+            "max_kappa_ub": 0.9591009008996682,
+            "max_dball_Mt_inv_ub": 0.13705012316380127,
+            "extra_l1_ub": 1.6e-05
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "B1",
+        "deg": 1,
+        "dim_X1": 1243,
+        "dim_Xc": 9890,
+        "d_12_ub": 0.9108016217182603,
+        "d_21_ub": 0.8677220998332567,
+        "c_tail_lb": 0.85125635982989,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.0011387756544232984,
+        "omega_max_strict_ub": 21.050950829063602,
+        "covered_interval": [
+          0.0,
+          21.955605986058828
+        ],
+        "n_chunks": 2,
+        "total_intervals": 103,
+        "max_kappa_ub": 0.9594502981249197,
+        "max_dball_Mt_inv_ub": 0.29823143284804343,
+        "p_min_lb": 0.2797782511077447,
+        "q_min_lb": 0.9999781979497543,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.2797782511077447,
+          "q_min_lb": 0.9999781979497543
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.11230276657613301,
+            0.023212996239490954
+          ],
+          [
+            -0.11230276657613301,
+            -0.023212996239490954
+          ],
+          [
+            -0.1684826101563835,
+            1.205138878047697
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2m_morse0_B1_lo_Re9.json",
+            "sha256": "4d401719893a5c45ae48eb72c2752a2f646c86ea2cbd554b7d21a6f86fcef20f",
+            "interval": [
+              0.0,
+              0.8
+            ],
+            "n_intervals": 35,
+            "max_kappa_ub": 0.9544726394681927,
+            "max_dball_Mt_inv_ub": 0.29823143284804343,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_B1_hi_Re9.json",
+            "sha256": "953e3ac408c44dbc915caf4b05b4db9ec1a5ab4bc740f2690e21d09158739347",
+            "interval": [
+              0.75,
+              21.955605986058828
+            ],
+            "n_intervals": 68,
+            "max_kappa_ub": 0.9594502981249197,
+            "max_dball_Mt_inv_ub": 0.21209938884301036,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "B2",
+        "deg": 1,
+        "dim_X1": 1229,
+        "dim_Xc": 9874,
+        "d_12_ub": 0.9108008967412745,
+        "d_21_ub": 0.8677213642331529,
+        "c_tail_lb": 0.85125635982989,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.0011387756544232984,
+        "omega_max_strict_ub": 21.050950829063602,
+        "covered_interval": [
+          0.0,
+          21.955605986058828
+        ],
+        "n_chunks": 2,
+        "total_intervals": 78,
+        "max_kappa_ub": 0.953002397818857,
+        "max_dball_Mt_inv_ub": 0.16382556857294536,
+        "p_min_lb": 0.2868221015919656,
+        "q_min_lb": 0.9999920093392485,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.2868221015919656,
+          "q_min_lb": 0.9999920093392485
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.227355498857996,
+            1.206770071606389
+          ],
+          [
+            -0.227355498857996,
+            -1.206770071606389
+          ],
+          [
+            -0.2602146221404547,
+            0.45571113004313923
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2m_morse0_B2_lo_Re9.json",
+            "sha256": "c7dac38056f407290ca7d7261f1380de9542254a4aa6331d9f305c9d2879edb2",
+            "interval": [
+              0.0,
+              0.8
+            ],
+            "n_intervals": 23,
+            "max_kappa_ub": 0.9510425997852455,
+            "max_dball_Mt_inv_ub": 0.16382556857294536,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_B2_hi_Re9.json",
+            "sha256": "1b99697d5c2f2f323ecf25c59ac89e6d3da8457c83d562422002108516f484db",
+            "interval": [
+              0.75,
+              21.955605986058828
+            ],
+            "n_intervals": 55,
+            "max_kappa_ub": 0.953002397818857,
+            "max_dball_Mt_inv_ub": 0.15537179701461565,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      },
+      {
+        "irrep": "E+",
+        "deg": 2,
+        "dim_X1": 2472,
+        "dim_Xc": 19764,
+        "d_12_ub": 0.9109430483267533,
+        "d_21_ub": 0.8678631228774653,
+        "c_tail_lb": 0.85125635982989,
+        "extra_l1_ub": 0.0,
+        "delta_ball_ub": 0.0011387756544232984,
+        "omega_max_strict_ub": 21.050950829063602,
+        "covered_interval": [
+          0.0,
+          21.955605986058828
+        ],
+        "n_chunks": 5,
+        "total_intervals": 27,
+        "max_kappa_ub": 0.9849999999999772,
+        "max_dball_Mt_inv_ub": 0.9849999999959379,
+        "p_min_lb": 0.2827478385452361,
+        "q_min_lb": 0.9999213501862213,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.2827478385452361,
+          "q_min_lb": 0.9999213501862213
+        },
+        "certified_morse_index": 0,
+        "top3_num_evals": [
+          [
+            -0.13260130912052084,
+            0.0
+          ],
+          [
+            -0.15655144629639295,
+            0.3309830713495063
+          ],
+          [
+            -0.15655144629639295,
+            -0.3309830713495063
+          ]
+        ],
+        "chunks": [
+          {
+            "file": "abc_u2m_morse0_E+_c1_Re9.json",
+            "sha256": "ca024595f7a3911250df61d68b5cb60788c4a5b9238bf0ca23af960c0d26645e",
+            "interval": [
+              0.0,
+              0.13643269488467644
+            ],
+            "n_intervals": 3,
+            "max_kappa_ub": 0.9604898206030599,
+            "max_dball_Mt_inv_ub": 0.9849999999959379,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_E+_c2_Re9.json",
+            "sha256": "cc930d3b3d570c1bf7e0dedff5c03eefd688d6b8777c6022a4e6eec3ecb592cb",
+            "interval": [
+              0.135,
+              1.0070849273021716
+            ],
+            "n_intervals": 8,
+            "max_kappa_ub": 0.964887740926701,
+            "max_dball_Mt_inv_ub": 0.9849999999931803,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_E+_c3_Re9.json",
+            "sha256": "7de4cb860f0951c7b1aa7f6acdb36b7b96fa9dfdd58c4eb5ae7600549a0e6d4c",
+            "interval": [
+              0.99,
+              4.726142082880479
+            ],
+            "n_intervals": 8,
+            "max_kappa_ub": 0.9849999999999772,
+            "max_dball_Mt_inv_ub": 0.8996095044203914,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_E+_c4_Re9.json",
+            "sha256": "86a6bb461303f2c00754841cbd54f6446f627e0ae828026f26a46311d2674589",
+            "interval": [
+              4.7,
+              20.942726696211928
+            ],
+            "n_intervals": 7,
+            "max_kappa_ub": 0.984999999999894,
+            "max_dball_Mt_inv_ub": 0.5091250575802019,
+            "extra_l1_ub": 0.0
+          },
+          {
+            "file": "abc_u2m_morse0_E+_c5_Re9.json",
+            "sha256": "0880284e9108e28aa833663ae18c93a6bc3ba9fc8d660c37d2f6eb2a2acb6599",
+            "interval": [
+              20.9,
+              21.955605986058828
+            ],
+            "n_intervals": 1,
+            "max_kappa_ub": 0.694688443812339,
+            "max_dball_Mt_inv_ub": 0.008719679003690077,
+            "extra_l1_ub": 0.0
+          }
+        ],
+        "certified": true
+      }
+    ],
+    "all_certified": true
+  },
+  "headline_theorem": {
+    "simultaneous_exact_smooth_solutions": 7,
+    "pairwise_disjoint_H1_balls": 21,
+    "exponentially_attracting_steady_states": 4,
+    "exponentially_attracting_set": "{u_ABC, u_2^{+(x)}, u_2^{+(y)}, u_2^{+(z)}}",
+    "codim1_edge_state_saddles": 3,
+    "codim1_saddle_set": "{u_2^{-(x)}, u_2^{-(y)}, u_2^{-(z)}}",
+    "u2_plus_total_morse_index": 0,
+    "u2_minus_total_morse_index": 1,
+    "dofs_certified_per_state": 9888,
+    "tail_cutoff_sq": 111,
+    "zero_symmetry_gap": true,
+    "e_reflection_split_justification": "For D_4 = <r, s_1> acting equivariantly on L, r^2 = -I on the 2D irrep E and r s_1 r^{-1} = s_1 r^2, so r maps the s_1=+1 eigenspace E_+ isometrically onto E_- while commuting with L: L|_{E_-} ~= L|_{E_+} identically."
+  },
+  "all_certified": true,
+  "honesty_note": "لم أثبت المسألة — Forced T^3 (f = nu * u_ABC != 0) 7-solution non-uniqueness, infinite-dimensional bistability & Morse-index-1 summary certificate only; ZERO transfer to Clay Millennium free R^3 (f == 0).",
+  "certificate_sha256": "c5ba05aacc8d3c8a9898a6a2141d8af4562f6c66d9e4613f9fab78a7b13ccd4b"
+}

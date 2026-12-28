@@ -195,7 +195,9 @@
 | **ABC $24^3$ IF-RK4 DNS Cross-Check** | Not run | **`Re_E` sign flip (`1.60: -0.0088`, `1.63: +0.0068`, probe `1.61618829`); Hopf crossing (`12.5: -0.0154`, `13.5: +0.0098`, `ω≈0.2685`)** |
 | **Breakthrough A: Zero-Gap E2E Lean 4 `Re_E`** | Fourier projection checked in Python only | **6 standalone pure Core Lean 4.37.0-rc1 files (`decide +kernel`, 0 Mathlib, 0 `sorry`/`native_decide`/`bv_decide`), `31/31` public theorems (`4` axiom-free), 0 errors, 0 warnings, `507.29 s` CPU** |
 | **Breakthrough B: $\infty$-dim 4-Solution Non-Uniqueness CAP** | Uncertified | **`{u_ABC, u_2^(x), u_2^(y), u_2^(z)}` certified at `Re ∈ {8, 9, 10, 11}` (`K_cut=12.5`): `2Y0Z2 = 0.162, 0.118, 0.242, 0.664 < 1` (`1.51×–8.51×` margin), `‖w‖/r* = 5,802×–38,371×`, `d_orb/2r* = 4,488×–31,391×`** |
-| **ABC $D_4$ Bistability & Saddle Node (numerical)** | Not run | **Not certified: `16^3` `Re_SN ∈ [7.875, 7.88125]`; unconstrained `24^3` IF-RK4 at `Re=9` shows both `u_ABC` (`8.286e-03`) and `u_2` (`3.209e-03`) attract perturbations** |
+| **Breakthrough C: $\infty$-dim 7-Solution Non-Uniqueness CAP** | Uncertified | **`{u_ABC, u_2^{+(x,y,z)}, u_2^{-(x,y,z)}}` certified at `Re = 9.0` (inside `Re ≤ 12.5`): `u_2^-` at `K14p5` (`2Y0Z2=0.03796`, `26.35×` margin, `r*=3.292e-06`); all `21/21` pairwise $\dot{H}^1$ balls disjoint (`min_cross_d=0.40953`, `13,655×` sharp `K12p5+K14p5`, `3,854×` `K12p5`)** |
+| **Breakthrough D: Zero-Gap $\infty$-dim Bistability & Morse-1 CAP** | Uncertified | **All `5` `D_4` irreps (`A1,A2,B1,B2,E+`), `9,888/9,888` real DOFs + tail `|k|^2 ≥ 111` at `Re=9.0`: `u_2^+` `Morse=0` (`350` ivs, `max_kap=0.9850`) ⇒ `4` simultaneous attractors; `u_2^-` `Morse=1` in `A1` (`468` ivs, `max_kap=0.9850`, `max_dbMt=0.9876`) ⇒ `3` codim-1 edge-state saddles** |
+| **ABC $D_4$ Bistability & Saddle Node (numerical)** | Not run | **Not certified: `16^3` `Re_SN ∈ [7.875, 7.88125]`; `K^2≤30` lower curve `Re ∈ [7.854, 15.180]` + `u_ABC` `E`-mode crossing `(18,20)`; unconstrained `24^3` IF-RK4 shooting `u_2^+ ← u_2^- → u_ABC`** |
 | Domain & Honesty Gate | Forced $\mathbb{T}^3$ | **Forced $\mathbb{T}^3$ strictly preserved — لم أثبت المسألة; does NOT solve Clay free $\mathbb{R}^3$ ($f\equiv 0$)** |
 
 ---
@@ -267,5 +269,52 @@
   - Trajectory A (`u_ABC + pert`): `d_ABC`: `0.3680 → 8.286e-03`, `d_u2`: `0.7743 → 0.6852`.
   - Trajectory B (`u_2 + pert`): `d_u2`: `0.3723 → 3.209e-03`, `d_ABC`: `0.7723 → 0.6770`.
 - **Updated lemma bank & dead-end log:** [`lemma_bank.jsonl`](abc_sharp_thresholds/lemma_bank.jsonl) (`ABC-L01..L14`), [`DEAD_ENDS.md`](abc_sharp_thresholds/DEAD_ENDS.md) (`20` recorded rows).
+
+---
+
+## 11. Breakthroughs C & D — 7-Solution Non-Uniqueness, 4 Simultaneous Attractors & 3 Codim-1 Edge-State Saddles at `Re = 9.0` (`ns_helium_lab/abc_sharp_thresholds/`)
+
+> **بوابة الصدق (Honesty Gate):** **لم أثبت المسألة.** جميع البراهين والشهادات في هذا القسم محصورة على **Forced $\mathbb{T}^3 = [0, 2\pi)^3$** بالقوة الثابتة غير الصفرية `f = (1/9) * u_ABC != 0`، وهي **لا** تحل مسألة الألفية لكلاي على الفضاء الحر $\mathbb{R}^3$ ($f \equiv 0$). كما أن استمرار الفرع السفلي (`K^2 ≤ 30`) وإطلاق الجسوم المتغايرة (`24^3 IF-RK4`) في القسم `11c` هي **شواهد عددية غير مُصدَّقة** (numerical only، وليست CAP).
+
+![Breakthroughs C and D Dashboard](abc_sharp_thresholds/abc_7sol_bistability_morse_dashboard.png)
+
+### 11a. Breakthrough C — Certified 7-Solution Non-Uniqueness (`21/21` Pairwise Disjoint $\dot{H}^1$ Balls at `Re = 9.0`)
+- **Lower-branch `u_2^-` CAPs** (seed: [`abc_u2_lower_seed_N24.npz`](abc_sharp_thresholds/abc_u2_lower_seed_N24.npz)):
+  - `K_cut = 12.5` ([`abc_d4_lower_nonuniqueness_Re9_K12p5.json`](abc_sharp_thresholds/abc_d4_lower_nonuniqueness_Re9_K12p5.json), `sha256: e296f7ddb27e50f0`): `certified = true`, `2Y0Z2 = 0.818904` (`1.22×`), `r* = 6.403e-05`, `‖w^-‖_H1 = 0.28940`, `min_orb = 0.49357`, `S_inf = 16.513`, `κ = 0.6284`.
+  - **`K_cut = 14.5`** ([`abc_d4_lower_nonuniqueness_Re9_K14p5.json`](abc_sharp_thresholds/abc_d4_lower_nonuniqueness_Re9_K14p5.json), `sha256: 68d5a79c9d054d04`, `dim_X1 = 3,213`, `dim_collar = 22,254`, `N_fft = 60`, `K_tail^2 = 211`): **`certified = true`**, **`2Y0Z2 = 0.037956` (`26.35×` margin!)**, **`r* = 3.292e-06` (`19.45×` tighter!)**, `‖w^-‖_H1 = 0.28941`, `min_orb = 0.49357`, `S_inf = 16.513`, `κ = 0.4601`, `M_R = 34.3285`, `d21 = 0.69075`, `dA12 = 0.71707`, `eta12 = 0.61398`.
+- **7-solution pairwise separation** (strictly inside `u_ABC`'s certified linearly stable range `Re ≤ 12.5`):
+  - `K12p5` pair certificate ([`abc_d4_7sol_summary_cert.json`](abc_sharp_thresholds/abc_d4_7sol_summary_cert.json), `sha256: 72742bf388aa0d66`): `7/7` solutions, `21/21` disjoint $\dot{H}^1$ balls, `min_cross_d = 0.40953` (`4,514×`), `min_all_21_ratio = 3,854×`.
+  - Sharp **`K12p5` (`u_2^+`) + `K14p5` (`u_2^-`)** audit (inside [`abc_u2_bistability_morse_summary_Re9.json`](abc_sharp_thresholds/abc_u2_bistability_morse_summary_Re9.json), `sha256: c5ba05aacc8d3c8a`): `min_cross_d = 0.40953` (**`13,655×`**), `min_all_21_ratio = 13,655×` (`u2+^0 vs u2-^0`).
+
+### 11b. Breakthrough D — Zero-Symmetry-Gap $\infty$-dim Bistability & Exact Morse-Index-1 CAP (`Re = 9.0`, `9,888/9,888` Real DOFs + Tail `|k|^2 ≥ 111`)
+- **Scripts:** [`abc_u2_full_stability_cap.py`](abc_sharp_thresholds/abc_u2_full_stability_cap.py), [`abc_u2_Eplus_fast_cap.py`](abc_sharp_thresholds/abc_u2_Eplus_fast_cap.py), [`abc_u2_Eplus_neumann_cap.py`](abc_sharp_thresholds/abc_u2_Eplus_neumann_cap.py) (exact BLAS `zherk + ztrmm` + 1-step Neumann-defect identity + atomic per-interval checkpointing), and independent auditor [`write_abc_bistability_morse_summary.py`](abc_sharp_thresholds/write_abc_bistability_morse_summary.py).
+- **Exact `D_4` irrep decomposition at `K_cut = 10.5` (`K^2 ≤ 110`, `N_fft = 46`, `K_sol_split = 11.5`, `K_tail^2 = 111`):**
+  `1,229 (A1) + 1,243 (A2) + 1,243 (B1) + 1,229 (B2) + 2 × 2,472 (E+) = 9,888 / 9,888` real DOFs. (For `D_4 = ⟨r, s_1⟩` acting equivariantly on `L`, `r^2 = -I` on `E` and `r s_1 r^{-1} = s_1 r^2`, so `r` intertwines `L|_{E_+}` and `L|_{E_-}` isometrically — zero symmetry gap.)
+- **Summary certificate:** [`abc_u2_bistability_morse_summary_Re9.json`](abc_sharp_thresholds/abc_u2_bistability_morse_summary_Re9.json) (`sha256: c5ba05aacc8d3c8a`, **`all_certified = true`**). Zero-interpolation strict convexity bounds `ω_max_strict = 30.54` (`u_2^+`) and `21.05` (`u_2^-`) are both strictly covered; for cached `u_2^- [A1, A2]` blocks, exact triangle-inequality padding holds (`‖w_14p5 - w_12p5_lo‖_l1 = 5.420e-05 ≤ w_12p5_hi + 1.6e-5 = 5.464e-05`).
+
+| State | Irrep | `deg × dim_X1` | Covered `ω` (`≥ ω_strict`) | Intervals | `max κ` | `max δ‖M_t⁻¹‖` | `extra_l1` | Cert. Morse |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| **`u_2^+`** | `A1` | `1 × 1,229` | `[0.00, 91.95]` (`≥ 30.54`) | 139 | 0.8672 | 0.9792 | `0.0` | **0** |
+| **`u_2^+`** | `A2` | `1 × 1,243` | `[0.00, 31.85]` (`≥ 30.54`) | 59 | 0.9346 | 0.3758 | `0.0` | **0** |
+| **`u_2^+`** | `B1` | `1 × 1,243` | `[0.00, 31.85]` (`≥ 30.54`) | 68 | 0.9434 | 0.4323 | `0.0` | **0** |
+| **`u_2^+`** | `B2` | `1 × 1,229` | `[0.00, 31.85]` (`≥ 30.54`) | 56 | 0.9775 | 0.9118 | `0.0` | **0** |
+| **`u_2^+`** | `E+` | `2 × 2,472` | `[0.00, 31.85]` (`≥ 30.54`) | 28 | 0.9850 | 0.9850 | `0.0` | **0** |
+| **`u_2^+` Total** | All 5 | **`9,888 / 9,888`** | **100% closed** | **350** | **0.9850** | **0.9850** | — | **`0` (attractor)** |
+| **`u_2^-`** | `A1` | `1 × 1,229` | `[0.00, 21.96]` (`≥ 21.05`) | 143 | 0.9680 | 0.8162 | `1.6e-5` | **`1`** (`a ∈ [0.0508568, 0.0508571]`) |
+| **`u_2^-`** | `A2` | `1 × 1,243` | `[0.00, 21.96]` (`≥ 21.05`) | 117 | 0.9591 | 0.9876 | `1.6e-5` | **0** |
+| **`u_2^-`** | `B1` | `1 × 1,243` | `[0.00, 21.96]` (`≥ 21.05`) | 103 | 0.9595 | 0.2982 | `0.0` | **0** |
+| **`u_2^-`** | `B2` | `1 × 1,229` | `[0.00, 21.96]` (`≥ 21.05`) | 78 | 0.9530 | 0.1638 | `0.0` | **0** |
+| **`u_2^-`** | `E+` | `2 × 2,472` | `[0.00, 21.96]` (`≥ 21.05`) | 27 | 0.9850 | 0.9850 | `0.0` | **0** |
+| **`u_2^-` Total** | All 5 | **`9,888 / 9,888`** | **100% closed** | **468** | **0.9850** | **0.9876** | — | **`1` (codim-1 saddle)** |
+
+- **Headline certified theorem (Forced $\mathbb{T}^3$, `Re = 9.0`, `f = (1/9)·u_ABC`):** Combining `u_2^+` (`Morse = 0`) with `u_ABC` (`Re_lin ≥ 12.5`, Section 9b) and `u_2^-` (`Morse = 1` in `A1`, `schur_prod = 8.41e-05`, `e_orth = 1.68e-10`), the steady 3D Navier–Stokes equations admit at least **`7` exact $C^\infty$ solutions** (`21/21` disjoint $\dot{H}^1$ balls, min separation **`13,655×`**): **`4` simultaneously exponentially attracting steady states** `{u_ABC, u_2^{+(x)}, u_2^{+(y)}, u_2^{+(z)}}` and **`3` codimension-1 edge-state saddles** `{u_2^{-(x)}, u_2^{-(y)}, u_2^{-(z)}}`.
+
+### 11c. Numerical Lower-Branch Curve & Unconstrained `24^3` IF-RK4 Heteroclinic Shooting (`numerical only`)
+- **Lower-branch continuation (`K^2 ≤ 30`):** [`abc_d4_lower_branch_curve_K30.json`](abc_sharp_thresholds/abc_d4_lower_branch_curve_K30.json) (`sha256: 042e894353420503`), `30` points over `Re ∈ [7.854, 15.180]` (`‖w^-‖_H1: 0.452 → 0.0609`); `u_ABC`'s real eigenvalue in `E ↓ D_4-A1` crosses `0` between `Re = 18.0 (-0.00227)` and `Re = 20.0 (+0.00239)` (numerical only).
+- **Heteroclinic shooting (`24^3` IF-RK4, `kmax = 7`, `Δt = 0.04`, `t ∈ [0, 180]`, unconstrained):** [`abc_d4_7sol_heteroclinic_dns24.json`](abc_sharp_thresholds/abc_d4_7sol_heteroclinic_dns24.json) (`sha256: 322e252079f4ba25`, `149.07 s`, `λ_1(u_2^-, A1) = +0.05023`):
+  - `u_2^- + 0.01 v_1 → u_2^+`: `d_u2+: 0.4141 → 2.046e-02` (`d_ABC: 0.2929 → 0.6691`).
+  - `u_2^- - 0.01 v_1 → u_ABC`: `d_ABC: 0.2732 → 3.478e-04` (`d_u2+: 0.4326 → 0.6857`).
+- **Updated lemma bank & dead-end log:** [`lemma_bank.jsonl`](abc_sharp_thresholds/lemma_bank.jsonl) (`ABC-L01..L19`), [`DEAD_ENDS.md`](abc_sharp_thresholds/DEAD_ENDS.md) (`28` recorded rows).
+
 
 

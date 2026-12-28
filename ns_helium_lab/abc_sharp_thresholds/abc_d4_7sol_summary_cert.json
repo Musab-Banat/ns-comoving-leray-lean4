@@ -1,0 +1,40 @@
+{
+  "title": "Certified 7-Solution Non-Uniqueness Summary for Forced 3D ABC Flow (Inside Re <= 12.5)",
+  "domain": "Forced T^3 = [0, 2*pi)^3, f = nu * u_ABC != 0",
+  "K_cut": 12.5,
+  "solutions": "{u_ABC, u_2^{+(x)}, u_2^{+(y)}, u_2^{+(z)}, u_2^{-(x)}, u_2^{-(y)}, u_2^{-(z)}}",
+  "rows": [
+    {
+      "Re": 9.0,
+      "n_solutions_certified": 7,
+      "n_pairs_disjoint": 21,
+      "inside_uABC_linearly_stable": true,
+      "u2_plus": {
+        "h1": 0.6790609904619853,
+        "r_star": 2.66984657987387e-05,
+        "k2yz": 0.11750404988957427,
+        "margin": 8.510344970575575,
+        "kappa": 0.513194750652424,
+        "S_inf": 21.070033708585765,
+        "sha256": "86d70314d40a8833ac3b8d6ca95749bc27e1e22cb26e7d6d63ffa54ccc99aea4"
+      },
+      "u2_minus": {
+        "h1": 0.2894048862289971,
+        "r_star": 6.403323803966737e-05,
+        "k2yz": 0.8189039142541384,
+        "margin": 1.2211444866652088,
+        "kappa": 0.6284294217308597,
+        "S_inf": 16.512650584405243,
+        "sha256": "e296f7ddb27e50f014be45baa14869a5d4b95f092b3e91c6805f03454af526f0"
+      },
+      "min_cross_branch_d_H1_lb": 0.4095276631417166,
+      "min_cross_branch_pair": "u2+^0 vs u2-^0",
+      "min_cross_sep_ratio": 4513.611514130594,
+      "min_all_21_pairs_sep_ratio": 3854.0035161614296
+    }
+  ],
+  "all_certified": true,
+  "elapsed_sec": 69.46,
+  "honesty_note": "لم أثبت المسألة — Forced T^3 (f = nu * u_ABC != 0) 7-solution pairwise-separation certificate only; ZERO transfer to Clay Millennium free R^3 (f == 0).",
+  "certificate_sha256": "72742bf388aa0d665338c1ceba2aa9fcbd28189d4eac2fb783b1c357e1627e5a"
+}
