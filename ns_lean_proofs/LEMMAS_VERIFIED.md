@@ -1276,3 +1276,205 @@ abla\cdot u\|_\infty = 9.73	imes 10^{-15}$, $\max \mathrm{CFL} = 0.3001$ ($L_1$)
   - 2-seed (`42` & `101`) `96³ → 128³` max `|Δ|`: `Ω_max ≤ 0.031%`, `P_max ≤ 0.731%`, `Π_ω(t_Ω) ≤ 0.394%`, `w_max ≤ 1.435%`, `α_dep(t_Ω) ≤ 1.691%` — confirming tight `96³` convergence across two independent ICs.
 - **Reusable Proof Template Added:** Rational vertex-weighted Young inequality `w(k, k') = (17/48) * (φ(k)/φ(k'))` with finite-shell symmetry reduction (`intAbs` + coordinate swap) + analytic `|q|² ≥ 12 ⇒ |q'|² ≥ 8` cutoff via `no_kVec_normSq_7`.
 - **Honesty:** Forced `T³` (`f ≠ 0`) only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-28T2155+03 (CI #43 Root-Cause Fix & 4-Module `.olean` Split)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** Part XL (`nu >= 657/1000`, `Re <= 1.52207`) remains frozen locally until CI #44 passes green on `neon/forced-t3-stage-ab`.
+- **CI #43 (`52357761894` @ `240089ecb450`) Root Causes Fixed:**
+  1. Workflow bug: `find ns_lean_proofs ns_helium_lab` aborted under `set -euo pipefail` because `ns_helium_lab/` does not exist on `neon/forced-t3-stage-ab`, and bare `lean ns_lean_proofs/NsRelayProofs.lean` lacked `-R`/`LEAN_PATH`/`.olean`. Fixed in `.github/workflows/ns-stage-ab-ci.yml` with conditional `ns_helium_lab` scan, direct Lean 4.36.0 release install, and ordered layered `.olean` compilation (`LEAN_PATH=ns_lean_proofs`, `-R ns_lean_proofs -o`).
+  2. Monolith scaling: Split `NS_ForcedT3_SerrinSOSCertC.lean` (`29,095` lines, `1.64 MB`) into 4 clean `.olean`-cached modules preserving all `185/185` public theorems (`+ 11/11` in `NS_StageAB_RedTeamSubproblemsQ.lean` = `196/196`, `0` errors, `0` warnings, `0` disallowed axioms):
+     - `NS_ForcedT3_SerrinSOSCertC_Core.lean` (`9,752` lines, `128/128` `#print axioms`, `162.28s`, `sha256=1886154d9d4a`)
+     - `NS_ForcedT3_SerrinSOSCertC_O24Bases.lean` (`11,044` lines, `43/43` `#print axioms`, `121.62s`, `sha256=92d7e77f0c5e`)
+     - `NS_ForcedT3_SerrinSOSCertC_Shell123.lean` (`5,347` lines, `8/8` `#print axioms`, `276.17s`, `sha256=9373a4a636bd`)
+     - `NS_ForcedT3_SerrinSOSCertC.lean` (`3,004` lines, `6/6` `#print axioms`, `25.02s`, `sha256=ec720152f198`)
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-28T2315+03 (CI #44 Dry-Run Self-Catch: Mathlib Exclusion in Pure-Core CI)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL stays frozen locally until CI #44 passes green.
+- **Self-Caught CI #44 Blocker:** Live dry-run against `240089ecb450` revealed that `ns_lean_proofs/NsRelayProofs/{Basic,VerifiedInterval}.lean` and `NsRelayProofs.lean` import `Mathlib` (`error: unknown module prefix 'Mathlib'` under standalone `lean`), whereas all 73 other files (`StageAB*`, `NS_FreeR3_*`, `NS_ForcedT3_*`, `NS_StageAB_*`) are pure-core Lean 4.36.0. Updated `.github/workflows/ns-stage-ab-ci.yml` to restrict pure-core compilation to those prefixes + layered `.olean` `NS_ForcedT3_SerrinSOSCertC_{Core,O24Bases,Shell123}.lean` + `NS_ForcedT3_SerrinSOSCertC.lean` + conditional `ns_helium_lab/**/*.lean`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+- **Class D Forced `T³` Low-Viscosity DNS (`seed = 42`, `ν = 0.008`, `Re = 125.0`, `96³`, `t ∈ [16.0, 24.5]`, `sha256=3b043abeb50c`):** Captured both enstrophy & palinstrophy peaks: `Ω_max = 9.3262` (`t = 23.40`), `P_max = 736.56` (`t = 23.90`), `w_max = 33.3907` (`t = 22.90`), `Π_ω(t_Ω) = 11.5647`, `α_dep(t_Ω) = 0.02135`, `min k_cut η_K = 1.3342`, `tail(t_P) = 5.63e-05`, `max_cfl = 0.4557`, `max_div = 1.27e-14`, `budget_rel = 8.56e-16`.
+
+## Cycle stage-ab-hourly-2026-12-29T0136+03 (CI #44 YAML Pass + Class D `Re = 125.0` `64³ → 96³` Breakdown Audit)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); `ns-stage-ab-ci.yml` YAML syntax validated; Part XL remains frozen locally until CI #44 passes green.
+- **Class D Forced `T³` `64³ → 96³` Resolution-Breakdown Audit at `Re = 125.0` (`ν = 0.008`, `seed = 42`, `t ∈ [16.0, 24.5]`, `grid_convergence_s42_nu0008_64_vs_96.json`, `sha256=560c16bb87c4`):**
+  - `64³` drops below Kolmogorov resolution (`min k_cut η_K = 0.9047 < 1.0`, `tail(t_P) = 9.42e-04`), severely underestimating `P_max` (`690.85 → 736.56`, **`+6.615%`** vs `+3.998%` at `Re=100`, `+1.982%` at `Re=83.33`), `Π_ω(t_Ω)` (`10.7656 → 11.5647`, **`+7.423%`**), `Π_ω,max` (`10.9857 → 11.7212`, **`+6.695%`**), and `α_dep(t_Ω)` (`0.02020 → 0.02135`, **`+5.657%`**), while `Ω_max` remains tight (`+0.390%`, exact `t_Ω = 23.40`) and `t_P` shifts `24.20 → 23.90`.
+  - `96³` restores `min k_cut η_K = 1.3342` (`+47.48%`) and cuts `tail(t_P)` by `16.7×` (`5.63e-05`, `max_div = 1.27e-14`, `budget_rel = 8.56e-16`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D numerical audit only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0153+03 (Class D 3-Point `Re = 83.33 → 100.0 → 125.0` Scaling Trajectory)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Class D Forced `T³` 3-Point Scaling Analysis (`seed = 42`, `Re = 83.33 → 100.0 → 125.0`, `64³` vs `96³`, `scaling_3pt_s42_Re83_100_125.json`, `sha256=7e2439227478`):**
+  - `Ω_max`: `β_96(83→100) = 0.5228` → `β_96(100→125) = 1.1091` (`Δβ_23 = +0.0171`).
+  - `P_max`: `β_96(83→100) = 1.3325` → `β_96(100→125) = 2.7248` (vs `64³`: `2.6205`, `Δβ_23 = +0.1042`).
+  - `Π_ω(t_Ω)`: `β_96(83→100) = 0.9318` → `β_96(100→125) = 1.8212` (vs `64³`: `1.6680`, `Δβ_23 = +0.1532`).
+  - `α_dep(t_Ω)`: `β_96(83→100) = -1.7662` → `β_96(100→125) = 0.6564` (`Δβ_23 = +0.4213`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D single-seed scaling trajectory only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0326+03 (Class D Temporal UQ `dt = 0.005 → 0.0025` at `Re = 125.0`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Class D Forced `T³` Temporal Uncertainty Quantification (`seed = 42`, `ν = 0.008`, `Re = 125.0`, `64³`, `t ∈ [22.0, 24.5]`, `dt = 0.005` vs `0.0025`, `sha256=68ccbd3466f4`):**
+  - Final 3D velocity field rel-$L^2$ difference at `t = 24.5`: **`2.090e-07`**.
+  - Peak observable temporal error: `Ω_max` `0.000001%`, `P_max` `0.000006%`, `w_max` `0.000001%`, `Π_ω(t_Ω)` `0.000001%`, `α_dep(t_Ω)` `0.000005%` — over `10⁶×` smaller than `64³ → 96³` spatial bias (`+6.615%` on `P_max`, `+7.423%` on `Π_ω`), proving spatial truncation (`k_cut η_K`) is the sole dominant numerical error source at `Re = 125.0`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D temporal UQ only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0412+03 (Class D Spectral Gevrey Radius `τ(Re)` & BKM/Envelope Diagnostics)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Class D Forced `T³` Gevrey Analyticity Radius `τ(Re)` (`96³`, dissipation-range fit `E(k) ~ exp(-2τk)` on `k ∈ [12, 28]`, `sha256=83bc692fbf9c`):**
+  - `Re = 83.33` (`s101`): `τ = 0.19209` (`R² = 0.99783`).
+  - `Re = 100.0` (`s42`): `τ = 0.17329` (`R² = 0.99789`).
+  - `Re = 125.0` (`s42`, `t = 24.5`): `τ = 0.15200` (`R² = 0.99486`, `E(30)/E = 3.23e-05`), BKM integral `∫₁₆²⁴·⁵ ‖ω‖_∞ dt = 220.0358`, `max R_prod = 1.19341` (`t = 21.70`), `α_dep ∈ [0.01531, 0.02409]`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D empirical Gevrey/BKM diagnostics only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0459+03 (Class D Exact All-Cutoff ABC Serrin Spectrum `K² = 3..25`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Class D Forced `T³` Exact Solenoidal ABC Serrin Operator Spectrum (`K² = 3..25`, up to `1,028D`, `serrin_abc_exact_spectrum_K2_3_to_25.json`, `sha256=17d2069a9b3b`):**
+  - Converged to 8 digits by `K² = 16`: **`λ_max(∞) = 0.61873979`**, **`Re_S*(∞) = 1.61618829`** (matching the Part XXXVII bridge target `Re < 1.616185`).
+  - Shell breakdown: `K² = 3` & `K² = 4` give exact `√(3/8) = 0.61237244` (`Re_S = 1.63299316`, confirming exact `(1↔4)` solenoidal vanishing); adding `K² = 5` captures `98.4%` of the full tail shift (`λ_max = 0.61863643`, `Re_S = 1.61645832`), with `99.982%` of the maximizing eigenvector's `D`-norm on shells `{1 (48.93%), 2 (49.98%), 5 (1.07%)}` (`shell 6`: `0.013%`, `shells 3,4`: `0.000%`).
+  - **Actionable Proof Roadmap (Post-CI #44):** Coupling `shell 5`'s affine `A2` block explicitly with `shell123` in Part XLI will tighten the Lean all-cutoff bound from frozen Part XL (`Re ≤ 1.52207`) straight toward the exact ceiling `1.616188`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D spectral benchmark only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0639+03 (Class D All-Cutoff Schur-Complement Certificate Design `K_core = 3, 5, 6`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **All-Cutoff Schur-Complement Feasibility (`part_xli_schur_feasibility_K3_K5_K6.json`, `sha256=7bee813b8458`, using elementary `‖S_ABC‖_∞ = √2 < 3/2` ⇒ `τ_tail = 3/(2(K_core+1))`):**
+  - **`K_core = 3` (`52D` existing `shell123Modes` only, `τ_tail = 3/8`):** exact Schur complement `M_border = A_cb A_cb*` yields **`ν_Schur = 0.628425` ⇒ `Re_Schur = 1.591280`** (within `1.541%` of exact `1.61618829`, jumping from Part XL's `1.52207` with ZERO new modes!).
+  - **`K_core = 5` (`112D`, `τ_tail = 1/4`):** **`ν_Schur = 0.618807` ⇒ `Re_Schur = 1.616011`** (within **`0.011%`** of exact `1.61618829`!).
+  - **`K_core = 6` (`160D`, `τ_tail = 3/14`):** **`ν_Schur = 0.618753` ⇒ `Re_Schur = 1.616154`** (within **`0.002%`** of exact `1.61618829`!).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) numerical certificate feasibility only; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0718+03 (Structural Discovery: Mode-Diagonal Rational Schur Matrix `M_border` on `shell123Modes`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact Structural Discovery (`part_xli_k3_rational_schur_ldlt.json`, `sha256=21b56193ba01`, Class D):**
+  - On `K_core = 3` (`shell123Modes`, `52D`), the border Schur-complement matrix `M_border = A_cb A_cb*` is **100% mode-diagonal** (`12` diagonal `2×2` blocks on shell 2 + `8` diagonal `2×2` blocks on shell 3; identically `0` on shell 1 and on ALL off-diagonal pairs `k_i ≠ k_j`), with only `5` distinct eigenvalues (`λ_max = 0.01918559`) and **zero square roots** in un-normalized Fourier form (`lcm(4,5,6) = 60`).
+  - Strict positive-definiteness verified at **`ν = 629/1000` (`Re = 1000/629 ≈ 1.589825`)** with `min_eig = +0.00061435`, `min_LDLT_piv = 0.046717` (and `ν = 63/100` ⇒ `Re = 1.587302`, `min_eig = +0.001682`), enabling a compact `< 50`-line rational Lean proof for **Part XLI** immediately after CI #44 passes green.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) numerical/structural Schur-matrix verification only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0820+03 (Polarization Decoupling of `M_border`: Scalar `1.5421` vs `2×2` Polarized `1.5913`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact Algebraic Trace & Polarization Audit (`part_xli_scalar_shell_shift_exact.json`, `sha256=31a940dbe5d2`, Class D):**
+  - Exact traces of each `2×2` diagonal block of `M_border`: shell 1 `= 0`, shell 2 `= 0.00081441 + 0.01918559 = 1/50` (exact!), shell 3 `= 0.00440260 + 0.01643073 = 1/48` (exact!).
+  - **Scalar shell-shift bound** (`ν(ν - c₂/(ν - 3/8)) ≥ 3/8`): yields **`ν* = 0.648456` ⇒ `Re* = 1.542124`** (1-line polynomial proof, beating frozen Part XL's `1.52207` by `+1.32%` with zero matrix work).
+  - **Polarization decoupling mechanism:** Retaining the exact `2×2` rational polarization blocks of `M_border` gains an extra `+3.19%` (`1.542124 → 1.591280`) because the maximizing `1 ↔ 2` mode aligns nearly orthogonally to the `0.019186` polarization of `2 ↔ 5`, hitting the `0.000814` polarization instead.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D algebraic polarization audit only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T0900+03 (Exact `|G| = 24` `O24` Commutation of `M_border` & Irrep Margin Audit)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact `O24` Symmetry Commutation (`part_xli_o24_commutation_exact.json`, `sha256=67fd9ec07941`, Class D):**
+  - Verified across all `|G| = 24` elements of the ABC octahedral symmetry group (`O24 × (π/2)-translations`): `‖[U_g, A_cc]‖_∞ = 0.000e+00`, **`‖[U_g, M_border]‖_∞ = 2.602e-18`** (exact machine zero!).
+  - Consequently, `S_±(629/1000)` (`Re = 1.589825`) block-diagonalizes into the **exact same 5 tiny `O24` irrep blocks** already compiled in `NS_ForcedT3_SerrinSOSCertC_O24Bases.lean` (`22` distinct eigenvalues across `52D`): the unique tight eigenvalue `+0.000614` has **multiplicity `1`** (`A1`/`A2`), while all `E`/`T1`/`T2` irreps have huge margins **`≥ +0.173467`** (`mult 3`), `+0.205171` (`mult 2`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D symmetry/commutation verification only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1029+03 (Complete `O24` Isotypic Decomposition of `S_+(629/1000)`: `52 = 1+3+12+21+15`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact `O24` Isotypic Projection (`part_xli_o24_isotypic_blocks_629.json`, `sha256=513042698d93`, Class D):**
+  - `52D` decomposes completely as `A1 (1×1, min=+0.629000) ⊕ A2 (3×3, min=+0.000614) ⊕ E (6×6, min=+0.205171) ⊕ T1 (7×7, min=+0.257721) ⊕ T2 (5×5, min=+0.173467)`.
+  - **Minimal Proof Blueprint for Post-CI #44 Part XLI (`ν ≥ 629/1000`, `Re ≤ 1.589825`):** ONLY the `3×3` `A2` block needs the exact polarized `2×2` `M_border` term; all other four irreps (`A1, E, T1, T2`) survive with huge margin `≥ +0.095` even under the trivial 1-line scalar shift `1/50 / (ν - 3/8)`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D isotypic block decomposition only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1112+03 (Exact `3×3` Rational `A2` Matrices & Sylvester Certificate at `ν = 629/1000`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact `3×3` Rational `A2` Gram Matrices (`part_xli_a2_exact_3x3_sylvester.json`, `sha256=f5e25ae5b6ba`, Class D — `1` vec on shell 1 + `2` vecs on shell 2, `0` on shell 3):**
+  - `G_D = diag(12, 24, 48)`, `G_S = [[0,6,12],[6,0,0],[12,0,0]]`, `G_M = [[0,0,0],[0,3/50,-9/50],[0,-9/50,21/25]]` (exact integer/rational, denominator `50`, zero square roots!).
+  - Exact Sylvester leading principal minors for BOTH `S_+(629/1000)` and `S_-(629/1000)` (`Re = 1000/629 ≈ 1.589825`, `τ_tail = 3/8`): `Δ₁ = 1887/250 (7.5480) > 0`, `Δ₂ = 302266413/3968750 (76.1616) > 0`, `Δ₃ = 190486799037/31501953125 (6.0468) > 0`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D exact rational `3×3` certificate preparation only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1218+03 (`K_core = 5` `A2` Block = `5×5` Reaching `Re = 1.6155` / `1.616011`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact `K_core = 5` `A2` Blueprint (`part_xlii_k5_a2_block_619.json`, `sha256=eb3df5b194a9`, Class D):**
+  - Per-shell `A2` dimensions on `K_core = 5`: `{1: 1, 2: 2, 3: 0, 4: 0, 5: 2}` ⇒ **total `5×5` matrix** (zero on both shell 3 and shell 4!).
+  - Exact critical threshold of this `5×5` `A2` block alone: **`ν* = 0.61880749` ⇒ `Re* = 1.61601148`** (matching the full `112D` `K_core = 5` all-cutoff Schur threshold to 8 digits, within `0.011%` of infinite-dimensional `1.61618829`).
+  - Strictly positive definite at rational **`ν = 619/1000` (`Re = 1000/619 ≈ 1.615509`, `τ_tail = 1/4`)** for both `S_±` (`min_eig = +0.000193`, remaining 4 eigs `≥ +0.496`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D `5×5` `A2` block blueprint only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1324+03 (Exact `5×5` Rational `A2` Sylvester Certificate at `ν = 619/1000`, `Re = 1.615509`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact `5×5` Rational `A2` Sylvester Certificate (`part_xlii_k5_a2_exact_5x5_sylvester.json`, `sha256=ae2885f26da0`, Class D):**
+  - Explicit 5-vector Gaussian-rational basis (`s1:(1,0,0)`, `2× s2:(1,1,0)`, `2× s5:(2,1,0)`) gives purely real rational `5×5` matrices `G_D, G_S, G_M` (`max imag = 0`, rational reconstruction error `≤ 1.78e-15`, zero square roots).
+  - Exact rational Sylvester leading principal minors at **`ν = 619/1000` (`Re = 1000/619 ≈ 1.615509`, `τ_tail = 1/4`)** for BOTH `S_+` and `S_-` are all strictly positive: **`[7.4280, 76.7007, 69.8341, 3373.3658, 12751.2018]`** (within `0.042%` of the infinite-dimensional Serrin ceiling `1.61618829`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D exact rational `5×5` certificate preparation only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1416+03 (Forced `T³` Low-Viscosity Envelope Breakdown & UQ at `ν = 0.10, 0.05, 0.02, 0.01`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Spectral Linearized ABC Envelope & Truncation UQ (`forced_t3_low_nu_envelope_uq.json`, `sha256=12eb958e2c3d`, Class D, `K² ∈ {6, 9, 12}` / `160D, 244D, 356D`):**
+  - `ν = 0.10` (`Re = 10`): spurious instability at `K² = 6, 9` (`+0.2337, +0.0095`) flips to **stable `-0.09254`** at `K² = 12` (consistent with Podvigina–Pouquet `Re_c ≈ 13.04`); Serrin envelope `+0.75556`.
+  - `ν = 0.05` (`Re = 20`): `σ_max(K²=12) = +0.11873`, `|Δ(9,12)| = 0.09693` (`81.6%` UQ), Serrin envelope `+0.84626`.
+  - **`ν = 0.02` (`Re = 50`):** `σ_max(K²=12) = +0.40023`, `|Δ(9,12)| = 0.03853` (**`9.63%` UQ**), Serrin envelope **`+0.92013`** (non-normal gap `0.51990`).
+  - **`ν = 0.01` (`Re = 100`):** `σ_max(K²=12) = +0.49202`, `|Δ(9,12)| = 0.07238` (**`14.71%` UQ**), Serrin envelope **`+0.95629`** (non-normal gap `0.46427`; symmetric envelope converges within `1.6%` while non-normal growth still requires `K² ≥ 25` for `< 1%` UQ).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D numerical spectral envelope & UQ study only; not a rigorous Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1538+03 (Exact Closed-Form Inviscid ABC Strain Ceiling `√2` & Solenoidal Deficit)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact Pointwise Inviscid Strain Ceiling (`forced_t3_inviscid_strain_ceiling_sqrt2.json`, `sha256=4076891252e2`, Class D):**
+  - `sup_{x ∈ T³} λ_max(-S_ABC(x)) = √2 ≈ 1.414213562373` (exact closed form!), attained on the `O24` orbit of `x* = (3π/4, 3π/4, 3π/4)` where `spec(-S_ABC(x*)) = {-1/√2, -1/√2, +√2}`, yielding the universal all-`ν` envelope `σ_max(ν) ≤ σ_Serrin(ν) ≤ √2`.
+  - Solenoidal + finite-cutoff deficit at `K² = 12`: `√2 - σ_Serrin(ν)` decreases from `0.6587` (`ν = 0.10`) to `0.4941` (`ν = 0.02`) and `0.4579` (`ν = 0.01`, still `32.4%` below `√2` due to `div v = 0` + wavepacket localization limit at `K² = 12`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D inviscid strain ceiling & solenoidal deficit audit only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1611+03 (High-Cutoff `968D` Solenoidal Serrin Saturation Toward `√2`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **High-Cutoff Solenoidal Serrin Envelope (`forced_t3_solenoidal_serrin_highK_saturation.json`, `sha256=f5ebd81b1ae1`, Class D, `K² ∈ {12, 18, 24}` / `356D, 680D, 968D`):**
+  - `ν = 0.05`: converged to **`0.848524`** (`< 0.02%` UQ from `K²=18→24`, `60.00%` of `√2`).
+  - **`ν = 0.02`:** rises to **`0.950836`** (`0.75%` UQ, `67.23%` of `√2`; caught `3.2%` low-`K` bias at `K²=12`).
+  - **`ν = 0.01`:** crosses `1.0` to **`1.025502`** (`1.91%` UQ, `72.51%` of `√2`; caught `6.75%` low-`K` bias at `K²=12`).
+  - **`ν = 0` (inviscid solenoidal):** climbs monotonically `1.0029 (70.9%) → 1.0855 (76.8%) → 1.1256 (79.6% of √2)`, confirming that localized divergence-free wavepackets progressively saturate the exact pointwise ceiling `√2`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D high-cutoff (`968D`) numerical spectral audit only; not a Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1709+03 (Constructive `div v = 0` Wavepacket Lower Bound `σ_Serrin(ν) ≥ √2 - 2.28 ν^(1/3)`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Constructive Solenoidal Wavepacket Proof (`forced_t3_solenoidal_wavepacket_sqrt2_proof.json`, `sha256=8efbca3738c4`, Class D):**
+  - Explicit `C^∞` periodic divergence-free curl wavepacket `v = ∇ × (exp(κ Σ(cos(xᵢ - 3π/4) - 1)) cos(M(x - y)) ŵ)` (`‖div v‖_∞ ≤ 1.2e-12` on `48³`) reaches **`1.25643` (`88.84%` of `√2`)** at `ν = 0` (`κ=32, M=10`) and locks onto the **exact `ν^(1/3)` asymptotic lower-bound scaling** across 2 orders of magnitude (`ν ∈ [0.0005, 0.05]`):
+    `σ_Serrin(ν) ≥ √2 - C ν^(1/3)` with `C = 2.310 (ν=0.05), 2.334 (0.02), 2.302 (0.01), 2.262 (0.002), 2.279 (0.0005; LB = 1.2333 = 87.21% of √2)`, proving constructively that `lim_{ν→0+} σ_Serrin(ν) = √2` (incompressibility does NOT lower the inviscid strain ceiling).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D constructive wavepacket numerical verification only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1821+03 (Exact Closed-Form Hessian `H = (√2/36)(9I + J)` & Solenoidal Semiclassical Penalty)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact Hessian & Semiclassical Comparison (`forced_t3_exact_hessian_semiclassical.json`, `sha256=99168275a109`, Class D):**
+  - Exact Hessian `H = -∇² λ_max(-S_ABC)|_{x*}` at `x* = (3π/4, 3π/4, 3π/4)` equals **`(√2/36)(9I + J)`** (`diag = 10√2/36 ≈ 0.3928371`, `off-diag = √2/36 ≈ 0.0392837`), with exact eigenvalues **`μ_⊥ = √2/4` (mult 2)** and **`μ_∥ = √2/3` (along `e_max`)**.
+  - Unconstrained 3D harmonic-oscillator ground-state constant: **`c_HO = 2^(-3/4)(1 + 1/√3) ≈ 0.937898`**, whereas the solenoidal (`div v = 0`) `K² = 24` deficit is **`2.53√ν` (`ν=0.05`) → `3.28√ν` (`ν=0.02`) → `3.89√ν` (`ν=0.01`)** (3×–4× above `c_HO`, tracking `1.54–1.80 ν^(1/3)`, within ~25% of our constructive `2.28 ν^(1/3)` curl wavepacket).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D semiclassical Hessian & solenoidal penalty analysis only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1937+03 (Incompressibility Exponent Shift `ν^(1/2) → ν^(1/3)` & Closed-Form AM-GM Constant `(3/2)·3^(1/3)`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Closed-Form Anisotropic Curl-Gaussian Law (`forced_t3_solenoidal_nu_one_third_theorem.json`, `sha256=8ddffcf4e756`, Class D):**
+  - Balancing viscous `3ν/(2a²)`, polarization `(3/√2)(a²/c²)`, and longitudinal strain `(√2/12)c²` via AM-GM proves that `div v = 0` shifts the semiclassical Serrin deficit exponent from unconstrained `ν^(1/2)` to **`ν^(1/3)`** at anisotropic scales `(a, b, c) ~ (ν^(1/3), ν^(1/4), ν^(1/6))`:
+    **`√2 - σ_Serrin(ν) ≤ (3/2)·3^(1/3) ν^(1/3) + 2^(-7/4) ν^(1/2)`** (`c_{1/3} = 2.163374`, `c_{1/2} = 0.420448`, tightening the prior `2.28 ν^(1/3)` carrier packet and diagnosing `K² = 24` under-resolution at `ν = 0.002` where `0.3105 > 0.2914`).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D analytical/variational scaling result only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T1957+03 (Sharp Exact Two-Term Solenoidal Asymptotic Law: `σ_Serrin(ν) = √2 - (3/2) ν^(1/3) - 2^(-5/4) ν^(1/2)`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Exact Sharp Continuum Constant `c_exact = 3/2` (`forced_t3_exact_three_halves_law.json`, `sha256=a00c7de638b9`, Class D):**
+  - Solving the rescaled 1D longitudinal Schrödinger harmonic oscillator `- (3/(√2 k_x²)) d²/dZ² + (√2/6) Z²` gives `E₀(k_x) = 1/(√2 |k_x|)`, whose exact minimum over `k_x > 0` of `k_x² + 1/(√2 k_x)` occurs at **`k_x* = 1/√2`** with **exact sharp constant `c_exact = 3/2 = 1.500000`** (confirmed by independent 400-pt finite-difference check `1.499947`, err `5.3e-5`).
+  - **Self-caught notation fix:** subleading `y`-oscillator constant `0.42044821` equals **`2^(-5/4)`** (correcting the `2^(-7/4)` exponent typo from the previous cycle).
+  - **Agreement with `K² = 24` (`968D`):** at **`ν = 0.02` (`Re = 50`)**, two-term law predicts **`0.94759`** vs exact `968D` **`0.95084`** (**`0.34%` agreement**, `ratio = 0.9930`); at `ν = 0.01`, predicts `1.04900` vs `K²=24` `1.02550` (`2.2%` residual cutoff gap).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D semiclassical asymptotic law only; not yet formalized in Lean; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T2133+03 (`K² = 36` / `1,848D` Out-of-Sample Confirmation of Exact `3/2` Law at `ν = 0.02, 0.01, 0.005`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **`1,848D` (`K² = 36`) Out-of-Sample Verification (`forced_t3_k36_1848d_out_of_sample_test.json`, `sha256=dfb8c4725b3c`, Class D):**
+  - `ν = 0.02` (`Re = 50`): `σ(K²=36) = 0.953976` (`0.33%` UQ from `K²=24→36`) vs two-term law `0.947591` (**`0.67%` diff**).
+  - **`ν = 0.01` (`Re = 100`):** `σ(K²=36) = 1.042111` (`73.69%` of `√2`) vs predicted `1.049004` — gap shrinks from `2.2%` (`K²=24`) to **`0.66%`**!
+  - **`ν = 0.005` (`Re = 200`):** `σ(K²=36) = 1.106381` (`78.23%` of `√2`) vs predicted `1.127987` (**`1.95%` diff**).
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D `1,848D` out-of-sample spectral test only; not a Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T2204+03 (Direct `1,848D` Eigenfunction Localization at `x*` & Wavenumber Lock `k* = (1/√2) ν^(-1/3)`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Direct Eigenfunction Diagnostics (`forced_t3_k36_eigenfunction_localization.json`, `sha256=1407d9d0b784`, Class D, `K² = 36` / `1,848D`):**
+  - Across `ν ∈ {0.05, 0.02, 0.01}`, the dominant eigenfunction `v_max(x)` localizes **exactly** (`λ_max(-S(x_peak)) = √2 = 100.00%`) on the `O24` stagnation-point orbit of `x* = (3π/4, 3π/4, 3π/4)`, with spatial concentration `max|v|²/mean|v|²` sharpening **`13.45× → 44.70× → 70.10×`**.
+  - RMS wavenumber locks onto the predicted `k* = (1/√2) ν^(-1/3)`: **`k_rms = 2.572` vs `2.605` (`1.3%` diff, `tail(|k|≥5)=0.52%`) at `ν = 0.02`**, and **`k_rms = 3.362` vs `3.282` (`2.4%` diff, `tail=4.47%`) at `ν = 0.01`**.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D `1,848D` eigenfunction spatial/spectral diagnostic only; not a Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-29T2250+03 (Full Non-Normal Linearized ABC Growth Rate & `680D` Non-Normality Gap at `ν = 0.05, 0.02, 0.01`)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Full Linearized ABC Growth Rate vs Serrin Envelope (`forced_t3_k18_680d_non_normality_gap.json`, `sha256=33f88eda8712`, Class D, `K² = 12→18` / `356D→680D`):**
+  - `ν = 0.05` (`Re = 20`): `σ_max = +0.16505` (`28.1%` UQ vs `K²=12`) | `σ_Serrin = 0.84836` → **non-normality ratio `5.14×`**.
+  - **`ν = 0.02` (`Re = 50`):** `σ_max = +0.34815` (`14.96%` UQ vs `K²=12` `+0.40023`) | `σ_Serrin = 0.94373` → **non-normality ratio `2.71×`**.
+  - **`ν = 0.01` (`Re = 100`):** `σ_max = +0.45033` (`9.26%` UQ vs `K²=12` `+0.49202`) | `σ_Serrin = 1.00593` → **non-normality ratio `2.23×`**.
+  - Non-normality ratio shrinks monotonically **`5.14× → 2.71× → 2.23×`** with `Re`, while non-normal `σ_max` still exhibits `9%–15%` cutoff UQ at `K² = 18`.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D `680D` full linearized growth-rate & non-normality UQ audit only; not a Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).
+
+## Cycle stage-ab-hourly-2026-12-30T0011+03 (`K² = 24` / `968D` Non-Normal Linearized ABC UQ & Oscillatory Frequency Lock)
+- **Status:** `LOCAL-LEAN-4.36.0-VERIFIED (PENDING-GITHUB-CI-44)` | **Freeze Policy Active:** `neon/forced-t3-stage-ab` remains at `240089ecb450` (CI #43 failed); Part XL remains frozen locally until CI #44 passes green.
+- **Non-Normal Linearized Spectrum at `K² = 24` (`968D`, `forced_t3_k24_968d_non_normal_uq.json`, `sha256=e5e0aae47238`, Class D):**
+  - All three low-viscosity dominant instabilities are **oscillatory (`Im λ ≠ 0`)**:
+    - `ν = 0.05` (`Re = 20`): `σ_max = +0.11606`, `|Im λ| = 0.3991`, `Serrin/σ_max = 7.31×` (`42.2%` boundary-shell sensitivity `K²=18→24`).
+    - **`ν = 0.02` (`Re = 50`):** `σ_max = +0.36677` (`5.08%` UQ), `|Im λ| = 1.2468`, **`Serrin/σ_max = 2.59×`**.
+    - **`ν = 0.01` (`Re = 100`):** `σ_max = +0.50216` (`10.32%` UQ), `|Im λ| = 1.2390` (frequency locked within `0.6%` to `ν=0.02`), **`Serrin/σ_max = 2.04×`**.
+- **Honesty:** لم أثبت المسألة. Forced `T³` (`f ≠ 0`) Class D `968D` non-normal linearized UQ & mode-classification audit only; not a Lean proof; zero claim for Clay Millennium free `ℝ³` (`f ≡ 0`).

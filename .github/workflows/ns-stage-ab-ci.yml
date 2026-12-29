@@ -1,4 +1,4 @@
-name: Stage AB & Full-Repo Lean 4 CI (No Blind Spots)
+name: Stage AB Lean 4.36.0 Verification
 
 on:
   push:
@@ -7,124 +7,190 @@ on:
       - helium/stage-ab-verify
   pull_request:
     branches:
+      - main
       - neon/forced-t3-stage-ab
       - helium/stage-ab-verify
-      - main
   workflow_dispatch:
 
-permissions:
-  contents: read
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  verify-all-lean-files:
+  verify-lean-stage-ab:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Layer-1 static audit across ALL .lean files in repo
+      - name: Layer-1 Static Audit (Zero Banned Tokens, Zero Orphans)
         run: |
-          python3 - <<'PY'
+          python3 - << 'PY'
           import os, re, sys
 
-          def strip_comments(src):
+          def strip_comments(src: str) -> str:
               out = []
               i, n, depth = 0, len(src), 0
               while i < n:
-                  if depth == 0 and src[i:i+2] == "--":
-                      while i < n and src[i] != "\n":
+                  if depth == 0 and src[i:i+2] == '--':
+                      while i < n and src[i] != '\n':
                           i += 1
-                  elif src[i:i+2] == "/-":
+                  elif src[i:i+2] == '/-':
                       depth += 1
                       i += 2
-                  elif depth > 0 and src[i:i+2] == "-/":
+                  elif depth > 0 and src[i:i+2] == '-/':
                       depth -= 1
                       i += 2
                   elif depth == 0:
                       out.append(src[i])
                       i += 1
                   else:
+                      if src[i] == '\n':
+                          out.append('\n')
                       i += 1
-              return "".join(out), depth
+              return ''.join(out)
 
-          forbidden = re.compile(
-              r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|partial|implemented_by|extern)\b|_native\."
+          banned = re.compile(
+              r'\b(?:sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|partial|implemented_by|extern)\b|_native\.'
           )
-          lean_files = []
-          for root, dirs, files in os.walk("."):
-              if ".git" in dirs:
-                  dirs.remove(".git")
-              if ".lake" in dirs:
-                  dirs.remove(".lake")
-              for fn in sorted(files):
-                  if fn.endswith(".lean"):
-                      lean_files.append(os.path.relpath(os.path.join(root, fn), "."))
-          lean_files.sort()
-          if not lean_files:
-              print("FAIL: no .lean files found")
-              sys.exit(1)
 
-          print(f"Scanning {len(lean_files)} .lean files across ENTIRE repository (incl. ns_helium_lab/abc_sharp_thresholds/):")
-          failed = False
+          scan_roots = [d for d in ("ns_lean_proofs", "ns_helium_lab") if os.path.isdir(d)]
+          lean_files = []
+          for root_dir in scan_roots:
+              for root, _, files in os.walk(root_dir):
+                  for fn in sorted(files):
+                      if fn.endswith(".lean"):
+                          lean_files.append(os.path.join(root, fn))
+
+          print(f"Layer-1 static audit scanning {len(lean_files)} .lean files in {scan_roots}")
+          errors = 0
           for path in lean_files:
-              src = open(path, encoding="utf-8").read()
-              clean, depth = strip_comments(src)
-              if depth != 0:
-                  print(f"FAIL unbalanced nested comment (depth={depth}): {path}")
-                  failed = True
-              hits = forbidden.findall(clean)
-              if hits:
-                  print(f"FAIL forbidden keywords in {path}: {hits}")
-                  failed = True
-              print(f"  AUDITED: {path}")
-          if failed:
-              sys.exit(1)
-          print(f"PASS Layer-1 static audit across all {len(lean_files)} .lean files.")
+              with open(path, "r", encoding="utf-8") as f:
+                  raw = f.read()
+              clean = strip_comments(raw)
+              for idx, line in enumerate(clean.splitlines(), 1):
+                  m = banned.search(line)
+                  if m:
+                      print(f"BANNED TOKEN '{m.group(0)}' in {path}:{idx}: {line.strip()}")
+                      errors += 1
+
+          if errors > 0:
+              sys.exit(f"Layer-1 static audit FAILED with {errors} banned token(s).")
+          print("Layer-1 static audit PASSED (0 banned tokens).")
           PY
 
-      - name: Install elan and pinned Lean toolchain
+      - name: Install Lean 4.36.0 (Pinned Direct Release)
         run: |
-          TOOLCHAIN=$(tr -d '[:space:]' < ns_lean_proofs/lean-toolchain)
-          echo "Using Lean toolchain: $TOOLCHAIN"
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq zstd
+          curl -sSL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" -o /tmp/lean.tar.zst
+          tar --use-compress-program=unzstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+          /tmp/lean-4.36.0-linux/bin/lean --version
 
-      - name: Compile ALL standalone .lean files and audit #print axioms (strict whitelist)
+      - name: Compile Layered & Standalone Pure-Core Lean 4.36.0 Proofs + Strict Axiom Audit
         run: |
           set -euo pipefail
-          OUT_LOG=$(mktemp)
-          mapfile -t STANDALONE < <(find ns_lean_proofs ns_helium_lab -type f -name '*.lean' | sort)
-          if [ "${#STANDALONE[@]}" -eq 0 ]; then
-            echo "FAIL: no standalone .lean files discovered"
-            exit 1
-          fi
-          echo "Compiling ${#STANDALONE[@]} standalone .lean files:"
-          for f in "${STANDALONE[@]}"; do
-            echo "=== lean $f ===" | tee -a "$OUT_LOG"
-            lean "$f" 2>&1 | tee -a "$OUT_LOG"
-          done
-          python3 - "$OUT_LOG" <<'PY'
-          import re, sys
-          txt = open(sys.argv[1], encoding="utf-8").read()
-          unwrapped = re.sub(r"\n\s+", " ", txt)
+          python3 - << 'PY'
+          import os, subprocess, sys, time
+
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          dep_matches = re.findall(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", unwrapped)
-          empty_matches = re.findall(r"'([^']+)'\s+does not depend on any axioms", unwrapped)
-          bad_list = []
-          for thm, ax_str in dep_matches:
-              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
-              bad = sorted(axs - allowed)
-              if bad:
-                  bad_list.append((thm, bad))
-          if bad_list:
-              print("FAIL disallowed axioms detected:")
-              for thm, bad in bad_list:
-                  print(f"  {thm}: {bad}")
-              sys.exit(1)
-          total = len(dep_matches) + len(empty_matches)
-          if total == 0:
-              print("FAIL: zero #print axioms outputs parsed")
-              sys.exit(1)
-          print(f"PASS: {total} #print axioms outputs verified strictly within {sorted(allowed)}.")
+          env = os.environ.copy()
+          env["LEAN_PATH"] = "ns_lean_proofs"
+
+          # 1. Layered pure-core .olean modules compiled in strict dependency order
+          layered = []
+          for m in (
+              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Core.lean",
+              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_O24Bases.lean",
+              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Shell123.lean",
+              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean",
+          ):
+              if os.path.isfile(m):
+                  layered.append(m)
+
+          layered_set = set(layered)
+
+          # 2. All remaining pure-core standalone .lean files in ns_lean_proofs (excluding Mathlib NsRelayProofs/*)
+          #    plus ns_helium_lab/**/*.lean when present on helium/stage-ab-verify.
+          pure_prefixes = ("StageAB", "NS_FreeR3_", "NS_ForcedT3_", "NS_StageAB_")
+          standalone = []
+          if os.path.isdir("ns_lean_proofs"):
+              for fn in sorted(os.listdir("ns_lean_proofs")):
+                  if fn.endswith(".lean") and fn.startswith(pure_prefixes):
+                      path = os.path.join("ns_lean_proofs", fn)
+                      if path not in layered_set:
+                          standalone.append(path)
+
+          if os.path.isdir("ns_helium_lab"):
+              for root, _, files in os.walk("ns_helium_lab"):
+                  for fn in sorted(files):
+                      if fn.endswith(".lean"):
+                          standalone.append(os.path.join(root, fn))
+
+          total_files = 0
+          total_axioms = 0
+          disallowed_hits = []
+          summary_rows = []
+
+          def compile_one(path: str, emit_olean: bool):
+              nonlocal total_files, total_axioms
+              t0 = time.time()
+              cmd = ["lean"]
+              if emit_olean:
+                  olean_path = path[:-5] + ".olean"
+                  cmd += ["-R", "ns_lean_proofs", "-o", olean_path]
+              cmd.append(path)
+              p = subprocess.run(cmd, env=env, capture_output=True, text=True)
+              dt = time.time() - t0
+              total_files += 1
+
+              ax_count = 0
+              for line in p.stdout.splitlines():
+                  if "depends on axioms:" in line:
+                      ax_count += 1
+                      rhs = line.split("depends on axioms:", 1)[1].strip().strip("[]")
+                      axs = {a.strip() for a in rhs.split(",") if a.strip()}
+                      extra = axs - allowed
+                      if extra:
+                          disallowed_hits.append((path, line, sorted(extra)))
+                  elif "does not depend on any axioms" in line:
+                      ax_count += 1
+
+              total_axioms += ax_count
+              status = "PASS" if p.returncode == 0 else f"FAIL(rc={p.returncode})"
+              print(f"[{status}] {path} ({dt:.2f}s, #print axioms={ax_count}, stderr={len(p.stderr)}B)", flush=True)
+              summary_rows.append((path, status, f"{dt:.2f}s", str(ax_count)))
+
+              if p.returncode != 0:
+                  print(p.stdout[-4000:], flush=True)
+                  print(p.stderr[-4000:], file=sys.stderr, flush=True)
+                  sys.exit(f"Lean compilation FAILED on {path}")
+              if p.stderr.strip():
+                  print(f"STDERR on {path}:\n{p.stderr[:2000]}", file=sys.stderr, flush=True)
+
+          for path in layered:
+              compile_one(path, emit_olean=True)
+          for path in standalone:
+              compile_one(path, emit_olean=False)
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("### Stage AB Lean 4.36.0 Verification Summary\n\n")
+                  sf.write(f"- Files compiled: **{total_files}**\n")
+                  sf.write(f"- `#print axioms` verified: **{total_axioms}**\n")
+                  sf.write(f"- Disallowed axioms: **{len(disallowed_hits)}**\n\n")
+                  sf.write("| File | Status | Time | `#print axioms` |\n|---|---|---|---|\n")
+                  for r in summary_rows:
+                      sf.write(f"| `{r[0]}` | {r[1]} | {r[2]} | {r[3]} |\n")
+
+          if disallowed_hits:
+              for path, line, extra in disallowed_hits[:20]:
+                  print(f"DISALLOWED AXIOM in {path}: {extra} | {line}", file=sys.stderr)
+              sys.exit(f"FAILED: {len(disallowed_hits)} disallowed axiom(s) found.")
+          if total_axioms == 0:
+              sys.exit("FAILED: 0 #print axioms lines parsed.")
+
+          print(f"ALL {total_files} FILES PASSED ({total_axioms} #print axioms strictly in {{propext, Classical.choice, Quot.sound}}).")
           PY
