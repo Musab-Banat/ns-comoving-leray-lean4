@@ -96,7 +96,8 @@ jobs:
 
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           env = os.environ.copy()
-          env["LEAN_PATH"] = "ns_lean_proofs"
+          libdir = subprocess.check_output(["lean", "--print-libdir"], text=True).strip()
+          env["LEAN_PATH"] = f"ns_lean_proofs:{libdir}"
 
           # 1. Layered pure-core .olean modules compiled in strict dependency order
           layered = []
