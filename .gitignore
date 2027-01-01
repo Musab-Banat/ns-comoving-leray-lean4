@@ -3,6 +3,9 @@ __pycache__/
 *.pyo
 *.so
 .lake/
+*.olean
+*.ilean
+*.trace
 paper/*.aux
 paper/*.log
 paper/*.out
