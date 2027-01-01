@@ -18,7 +18,7 @@ env:
 jobs:
   verify-lean-stage-ab:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -80,6 +80,14 @@ jobs:
           print("Layer-1 static audit PASSED (0 banned tokens).")
           PY
 
+      - name: Verify MANIFEST.sha256 (when pre_push_audit.py is present)
+        run: |
+          if [ -f pre_push_audit.py ]; then
+            python3 pre_push_audit.py
+          else
+            echo "SKIP: pre_push_audit.py not present on this branch."
+          fi
+
       - name: Install Lean 4.36.0 (Pinned Direct Release)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq zstd
@@ -92,24 +100,24 @@ jobs:
         run: |
           set -euo pipefail
           python3 - << 'PY'
-          import os, subprocess, sys, time
+          import concurrent.futures, os, re, subprocess, sys, time
 
           allowed = {"propext", "Classical.choice", "Quot.sound"}
+          banned_out = re.compile(r"(?:sorryAx|ofReduceBool|trustCompiler|native_decide|bv_decide|_native\.)")
           env = os.environ.copy()
           libdir = subprocess.check_output(["lean", "--print-libdir"], text=True).strip()
           env["LEAN_PATH"] = f"ns_lean_proofs:{libdir}"
 
           # 1. Layered pure-core .olean modules compiled in strict dependency order
-          layered = []
-          for m in (
-              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Core.lean",
-              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_O24Bases.lean",
-              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Shell123.lean",
-              "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean",
-          ):
-              if os.path.isfile(m):
-                  layered.append(m)
-
+          layered = [
+              m for m in (
+                  "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Core.lean",
+                  "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_O24Bases.lean",
+                  "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC_Shell123.lean",
+                  "ns_lean_proofs/NS_ForcedT3_SerrinSOSCertC.lean",
+              )
+              if os.path.isfile(m)
+          ]
           layered_set = set(layered)
 
           # 2. All remaining pure-core standalone .lean files in ns_lean_proofs (excluding Mathlib NsRelayProofs/*)
@@ -129,13 +137,54 @@ jobs:
                       if fn.endswith(".lean"):
                           standalone.append(os.path.join(root, fn))
 
-          total_files = 0
-          total_axioms = 0
-          disallowed_hits = []
-          summary_rows = []
+          def parse_axioms(path: str, text: str):
+              # Normalize Lean 4.36.0 wrapped `#print axioms` lines
+              norm, buf, in_br = [], "", False
+              for raw in text.splitlines():
+                  s = raw.strip()
+                  if not in_br:
+                      if "depends on axioms:" in s and "[" in s and "]" not in s:
+                          buf = s
+                          in_br = True
+                      elif s.startswith("'") and s.endswith("'") and "depends on axioms" not in s:
+                          buf = s
+                      elif buf and ("depends on axioms:" in s or "does not depend on any axioms" in s):
+                          comb = buf + " " + s
+                          buf = ""
+                          if "depends on axioms:" in comb and "[" in comb and "]" not in comb:
+                              buf = comb
+                              in_br = True
+                          else:
+                              norm.append(comb)
+                      else:
+                          if buf:
+                              norm.append(buf)
+                              buf = ""
+                          norm.append(s)
+                  else:
+                      buf += " " + s
+                      if "]" in s:
+                          norm.append(buf)
+                          buf = ""
+                          in_br = False
+              if buf:
+                  norm.append(buf)
+
+              ax_count = 0
+              hits = []
+              for line in norm:
+                  m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+                  if m:
+                      ax_count += 1
+                      axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                      extra = sorted(axs - allowed)
+                      if extra:
+                          hits.append((path, line, extra))
+                  elif "does not depend on any axioms" in line:
+                      ax_count += 1
+              return ax_count, hits
 
           def compile_one(path: str, emit_olean: bool):
-              nonlocal total_files, total_axioms
               t0 = time.time()
               cmd = ["lean"]
               if emit_olean:
@@ -144,36 +193,39 @@ jobs:
               cmd.append(path)
               p = subprocess.run(cmd, env=env, capture_output=True, text=True)
               dt = time.time() - t0
+              combined = (p.stdout or "") + (p.stderr or "")
+              ax_count, hits = parse_axioms(path, combined)
+              if banned_out.search(combined):
+                  hits.append((path, "banned token in Lean output", ["forbidden_construct"]))
+              return path, p.returncode, dt, ax_count, hits, p.stdout, p.stderr
+
+          total_files = 0
+          total_axioms = 0
+          disallowed_hits = []
+          summary_rows = []
+
+          def record(res):
+              global total_files, total_axioms
+              path, rc, dt, ax_count, hits, stdout, stderr = res
               total_files += 1
-
-              ax_count = 0
-              for line in p.stdout.splitlines():
-                  if "depends on axioms:" in line:
-                      ax_count += 1
-                      rhs = line.split("depends on axioms:", 1)[1].strip().strip("[]")
-                      axs = {a.strip() for a in rhs.split(",") if a.strip()}
-                      extra = axs - allowed
-                      if extra:
-                          disallowed_hits.append((path, line, sorted(extra)))
-                  elif "does not depend on any axioms" in line:
-                      ax_count += 1
-
               total_axioms += ax_count
-              status = "PASS" if p.returncode == 0 else f"FAIL(rc={p.returncode})"
-              print(f"[{status}] {path} ({dt:.2f}s, #print axioms={ax_count}, stderr={len(p.stderr)}B)", flush=True)
+              disallowed_hits.extend(hits)
+              status = "PASS" if rc == 0 else f"FAIL(rc={rc})"
+              print(f"[{status}] {path} ({dt:.2f}s, #print axioms={ax_count}, stderr={len(stderr)}B)", flush=True)
               summary_rows.append((path, status, f"{dt:.2f}s", str(ax_count)))
-
-              if p.returncode != 0:
-                  print(p.stdout[-4000:], flush=True)
-                  print(p.stderr[-4000:], file=sys.stderr, flush=True)
+              if rc != 0:
+                  print(stdout[-4000:], flush=True)
+                  print(stderr[-4000:], file=sys.stderr, flush=True)
                   sys.exit(f"Lean compilation FAILED on {path}")
-              if p.stderr.strip():
-                  print(f"STDERR on {path}:\n{p.stderr[:2000]}", file=sys.stderr, flush=True)
+              if stderr.strip():
+                  print(f"STDERR on {path}:\n{stderr[:2000]}", file=sys.stderr, flush=True)
 
           for path in layered:
-              compile_one(path, emit_olean=True)
-          for path in standalone:
-              compile_one(path, emit_olean=False)
+              record(compile_one(path, emit_olean=True))
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for res in pool.map(lambda p: compile_one(p, False), standalone):
+                  record(res)
 
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary_path:
