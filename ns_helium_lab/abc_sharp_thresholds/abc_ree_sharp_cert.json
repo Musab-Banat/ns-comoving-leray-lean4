@@ -1,0 +1,51 @@
+{
+  "certified": true,
+  "method": "Full-H^1_div(T^3) zero-symmetry-gap K^2<=16 (n=512) Schur complement with exact Serrin sqrt(2)/17 tail + explicit Higham Cholesky rounding bound",
+  "K2_fin": 16,
+  "dim_fin": 512,
+  "dim_shell_band": 516,
+  "K2_tail_min": 17,
+  "tail_serrin_ub": 0.08318903308077029,
+  "higham_breakdown": {
+    "dT11_F": 1.838745686639987e-14,
+    "dB12_F": 2.5051827987710455e-15,
+    "dBB_F": 8.890707870984883e-15,
+    "d_schur_op": 3.7322235545429165e-14,
+    "chol_pad": 1.6206461084669872e-12,
+    "safety_factor": 2.0,
+    "rounding_pad_ub": 3.3159366880248326e-12,
+    "primal_pad_ub": 1.2135721531824323e-12,
+    "cholesky_residual_fro": 1.986321442678381e-15
+  },
+  "rounding_pad_ub": 3.3159366880248326e-12,
+  "Re_E_lower_bound": 1.6161882897534856,
+  "Re_E_upper_bound": 1.616188290848538,
+  "interval_width": 1.0950524931274686e-09,
+  "lam_max_interval": [
+    0.618739787722986,
+    0.6187397881422148
+  ],
+  "elapsed_sec": 5.77,
+  "honesty_note": "لم أثبت المسألة — Steady Forced T^3 (f = nu * u_ABC != 0) Re_E(ABC) enclosure only; ZERO transfer to free R^3 (f == 0).",
+  "lean_certificate": {
+    "file": "NS_Helium_ABC_SharpEnergyReE.lean",
+    "Re_lo_exact": "80809/50000",
+    "Re_lo_float": 1.61618,
+    "Re_hi_exact": "161619/100000",
+    "Re_hi_float": 1.61619,
+    "primal_witness_exact_float": 1.6161891002160258,
+    "neon_prior_record": 1.5,
+    "improvement_over_neon": 0.11618,
+    "gap_reduction_factor": 14015.9,
+    "pct_of_exact_Re_E": 99.99949,
+    "irrep_dims_k5": {
+      "A1": 3,
+      "A2": 5,
+      "E": 10,
+      "T1": 15,
+      "T2": 13
+    },
+    "A2_10_dim": 14
+  },
+  "certificate_sha256": "07d8eb5a5f1b2f9c9f0b1c3116e2b48e0bbb36758ecfc3ca95f705166b9abd12"
+}

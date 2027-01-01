@@ -1,0 +1,89 @@
+{
+  "title": "Zero-Symmetry-Gap Infinite-Dimensional Bistability & Morse-Index CAP for Forced 3D ABC Flow (Re=9)",
+  "domain": "Forced T^3 = [0, 2*pi)^3, normalized measure dmu = dx / (2*pi)^3",
+  "forcing": "f = nu * u_ABC, nu = 1/9",
+  "C4_H1_to_L4_ub": 2.0168703021196532,
+  "u2_plus": null,
+  "u2_minus": {
+    "state": "u_2^-",
+    "Re": 9.0,
+    "alpha": 0.0,
+    "K_cut": 10.5,
+    "K_sol_split": 11.5,
+    "K_cut_sol_eff": 11.489125293076057,
+    "K_tail_sq": 111,
+    "N_fft": 46,
+    "r_star_ub": 3.2920720703542875e-06,
+    "w_hi_H1_ub": 2.7728376954955287e-05,
+    "w_hi_l1_ub": 4.987393590444031e-05,
+    "extra_l1_ub": 0.0,
+    "r_eff_ub": 3.1020449025309574e-05,
+    "delta_ball_ub": 0.0011387756544232984,
+    "cap_cert_sha256": "68d5a79c9d054d0401ed7cf907a6a3630da7c311dff3e36e427f76682db31d49",
+    "bounds_u": {
+      "u_inf_ub": 4.544686624018556,
+      "omega_inf_ub": 5.156683081583099,
+      "S_inf_ub": 16.51054405888221,
+      "S_inf_method": "min(exact_l1, 64^3_Lipschitz_padded) + Lean_sqrt2"
+    },
+    "completeness_dofs": 1229,
+    "expected_dofs": 9888,
+    "total_morse_index": 0,
+    "irreps": [
+      {
+        "irrep": "B2",
+        "deg": 1,
+        "dim_X1": 1229,
+        "dim_Xc": 9874,
+        "basis_chk": {
+          "max_div": 4.615044729814377e-16,
+          "max_real": 0.0,
+          "max_proj": 2.5438405243138006e-16,
+          "max_orth": 8.881784197001252e-16
+        },
+        "div_max": 1.1677214766175423e-18,
+        "d_12_ub": 0.9108008967412745,
+        "d_21_ub": 0.8677213642331529,
+        "c_tail_lb": 0.85125635982989,
+        "delta_ball_ub": 0.0011387756544232984,
+        "omega_max_ub": 21.955605986058828,
+        "margin_ok": true,
+        "w_start_covered": 0.75,
+        "w_end_covered": 21.955605986058828,
+        "n_intervals": 55,
+        "max_kappa_ub": 0.953002397818857,
+        "worst_w_kappa": 1.0507493301537458,
+        "max_dball_Mt_inv_ub": 0.15537179701461565,
+        "worst_w_dball": 1.0943763054918898,
+        "lyapunov_t0": {
+          "certified": true,
+          "p_min_lb": 0.2868221015919656,
+          "q_min_lb": 0.9999920093392485
+        },
+        "certified_morse_index": 0,
+        "certified": true,
+        "top3_num_evals": [
+          [
+            -0.227355498857996,
+            1.206770071606389
+          ],
+          [
+            -0.227355498857996,
+            -1.206770071606389
+          ],
+          [
+            -0.2602146221404547,
+            0.45571113004313923
+          ]
+        ],
+        "elapsed_sec": 285.9
+      }
+    ],
+    "all_certified": true,
+    "elapsed_sec": 285.9
+  },
+  "all_certified": true,
+  "elapsed_total_sec": 285.9,
+  "honesty_note": "لم أثبت المسألة — Forced T^3 (f = nu * u_ABC != 0) infinite-dimensional D_4-irrep stability & Morse-index CAP only; ZERO transfer to Clay Millennium free R^3 (f == 0).",
+  "certificate_sha256": "1b99697d5c2f2f323ecf25c59ac89e6d3da8457c83d562422002108516f484db"
+}

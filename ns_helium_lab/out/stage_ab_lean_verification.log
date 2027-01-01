@@ -1,20 +1,50 @@
-=== lean-toolchain check ===
-leanprover/lean4:v4.37.0-rc1
-leanprover/lean4:v4.37.0-rc1
-Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
-=== Compiling all 3 Stage AB Lean files via lake env lean ===
---- StageAB_ForcedT3_RiccatiBarrier.lean ---
+Stage AB v13.0.0 Live Lean Verification Log
+Toolchain: Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Source commit: 3d42989 (origin/main, tag v13.0.0) [read-only extraction]
+Timestamp UTC: 2026-12-21T17:40:51Z
+
+=== lean ns_lean_proofs/StageAB_ForcedT3_RiccatiBarrier.lean (exit=0, 0.437s, sha256=c78c653c848f6f5ed1b40ad196a4eb4c248bb03ffa78455a873fb9872984a460) ===
 'NSForcedT3.StageAB.riccati_barrier_trapping' depends on axioms: [propext]
 'NSForcedT3.StageAB.energy_absorbing_ball_step' does not depend on any axioms
-EXIT_CODE=0
---- StageAB_ForcedT3_DepletionBarrier.lean ---
+
+=== lean ns_lean_proofs/StageAB_ForcedT3_DepletionBarrier.lean (exit=0, 0.413s, sha256=18bbcb19ccc44521b305204e08c432bd2053445a730113e607404a9a03ae6f29) ===
 'NSForcedT3.StageAB2.poincare_spectral_gap_t3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NSForcedT3.StageAB2.depletion_expanded_riccati_barrier' depends on axioms: [propext]
 'NSForcedT3.StageAB2.discrete_riccati_trapping_induction' does not depend on any axioms
-EXIT_CODE=0
---- StageAB3_ForcedT3_GevreyAgmon.lean ---
+
+=== lean ns_lean_proofs/StageAB3_ForcedT3_GevreyAgmon.lean (exit=0, 0.3s, sha256=c080508ddd59f68ef5ab92af5e8bea834d17c0ac9c397893311ae9cc633c2df9) ===
 'NSForcedT3.StageAB3.gevrey_l1_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NSForcedT3.StageAB3.gevrey_convolution_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NSForcedT3.StageAB3.palinstrophy_dominates_enstrophy_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NSForcedT3.StageAB3.explicit_riccati_barrier_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-EXIT_CODE=0
+
+=== lean ns_lean_proofs/StageAB4_ForcedT3_CFAlignmentBKM.lean (exit=0, 0.883s, sha256=2395560c9e5ef79440e90d9286eceaf3e9399b87b3dd093ef4bb88ef6336fcd2) ===
+'NSForcedT3.StageAB4.traceless_strain_deficit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB4.traceless_strain_stretching_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB4.traceless_strain_ceiling_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB4.discrete_bkm_gronwall_bound' depends on axioms: [propext]
+'NSForcedT3.StageAB4.certified_helium_dmu_riccati_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB4.certified_helium_dx_riccati_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lean ns_lean_proofs/StageAB5_ForcedT3_ParsevalOneNinth.lean (exit=0, 0.625s, sha256=e653965cdef902d9d1ae51a438ba5b723640fd26cb861942d9b25b53390eebe2) ===
+'NSForcedT3.StageAB5.velgrad_sym_antisym_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB5.incomp_parseval_one_ninth_barrier' depends on axioms: [propext]
+'NSForcedT3.StageAB5.certified_one_ninth_dmu_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lean ns_lean_proofs/StageAB6_ForcedT3_GevreyRadiusEnergy.lean (exit=0, 0.316s, sha256=6c9cef28eefd58c07d4b688d62c3c29b43e4445f181982a108b94cf8e121e9de) ===
+'NSForcedT3.StageAB6.absorbing_energy_ball_invariance' depends on axioms: [propext]
+'NSForcedT3.StageAB6.discrete_energy_dissipation_decay' depends on axioms: [propext]
+'NSForcedT3.StageAB6.gevrey_radius_threshold_tripled' depends on axioms: [propext]
+'NSForcedT3.StageAB6.absorbing_ball_concrete_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lean ns_lean_proofs/StageAB7_ForcedT3_LagrangeLambModeForcing.lean (exit=0, 0.852s, sha256=71f11d045e0764665db7707e3c612e82ce76413b74a7a2e4952acf7d00aeaa16) ===
+'NSForcedT3.StageAB7.lagrange_lamb_helicity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB7.beltrami_lamb_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB7.lamb_depletion_from_helicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSForcedT3.StageAB7.mode_restricted_forcing_bernstein' does not depend on any axioms
+
+=== lean ns_lean_proofs/StageAB8_ForcedT3_UnifiedEnvelope.lean (exit=0, 0.377s, sha256=4f0f21dd32ad3e919dc2122bb8b16bd5f952ae9c7b0afa850924fcf0349d6777) ===
+'NSForcedT3.StageAB8.unified_bandlimited_one_ninth_riccati_step' depends on axioms: [propext]
+'NSForcedT3.StageAB8.coupled_global_envelope_invariance' depends on axioms: [propext]
+'NSForcedT3.StageAB8.certified_unified_envelope_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+

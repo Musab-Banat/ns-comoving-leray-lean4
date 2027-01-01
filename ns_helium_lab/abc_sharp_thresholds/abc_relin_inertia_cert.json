@@ -1,0 +1,287 @@
+{
+  "certified": true,
+  "method": "Exact O_ABC ~= S_4 zero-gap sign-aware Schur-Homotopy-Rouche + D_1^{-1}-weighted 2D adaptive imaginary-axis cover (SVD-compressed active band)",
+  "domain": "Forced T^3 = [0, 2*pi]^3, steady ABC flow u_ABC=(sin z+cos y, sin x+cos z, sin y+cos x), f = nu*u_ABC != 0",
+  "K2_fin": 64,
+  "K2_tail_min": 65,
+  "n_modes_total": 2108,
+  "n_real_dofs_total": 4216,
+  "irrep_dims": {
+    "A1": 168,
+    "A2": 178,
+    "E": 354,
+    "T1": 532,
+    "T2": 522
+  },
+  "irrep_multiplicities": {
+    "A1": 1,
+    "A2": 1,
+    "E": 2,
+    "T1": 3,
+    "T2": 3
+  },
+  "completeness_verified": true,
+  "max_basis_orth_err": 2.116574660892461e-15,
+  "max_basis_div_err": 1.3470157559336011e-14,
+  "omega_max_bound": 10.298835719535589,
+  "Re_E_anchor_lean": 1.61618,
+  "Re_E_enclosure_ref": [
+    1.6161882897534856,
+    1.616188290848538
+  ],
+  "Re_lin_certified_below": 12.5,
+  "Re_lin_certified_above": 13.5,
+  "Re_lin_certified_above_wide": 13.5,
+  "Re_lin_T1_galerkin_K64": 13.012136355030634,
+  "subcritical_gap_ratio_lb": 7.734247346537325,
+  "subcritical_gap_diff_lb": 10.883811709151463,
+  "all5_irreps_imag_axis_cover": {
+    "A1": {
+      "irrep": "A1",
+      "r": 168,
+      "n_band_active": 1392,
+      "n_band_compressed": 58,
+      "qr_orth_err": 3.892657507488539e-15,
+      "certified": true,
+      "nu_interval": [
+        0.07999999999999999,
+        0.6187429617988095
+      ],
+      "om_interval": [
+        0.0,
+        10.298835719535589
+      ],
+      "n_boxes_certified": 82,
+      "n_splits": 40,
+      "max_depth": 3,
+      "min_shift_lb": 0.00956162849556887,
+      "min_sig_lb": 0.004677115722234126,
+      "max_eps_K": 0.12485147714202109,
+      "eps11": 9.60941746847119e-14,
+      "eps12": 5.509224134398548e-13,
+      "eps21": 5.501113476453431e-13,
+      "elapsed_sec": 22.77
+    },
+    "A2": {
+      "irrep": "A2",
+      "r": 178,
+      "n_band_active": 1416,
+      "n_band_compressed": 59,
+      "qr_orth_err": 3.6817324932315414e-15,
+      "certified": true,
+      "nu_interval": [
+        0.07999999999999999,
+        0.6187429617988095
+      ],
+      "om_interval": [
+        0.0,
+        10.298835719535589
+      ],
+      "n_boxes_certified": 221,
+      "n_splits": 179,
+      "max_depth": 5,
+      "min_shift_lb": 0.009092019521289307,
+      "min_sig_lb": 0.001541396425053152,
+      "max_eps_K": 0.11850940282873917,
+      "eps11": 1.1605446108534048e-13,
+      "eps12": 5.555673011445704e-13,
+      "eps21": 5.547568927088692e-13,
+      "elapsed_sec": 60.35
+    },
+    "E": {
+      "irrep": "E",
+      "r": 354,
+      "n_band_active": 1408,
+      "n_band_compressed": 117,
+      "qr_orth_err": 4.4087044331474225e-15,
+      "certified": true,
+      "nu_interval": [
+        0.07999999999999999,
+        0.6187429617988095
+      ],
+      "om_interval": [
+        0.0,
+        10.298835719535589
+      ],
+      "n_boxes_certified": 1099,
+      "n_splits": 1057,
+      "max_depth": 12,
+      "min_shift_lb": 0.002692550571429458,
+      "min_sig_lb": 0.00016496723638233013,
+      "max_eps_K": 0.08416640895633208,
+      "eps11": 1.3160073524085356e-13,
+      "eps12": 5.6000560561762e-13,
+      "eps21": 5.587757555020386e-13,
+      "elapsed_sec": 568.51
+    },
+    "T1": {
+      "irrep": "T1",
+      "r": 532,
+      "n_band_active": 1416,
+      "n_band_compressed": 176,
+      "qr_orth_err": 5.14008617541211e-15,
+      "certified": true,
+      "nu_interval": [
+        0.07999999999999999,
+        0.6187429617988095
+      ],
+      "om_interval": [
+        0.0,
+        10.298835719535589
+      ],
+      "n_boxes_certified": 669,
+      "n_splits": 597,
+      "max_depth": 11,
+      "min_shift_lb": 0.0037114459616828365,
+      "min_sig_lb": 0.0003825313534441664,
+      "max_eps_K": 0.11270604443376352,
+      "eps11": 1.484671447983306e-13,
+      "eps12": 5.66512074723881e-13,
+      "eps21": 5.650233457559492e-13,
+      "elapsed_sec": 646.91,
+      "subdomains": [
+        {
+          "tag": "a1",
+          "nu_interval": [
+            0.07999999999999999,
+            0.088
+          ],
+          "om_interval": [
+            0.0,
+            0.35
+          ],
+          "n_boxes_certified": 276,
+          "min_shift_lb": 0.0037114459616828365
+        },
+        {
+          "tag": "a2",
+          "nu_interval": [
+            0.07999999999999999,
+            0.088
+          ],
+          "om_interval": [
+            0.35,
+            10.298835719535589
+          ],
+          "n_boxes_certified": 42,
+          "min_shift_lb": 0.004723123944553368
+        },
+        {
+          "tag": "b",
+          "nu_interval": [
+            0.088,
+            0.6187429617988095
+          ],
+          "om_interval": [
+            0.0,
+            10.298835719535589
+          ],
+          "n_boxes_certified": 351,
+          "min_shift_lb": 0.004483652456537903
+        }
+      ]
+    },
+    "T2": {
+      "irrep": "T2",
+      "r": 522,
+      "n_band_active": 1408,
+      "n_band_compressed": 175,
+      "qr_orth_err": 4.062252916227273e-15,
+      "certified": true,
+      "nu_interval": [
+        0.07999999999999999,
+        0.6187429617988095
+      ],
+      "om_interval": [
+        0.0,
+        10.298835719535589
+      ],
+      "n_boxes_certified": 198,
+      "n_splits": 156,
+      "max_depth": 4,
+      "min_shift_lb": 0.014042494576296452,
+      "min_sig_lb": 0.0013494026783918203,
+      "max_eps_K": 0.10237077626807038,
+      "eps11": 1.4653196168538396e-13,
+      "eps12": 5.639806618196308e-13,
+      "eps21": 5.625644598905807e-13,
+      "elapsed_sec": 237.68
+    }
+  },
+  "T1_rouche_Re_above_main": {
+    "certified": true,
+    "method": "Exact Schur-Homotopy Riesz Projection Continuity (tau in [0,1]) around Q1 Hopf disk",
+    "Re_hi": 13.5,
+    "lam0_center": [
+      0.010531062644590465,
+      0.281486787016595
+    ],
+    "disk_radius": 0.007898296983442849,
+    "disk_strictly_in_Q1": true,
+    "L11_eigs_inside": 1,
+    "L11_min_boundary_gap": 0.007898296983442849,
+    "n_arcs": 64,
+    "arc_cover_radius": 0.0004069286173310419,
+    "min_shift_lb": 0.02010336113621093,
+    "min_sig_lb": 0.000338291035005536,
+    "max_eps_K": 0.03221358120900311,
+    "certified_unstable_eigs_in_T1": 2,
+    "certified_total_unstable_mult_ABC": 6,
+    "elapsed_sec": 72.95
+  },
+  "T1_rouche_tight_scan": [
+    {
+      "certified": false,
+      "Re_hi": 13.2,
+      "lam0": [
+        0.004149974967632393,
+        0.27941739299679436
+      ],
+      "rad": 0.003112481225724295,
+      "arc_fail": 0,
+      "detail": {
+        "reason": "chol_fail",
+        "shift": 0.02479640296519306,
+        "eps_K_tot": 0.029204041063520845,
+        "sig_lb": 0.0001501865467667393,
+        "nu_sens": 4.425081952239188e-13,
+        "om_sens": 0.02291054657175588
+      }
+    }
+  ],
+  "T1_galerkin_convergence": [
+    {
+      "K2_cut": 16,
+      "r_T1": 66,
+      "Re_lin_galerkin": 11.804003986663758,
+      "omega_hopf": 0.40556453441127494
+    },
+    {
+      "K2_cut": 25,
+      "r_T1": 131,
+      "Re_lin_galerkin": 14.733022749332008,
+      "omega_hopf": 0.3582471364566558
+    },
+    {
+      "K2_cut": 36,
+      "r_T1": 235,
+      "Re_lin_galerkin": 13.205281550484642,
+      "omega_hopf": 0.28497322379747025
+    },
+    {
+      "K2_cut": 49,
+      "r_T1": 358,
+      "Re_lin_galerkin": 13.10204029607371,
+      "omega_hopf": 0.2827654721739168
+    },
+    {
+      "K2_cut": 64,
+      "r_T1": 532,
+      "Re_lin_galerkin": 13.012136355030634,
+      "omega_hopf": 0.27806505126870623
+    }
+  ],
+  "elapsed_sec": 1609.17,
+  "honesty_note": "لم أثبت المسألة — Steady Forced T^3 (f = nu * u_ABC != 0) linear instability threshold Re_lin(ABC) and subcritical gap only; ZERO transfer to Clay Millennium free R^3 (f == 0).",
+  "certificate_sha256": "fac62ffde83d1f8f254200efb69bcd81ffcaa4147d02084d040aca18f8c92c0a"
+}

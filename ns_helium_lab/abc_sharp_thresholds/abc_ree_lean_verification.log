@@ -1,0 +1,22 @@
+=== Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release) ===
+EXIT_CODE=0 ELAPSED=21.816s
+'NS.HeliumABC.off_pair_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.diag_dom_quad_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.ldlt_quad_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.checkIntSOS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_div_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_beltrami' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_bipartite_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_group_O24_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.s2_ub_sq_ge_two' does not depend on any axioms
+'NS.HeliumABC.tail_coercive_k5_k10' does not depend on any axioms
+'NS.HeliumABC.abc_primal_from_mat' does not depend on any axioms
+'NS.HeliumABC.sos_a1_k5_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.sos_e_k5_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.sos_t1_k5_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.sos_t2_k5_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.sos_a2_k10_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_all5_irreps_Re_161618' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_all5_irreps_quad_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_exp_decay_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.abc_ree_bracket_1e5' does not depend on any axioms

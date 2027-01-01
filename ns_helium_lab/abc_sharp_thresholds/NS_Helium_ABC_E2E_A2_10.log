@@ -1,0 +1,3 @@
+'NS.HeliumABC.E2E.e2e_a2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.E2E.abc_e2e_quad_nn_a2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NS.HeliumABC.E2E.abc_primal_hi' does not depend on any axioms

@@ -1,0 +1,301 @@
+{
+ "all_ok": true,
+ "artifact": "abc_e2e_lean_verification",
+ "axiom_free_count": 4,
+ "certificate_sha256": "28424f0aecbd01eb81412e58f26542b52b265ae27dd006dcb9b0fde6964520e8",
+ "claim": "Re_E(u_ABC) in [1.61618, 1.61619] checked end-to-end in pure Core Lean 4",
+ "domain": "Forced T^3 = [0,2pi)^3, f = nu*u_ABC != 0",
+ "elapsed_sec": 507.29,
+ "files": [
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 58.19,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_A1_5.lean",
+   "forbidden_token_hits": {},
+   "lines": 743,
+   "max_line_len": 3021,
+   "max_print_axioms_line_len": 98,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_e2e_quad_nn_a1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.e2e_a1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "35b3331b48690ec2b26e9451097845d6ec9ec41d8fa05118fa12f4b98fa40a97",
+   "theorems": [
+    "e2e_a1_5",
+    "abc_e2e_quad_nn_a1_5"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 13,
+   "warnings": 0
+  },
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 198.57,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_A2_10.lean",
+   "forbidden_token_hits": {},
+   "lines": 990,
+   "max_line_len": 4251,
+   "max_print_axioms_line_len": 99,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_e2e_quad_nn_a2_10": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_primal_hi": [],
+    "NS.HeliumABC.E2E.e2e_a2_10": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "cc482ba0114a5a06390ebad0b902873ba04d00d79504f47b619668ccf2e13d2e",
+   "theorems": [
+    "e2e_a2_10",
+    "abc_e2e_quad_nn_a2_10",
+    "abc_primal_hi"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 14,
+   "warnings": 0
+  },
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 56.35,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_Core.lean",
+   "forbidden_token_hits": {},
+   "lines": 1139,
+   "max_line_len": 1932,
+   "max_print_axioms_line_len": 106,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_beltrami": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_bipartite_parity": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_div_free": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_e11_schur_ortho": [
+     "propext",
+     "Classical.choice"
+    ],
+    "NS.HeliumABC.E2E.abc_e2e_bracket": [],
+    "NS.HeliumABC.E2E.abc_group_O24_closed_and_sym": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_irrep_gen_equiv": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.abc_k5_mode_completeness": [],
+    "NS.HeliumABC.E2E.abc_s2_tail_coercive": [],
+    "NS.HeliumABC.E2E.abc_strain_r2_le": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_a1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_a2_10": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_a2_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_e_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_t1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.bchk_t2_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.checkIntSOS_sound": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.diag_dom_quad_nn": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.ldlt_quad_nn": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.sym3_trace0_op_sq_le_two": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "3c5de18e394601bd88adb35fe5824fa761f4eaa07642dbf72976b1f97af92100",
+   "theorems": [
+    "abc_strain_r2_le",
+    "sym3_trace0_op_sq_le_two",
+    "abc_div_free",
+    "abc_beltrami",
+    "abc_bipartite_parity",
+    "abc_group_O24_closed_and_sym",
+    "abc_e11_schur_ortho",
+    "abc_k5_mode_completeness",
+    "diag_dom_quad_nn",
+    "ldlt_quad_nn",
+    "checkIntSOS_sound",
+    "abc_irrep_gen_equiv",
+    "bchk_a1_5",
+    "bchk_a2_5",
+    "bchk_e_5",
+    "bchk_t1_5",
+    "bchk_t2_5",
+    "bchk_a2_10",
+    "abc_s2_tail_coercive",
+    "abc_e2e_bracket"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 20,
+   "warnings": 0
+  },
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 81.16,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_E_5.lean",
+   "forbidden_token_hits": {},
+   "lines": 834,
+   "max_line_len": 3161,
+   "max_print_axioms_line_len": 97,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_e2e_quad_nn_e_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.e2e_e_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "57a6aa395e6b322085c880fb805cd389f628317d1376e17b2310aaaf0c3b529b",
+   "theorems": [
+    "e2e_e_5",
+    "abc_e2e_quad_nn_e_5"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 13,
+   "warnings": 0
+  },
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 57.85,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_T1_5.lean",
+   "forbidden_token_hits": {},
+   "lines": 933,
+   "max_line_len": 1932,
+   "max_print_axioms_line_len": 98,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_e2e_quad_nn_t1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.e2e_t1_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "07824bf65da0f66e899cff446feafad3573a43663a973ee285ec029931b3f20b",
+   "theorems": [
+    "e2e_t1_5",
+    "abc_e2e_quad_nn_t1_5"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 13,
+   "warnings": 0
+  },
+  {
+   "axioms_subset_std3": true,
+   "elapsed_sec": 55.17,
+   "errors": 0,
+   "file": "NS_Helium_ABC_E2E_T2_5.lean",
+   "forbidden_token_hits": {},
+   "lines": 903,
+   "max_line_len": 1932,
+   "max_print_axioms_line_len": 98,
+   "ok": true,
+   "print_axioms": {
+    "NS.HeliumABC.E2E.abc_e2e_quad_nn_t2_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "NS.HeliumABC.E2E.e2e_t2_5": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "rc": 0,
+   "sha256": "f528a5df7b0802c86cd9dcc24edfcb3ead1b0b7e952167ec7e72dabe554e9707",
+   "theorems": [
+    "e2e_t2_5",
+    "abc_e2e_quad_nn_t2_5"
+   ],
+   "total_theorem_decls_incl_shared_helpers": 13,
+   "warnings": 0
+  }
+ ],
+ "honesty_note": "لم أثبت المسألة. This is a certified statement about the forced ABC steady state on T^3 only; it says nothing about global regularity of 3D Navier-Stokes on free R^3 with f == 0 (Clay problem).",
+ "lean_binary": "~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean",
+ "lean_version": "4.37.0-rc1",
+ "mathlib": false,
+ "proof_method": "decide +kernel (kernel-only evaluation; adds no axiom; NOT native_decide, no compiled code trusted)",
+ "regenerate": "python3 build_abc_endtoend_lean.py && python3 split_abc_e2e_lean.py",
+ "theorem_count": 31
+}

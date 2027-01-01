@@ -1,0 +1,49 @@
+{
+  "certified": true,
+  "Re_exact": "12",
+  "K_cut_witness": 15.5,
+  "K_stab": 12.5,
+  "K_tail_sq": 157,
+  "beta2": 0.1,
+  "c_tail": 0.25,
+  "gamma_schur_frac": 0.5,
+  "df": 2038,
+  "dc": 20967,
+  "S_H1_tot_ub": 89.93119131634592,
+  "gamma_raw_lb": 0.4271898642270959,
+  "gamma_rem": 0.21359493211354794,
+  "r_star_witness_ub": 0.0012619638033910003,
+  "y1_witness_ub": 0.0004469905089555138,
+  "eps_r_ub": 0.006353896831113283,
+  "eps_max_est": 0.005262637416023786,
+  "matrix_young_margin": 0.828,
+  "mu_est_base": 0.6987591282343337,
+  "comm_D_ub": 11.791300251068897,
+  "shift_dc_ub": 0.010541198600945129,
+  "alpha": 0.00044735315819137243,
+  "beta": 0.0902463840954058,
+  "rad_tot_ub": 2.548292997911109e-07,
+  "chol_ok": true,
+  "chol_margin": 0.9999450764012462,
+  "tail_margin": 0.01652312238898118,
+  "inertia": {
+    "method": "Higham Thm 10.3 Cholesky P_s >= p_min I > 0",
+    "n_neg": 0,
+    "n_pos": 2038,
+    "p_min_lb": 0.09186659356248145,
+    "p_max_ub": 32.44889939883485
+  },
+  "real_axis_exclusion": null,
+  "diag_complex_eig": [
+    -0.2056233437530246,
+    8.446753373665176
+  ],
+  "diag_omega_over_abs_c": 2.128065018999268,
+  "c_interval": [
+    -3.970479679546541,
+    -3.9679557519397584
+  ],
+  "audit_checked": 16,
+  "elapsed_sec": 377.09,
+  "certificate_sha256": "1bd053b911fba9528d043c5ff1c5fac00406d1ae0a669a1bf9eab78d92a36910"
+}
