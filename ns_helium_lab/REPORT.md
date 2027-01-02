@@ -318,3 +318,16 @@
 
 
 
+
+## 12. Unforced 3D NS Blowup Distillation (Dec 31, 2026 releases) — `ns_helium_lab/unforced_blowup_distillation/`
+
+> **«لم أثبت المسألة».** Distillation & audit of *external* work (OpenAI Family 388 Papers I–V; Alpöge–Buckmaster DSS). No independent authorship or certification of the external 20M-line / 1.4 TB artefacts is claimed; Clay status remains unconfirmed pending refereed review.
+
+| Deliverable | Content |
+|---|---|
+| `NS_UnforcedBlowup_FivePillars_Blueprint.lean` | 17 pure-Core Lean 4 theorems (0 Mathlib, 0 `sorry`), axioms ⊆ {propext, Classical.choice, Quot.sound}: 15-dim cubic harmonic control space, viscous retraced-shear ratchet vs inviscid cancellation, zero-mean/positive-stress short waves, sqrt-free signed stress, delay-shield telescoping `‖·‖_pr ≤ 2M`, two-delay cascade uniform basin (induction), finite time & finite energy vs unbounded speed, exact `H_11 = 83711/27720` Besov–Lorentz `h=4` vs `h=2` separation, ray alternation, scaling-exponent reconciliation `(T−t)^{-1/2}` vs `(T−t)^{-1/4}`. |
+| `unforced_blowup_five_pillars_sim.py` → `unforced_blowup_distillation_audit.json` | Toy-model verifier: ν=0 residual 4.9e-17 vs ratchet gain 6.2×; primitive-norm suppression 58× while pointwise residual ≥ 0.78; 200/200 open-ball survival over 28 generations; `h=2` norm 1.000 vs `h=4` 0.536 at M=10⁵; Red-Team spec audit (Comparator `NavierStokes.lean` + `NavierStokesStableBlowup.lean`; AB's 3 self-documented gaps). |
+| `plot_unforced_blowup_human_guide_dashboard.py` → `.png` | 6-panel human dashboard. |
+| `HUMAN_GUIDE_UNFORCED_NS_BLOWUP_2027_AR.md`, `GEMINI_RESEARCH_PLAYBOOK_AR.md` | Arabic human guide & Gemini methodology playbook. |
+
+**R1 → R2 card:** R1 = forced-𝕋³ Stage AB incremental barriers (no bearing on unforced blowup). R2 = structural, kernel-checked, human-readable map of the two unforced-blowup architectures + explicit trust boundaries + open sub-problems (axisymmetric minimal analytic witness; closing AB's §7↔Lean gaps; geometry of the global-data set on a ray; safe side of `h = 2`).
